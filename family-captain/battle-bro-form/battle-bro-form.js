@@ -412,7 +412,7 @@
     var brother = store.brotherPack || null;
     var hint = el('brotherHabitsHint');
     if (!brother || !brother.items || !brother.items.length) {
-      if (hint) hint.textContent = 'No brother pack yet — pair by email above, or import a JSON pack.';
+      if (hint) hint.textContent = 'No brother pack yet — pair by email above, or import a share file.';
       renderHabitRows('brotherHabitRows', [], store, { empty: 'Pair or import to see the habits he marked Shared.' });
       return;
     }

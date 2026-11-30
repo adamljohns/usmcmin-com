@@ -6,6 +6,8 @@
   <title>Directory — Christ-Centered Commerce</title>
   <meta name="description" content="Search 2,300+ Fredericksburg-area businesses by name, trade or category — address, phone and a 10-factor Christ-centered commerce scorecard." />
   <link rel="stylesheet" href="assets/commerce.css?v=20261031-c5isr" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <style>
     .filter-bar { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; align-items:center; }
     .filter-bar select, .filter-bar input {
@@ -18,6 +20,10 @@
     .biz-card:hover { border-color:var(--gold); }
     .biz-card h3 a { color:inherit; text-decoration:none; }
     .biz-card .meta a { color:var(--gold); }
+    #dir-map { height:380px; border-radius:var(--radius); border:1px solid var(--border); overflow:hidden; margin-bottom:6px; }
+    @media (min-width:900px) { #dir-map { height:460px; } }
+    .map-note { font-size:0.78rem; color:var(--gray); margin:0 0 14px; }
+    .map-toggle { font-size:0.85rem; color:var(--gray-light); display:flex; gap:6px; align-items:center; flex:0 0 auto; }
   </style>
 </head>
 <body>
@@ -54,12 +60,19 @@
         </select>
         <label style="font-size:0.85rem;color:var(--gray-light);display:flex;gap:6px;align-items:center;flex:0 0 auto"><input type="checkbox" id="local" style="width:auto;min-width:0;flex:0 0 auto;margin:0" /> Hide chains (3+ locations)</label>
       </div>
+      <div id="map-panel">
+        <div id="dir-map"></div>
+        <p class="map-note"><span id="map-count">—</span> on the map · the map follows your search and filters · numbers are grouped pins, tap to zoom</p>
+      </div>
       <p class="count-line" id="count">—</p>
       <div id="biz-grid"></div>
       <div class="cta-row" style="justify-content:center"><button type="button" class="btn" id="more" style="display:none">Show more</button></div>
     </div>
     <footer><a href="/fredericksburg.html">Fredericksburg page</a> · <a href="/">usmcmin.com</a></footer>
   </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="assets/commerce-map.js?v=20261130"></script>
   <script>
   (async function () {
     const bandColor = { green:'#4CAF50', yellow:'#FFC107', red:'#f44336', black:'#888', gray:'#888' };
@@ -104,6 +117,20 @@
     if (params.get('cat') && catCount[params.get('cat')]) catEl.value = params.get('cat');
     if (params.get('band')) document.getElementById('band').value = params.get('band');
     let shown = PAGE;
+    const cm = window.CommerceMap && window.CommerceMap('dir-map');
+    if (!cm) document.getElementById('map-panel').hidden = true;
+    let mapKey = null, mapTimer = null;
+    function updateMap(list) {
+      if (!cm) return;
+      const key = list.length + '|' + (list[0] && list[0].s) + '|' + (list[list.length - 1] && list[list.length - 1].s);
+      if (key === mapKey) return;
+      mapKey = key;
+      clearTimeout(mapTimer);
+      mapTimer = setTimeout(() => {
+        const n = cm.update(list);
+        document.getElementById('map-count').textContent = `${n.toLocaleString('en-US')} of ${list.length.toLocaleString('en-US')} matches`;
+      }, 250);
+    }
 
     function matches(b, q) {
       if (!q) return true;
@@ -151,6 +178,7 @@
         </article>`;
       }).join('') || `<p style="color:var(--gray)">No matches. Try a shorter word, clear the filters, or <a href="suggest.html">suggest a business</a>.</p>`;
       document.getElementById('more').style.display = list.length > shown ? '' : 'none';
+      if (resetPage) updateMap(list);
     }
     ['q','cat','band','sort','local'].forEach(id => document.getElementById(id).addEventListener('input', () => render(true)));
     document.getElementById('more').addEventListener('click', () => { shown += PAGE; render(false); });

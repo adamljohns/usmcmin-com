@@ -7,6 +7,7 @@
   <meta name="description" content="Scored map of Fredericksburg-area businesses for Christ-centered patronage and network." />
   <link rel="stylesheet" href="assets/commerce.css?v=20261031-c5isr" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
 </head>
 <body>
   <div class="soft-banner">Fredericksburg region · Christ-centered commerce · Evidence before recommendation</div>
@@ -67,9 +68,9 @@
         </div>
       </div>
       <div>
-        <div id="map"></div>
+        <div id="map" style="height:320px"></div>
         <p style="font-size:0.78rem;color:var(--gray);margin-top:8px">
-          <span id="map-count">—</span> pins · Green = recommended overall
+          <span id="map-count">—</span> businesses · circle color = best rating inside (green recommended, yellow caution) · numbers are grouped pins, tap to zoom · <a href="directory.html#map-panel">filter the map →</a>
         </p>
       </div>
     </div>
@@ -121,6 +122,8 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="assets/commerce-map.js?v=20261130"></script>
   <script>
   (async function () {
     try {
@@ -158,22 +161,9 @@
     const parts = Object.entries(overall).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${v} ${k}`);
     document.getElementById('stats-line').textContent =
       `${list.length} listings · rubric ${data.rubric_version||'?'} · Overall: ${parts.join(' · ')}`;
-    if (window.L && document.getElementById('map')) {
-      const map = L.map('map', { scrollWheelZoom:false }).setView([38.3032, -77.4605], 11);
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap', maxZoom: 18
-      }).addTo(map);
-      const pts = [];
-      list.forEach(b => {
-        if (b.lat == null || b.lng == null) return;
-        const c = bandColor[b.overall] || bandColor.gray;
-        L.circleMarker([b.lat, b.lng], { radius:8, color:c, fillColor:c, fillOpacity:0.85, weight:2 })
-          .addTo(map)
-          .bindPopup(`<strong>${esc(b.name)}</strong><br/>${esc((b.overall||'').toUpperCase())} · <a href="business/${encodeURIComponent(b.slug)}.html">details</a>`);
-        pts.push([b.lat, b.lng]);
-      });
-      document.getElementById('map-count').textContent = pts.length;
-      if (pts.length) map.fitBounds(pts, { padding:[24,24], maxZoom:13 });
+    const cm = window.CommerceMap && window.CommerceMap('map', { legend: false, zoom: 11 });
+    if (cm) {
+      document.getElementById('map-count').textContent = cm.update(data.rows || [], false).toLocaleString('en-US');
     }
   })();
   </script>

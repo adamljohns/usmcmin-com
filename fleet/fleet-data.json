@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30T11:08:17.612181+00:00",
+  "generated": "2026-11-30T11:43:48.993781+00:00",
   "totals": {
     "agents": 17,
     "operational": 13,
@@ -12,8 +12,8 @@
   "health": {
     "cron": {
       "enabled": 103,
-      "ran26h": 54,
-      "delivered": 22,
+      "ran26h": 56,
+      "delivered": 24,
       "fails": [
         "scheduled job \u00d7 3"
       ]
@@ -98,7 +98,7 @@
       "n_jobs": 24,
       "n_enabled": 14,
       "err": 0,
-      "last_ms": 1796031900019,
+      "last_ms": 1796038200019,
       "status": "operational",
       "accomplishments": [
         {
@@ -423,6 +423,30 @@
       },
       "jobs": [
         {
+          "name": "AI-course drift scan (monthly, first Monday)",
+          "enabled": true,
+          "expr": "30 6 * * 1",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1796038200019,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 9675,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Fleet self-check (quiet)",
+          "enabled": true,
+          "expr": "20 6 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796037600018,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 4832,
+          "model": null
+        },
+        {
           "name": "Fleet morning compaction (04:45) \u2014 PSA DMs over 100k \u2192 TG line",
           "enabled": true,
           "expr": "45 4 * * *",
@@ -495,18 +519,6 @@
           "model": "anthropic/claude-opus-5-5"
         },
         {
-          "name": "Fleet self-check (quiet)",
-          "enabled": true,
-          "expr": "20 6 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1795951200065,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 3771,
-          "model": null
-        },
-        {
           "name": "Weekly Self-Audit (Sat 05:57 ET)",
           "enabled": true,
           "expr": "57 5 * * 6",
@@ -565,18 +577,6 @@
           "errors": 0,
           "dur_ms": 149754,
           "model": null
-        },
-        {
-          "name": "AI-course drift scan (monthly, first Monday)",
-          "enabled": true,
-          "expr": "30 6 * * 1",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1795441460267,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 11610,
-          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Skill: agent-self-introspect",
@@ -1797,7 +1797,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1796036561740,
+      "last_ms": 1796038361753,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2272,10 +2272,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036561740,
+          "last_ms": 1796038361753,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 158088,
+          "dur_ms": 151364,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2284,10 +2284,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796030857174,
-          "status": "skipped",
+          "last_ms": 1796038057241,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 52,
+          "dur_ms": 165065,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2483,7 +2483,7 @@
       "n_jobs": 30,
       "n_enabled": 15,
       "err": 0,
-      "last_ms": 1796033581329,
+      "last_ms": 1796037181344,
       "status": "operational",
       "accomplishments": [
         {
@@ -2660,10 +2660,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796033581329,
-          "status": "skipped",
+          "last_ms": 1796037181344,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 56,
+          "dur_ms": 85797,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3680,7 +3680,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796035923059,
+      "last_ms": 1796037723070,
       "status": "operational",
       "accomplishments": [
         {
@@ -3963,11 +3963,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796035923059,
-          "status": "skipped",
+          "last_ms": 1796037723070,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 49,
+          "dur_ms": 47347,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Coach Arnie Monday Weekly Audit (Mon 6AM)",
+          "enabled": true,
+          "expr": "15 6 * * 1",
+          "tz": "",
+          "channel": "telegram",
+          "last_ms": 1796037300014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 96020,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Nutrition log ping 19:00 \u2014 Coach Arnie",
@@ -4015,18 +4027,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 199868,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Coach Arnie Monday Weekly Audit (Mon 6AM)",
-          "enabled": true,
-          "expr": "15 6 * * 1",
-          "tz": "",
-          "channel": "telegram",
-          "last_ms": 1795441449099,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 100528,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -4525,7 +4525,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796036586088,
+      "last_ms": 1796038386134,
       "status": "operational",
       "accomplishments": [
         {
@@ -4698,10 +4698,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036586088,
+          "last_ms": 1796038386134,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 60451,
+          "dur_ms": 120566,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4915,7 +4915,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796036290446,
+      "last_ms": 1796038090511,
       "status": "operational",
       "accomplishments": [
         {
@@ -5130,10 +5130,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036290446,
-          "status": "skipped",
+          "last_ms": 1796038090511,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 48,
+          "dur_ms": 86965,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5330,7 +5330,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796035751937,
+      "last_ms": 1796037551953,
       "status": "operational",
       "accomplishments": [
         {
@@ -5509,10 +5509,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796035751937,
-          "status": "skipped",
+          "last_ms": 1796037551953,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 50,
+          "dur_ms": 43803,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5696,7 +5696,7 @@
       "n_jobs": 10,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796036186648,
+      "last_ms": 1796037986664,
       "status": "operational",
       "accomplishments": [
         {
@@ -5852,10 +5852,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036186648,
-          "status": "skipped",
+          "last_ms": 1796037986664,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 47,
+          "dur_ms": 188008,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6050,7 +6050,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1796036661119,
+      "last_ms": 1796038461138,
       "status": "operational",
       "accomplishments": [
         {
@@ -6211,10 +6211,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036661119,
+          "last_ms": 1796038461138,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 93286,
+          "dur_ms": 77309,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6358,7 +6358,7 @@
       "n_jobs": 8,
       "n_enabled": 4,
       "err": 1,
-      "last_ms": 1796036219383,
+      "last_ms": 1796038019454,
       "status": "degraded",
       "accomplishments": [
         {
@@ -6543,10 +6543,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796036219383,
-          "status": "skipped",
+          "last_ms": 1796038019454,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 56,
+          "dur_ms": 148754,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T19:39:24.598199+00:00",
+  "generated": "2026-12-01T20:46:58.807933+00:00",
   "totals": {
     "agents": 17,
     "operational": 16,
@@ -14,22 +14,58 @@
       "enabled": 104,
       "ran26h": 59,
       "delivered": 30,
-      "fails": []
+      "fails": [
+        "agent heartbeat \u00d7 2"
+      ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 106,
-      "fails": [
-        "launchd job \u00d7 1"
-      ]
+      "healthy": 108,
+      "fails": []
     }
   },
   "rhythm": [
     {
-      "label": "Command Rhythm",
-      "purpose": "Documents probe timed out",
-      "last": "unavailable",
+      "label": "Frictionless Capture",
+      "purpose": "Telegram/Discord \u2192 Command DB",
+      "last": "gateway hook installed",
+      "status": "installed"
+    },
+    {
+      "label": "Command Surface Sync",
+      "purpose": "Command DB \u2192 Obsidian / TACC / workflows",
+      "last": "2026-11-28T17:25:58-05:00",
+      "status": "local-only"
+    },
+    {
+      "label": "Morning Intel",
+      "purpose": "Calendar, mail, house, body, wire",
+      "last": "2026-11-30-morning-brief",
       "status": "stale"
+    },
+    {
+      "label": "Daily Command Brief",
+      "purpose": "3\u20135 command priorities",
+      "last": "daily-brief-2026-09-04",
+      "status": "stale"
+    },
+    {
+      "label": "Email Action Digest",
+      "purpose": "Action/security/finance signal",
+      "last": "email-digest-2026-07-10",
+      "status": "stale"
+    },
+    {
+      "label": "Evening AAR",
+      "purpose": "Wins, slips, release, tomorrow",
+      "last": "2026-11-29-evening-wrap",
+      "status": "stale"
+    },
+    {
+      "label": "Weekly Review",
+      "purpose": "7 themes + 12-week course correction",
+      "last": "Sunday 19:00 framework",
+      "status": "overdue"
     }
   ],
   "agents": [
@@ -1277,7 +1313,9 @@
         "gqueues__create_section",
         "gqueues__update_queue",
         "gqueues__update_section",
-        "skill_library"
+        "skill_library",
+        "rag__search_memory_v2",
+        "rag__list_collections_v2"
       ],
       "skills": [
         "agent-self-introspect",
@@ -1320,7 +1358,7 @@
       "n_jobs": 9,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1796133651466,
+      "last_ms": 1796155251476,
       "status": "operational",
       "accomplishments": [
         {
@@ -1639,10 +1677,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796133651466,
+          "last_ms": 1796155251476,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 69426,
+          "dur_ms": 70757,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -1831,7 +1869,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796152693806,
+      "last_ms": 1796154908125,
       "status": "operational",
       "accomplishments": [
         {
@@ -2301,27 +2339,27 @@
       },
       "jobs": [
         {
-          "name": "heartbeat-chaps",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796152693806,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 78293,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
           "name": "invitation-check",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796147708114,
+          "last_ms": 1796154908125,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 113744,
+          "dur_ms": 117808,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "heartbeat-chaps",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796154493817,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 77434,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2517,7 +2555,7 @@
       "n_jobs": 29,
       "n_enabled": 14,
       "err": 0,
-      "last_ms": 1796153700064,
+      "last_ms": 1796155473906,
       "status": "operational",
       "accomplishments": [
         {
@@ -2669,6 +2707,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-carnegie",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796155473906,
+          "status": "error",
+          "errors": 0,
+          "dur_ms": 36918,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "Paper lab hourly stop check (AC3-1024-HEARTBEAT)",
           "enabled": true,
           "expr": "35 9-15 * * 1-5",
@@ -2691,18 +2741,6 @@
           "errors": 0,
           "dur_ms": 133380,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "heartbeat-carnegie",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796151873849,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 116592,
-          "model": "lmstudio/gemma-4-31b-it"
         },
         {
           "name": "carnegie-paper-touch-am",
@@ -3682,7 +3720,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796152566438,
+      "last_ms": 1796154366453,
       "status": "operational",
       "accomplishments": [
         {
@@ -3965,10 +4003,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796152566438,
+          "last_ms": 1796154366453,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 48042,
+          "dur_ms": 48120,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4527,7 +4565,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796153588145,
+      "last_ms": 1796155388156,
       "status": "operational",
       "accomplishments": [
         {
@@ -4700,10 +4738,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796153588145,
+          "last_ms": 1796155388156,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 46196,
+          "dur_ms": 45388,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4917,7 +4955,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796153291918,
+      "last_ms": 1796155091929,
       "status": "operational",
       "accomplishments": [
         {
@@ -5132,10 +5170,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796153291918,
+          "last_ms": 1796155091929,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 57965,
+          "dur_ms": 61272,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5698,7 +5736,7 @@
       "n_jobs": 10,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796152228253,
+      "last_ms": 1796154028263,
       "status": "operational",
       "accomplishments": [
         {
@@ -5849,10 +5887,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796152228253,
+          "last_ms": 1796154028263,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 45416,
+          "dur_ms": 44531,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6047,7 +6085,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1796153662254,
+      "last_ms": 1796155462266,
       "status": "operational",
       "accomplishments": [
         {
@@ -6208,10 +6246,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796153662254,
-          "status": "ok",
+          "last_ms": 1796155462266,
+          "status": "error",
           "errors": 0,
-          "dur_ms": 44947,
+          "dur_ms": 48558,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6355,7 +6393,7 @@
       "n_jobs": 8,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1796153431098,
+      "last_ms": 1796155231104,
       "status": "operational",
       "accomplishments": [
         {
@@ -6540,10 +6578,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796153431098,
+          "last_ms": 1796155231104,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 44092,
+          "dur_ms": 87562,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6676,5 +6714,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-11-28T17:12:39-05:00"
+  "cowork_date": "2026-12-01T15:45:53-05:00"
 }

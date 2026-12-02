@@ -141,5 +141,107 @@ with mock.patch.object(lce, "fetch", return_value="<html><body>" + ("Christ-cent
 check("process_one surfaces the finding the retry recovered (not a false zero)",
       len(result.get("findings") or []) == 1 and result["findings"][0]["quote"] == "Christ-centered from day one")
 
+# ── 5. CID MBP-1202-COMQA regression: slogans/titles that scored green overnight on
+#    2026-12-01 must be mechanically rejected, and a real mission-statement quote (kept by
+#    Max on the same date) must NOT be caught by the same heuristic ──
+REJECTED_SLOGANS = [
+    ("Unwavering Stewardship", "financial_integrity — self-description, not a fact"),
+    ("honest and reputable", "financial_integrity — bare value words"),
+    ("A culture that feels like family — welcoming, supportive, and empowering.",
+     "worker_dignity — value words, no checkable fact"),
+    ("Non-Discrimination Policy", "worker_dignity — a policy's own title, not its content"),
+]
+for quote, label in REJECTED_SLOGANS:
+    check(f"mechanical reject: {label}", lce.is_title_or_value_phrase(quote))
+
+# The fifth real regression quote, "OUR CREW. OUR FAMILY. We love our crew. Get to meet the
+# skilled hands behind our handcrafted food." (worker_dignity), is a multi-sentence
+# self-praise passage with content words (crew, skilled, hands, handcrafted, food) outside
+# the stock slogan list -- the mechanical heuristic deliberately does not reach this shape,
+# since over-fitting it risks catching real evidence sentences too. It is covered instead
+# by the tightened SYSTEM/CROSS_SYSTEM prompt wording and proven against the real model in
+# the live run (step 5 of CID MBP-1202-COMQA), not by this offline unit test.
+check("mechanical check does not over-reach onto a multi-sentence passage (by design)",
+      not lce.is_title_or_value_phrase(
+          "OUR CREW. OUR FAMILY. We love our crew. Get to meet the skilled hands behind "
+          "our handcrafted food."))
+
+KEPT_REAL_QUOTES = [
+    ("To provide access to healthy foods for all and enhance the quality of life in our "
+     "community.", "community_fruit — Fredericksburg Food Co-op, kept 2026-12-02"),
+    ("Licensed, bonded, and insured contractor since 1998, VA license #2705-123456.",
+     "financial_integrity — real license number, a clear positive"),
+    ("Christian-owned and operated, we exist to glorify Christ in every job we do.",
+     "christ_centered_brand — explicit statement of faith, a clear positive"),
+    ("A portion of every sale supports the Fredericksburg Area Food Bank.",
+     "community_fruit — named local partner/program, a clear positive"),
+    ("FDIC Coverage", "financial_integrity — named regulator; short/title-case but still a "
+     "real checkable signal, must not be swept up by the heading heuristic"),
+]
+for quote, label in KEPT_REAL_QUOTES:
+    check(f"mechanical check leaves real evidence alone: {label}", not lce.is_title_or_value_phrase(quote))
+
+# ── 6. the prompts actually carry the same tightened standard to both passes ──
+check("SYSTEM states slogans/titles/self-praise are NOT evidence",
+      "NOT evidence" in lce.SYSTEM and "Slogans" in lce.SYSTEM)
+check("CROSS_SYSTEM carries the identical CHECKABLE/NOT-CHECKABLE standard as SYSTEM",
+      lce.FACTOR_RULES in lce.CROSS_SYSTEM and lce.FACTOR_RULES in lce.SYSTEM)
+
+# ── 7. end-to-end: process_one must drop a slogan finding even when the model proposes it
+#    with high confidence and verbatim-matches the page, with no cross-check model at all
+#    (reproduces the exact 2026-12-01 shape: cross=True but no gemma model loaded) ──
+SLOGAN_FINDING = {
+    "choices": [{
+        "finish_reason": "stop",
+        "message": {
+            "role": "assistant",
+            "content": '[{"factor":"financial_integrity","band":"green",'
+                        '"quote":"Unwavering Stewardship","note":"n"}]',
+        },
+    }],
+}
+slogan_item = {
+    "slug": "regression-biz",
+    "name": "Regression Biz",
+    "web": "https://regression.test/",
+    "gray_factors": ["financial_integrity"],
+}
+with mock.patch.object(lce, "fetch",
+                        return_value="<html><body>Our values: Unwavering Stewardship. "
+                                     "We serve Fredericksburg with pride and dedication "
+                                     "to this community every single day.</body></html>"):
+    with mock.patch.object(lce.urllib.request, "urlopen", return_value=fake_response(SLOGAN_FINDING)):
+        slogan_result = lce.process_one("http://x", "qwen", None, slogan_item, cross=True)
+check("process_one drops a slogan finding even though it verbatim-matches the page",
+      slogan_result.get("findings") == [])
+
+# ── 8. end-to-end positive: a real checkable quote the model proposes still comes through ──
+REAL_FINDING = {
+    "choices": [{
+        "finish_reason": "stop",
+        "message": {
+            "role": "assistant",
+            "content": '[{"factor":"financial_integrity","band":"green",'
+                        '"quote":"Licensed, bonded, and insured contractor since 1998, '
+                        'VA license #2705-123456.","note":"n"}]',
+        },
+    }],
+}
+real_item = {
+    "slug": "real-biz",
+    "name": "Real Biz",
+    "web": "https://real.test/",
+    "gray_factors": ["financial_integrity"],
+}
+with mock.patch.object(lce, "fetch",
+                        return_value="<html><body>Licensed, bonded, and insured contractor "
+                                     "since 1998, VA license #2705-123456. Serving "
+                                     "Fredericksburg and Stafford County.</body></html>"):
+    with mock.patch.object(lce.urllib.request, "urlopen", return_value=fake_response(REAL_FINDING)):
+        real_result = lce.process_one("http://x", "qwen", None, real_item, cross=False)
+check("process_one keeps a real checkable finding",
+      len(real_result.get("findings") or []) == 1
+      and real_result["findings"][0]["quote"].startswith("Licensed, bonded"))
+
 print(f"\n{'ALL PASS' if not fails else f'{fails} FAIL'}")
 sys.exit(1 if fails else 0)

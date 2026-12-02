@@ -27,14 +27,53 @@ FACTORS = {
     "worker_dignity": "Fair wages, benefits, best places to work, documented employment practices.",
 }
 
-SYSTEM = """You extract ONLY verbatim quotes from the provided page text for a Fredericksburg VA business directory.
+# 2026-12-02 (CID MBP-1202-COMQA): the 2026-11-22/2026-12-01 fixes made the model answer at
+# all, but nothing told it what counts as EVIDENCE vs. the business describing itself. Two
+# rounds then scored worker_dignity/financial_integrity green from a crew slogan, a policy
+# link's own title, and bare value-adjectives ("honest and reputable", "Unwavering
+# Stewardship") -- see fxbg/commerce/methodology.html: green needs affirmative evidence the
+# factor PASSES; self-praise and absence of bad news are not green. Per-factor CHECKABLE vs.
+# NOT-CHECKABLE lists below are the same standard given to the cross-checker (CROSS_SYSTEM)
+# so a second pass of the same blind spot can't rubber-stamp the first.
+FACTOR_RULES = """Per-factor CHECKABLE evidence (use these, nothing else counts):
+- financial_integrity: a license/registration number, a stated bond or insurance amount, a
+  named regulator or BBB rating, published pricing or a written warranty/guarantee term,
+  501(c)(3)/nonprofit filing status.
+- christ_centered_brand: an explicit statement of faith, "Christian-owned", "faith-based",
+  a named church/ministry affiliation, scripture quoted as the business's own stated mission.
+- community_fruit: a named local partner, sponsorship, program, or charity the business
+  actually runs or funds; years in business as a specific number; a chamber/civic role named.
+- worker_dignity: a stated wage/benefit figure, a named certification (e.g. "Great Place to
+  Work"), a specific documented policy citation (not just the policy's own title), an EEOC/
+  labor-law compliance statement with substance beyond its own heading.
+
+NOT evidence for ANY factor, no matter how confident it sounds:
+- Slogans, taglines, and value-adjectives alone ("family", "honest", "reputable", "caring",
+  "dedicated", "culture of excellence", "unwavering", "empowering", "welcoming").
+- Self-praise / self-description with no checkable fact ("we love our crew", "we treat
+  people right", "our team feels like family").
+- A page, section, or policy TITLE by itself ("Non-Discrimination Policy", "Our Values") --
+  the title names a topic, it is not the evidence.
+- Ordinary customer-facing hospitality/marketing copy (menu blurbs, "meet our team" bios,
+  "welcome to our family") with no fact attached.
+"""
+
+SYSTEM = (
+    """You extract ONLY verbatim quotes from the provided page text for a Fredericksburg VA business directory.
 Return JSON array (max 4 items). Each item:
 {"factor":"financial_integrity|christ_centered_brand|community_fruit|worker_dignity",
  "band":"green|yellow",
  "quote":"exact substring from page text",
  "note":"one neutral sentence"}
 Rules: quote MUST be copy-paste exact from PAGE TEXT. No inference. If nothing fits, return [].
-Green = clear affirmative. Yellow = caution/concern only if page explicitly warns or conflicts."""
+"""
+    + FACTOR_RULES
+    + """Green = the quote itself is one of the CHECKABLE items above, stated as fact, not just a
+value word or a title. If the only thing on the page is a slogan, a value word, a policy
+title, or hospitality copy, that is NOT evidence -- return [] for that factor, do not force a
+gray-area quote into green or yellow. Yellow = the page explicitly warns of or discloses a
+conflict/problem for that factor -- never a mild or hedged positive."""
+)
 
 
 def fetch(url: str, timeout: int = 14) -> str:
@@ -85,7 +124,16 @@ def model_at(base: str, prefer: str | None = None) -> str | None:
         return None
 
 
-CROSS_SYSTEM = "You are a strict evidence checker. Answer with exactly one word: YES or NO."
+# 2026-12-02: the OLD cross-checker just asked "does this quote support this factor/band" --
+# with no definition of evidence, it shared the exact same blind spot as the extractor and
+# said YES to the same slogans. It now gets the identical CHECKABLE/NOT-CHECKABLE standard.
+CROSS_SYSTEM = (
+    "You are a strict evidence checker for a Christ-centered business directory. "
+    "Reply with exactly one word: YES or NO.\n\n" + FACTOR_RULES
+    + "Reply YES only if the quote itself states one of the CHECKABLE facts for this factor. "
+    "Reply NO if the quote is a slogan, a value word, a page/policy title, self-praise, or "
+    "ordinary hospitality copy, even if it sounds confident or on-topic."
+)
 
 
 def _chat_call(base: str, model: str, user: str, max_tokens: int, system: str) -> dict:
@@ -148,6 +196,64 @@ def verbatim_ok(quote: str, page_text: str) -> bool:
     return norm(quote) in norm(page_text)
 
 
+# 2026-12-02 (CID MBP-1202-COMQA): mechanical backstop for the two shapes that caused last
+# night's regression and are reliably detectable without judgment -- a bare heading/title,
+# and a quote built entirely out of stock virtue/slogan words with no checkable fact in it.
+# This is deliberately narrow: it must not catch a real mission-statement quote just because
+# it is short or earnest (see test: Fredericksburg Food Co-op's "access to healthy foods"
+# line stays allowed -- it names what the business actually does, not just how it feels
+# about itself). When in doubt this function returns False and leaves the call to the model
+# + verbatim gate, not the other way around.
+_SLOGAN_VALUE_WORDS = {
+    "family", "culture", "crew", "team", "love", "welcoming", "supportive", "empowering",
+    "honest", "reputable", "unwavering", "stewardship", "integrity", "passion", "passionate",
+    "dedicated", "trusted", "trustworthy", "excellence", "quality", "care", "caring",
+    "commitment", "committed", "values", "value", "friendly", "warm", "genuine", "authentic",
+}
+_STOPWORDS = {
+    "a", "an", "the", "our", "we", "that", "and", "or", "to", "of", "for", "is", "are", "in",
+    "on", "with", "like", "feels", "feel", "its", "us", "you", "your", "at",
+}
+_CHECKABLE_SIGNAL_RE = re.compile(
+    r"\$\d|%|\blicens|\bcertif|\binsur|\bbond|\bwarrant|\bguarantee\b|501\(c\)\(3\)|"
+    r"\bEEOC\b|\bFLSA\b|\bFDIC\b|\bBBB\b|\bminimum wage\b|\d+\s*(?:years?|yrs?)\b|"
+    r"\bpartner(?:ship)?\b|\bprogram\b|\bchamber\b|\bnonprofit\b|\bcharity\b|\bchrist\b|"
+    r"\bgospel\b|\bbible\b|\bscripture\b|\bfaith[- ]based\b|\bchurch\b|\bministry\b",
+    re.I,
+)
+
+
+def is_title_or_value_phrase(quote: str) -> bool:
+    """Mechanical reject for a bare heading/title or a quote made only of stock slogan words.
+
+    Two reliable shapes, both pulled straight from the 2026-12-01 regression:
+    (a) a short Title-Case heading with no sentence structure ("Unwavering Stewardship",
+        "Non-Discrimination Policy") -- 2-6 words, every word capitalized, no terminal
+        punctuation that would mark it as a full sentence.
+    (b) a quote whose only content words (stopwords stripped) are drawn from the stock
+        virtue/slogan list, with no checkable-fact signal anywhere in the quote
+        ("honest and reputable"; "A culture that feels like family — welcoming, supportive,
+        and empowering.").
+    """
+    q = (quote or "").strip()
+    if not q:
+        return False
+    words = q.split()
+    has_signal = bool(_CHECKABLE_SIGNAL_RE.search(q))
+    # (a) requires no checkable signal too: "FDIC Coverage" is a short Title-Case pair but
+    # names an actual regulator, so it must NOT be caught by the heading heuristic.
+    if not has_signal and 1 < len(words) <= 6 and not q.rstrip().endswith((".", "!", "?")):
+        cap_words = [w for w in words if w[:1].isupper()]
+        if len(cap_words) == len(words):
+            return True
+    if not has_signal:
+        content_words = [re.sub(r"[^a-z]", "", w.lower()) for w in words]
+        content_words = [w for w in content_words if w and w not in _STOPWORDS]
+        if content_words and all(w in _SLOGAN_VALUE_WORDS for w in content_words):
+            return True
+    return False
+
+
 def crosscheck(base: str, model: str, factor: str, quote: str, band: str) -> bool:
     prompt = (
         f"Factor: {factor}\nBand proposed: {band}\nQuote: {quote}\n"
@@ -190,6 +296,8 @@ def process_one(base: str, qwen: str, gemma: str | None, item: dict, cross: bool
         if factor not in (item.get("gray_factors") or []):
             continue
         if not verbatim_ok(quote, page_text):
+            continue
+        if is_title_or_value_phrase(quote):
             continue
         if cross and gemma and not crosscheck(base, gemma, factor, quote, band):
             continue

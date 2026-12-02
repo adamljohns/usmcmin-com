@@ -22,14 +22,22 @@ Usage: local-politician-extract.py BATCH.json OUT.json [--qwen URL] [--gemma URL
 """
 import json, re, ssl, sys, time, urllib.request, urllib.error
 
+from scorecard_source_kind import NOT_OWN_SITE, source_kind
+
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MOOPScorecardBot/1.0; +https://usmcmin.com)"}
 CTX = ssl._create_unverified_context()
+# 2026-12-02 (CID MBP-1202-CITSEL follow-up): "/solutions" added after a live discovery
+# proof run on bill-ferguson (billformd.com) found real policy headings (Educational
+# Equity, Renewable Energy, Equal Justice, Public Transportation...) sitting on exactly
+# this path, never tried -- the extractor fetched only the homepage and scored nothing.
 ISSUE_PATHS = ["", "/issues", "/on-the-issues", "/priorities", "/platform", "/record",
-               "/positions", "/agenda", "/about", "/beliefs", "/values", "/where-i-stand"]
+               "/positions", "/agenda", "/about", "/beliefs", "/values", "/where-i-stand",
+               "/solutions"]
 # A single sentence may back at most this many rubric cells. Beyond that it stops being
 # evidence for a specific question and becomes inference from a general vibe.
 MAX_CELLS_PER_QUOTE = 2
-ISSUEY = re.compile(r"issue|priorit|platform|record|position|agenda|values|beliefs|where-i-stand|on-the-issues|my-plan", re.I)
+ISSUEY = re.compile(r"issue|priorit|platform|record|position|agenda|values|beliefs|where-i-stand|"
+                    r"on-the-issues|my-plan|solution", re.I)
 HREF_RE = re.compile(r'href=["\']([^"\'#?]+)', re.I)
 SCORECARD = "data/scorecard.json"
 
@@ -168,6 +176,15 @@ def build_sources(c):
     nm = (c.get("name") or "").strip()
     if nm:
         urls.append("https://ballotpedia.org/" + re.sub(r"\s+", "_", nm))
+    # 2026-12-02 (CID MBP-1202-CITSEL follow-up): the data repair moved questionnaire/VPAP/
+    # news URLs OUT of campaign_website into `sources` (real evidence sources, just not the
+    # candidate's OWN site -- see scorecard_source_kind.py). Pull the useful ones back in so
+    # they stay fetchable. Skip roster/office entries even if they're also recorded in
+    # `sources` for provenance -- those are confirmed dead ends; fetching them again would
+    # re-introduce the exact time sink this whole fix exists to remove.
+    for u in (c.get("sources") or []):
+        if u and source_kind(u, c.get("office"), c.get("name")) not in NOT_OWN_SITE:
+            urls.append(str(u).rstrip("/"))
     seen, out = set(), []
     for u in urls:
         if u not in seen:
@@ -244,7 +261,16 @@ def gather_pages(bases, name=None, state=None):
         cands = [base] if single else [base + p for p in ISSUE_PATHS]
         tried, discovered, got = set(), False, 0
         idx = 0
-        while idx < len(cands) and got < 6 and len(tried) < 12:
+        # 2026-12-02 (CID MBP-1202-CITSEL follow-up): the tried-cap was 12 -- EXACTLY the old
+        # ISSUE_PATHS length. Every static path always gets tried (tried.add() runs whether
+        # the fetch succeeds or 404s), so a cap equal to the static list's own length left
+        # ZERO room to ever try a discover_links() result for ANY candidate -- that whole
+        # mechanism was unreachable since it was written. Caught live: billformd.com's real
+        # issues page (a /solutions nav link discovered off the homepage, and now also a
+        # static path -- see ISSUE_PATHS) never got fetched; the 13-item static list alone
+        # already exhausted the old budget before reaching it. Raised to 18 (13 static + up
+        # to 5 real discovered links) -- got<6 still caps how many PAGES are kept either way.
+        while idx < len(cands) and got < 6 and len(tried) < 18:
             url = cands[idx]; idx += 1
             if url in tried:
                 continue

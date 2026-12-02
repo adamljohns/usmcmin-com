@@ -45,6 +45,8 @@ Usage: local-source-discover.py BATCH.json OUT_BATCH.json [--max N] [--sleep S]
 """
 import html, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 
+from scorecard_source_kind import source_kind
+
 # Aggregators/news/socials/official pages — never a candidate's own position prose.
 BAD_HOST = re.compile(
     r"ballotpedia|wikipedia|legiscan|pluralpolicy|votesmart|opensecrets|followthemoney|"
@@ -370,14 +372,22 @@ def pick_campaign_site(results, name):
 
 
 def looks_thin(c):
-    """True when the record's only 'website' is an official bio / nothing — i.e. the
-    extractor has no quotable position source and discovery is worth a query."""
-    if c.get("campaign_website"):
-        return False
-    w = (c.get("website") or "").lower()
-    if not w:
+    """True when the record's best source on file is not actually the candidate's own
+    site -- a chamber roster, a sheriff/association office directory, or a bare gov bio --
+    i.e. the extractor has no quotable position source and discovery is worth a query.
+
+    2026-12-02 (CID MBP-1202-CITSEL follow-up): this used to short-circuit to False (skip
+    discovery) for ANY populated `campaign_website`, including the MBP-1201-MILL-W1 roster/
+    office pollution -- so 557 records that genuinely needed a discovery query never got
+    one, and the 00:00 round logged '0 quer(ies)'. Reuses the one classifier
+    (scorecard_source_kind.py) instead of a bare-presence check so this cannot regress --
+    a roster or office URL can never again be mistaken for a real site here."""
+    url = c.get("campaign_website") or c.get("website")
+    if not url:
         return True
-    return bool(re.search(r"\.gov|legis|assembly|senate\.|house\.|mgaleg|capitol", w))
+    return source_kind(url, c.get("office"), c.get("name")) not in (
+        "campaign_site", "questionnaire_or_guide", "ballotpedia_person",
+    )
 
 
 def main():

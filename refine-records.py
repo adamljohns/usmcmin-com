@@ -67,6 +67,8 @@ import shutil
 import subprocess
 from datetime import date, datetime
 
+from scorecard_source_kind import is_roster_or_office, source_kind
+
 REPO = os.path.dirname(os.path.abspath(__file__))
 SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 BACKUP_DIR = os.path.join(REPO, 'data', '.backups')
@@ -207,6 +209,7 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
     slug = rec.get('slug')
     name = rec.get('name')
     reset_unspecified = dossier_entry.get('reset_unspecified', reset_unspecified)
+    issues = []
 
     # --- snapshot old tier score for the diff ---
     tier = classify_office_tier(rec)
@@ -223,8 +226,27 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
     rubric_cats = set(rubric['pillar_a'] + rubric['pillar_b'])
 
     # --- 2. profile sub-object ---
+    # Moved ahead of step 4 so the campaign_website guard below can bank a rejected URL
+    # into the SAME `sources` list step 4 adds to, instead of a second disconnected list.
+    sources = list(rec.get('sources') or [])
     prof = rec.setdefault('profile', {})
     for k, v in (dossier_entry.get('profile') or {}).items():
+        # 2026-12-02 (CID MBP-1202-CITSEL, standing guard): reject a chamber-roster or
+        # sheriff/office-directory URL for campaign_website -- the exact MBP-1201-MILL-W1
+        # defect (557 records banked with one of these, displayed to the public as
+        # "Campaign Website", and read by local-source-discover.py's looks_thin() as
+        # "already has a real site, skip discovery"). This is the ONE choke point every
+        # banking/enrichment script writes profile fields through, so the guard holds
+        # regardless of which script tries it. The URL is not discarded -- it still
+        # belongs to this record -- it just goes to `sources`, where it can't be
+        # mistaken for the candidate's own site.
+        if k == 'campaign_website' and v and is_roster_or_office(v, rec.get('office')):
+            kind = source_kind(v, rec.get('office'))
+            issues.append(f'{slug}: REJECTED {kind} URL for campaign_website '
+                          f'(not this person\'s own site) -- banked in sources instead: {v}')
+            if v not in sources:
+                sources.append(v)
+            continue
         prof[k] = v
     prof['last_refined'] = fresh_date
     if 'confidence' not in prof and 'confidence' not in (dossier_entry.get('profile') or {}):
@@ -248,8 +270,8 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
         if add and add not in existing:
             rec['notes'] = (existing + ('\n\n' if existing else '') + add).strip()
 
-    # --- 4. sources ---
-    sources = list(rec.get('sources') or [])
+    # --- 4. sources (list initialized in step 2, above, so a campaign_website rejection
+    # and an explicit sources_add land in the same list) ---
     for s in (dossier_entry.get('sources_add') or []):
         if s not in sources:
             sources.append(s)
@@ -270,7 +292,6 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
                    if isinstance(v, dict) and v.get('url')}
     cells_changed = 0
     cells_with_evidence = 0
-    issues = []
 
     def fnid_for(url):
         if url in url_to_fnid:

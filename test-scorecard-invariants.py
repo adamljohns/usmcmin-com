@@ -180,6 +180,31 @@ def main():
                   "record(s) refined" in r.stdout and "ABORT" not in r.stdout,
                   (r.stdout or r.stderr)[-300:])
 
+        # 11b. CAMPAIGN_WEBSITE GUARD (2026-12-02, CID MBP-1202-CITSEL): MBP-1201-MILL-W1
+        #      banked 557 chamber-roster/sheriff-directory URLs straight into
+        #      profile.campaign_website through this exact apply path. The engine must
+        #      now reject one (never write it), bank it into `sources` instead, and keep
+        #      applying the rest of the dossier (log-and-continue, not an ABORT -- one bad
+        #      URL in an otherwise-good nightly batch must not block everything else).
+        probe2 = next(iter(C), None)
+        if probe2:
+            dpath2 = os.path.join(REPO, "refinements", "_invariant_probe_cw.json")
+            bad_url = "https://ballotpedia.org/Minnesota_State_Senate"
+            json.dump({"_meta": {"author": "invariant-test", "date": "test", "note": "cw probe"},
+                       "records": {f"{probe2['slug']}@{probe2.get('state') or ''}": {
+                           "profile": {"confidence": (probe2.get("profile") or {}).get("confidence"),
+                                       "campaign_website": bad_url}}}},
+                      open(dpath2, "w"), indent=1)
+            r2 = subprocess.run(["/opt/homebrew/bin/python3", "refine-records.py", dpath2, "--dry-run"],
+                                cwd=REPO, capture_output=True, text=True)
+            os.remove(dpath2)
+            check("engine guard: a roster/office campaign_website is REJECTED, not written",
+                  "REJECTED" in r2.stdout and "roster_only" in r2.stdout and bad_url in r2.stdout,
+                  (r2.stdout or r2.stderr)[-400:])
+            check("engine guard: the rejection is a logged issue, not a dossier ABORT",
+                  "record(s) refined" in r2.stdout and "ABORT" not in r2.stdout,
+                  (r2.stdout or r2.stderr)[-300:])
+
     # 12. ROLLCALL FIXTURES: the predicates the engine now imports, plus ITL / credit-trap
     #     / polarity-gate cases that used to exist only as comments. Fast; no network.
     fx = subprocess.run(["/opt/homebrew/bin/python3", "test-rollcall-engine.py"],

@@ -39,15 +39,75 @@ def strikes(c):
 
 GOV_SITE = re.compile(r"\.gov|legis|assembly|senate\.|house\.|mgaleg|capitol|\.state\.", re.I)
 
+# 2026-12-02 (CID MBP-1202-CITSEL): `campaign_website` is whatever URL got banked at seed or
+# discovery time -- it is NOT always an actual campaign site. The 2026-12-01 00:00/06:00 rounds
+# spent both 20-candidate batches on Virginia sheriffs because every one of them carries a
+# `campaign_website` (so the old yield_tier put them ALL at tier 0, tied with real campaign
+# sites) and the alphabetical tiebreak then picked off vasheriff.org entries A-to-D. A fetched
+# sample (caroline-county-c-scott-moser) is confirmed 100% site-nav chrome -- About / Board of
+# Directors / Resources / Donate -- with zero policy text; it cannot yield evidence by design,
+# not by bad luck. The 443 ballotpedia.org "<State>_State_Senate" pages and 28
+# "senate.ca.gov/senators" pages in the pool are worse: the SAME chamber-roster URL is banked on
+# dozens of different legislators, so it is structurally incapable of carrying any one person's
+# words. Classify the actual URL instead of trusting which field it happens to sit in.
+ROSTER_URL = re.compile(
+    r"state[-_ ]?senate$|state[-_ ]?house$|state[-_ ]?assembly$|state[-_ ]?legislature$|"
+    r"general[-_ ]?assembly$|house[-_ ]?of[-_ ]?representatives$|house[-_ ]?of[-_ ]?delegates$|"
+    r"/senators/?$|/representatives/?$|/members/?$",
+    re.I,
+)
+OFFICE_DIRECTORY = re.compile(r"vasheriff\.org|sheriff.{0,30}directory|-directory/", re.I)
+QUESTIONNAIRE_OR_GUIDE = re.compile(
+    r"questionnaire|voter[-_]?guide|vote411|lwv\.|leagueofwomenvoters|vpap\.org", re.I
+)
+
+
+def source_kind(url):
+    """Classify one URL by how likely it is to carry a quotable, person-specific position --
+    without fetching it (the selector never fetches). Five buckets:
+    campaign_site / questionnaire_or_guide (best) > ballotpedia_person > legislature_bio >
+    sheriff_office_page > roster_only (worst -- a page shared verbatim across many people)."""
+    if not url:
+        return "none"
+    if ROSTER_URL.search(url):
+        return "roster_only"
+    if OFFICE_DIRECTORY.search(url):
+        return "sheriff_office_page"
+    if QUESTIONNAIRE_OR_GUIDE.search(url):
+        return "questionnaire_or_guide"
+    if GOV_SITE.search(url):
+        return "legislature_bio"
+    if "ballotpedia.org" in url.lower():
+        return "ballotpedia_person"
+    return "campaign_site"
+
+
+SOURCE_TIER = {
+    "questionnaire_or_guide": 0,
+    "campaign_site": 0,
+    "ballotpedia_person": 1,
+    "legislature_bio": 2,
+    "sheriff_office_page": 3,
+    "roster_only": 4,
+    "none": 5,
+}
+
 
 def yield_tier(c):
-    """Score-likelihood first: a candidate with a real campaign/personal site yields verbatim
-    evidence at several times the rate of a gov-bio-only legislator, so work them first.
-    0 = campaign site on file/banked · 1 = non-gov website · 2 = gov bio only (needs discovery)."""
-    if (c.get("profile") or {}).get("campaign_website"):
-        return 0
+    """Score-likelihood first: a candidate with a real campaign/personal site or a
+    questionnaire/voter-guide page yields verbatim evidence at several times the rate of a
+    gov-bio-only legislator or a shared roster page, so work them first. See SOURCE_TIER:
+    0 = campaign site or questionnaire/voter guide · 1 = individual ballotpedia bio ·
+    2 = legislature/gov bio (needs discovery) · 3 = sheriff/office directory entry
+    (person-specific URL, verified policy-free) · 4 = roster/chamber page shared across
+    many people (structurally can never be person-specific)."""
+    camp = (c.get("profile") or {}).get("campaign_website")
+    if camp:
+        return SOURCE_TIER[source_kind(camp)]
     w = c.get("website") or ""
-    return 1 if (w and not GOV_SITE.search(w)) else 2
+    if not w:
+        return SOURCE_TIER["none"]
+    return SOURCE_TIER[source_kind(w)]
 
 
 def rank(c):

@@ -44,6 +44,33 @@ OUT_OF_RACE_LABEL = {
     "lost_higher_office": "Lost",
 }
 
+# 2026-12-02 bug fix: this generator had not run since 2026-10-04 — before
+# the Nov 3, 2026 general election — so every race page kept presenting
+# decided races as upcoming ("seeking reelection", candidate rows with no
+# outcome label at all for winners). OUT_OF_RACE_LABEL above never had an
+# entry for "won" because, historically, winners just kept running the
+# race board going forward; post-election they need their own label.
+WINNER_LABEL = "Won"
+
+
+def race_decided(race: dict, index: dict, state: str) -> dict:
+    """Read only candidacy_status off the scorecard — never infer a winner
+    from a loser. Returns which single candidate (if any) has status "won"
+    among this race's listed candidates, and whether the general election
+    date has already passed. Two or more "won" rows (data error) counts as
+    unresolved rather than guessing which one is real."""
+    by_party = race.get("candidates_by_party") or {}
+    winners = []
+    for slugs in by_party.values():
+        for s in slugs:
+            c = find_cand(index, state, s)
+            if c and c.get("candidacy_status") == "won":
+                winners.append(c)
+    general = race.get("general_date") or ""
+    is_past = bool(general) and general < date.today().isoformat()
+    winner = winners[0] if len(winners) == 1 else None
+    return {"winner": winner, "multiple_winners": len(winners) > 1, "general_past": is_past}
+
 
 def load_json(path: Path):
     with path.open("r", encoding="utf-8") as f:
@@ -185,6 +212,17 @@ def shared_css() -> str:
       margin: 0 0 14px;
     }
     .race-meta strong { color: var(--white); }
+    .race-status {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 2px 0 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+    .race-status-decided { color: #22c55e; background: rgba(34,197,94,0.12); }
+    .race-status-pending { color: var(--gray); background: rgba(255,255,255,0.06); }
+    .race-status-unclear { color: #f59e0b; background: rgba(245,158,11,0.12); }
     .race-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
     .race-btn {
       display: inline-block;
@@ -408,6 +446,8 @@ def render_candidate_row(c, slug: str, state: str, categories: list, is_incumben
     badges = []
     if is_incumbent_slug and (c.get("slug") == is_incumbent_slug or slug == is_incumbent_slug):
         badges.append("Incumbent")
+    if c.get("candidacy_status") == "won":
+        badges.append(WINNER_LABEL)
     out_label = OUT_OF_RACE_LABEL.get(c.get("candidacy_status") or "")
     if not out_label and c.get("status") == "lost":
         out_label = "Lost"
@@ -483,6 +523,31 @@ def render_race_page(race_id: str, race: dict, index: dict, categories: list) ->
 
     area_html = f'<p class="race-meta">{escape(area)}</p>' if area else ""
 
+    # 2026-12-02 bug fix: tell a visitor outright whether this race is
+    # decided, and never infer a winner — only a candidate row explicitly
+    # marked candidacy_status "won" counts. A race whose general election
+    # has passed with no recorded winner says so plainly instead of
+    # silently reading as still-upcoming.
+    outcome = race_decided(race, index, state)
+    status_html = ""
+    if outcome["winner"]:
+        w = outcome["winner"]
+        wname = escape(w.get("name") or "")
+        wparty = PARTY_LABEL.get((w.get("party") or "").upper(), w.get("party") or "")
+        status_html = (
+            f'<p class="race-status race-status-decided">✅ Decided — '
+            f'<strong>{wname}</strong> ({escape(wparty)}) won.</p>'
+        )
+    elif outcome["multiple_winners"]:
+        status_html = (
+            '<p class="race-status race-status-unclear">⚠️ More than one candidate in this race is '
+            'marked "won" in the scorecard — data needs a human look before we can say who won.</p>'
+        )
+    elif outcome["general_past"]:
+        status_html = (
+            '<p class="race-status race-status-pending">Result not yet recorded for this race.</p>'
+        )
+
     body = f'''
   <nav class="race-crumb" aria-label="Breadcrumb">
     <a href="../citizen.html">RESOLUTE Citizen</a> ›
@@ -494,6 +559,7 @@ def render_race_page(race_id: str, race: dict, index: dict, categories: list) ->
   <header class="race-hero">
     <div class="race-kicker">Race page · {escape(state)} · 2026</div>
     <h1>{escape(office)}</h1>
+    {status_html}
     <p class="race-meta">{" · ".join(meta_bits)}</p>
     {area_html}
     <div class="race-actions">
@@ -521,7 +587,7 @@ def render_race_page(race_id: str, race: dict, index: dict, categories: list) ->
     return page_shell(title, desc, canonical, body)
 
 
-def render_index(races: dict) -> str:
+def render_index(races: dict, index: dict) -> str:
     # group by state
     by_state: dict[str, list] = {}
     for rid, race in races.items():
@@ -538,10 +604,19 @@ def render_index(races: dict) -> str:
             primary = fmt_date(race.get("primary_date") or "")
             general = fmt_date(race.get("general_date") or "")
             n = sum(len(v or []) for v in (race.get("candidates_by_party") or {}).values())
+            outcome = race_decided(race, index, st)
+            if outcome["winner"]:
+                tag = f' · ✅ Decided ({escape(outcome["winner"].get("name") or "")} won)'
+            elif outcome["multiple_winners"]:
+                tag = ' · ⚠️ needs review'
+            elif outcome["general_past"]:
+                tag = ' · Result not yet recorded'
+            else:
+                tag = ''
             cards.append(
                 f'''<a class="race-card" href="{escape(rid)}.html">
   <h3>{escape(office)}</h3>
-  <p>Primary {escape(primary or "TBD")} · General {escape(general or "TBD")} · {n} candidates listed</p>
+  <p>Primary {escape(primary or "TBD")} · General {escape(general or "TBD")} · {n} candidates listed{tag}</p>
 </a>'''
             )
         blocks.append(f'<div class="race-state-head">{escape(st)}</div><div class="race-index-list">{"".join(cards)}</div>')
@@ -619,7 +694,7 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # index
-    (OUT_DIR / "index.html").write_text(render_index(races), encoding="utf-8")
+    (OUT_DIR / "index.html").write_text(render_index(races, index), encoding="utf-8")
 
     for rid, race in races.items():
         # sanitize filename

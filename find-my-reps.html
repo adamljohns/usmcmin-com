@@ -117,6 +117,13 @@
       box-shadow: 0 10px 40px rgba(0,0,0,0.4);
     }
     .fmr-suggestions.active { display: block; }
+    .fmr-suggestion-empty {
+      padding: 11px 16px;
+      cursor: default;
+      color: var(--gray);
+      font-size: 0.92em;
+      line-height: 1.4;
+    }
     .fmr-suggestion {
       padding: 11px 16px;
       cursor: pointer;
@@ -607,8 +614,26 @@
   function renderSuggestions(list) {
     sugEl.innerHTML = '';
     if (list.length === 0) {
-      sugEl.classList.remove('active');
-      searchEl.setAttribute('aria-expanded', 'false');
+      // 2026-12-02 bug fix: typing a real place that isn't in the curated
+      // city/county list (e.g. a smaller VA independent city) used to just
+      // close the dropdown with zero feedback — the user had no way to know
+      // whether their place was wrong, unsupported, or the data hadn't
+      // loaded. Tell them their city/county isn't in the list and point at
+      // the ZIP fallback, which resolves far more places than the curated
+      // city/county list does.
+      var q = (searchEl.value || '').trim();
+      if (q.length >= 2) {
+        var note = document.createElement('div');
+        note.className = 'fmr-suggestion-empty';
+        note.setAttribute('role', 'status');
+        note.textContent = 'No match for "' + q + '" in our city/county list. Try your 5-digit ZIP code instead — it covers every address.';
+        sugEl.appendChild(note);
+        sugEl.classList.add('active');
+        searchEl.setAttribute('aria-expanded', 'true');
+      } else {
+        sugEl.classList.remove('active');
+        searchEl.setAttribute('aria-expanded', 'false');
+      }
       searchEl.setAttribute('aria-activedescendant', '');
       return;
     }

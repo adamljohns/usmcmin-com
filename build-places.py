@@ -425,6 +425,24 @@ TOP_CITIES = [
     ('Bradenton', 'FL', 'Manatee'),
 ]
 
+# 2026-12-02 (Principal-approved, CID MBP-1202-SCRUB-COM): Fredericksburg,
+# VA is this ministry's own home city — RESOLUTE Local, the Wire's "Civic
+# Porch", and the footer ("Based in Fredericksburg, VA") all point to it —
+# but at ~29k population it falls below every other city in the
+# population-ranked TOP_CITIES list above, so "Fredericksburg" typed into
+# Find My Reps returned zero matches. Kept as its own explicit, clearly
+# labeled list rather than silently inserted into TOP_CITIES, so the
+# population-ranking convention up there stays honest. Verified in the
+# scorecard: 17 local officials carry jurisdiction "City of
+# Fredericksburg" (16) or "Fredericksburg" (1) — this resolves real
+# results, not an empty place name. Stafford, Spotsylvania, Caroline, and
+# King George (the other home-region localities) are already covered —
+# they're independent VA counties, already listed in COUNTIES_BY_STATE
+# below, and already verified in the scorecard the same way.
+HOME_REGION_CITIES = [
+    ('Fredericksburg', 'VA', 'Fredericksburg City'),
+]
+
 # State counties for the states where we have the deepest candidate coverage.
 # Each list contains county names (without the "County" suffix, added at build).
 COUNTIES_BY_STATE = {
@@ -600,6 +618,10 @@ def build():
 
     # State capitals (add aliases so 'Nashville' matches)
     city_entries = list(TOP_CITIES)
+    # Explicit home-region carve-out (see HOME_REGION_CITIES comment above) —
+    # kept as a separate, visible union rather than folded silently into the
+    # population-ranked TOP_CITIES list.
+    city_entries += list(HOME_REGION_CITIES)
     added_caps = set((c.lower(), s) for c, s, _ in city_entries)
     for state_code, capital in STATE_CAPITALS.items():
         if (capital.lower(), state_code) not in added_caps:

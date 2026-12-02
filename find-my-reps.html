@@ -781,8 +781,13 @@
       var cityKey = city.toLowerCase();
       cityOfficials = local.filter(function(c){
         var j = (c.jurisdiction || '').toLowerCase();
+        // 2026-12-02: a bare match (e.g. jurisdiction "Fredericksburg" on
+        // one Fredericksburg Sheriff record, vs. "City of Fredericksburg"
+        // on the other 16) used to fall through this filter entirely.
+        // Mirror the county filter's exact-match fallback above.
         return j.indexOf('city of ' + cityKey) !== -1 ||
-               j.indexOf('town of ' + cityKey) !== -1;
+               j.indexOf('town of ' + cityKey) !== -1 ||
+               j === cityKey;
       });
     }
 

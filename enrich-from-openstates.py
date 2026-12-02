@@ -229,12 +229,35 @@ def enrich(state_code: str, candidates: list, args) -> dict:
     # restricts to lower-chamber party_default seeded records (original
     # Ship 25 behavior). Legacy mode relaxes the filter so we match
     # ANY scorecard candidate that's missing photo/phone/contact info.
+    #
+    # CHAMBER GUARD (MBP-1202-EMAILS): this script only ever iterates LOWER
+    # chamber OpenStates YAMLs (see iter_lower_members — role.type must be
+    # 'lower'). Before this fix, legacy_mode's office-label filter ALSO
+    # pulled 'state senator' / upper-chamber candidates into idx keyed only
+    # by (state, district). A state Senate seat and a state House/Assembly
+    # seat routinely share the same district NUMBER (e.g. NV Senate
+    # district 9 and NV Assembly district 9 are different people). When the
+    # correct lower-chamber record for that district had already been
+    # enriched by an earlier pass (and so was excluded above by the
+    # has_photo/has_phone/has_os skip), the Senate record was the ONLY
+    # thing left in idx[(state, district)] and silently received the
+    # Assembly member's email/phone/office/openstates_id/sources — a wrong
+    # assignment that's permanent because fields are only filled when
+    # empty. Confirmed in production on 18 NV Senate + 13 WI Senate records
+    # (MBP-1202-EMAILS, 2026-12-02). Fix: only index candidates whose own
+    # office label is LOWER chamber, matching what iter_lower_members can
+    # ever hand back.
+    LOWER_CHAMBER_LABELS = ('state delegate', 'state representative', 'state assembly',
+                            'state house', 'assembly member', 'general assembly',
+                            'delegate', 'assemblyman', 'assemblywoman')
     idx = {}
     for c in candidates:
         if c.get('state') != state_code_up:
             continue
         prof = c.get('profile') or {}
         off_label = (c.get('office') or '').lower()
+        if 'senat' in off_label:
+            continue  # never a match target for a lower-chamber-only YAML source
         if legacy_mode:
             # Skip already-fully-enriched records: if they already have
             # a photo on disk AND a phone, don't waste cycles.
@@ -243,12 +266,8 @@ def enrich(state_code: str, candidates: list, args) -> dict:
             has_os = bool(prof.get('openstates_id'))
             if has_photo and has_phone and has_os:
                 continue
-            # Match any state-legislative record (senators + reps).
-            if not any(k in off_label for k in ('state senator', 'state delegate',
-                                               'state representative', 'state assembly',
-                                               'state house', 'assembly member',
-                                               'general assembly', 'delegate', 'assemblyman',
-                                               'assemblywoman')):
+            # Match any LOWER-chamber state-legislative record.
+            if not any(k in off_label for k in LOWER_CHAMBER_LABELS):
                 continue
         else:
             if prof.get('confidence') != 'party_default':
@@ -281,17 +300,30 @@ def enrich(state_code: str, candidates: list, args) -> dict:
             continue
         # For multi-rep districts (NH), match by name
         target = None
+        cand_name = (doc.get('name') or '').lower().strip()
+        family = (doc.get('family_name') or '').lower().strip()
         if len(matches) == 1:
-            target = matches[0]
+            # SANITY CHECK (MBP-1202-EMAILS): a singleton bucket is exactly the
+            # situation that let a wrong-chamber/wrong-person record silently
+            # absorb someone else's contact info in production (the correct
+            # record was missing from the pool, so the lone leftover "matched"
+            # by default). If we have a family name to check and it plainly
+            # disagrees, refuse the match instead of guessing.
+            only = matches[0]
+            only_name = (only.get('name') or '').lower()
+            if family and not only_name.endswith(' ' + family) and family not in only_name:
+                stats['unmatched_districts'].append(
+                    f'{district} ({doc.get("name","?")}) -- refused singleton match: '
+                    f'only candidate in pool was {only.get("name")!r}')
+                continue
+            target = only
         else:
-            cand_name = (doc.get('name') or '').lower().strip()
             for m in matches:
                 if m.get('name','').lower().strip() == cand_name:
                     target = m
                     break
             if target is None:
                 # last-resort match by family_name
-                family = (doc.get('family_name') or '').lower()
                 for m in matches:
                     mn = m.get('name','').lower()
                     if family and mn.endswith(' ' + family):
@@ -300,6 +332,9 @@ def enrich(state_code: str, candidates: list, args) -> dict:
         if target is None:
             continue
         stats['matched'] += 1
+        # Remove from the pool so a later YAML in this same run can never
+        # be handed the same target a second time (defense in depth).
+        matches.remove(target)
 
         prof = target.setdefault('profile', {})
         # Fields to fill if empty

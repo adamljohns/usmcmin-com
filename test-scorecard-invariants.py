@@ -188,6 +188,48 @@ def main():
           fx.returncode == 0,
           (fx.stdout or fx.stderr)[-400:])
 
+    # 13. CONTACT-BLOCK IDENTITY (2026-12-02, MBP-1202-EMAILS): enrich-from-openstates.py's
+    #     --legacy matching index was keyed by (state, district) with no chamber check, so a
+    #     state Senate seat and a state House/Assembly seat sharing the same district NUMBER
+    #     could collide; once the correct lower-chamber record was already enriched (and so
+    #     excluded from the match pool), the Senate record silently absorbed the Assembly
+    #     member's email/phone/office/openstates_id/sources. Hit 18 NV Senate + 13 WI Senate
+    #     records in production. Guard both the fix and the symptom.
+    efo = open(os.path.join(REPO, "enrich-from-openstates.py")).read()
+    check("enrich-from-openstates: legacy-mode index never admits a Senate seat "
+          "(source YAMLs are lower-chamber only)",
+          "'senat' in off_label" in efo and "continue  # never a match target" in efo)
+    check("enrich-from-openstates: a matched target is removed from its pool "
+          "(no reuse across YAMLs in one run)",
+          "matches.remove(target)" in efo)
+
+    GENERIC_LOCAL_PREFIXES = ('info', 'office', 'clerk', 'board', 'contact', 'admin',
+                              'comments', 'constituent', 'district', 'help', 'webmaster',
+                              'committee', 'speaker', 'caucus', 'press', 'media', 'rep0',
+                              'rep1', 'secretary', 'chair')
+
+    def _name_tokens(nm):
+        nm = re.sub(r"[.'\-]", ' ', (nm or '').lower())
+        return [t for t in nm.split() if t not in ('jr', 'sr', 'ii', 'iii', 'iv')]
+
+    by_email_state = {}
+    for c in C:
+        em = ((c.get("profile") or {}).get("email") or "").strip().lower()
+        if not em or "@" not in em:
+            continue
+        local = em.split("@")[0]
+        local_clean = re.sub(r"[^a-z]", "", local)
+        if any(local_clean.startswith(g) for g in GENERIC_LOCAL_PREFIXES):
+            continue  # shared office inbox, not a personal address
+        if not re.search(r"state (senator|representative|assembly|house|delegate)", (c.get("office") or ""), re.I):
+            continue  # only state-legislative personal addresses are in scope here
+        by_email_state.setdefault((em, c.get("state")), []).append(c)
+
+    collisions = [(k, v) for k, v in by_email_state.items() if len({x['name'] for x in v}) > 1]
+    check(f"data: no two distinct state legislators share one personal email ({len(collisions)} collision(s))",
+          len(collisions) == 0,
+          str([(k[0], [x['name'] for x in v]) for k, v in collisions[:5]]))
+
     print(f"\n{'='*60}\n{len(PASSES)} passed, {len(FAILS)} FAILED")
     if FAILS:
         print("BROKEN INVARIANTS:")

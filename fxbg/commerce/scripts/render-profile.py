@@ -19,6 +19,10 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "businesses.json"
 OUT = ROOT / "business"
 
+# Matches the unreviewed-ingest placeholder written by import-osm-stubs.py.
+# Keep in sync with that script's literal string.
+PENDING_REVIEW_MARKER = "pending Christ-centered commerce review"
+
 FACTORS = [
     ("ownership", "1. Ownership clarity"),
     ("truth", "2. Truth in marketing"),
@@ -331,7 +335,15 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
 
     owner = biz.get("owner_operator") or ""
     owner_html = ""
-    if owner:
+    # 2026-12-02 bug fix: import-osm-stubs.py seeds owner_operator with an
+    # internal pipeline placeholder ("Imported from OpenStreetMap — pending
+    # Christ-centered commerce review.") until a human reviewer replaces it
+    # with a real owner/operator answer. That placeholder (plus, on some
+    # rows, grind evidence text that used to get appended to it) was
+    # rendering verbatim under "Who owns / operates it" on live profile
+    # pages — a pipeline status note presented to the public as the answer.
+    # Suppress the panel until the field has been actually reviewed.
+    if owner and PENDING_REVIEW_MARKER not in owner:
         owner_html = f"""<div class="panel">
   <h2>Who owns / operates it</h2>
   <p>{esc(owner)}</p>

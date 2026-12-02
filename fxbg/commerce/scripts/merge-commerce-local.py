@@ -42,9 +42,14 @@ def apply_finding(biz: dict, f: dict) -> bool:
     label = f"Official site — grind {date.today().isoformat()}"
     if url and not source_exists(sources, url):
         sources.insert(0, {"url": url, "label": label})
-    blob = biz.get("owner_operator") or ""
-    if quote and quote not in blob:
-        biz["owner_operator"] = (blob + " Evidence: " + quote).strip()[:2000]
+    # 2026-12-02 bug fix: the evidence quote is already stored verbatim in
+    # scores[f"{factor}_meta"]["quote"] above. Appending it a second time
+    # onto owner_operator (a public "who owns/operates it" display field)
+    # was leaking internal grind evidence text into the owner-of-record
+    # answer on the live business profile page, and the field grew without
+    # bound on repeat grind passes. Do not write evidence text into
+    # owner_operator; the Full Review workflow (full-review-build-patch.py)
+    # is the only path that should set that field, with a real name/role.
     return True
 
 

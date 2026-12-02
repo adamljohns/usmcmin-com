@@ -88,9 +88,7 @@ def model_at(base: str, prefer: str | None = None) -> str | None:
 CROSS_SYSTEM = "You are a strict evidence checker. Answer with exactly one word: YES or NO."
 
 
-def chat(base: str, model: str, user: str, max_tokens: int = 3000, system: str = SYSTEM) -> str:
-    # 2026-11-22: qwen3.6 spends ~300+ reasoning tokens before answering; 600 can leave a
-    # long page at finish_reason=length with empty content. 3000 leaves room.
+def _chat_call(base: str, model: str, user: str, max_tokens: int, system: str) -> dict:
     body = json.dumps(
         {
             "model": model,
@@ -105,7 +103,31 @@ def chat(base: str, model: str, user: str, max_tokens: int = 3000, system: str =
         headers={"Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=300, context=CTX) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+        return json.load(r)
+
+
+def chat(base: str, model: str, user: str, max_tokens: int = 9000, system: str = SYSTEM) -> str:
+    # 2026-11-22: qwen3.6 spends ~300+ reasoning tokens before answering; 600 can leave a
+    # long page at finish_reason=length with empty content. 3000 leaves room.
+    # 2026-12-01 (CID MBP-1201-MILL-W2, diagnosed live against this LM Studio endpoint): 3000
+    # was STILL not enough on a meaningful share of real pages -- qwen3.6-35b-a3b is a
+    # reasoning model whose hidden reasoning_content is billed against the same max_tokens
+    # budget as the visible content. chat_template_kwargs.enable_thinking / top-level
+    # enable_thinking / reasoning_effort were all probed against this server and silently
+    # ignored (identical 2904-2954 reasoning_tokens and finish_reason="length" every time).
+    # The only lever that actually works is more max_tokens: the SAME page/prompt that
+    # truncated to content="" at 3000 reached finish_reason="stop" with a real (here: "[]")
+    # answer at 6000. Default raised to 9000 for headroom; a truncated-empty reply still
+    # retries once at a larger budget rather than silently becoming a false zero-finding.
+    resp = _chat_call(base, model, user, max_tokens, system)
+    choice = resp["choices"][0]
+    content = choice.get("message", {}).get("content") or ""
+    finish = choice.get("finish_reason")
+    if finish == "length" and not content.strip() and max_tokens < 20000:
+        retry_tokens = min(max(max_tokens * 2, 6000), 20000)
+        resp = _chat_call(base, model, user, retry_tokens, system)
+        content = resp["choices"][0].get("message", {}).get("content") or ""
+    return content
 
 
 def parse_findings(raw: str) -> list[dict]:

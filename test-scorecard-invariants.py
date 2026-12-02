@@ -230,6 +230,43 @@ def main():
           len(collisions) == 0,
           str([(k[0], [x['name'] for x in v]) for k, v in collisions[:5]]))
 
+    # 14. WEBSITE IDENTITY (2026-12-02, MBP-1202-EMAILS follow-up): the same chamber-blind
+    #     match bug also copied phone/office/website wholesale. phone and profile.office text
+    #     routinely and LEGITIMATELY repeat across officials who share a Capitol suite, a
+    #     caucus phone line, or (NH/Idaho) one directory page by design — sampled GA, MA, NM,
+    #     ID, OK against official pages on 2026-12-02 and confirmed legitimate, so those fields
+    #     are deliberately NOT guarded here (a literal duplicate check would cry wolf constantly
+    #     and get ignored). Website URLs are different: most state-legislature bio URLs encode
+    #     the official's own surname (palegis.us/.../rep-<surname>, legis.wisconsin.gov/senate/
+    #     NN/<surname>, <surname>.asmdc.org). Catch the case the email check doesn't: two
+    #     different state legislators sharing one website whose URL plainly names a THIRD
+    #     person's surname that matches neither of them.
+    def _url_surname_tokens(url):
+        u = (url or '').lower()
+        u = re.sub(r'https?://', '', u)
+        return set(re.findall(r'[a-z]{4,}', u))
+
+    by_website_state = {}
+    for c in C:
+        w = (c.get('website') or '').strip()
+        if not w:
+            continue
+        by_website_state.setdefault((w, c.get('state')), []).append(c)
+    url_collisions = []
+    for (w, st), lst in by_website_state.items():
+        names = {x['name'] for x in lst}
+        if len(names) <= 1:
+            continue
+        toks = _url_surname_tokens(w)
+        # does the URL's own text contain ONE of these officials' surname and NOT the other(s)?
+        surnames = [_name_tokens(x['name'])[-1] if _name_tokens(x['name']) else '' for x in lst]
+        if any(len(s) >= 4 and s in toks for s in surnames) and not all(len(s) >= 4 and s in toks for s in surnames):
+            url_collisions.append((w, st, [x['name'] for x in lst]))
+    check(f"data: no state legislator's website names a different official by surname "
+          f"({len(url_collisions)} collision(s))",
+          len(url_collisions) == 0,
+          str(url_collisions[:5]))
+
     print(f"\n{'='*60}\n{len(PASSES)} passed, {len(FAILS)} FAILED")
     if FAILS:
         print("BROKEN INVARIANTS:")

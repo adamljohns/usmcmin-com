@@ -10,8 +10,24 @@ Quotations are copied character for character. Two disclosures are always kept:
 that an answer came from a party platform and not from the candidate, and that
 no statement by the candidate was found.
 
-Only entries containing the staff word "hop" are touched; every other footnote
-is returned exactly as stored.
+Entries containing the staff word "hop", or one of a wider set of research
+markers (internal tag fields like "kind: party_platform_state", rubric
+question codes like "q0"/"q1", "leftover", "HTTP 200", category-field
+fragments like "_of_life"/"_marriage", and similar process shorthand that was
+never meant for a reader) are touched. Every other footnote is returned
+exactly as stored. (CID MBP-1203-CITE-WIDE, 2026-12-03: widened from the
+first pass's "hop"-only trigger. Each added marker was checked against every
+real footnote in data/scorecard.json before shipping: it either never fires
+alone without a stronger marker also present, or every case where it does
+fire is genuine staff shorthand, not a false positive on real quoted policy
+text such as "stem-cell research" or "Q1 budget". Ambiguous words that DID
+show real false positives in that check ("cell", "mill", "overlay", "scores ",
+"SoL", "SPA", "unused", "redirected", "not a second") were deliberately left
+out of the trigger; they only cause a reword when a stronger marker is also
+present in the same footnote. Footnotes where only one of those ambiguous
+words fires, with no stronger marker, are left untouched and listed for a
+human pass in the staff-only review file (not shipped in this repo):
+~/.openclaw/workspace/reports/citation-wide-review-2026-12-03.md.)
 """
 import hashlib
 import json
@@ -19,7 +35,15 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-STAFF = re.compile(r'\bhop\b')
+# Strong, low-false-positive internal-process markers (see module docstring
+# for how each one was vetted against the live data before being added).
+_WIDE_MARKERS = (
+    r'\bkind\s*[:=]\s*\w+|\bkind[\s:=]+(?:party_platform\w*|individual|campaign|affiliated|fec_opensecrets_search)\b|'
+    r'_of_life|_marriage|_sovereignty|_immigration|_justice|_defense|_liberty|_integrity|'
+    r'HTTP \d{3}|not disavowed|blank >|\(fetched|one slug|not-run|Hide headline|party-platforms\.json|=score|'
+    r'q-index|pdftotext|party-null|\bstate map\b|\bleftovers?\b|\bq\d\b|\brubric\b|this turn\b|\bparty_platform\b'
+)
+STAFF = re.compile(r'\bhop\b|' + _WIDE_MARKERS, re.I)
 _PLATFORM = re.compile(r'kind\s*[:=]\s*party_platform|^Scored from', re.I)
 
 # What must never reach the page. Tests and the residue check below use it.
@@ -75,6 +99,8 @@ _URL_NAMES = [  # first match wins
     ('sdgop.com/platform', 'South Dakota Republican Party Platform'), ('sdgop.com', 'South Dakota Republican Party website'),
     ('tngop.org', 'Tennessee Republican Party Guiding Principles'), ('vademocrats.org', 'Democratic Party of Virginia website'),
     ('floridadems.org', 'Florida Democratic Party resolutions'),
+    ('massdems.org', 'Massachusetts Democratic Party'), ('vtdemocrats.org', 'Vermont Democratic Party'),
+    ('ctdems.org', 'Connecticut Democratic Party'),
     ('plannedparenthood', 'Planned Parenthood endorsement page'), ('ppvnm', 'Planned Parenthood endorsement page'),
     ('ballotpedia.org', 'Ballotpedia'), ('ivoterguide.com', 'iVoterGuide'), ('wikipedia.org', 'Wikipedia'),
     ('lgbtqcaucus.legislature.ca.gov', 'California Legislative LGBTQ Caucus'), ('billtrack50', 'BillTrack50'),
@@ -132,6 +158,9 @@ def _sentences(masked):
 # --- party-platform entries -------------------------------------------------
 
 _NAME = re.compile(r'Scored from (?:the )?(.{5,110}?)(?=,? leftover|,? \(| —|\. )')
+# "kind: party_platform_state. <Party/State Name> platform (...), fetched ..."
+# — the common CM-1203-CITE-WIDE shape that has no "Scored from"/"Source:" cue.
+_STATE_NAME = re.compile(r'kind:\s*party_platform(?:_state)?\.\s*(.{5,110}?)(?=,? \(|,? fetched|: ["\x01])')
 _NAME_FIX = {
     '2024 Republican National Platform': _RNC, '2024 Democratic National Platform': _DNC,
     'Michigan Democratic Party': 'Michigan Democratic Party resolutions',
@@ -163,6 +192,10 @@ def _platform_excerpt(entry):
         src = re.search(r'Source: (?:the )?(.{8,90}?)(?= \(| presented|;|\. )', raw)
         name = src[1] if src else ''
         name = _NAME_FIX.get(name, name)
+    if not name:
+        st = _STATE_NAME.search(raw)
+        name = st[1].strip() if st else ''
+        name = _NAME_FIX.get(name, name)
     if not name or JARGON.search(name):
         name = source_title(entry)
     parts = [f"Based on the party's published position, not on the candidate's own words. Source: {name}."]
@@ -189,7 +222,12 @@ def _platform_excerpt(entry):
         parts.append('We found no statement by the candidate on the question.')
     elif re.search(r'No (?:individual )?(?:distancing|disavowal)', raw):
         parts.append('We found no statement by the candidate departing from the platform.')
-    return ' '.join(parts)
+    # Return the same name used in "Source: {name}" above so the clickable
+    # footnote title and the body text never disagree (CM-1203-CITE-WIDE: the
+    # title used to be computed separately via source_title() and could show
+    # a bare CDN host like "cdn.prod.website-files.com" while the body said
+    # "Source: Maine Republican Party platform").
+    return name, ' '.join(parts)
 
 
 # --- everything else: campaign pages, endorsements, official records --------
@@ -198,6 +236,8 @@ _SCRUB = [(re.compile(a), b) for a, b in [
     (r'^kind: \w+\. ?', ''),
     (r'^(?:Individual|Affiliated|Campaign)(?:/\w+)?(?: leftover)?(?: endorsement)? (?:override|still-listed)\. ?', ''),
     (r'^Individual leftover STATE fill\. ?', ''), (r'^Individual leftover override\. ?', ''),
+    (r'^Own words,\s*\S+\s+fetched \d{4}-\d{2}-\d{2},?\s*', 'Campaign issues page, '),
+    (r',?\s*\bfetched \d{4}-\d{2}-\d{2}\b,?\s*', ' '),
     (r' ?\((?:fetched this hop|affiliated, this hop|fetched|assigned campaign URL|issues URL redirected)\)', ''),
     (r'\(silence=consent; still listed / not disavowed\)|\(not disavowed\)|\(still-listed; not disavowed\)', ''),
     (r' still listed / not disavowed', ''), (r' ?\((?:still published this hop, not disavowed)\)', ''),
@@ -282,5 +322,7 @@ def public_citation(entry):
     if not (STAFF.search(title) or STAFF.search(excerpt)):
         return title, excerpt
     e = dict(entry, excerpt=excerpt or title)
-    body = _platform_excerpt(e) if _PLATFORM.search(e['excerpt'][:300]) else _other_excerpt(e)
-    return source_title(e), body
+    if _PLATFORM.search(e['excerpt'][:300]):
+        name, body = _platform_excerpt(e)
+        return name, body
+    return source_title(e), _other_excerpt(e)

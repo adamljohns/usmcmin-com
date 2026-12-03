@@ -39,7 +39,7 @@ def apply_finding(biz: dict, f: dict) -> bool:
         "quote": quote[:400],
     }
     sources = biz.setdefault("sources", [])
-    label = f"Official site — grind {date.today().isoformat()}"
+    label = f"Official site (checked {date.today().isoformat()})"
     if url and not source_exists(sources, url):
         sources.insert(0, {"url": url, "label": label})
     # 2026-12-02 bug fix: the evidence quote is already stored verbatim in

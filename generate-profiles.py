@@ -6,6 +6,7 @@ import re
 from html import escape as html_escape
 
 import source_bias as sb
+from public_notes import public_notes
 # v5.6 — tier-aware label/description helpers (per-tier rubric drill-down).
 # Federal profiles show canonical labels; state/local profiles show tier-
 # specific subtitles ("Sanctity of Life — Protect the Vulnerable" at local).
@@ -1723,7 +1724,7 @@ def generate_profile(candidate, categories, meta, nav=None):
         if pretty and not all(p == s and '-' in str(s) for p, s in zip(pretty, contenders)):
             profile_html += f'<div class="prof-detail"><strong>Upcoming Contenders:</strong> {", ".join(pretty)}</div>'
 
-    notes = c.get('notes', '')
+    notes = public_notes(c.get('notes'))  # staff journal -> public wording; data untouched
     website = c.get('website', '')
     sources = c.get('sources', [])
     # Smart source labels based on domain

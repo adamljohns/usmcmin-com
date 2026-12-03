@@ -384,6 +384,27 @@ def build_election_html(candidate, elections_data):
     Returns '' if there's nothing useful to show.
     """
     profile = candidate.get('profile') or {}
+    status = candidate.get('status') or 'active'
+    cand_status = candidate.get('candidacy_status')
+    is_deceased = status == 'deceased' or cand_status == 'deceased'
+    if is_deceased:
+        return ''
+    if status == 'former':
+        # A former officeholder only shows the election block if they are
+        # actively running for (or won) something else, and that race's
+        # next_election_date hasn't already passed.
+        if cand_status not in ('running_higher_office', 'won'):
+            return ''
+        _fmt_date = profile.get('next_election_date')
+        if not _fmt_date:
+            return ''
+        try:
+            from datetime import date as _todaydate
+            _y, _m, _d = [int(_x) for _x in _fmt_date.split('-')]
+            if _todaydate(_y, _m, _d) <= _todaydate.today():
+                return ''
+        except Exception:
+            return ''
     next_date = profile.get('next_election_date')
     next_type = profile.get('next_election_type') or 'general'
     seat_up = profile.get('seat_up_next')
@@ -473,6 +494,13 @@ def build_contact_html(candidate):
       - Twitter handle from profile.twitter if set.
     """
     import re
+    status = candidate.get('status') or 'active'
+    cand_status = candidate.get('candidacy_status')
+    is_deceased = status == 'deceased' or cand_status == 'deceased'
+    if is_deceased or status == 'former':
+        # Deceased and former officeholders don't get a live contact block
+        # — the office phone/email belongs to whoever holds the seat now.
+        return ''
     level = (candidate.get('level') or '').lower()
     jurisdiction = candidate.get('jurisdiction') or ''
     profile = candidate.get('profile') or {}
@@ -763,8 +791,28 @@ def generate_profile(candidate, categories, meta, nav=None):
             items.append(('prof-church', 'Church'))
         if (cand.get('profile') or {}).get('score_adjustments'):
             items.append(('prof-adjustments', 'Adjustments'))
-        items.append(('prof-contact', 'Contact'))
-        items.append(('prof-election', 'Election'))
+        _toc_status = cand.get('status') or 'active'
+        _toc_cand_status = cand.get('candidacy_status')
+        _toc_deceased = _toc_status == 'deceased' or _toc_cand_status == 'deceased'
+        # Deceased + former officials never get a contact block; the election
+        # block mirrors build_election_html's own gating (see that function).
+        if not _toc_deceased and _toc_status != 'former':
+            items.append(('prof-contact', 'Contact'))
+        if not _toc_deceased:
+            _toc_show_election = True
+            if _toc_status == 'former':
+                _toc_show_election = False
+                if _toc_cand_status in ('running_higher_office', 'won'):
+                    _toc_next_date = ((cand.get('profile') or {}).get('next_election_date'))
+                    if _toc_next_date:
+                        try:
+                            from datetime import date as _toc_date
+                            _ty, _tm, _td = [int(_x) for _x in _toc_next_date.split('-')]
+                            _toc_show_election = _toc_date(_ty, _tm, _td) > _toc_date.today()
+                        except Exception:
+                            _toc_show_election = False
+            if _toc_show_election:
+                items.append(('prof-election', 'Election'))
         items.append(('prof-categories', 'Categories'))
         # Sources block is rendered only when there are sources; assume it
         # exists for most candidates — the TOC link gracefully no-ops if not.
@@ -1138,14 +1186,27 @@ def generate_profile(candidate, categories, meta, nav=None):
     # so a future appointment doesn't require re-creating the page.
     status_banner_html = ''
     status = c.get('status') or 'active'
-    if status == 'former':
+    _cand_status_top = c.get('candidacy_status')
+    is_deceased = status == 'deceased' or _cand_status_top == 'deceased'
+    if is_deceased:
+        status_banner_html = (
+            '<div class="prof-status-banner prof-status-former" role="note" aria-label="Deceased former officeholder">'
+            '<span class="prof-status-chip">FORMER</span>'
+            '<div class="prof-status-text">'
+            f'<strong>{c.get("name", "This person")}</strong> has died. '
+            'This profile is kept as a historical record.'
+            f' See <a href="../../citizen-formers.html">all former officials &rarr;</a>'
+            '</div>'
+            '</div>'
+        )
+    elif status == 'former':
         candidacy_note = (profile.get('candidacy_note') or '').strip()
         status_banner_html = (
             '<div class="prof-status-banner prof-status-former" role="note" aria-label="Former officeholder">'
             '<span class="prof-status-chip">FORMER</span>'
             '<div class="prof-status-text">'
-            f'<strong>{c.get("name", "This person")}</strong> is no longer in active government service. '
-            'Profile preserved for historical reference + readiness if reappointed.'
+            f'<strong>{c.get("name", "This person")}</strong> no longer holds this office. '
+            'This profile is kept as a historical record.'
             f'{(" " + candidacy_note) if candidacy_note else ""}'
             f' See <a href="../../citizen-formers.html">all former officials &rarr;</a>'
             '</div>'
@@ -1336,6 +1397,9 @@ def generate_profile(candidate, categories, meta, nav=None):
     # Built in Python rather than the template so the conditional
     # `sameAs` field is clean. json.dumps quotes correctly + escapes.
     import json as _json
+    _ld_status = c.get('status') or 'active'
+    _ld_cand_status = c.get('candidacy_status')
+    _ld_deceased = _ld_status == 'deceased' or _ld_cand_status == 'deceased'
     _ld = {
         '@context': 'https://schema.org',
         '@type': 'Person',
@@ -1344,6 +1408,15 @@ def generate_profile(candidate, categories, meta, nav=None):
         'affiliation': {'@type': 'Organization', 'name': c.get('jurisdiction', '')},
         'url': f"https://usmcmin.com/candidates/{state_code.lower()}/{c.get('slug','')}.html",
     }
+    # Don't assert jobTitle for someone who no longer holds the office —
+    # structured-data crawlers should not read a dead or former official as
+    # a current officeholder.
+    if _ld_status == 'former' or _ld_deceased:
+        del _ld['jobTitle']
+    if _ld_deceased:
+        _death_date = (c.get('profile') or {}).get('death_date')
+        if _death_date:
+            _ld['deathDate'] = _death_date
     if photo_path:
         _ld['image'] = f"https://usmcmin.com/{photo_path}"
     _same_as = []

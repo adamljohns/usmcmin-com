@@ -72,6 +72,7 @@ input,select,textarea{font-family:inherit}
       <input id="submitter_name" name="submitter_name" maxlength="120"/>
       <label for="submitter_email">Email (optional — for follow-up)</label>
       <input id="submitter_email" name="submitter_email" type="email" maxlength="160"/>
+      <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"/></div>
       <button class="btn solid" type="submit" id="submit-btn">Send feedback</button>
       <p class="note" id="status" role="status"></p>
     </form>
@@ -90,11 +91,7 @@ input,select,textarea{font-family:inherit}
   });
   const status = document.getElementById('status');
   const btn = document.getElementById('submit-btn');
-  const ENDPOINTS = [
-    'https://api.usmcmin.com/commerce/feedback',
-    'https://usmcmin.com/api/commerce/feedback',
-    '/api/commerce/feedback'
-  ];
+  const ENDPOINTS = ['/api/commerce/feedback'];
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     status.className = 'note';
@@ -105,14 +102,13 @@ input,select,textarea{font-family:inherit}
     payload.adam_visited = false;
     payload.product = 'christ-centered-commerce';
     payload.edition = 'fredericksburg';
-    let lastErr = 'Could not reach feedback API';
+    let lastErr = 'Could not reach the site';
     for (const url of ENDPOINTS) {
       try {
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload),
-          mode: 'cors'
+          body: JSON.stringify(payload)
         });
         if (res.ok) {
           status.className = 'note ok';
@@ -121,9 +117,10 @@ input,select,textarea{font-family:inherit}
           btn.disabled = false;
           return;
         }
-        lastErr = 'Server ' + res.status;
+        const reply = await res.json().catch(function () { return {}; });
+        lastErr = reply.error || ('Server error ' + res.status);
       } catch (err) {
-        lastErr = String(err && err.message || err);
+        lastErr = 'Could not reach the site';
       }
     }
     // Fallback: mailto so soft launch never loses signal
@@ -139,7 +136,7 @@ input,select,textarea{font-family:inherit}
       (payload.message||'') + '\n\nSources:\n' + (payload.source_urls||'')
     );
     status.className = 'note';
-    status.innerHTML = 'API path not live yet (' + lastErr + '). Opening mail fallback to Adam…';
+    status.textContent = 'That did not send (' + lastErr.replace(/\.$/, '') + '). Opening your email app so you can send it to Adam instead…';
     window.location.href = 'mailto:adam.l.johns@gmail.com?subject=' + subject + '&body=' + body;
     btn.disabled = false;
   });

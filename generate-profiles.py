@@ -7,6 +7,7 @@ from html import escape as html_escape
 
 import source_bias as sb
 from public_notes import public_notes
+from public_citations import public_citation
 # v5.6 — tier-aware label/description helpers (per-tier rubric drill-down).
 # Federal profiles show canonical labels; state/local profiles show tier-
 # specific subtitles ("Sanctity of Life — Protect the Vulnerable" at local).
@@ -1464,10 +1465,10 @@ def generate_profile(candidate, categories, meta, nav=None):
             num = fn_display_num[fn_id]
             url = entry.get('url') or ''
             archive_url = entry.get('archive_url')
-            title = entry.get('title') or url
+            title, excerpt = public_citation(entry)
+            title = title or url
             publisher = entry.get('publisher') or ''
             accessed = entry.get('accessed') or ''
-            excerpt = entry.get('excerpt') or ''
             is_synthetic = bool(entry.get('synthetic'))
             bias_chip_html = ''
             if url and not is_synthetic and url.startswith('http'):

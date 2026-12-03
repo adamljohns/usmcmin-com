@@ -1205,7 +1205,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             '<div class="prof-status-banner prof-status-former" role="note" aria-label="Former officeholder">'
             '<span class="prof-status-chip">FORMER</span>'
             '<div class="prof-status-text">'
-            f'<strong>{c.get("name", "This person")}</strong> no longer holds this office. '
+            f'<strong>{c.get("name", "This person")}</strong> does not currently hold this office. '
             'This profile is kept as a historical record.'
             f'{(" " + candidacy_note) if candidacy_note else ""}'
             f' See <a href="../../citizen-formers.html">all former officials &rarr;</a>'

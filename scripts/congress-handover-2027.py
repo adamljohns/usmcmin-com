@@ -86,6 +86,21 @@ HOUSE_NEXT_ELECTION_DATE = '2028-11-07'
 SENATE_CLASS2_NEXT_ELECTION_YEAR = 2032
 SENATE_CLASS2_NEXT_ELECTION_DATE = '2032-11-03'
 
+# SPECIAL-ELECTION SEAT OVERRIDE (added 2026-12-03 round 2, SRC-1203-CONGRESS-HANDOVER):
+# a special-election winner serves only the REMAINDER of the predecessor's original term,
+# not a fresh six years. Both 2026 Senate specials (OH, FL) are completing a term that ends
+# in Jan 2029 (J.D. Vance's term in Ohio; Marco Rubio's term in Florida, both elected 2022
+# for 2023-2029), so their next REGULAR election is 2028, not the blanket Class-2 2032 every
+# other 2026 Senate winner gets. Confirmed via Wikipedia's own election-infobox nav arrows
+# ("<- 2022 ... 2026 ... 2028 ->") on both the OH and FL 2026 special-election pages, and
+# separately via a 2026-11-23 local-news story confirming Brown will seek re-election in
+# 2028. Keyed by slug so a future re-run (or the Jan-3 Pass-3 safety net) never re-breaks it.
+SPECIAL_SEAT_NEXT_ELECTION = {
+    'sherrod-brown': (2028, '2028-11-07'),
+    'jon-husted': (2028, '2028-11-07'),
+    'ashley-moody': (2028, '2028-11-07'),
+}
+
 
 def is_house(c):
     j = (c.get('jurisdiction') or '').lower()
@@ -118,9 +133,12 @@ def is_senate(c):
 
 def next_election_fields(c):
     """Return (year, date) for this federal seat's first regular reelection
-    after the 2026 cycle. House = 2028, Senate Class 2 = 2032. Both are the
-    only classes relevant here — everyone touched by this script was either
-    just elected/reelected in the 2026 Class-2-Senate/all-House cycle."""
+    after the 2026 cycle. House = 2028, Senate Class 2 = 2032 — EXCEPT a
+    special-election seat completing someone else's term, which uses
+    SPECIAL_SEAT_NEXT_ELECTION instead (see note above the dict)."""
+    slug = c.get('slug')
+    if slug in SPECIAL_SEAT_NEXT_ELECTION:
+        return SPECIAL_SEAT_NEXT_ELECTION[slug]
     if is_senate(c):
         return SENATE_CLASS2_NEXT_ELECTION_YEAR, SENATE_CLASS2_NEXT_ELECTION_DATE
     return HOUSE_NEXT_ELECTION_YEAR, HOUSE_NEXT_ELECTION_DATE

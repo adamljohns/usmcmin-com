@@ -492,7 +492,9 @@ def apply_one(data, spec, do_write, sidecar_lines, report_lines):
     if do_write:
         c['office'] = new['office']
         c['level'] = new['level']
-        c['district'] = new.get('district')
+        _dist = new.get('district')
+        # every other record stores a numbered district as an int; a string breaks exact matches
+        c['district'] = int(_dist) if isinstance(_dist, str) and _dist.isdigit() else _dist
         c['jurisdiction'] = new.get('jurisdiction')
         if 'status' in new and new['status'] is not None:
             c['status'] = new['status']

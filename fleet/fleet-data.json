@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T12:01:41.347805+00:00",
+  "generated": "2026-12-04T12:34:05.791685+00:00",
   "totals": {
     "agents": 17,
     "operational": 15,
@@ -13,16 +13,16 @@
     "cron": {
       "enabled": 111,
       "ran26h": 59,
-      "delivered": 25,
+      "delivered": 24,
       "fails": [
-        "scheduled job \u00d7 1"
+        "scheduled job \u00d7 2"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 103,
+      "healthy": 102,
       "fails": [
-        "launchd job \u00d7 4"
+        "launchd job \u00d7 5"
       ]
     }
   },
@@ -42,8 +42,8 @@
     {
       "label": "Morning Intel",
       "purpose": "Calendar, mail, house, body, wire",
-      "last": "2026-12-03-morning-brief",
-      "status": "stale"
+      "last": "2026-12-04-morning-brief",
+      "status": "current"
     },
     {
       "label": "Daily Command Brief",
@@ -888,8 +888,8 @@
       "skills": [],
       "n_jobs": 11,
       "n_enabled": 11,
-      "err": 1,
-      "last_ms": 1796351422015,
+      "err": 2,
+      "last_ms": 1796387608449,
       "status": "degraded",
       "accomplishments": [
         {
@@ -1029,6 +1029,30 @@
       },
       "jobs": [
         {
+          "name": "Fleet Integrity Watch",
+          "enabled": true,
+          "expr": "30 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1796387608449,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Infrastructure Readiness Check",
+          "enabled": true,
+          "expr": "10 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1796386222322,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": null,
+          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
+        },
+        {
           "name": "Vault Loop",
           "enabled": true,
           "expr": "30 21 * * *",
@@ -1077,36 +1101,12 @@
           "model": "anthropic/claude-sonnet-5"
         },
         {
-          "name": "Fleet Integrity Watch",
-          "enabled": true,
-          "expr": "30 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1796301240256,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
           "name": "Credential and OAuth Watch",
           "enabled": true,
           "expr": "20 7 * * 1,4",
           "tz": "",
           "channel": "origin",
           "last_ms": 1796300582099,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
-        },
-        {
-          "name": "Infrastructure Readiness Check",
-          "enabled": true,
-          "expr": "10 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1796299882100,
           "status": "ok",
           "errors": 0,
           "dur_ms": null,
@@ -1977,7 +1977,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796385308866,
+      "last_ms": 1796386752471,
       "status": "operational",
       "accomplishments": [
         {
@@ -2447,6 +2447,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-chaps",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796386752471,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 268120,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "invitation-check",
           "enabled": true,
           "expr": "",
@@ -2456,18 +2468,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 117519,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
-          "name": "heartbeat-chaps",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796384952402,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 267752,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2663,7 +2663,7 @@
       "n_jobs": 29,
       "n_enabled": 14,
       "err": 0,
-      "last_ms": 1796382283426,
+      "last_ms": 1796387400036,
       "status": "operational",
       "accomplishments": [
         {
@@ -2820,15 +2820,39 @@
       },
       "jobs": [
         {
+          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
+          "enabled": true,
+          "expr": "30 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796387400036,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 68225,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
+          "enabled": true,
+          "expr": "23 7 * * 1-6",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796386980021,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 1158,
+          "model": null
+        },
+        {
           "name": "heartbeat-carnegie",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796382283426,
+          "last_ms": 1796385883440,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 87014,
+          "dur_ms": 82419,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2914,30 +2938,6 @@
           "errors": 0,
           "dur_ms": 61062,
           "model": "anthropic/claude-opus-5-5"
-        },
-        {
-          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
-          "enabled": true,
-          "expr": "30 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796301000024,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 22150,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
-          "enabled": true,
-          "expr": "23 7 * * 1-6",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796300580011,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 1270,
-          "model": null
         },
         {
           "name": "Skill: tax-deadlines (monthly)",
@@ -3833,7 +3833,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796385037656,
+      "last_ms": 1796386837669,
       "status": "operational",
       "accomplishments": [
         {
@@ -4116,10 +4116,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796385037656,
+          "last_ms": 1796386837669,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 182612,
+          "dur_ms": 183082,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4312,7 +4312,7 @@
       "n_jobs": 11,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796365026911,
+      "last_ms": 1796386626930,
       "status": "operational",
       "accomplishments": [
         {
@@ -4466,10 +4466,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796365026911,
-          "status": "skipped",
+          "last_ms": 1796386626930,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 44,
+          "dur_ms": 50230,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4680,7 +4680,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796385256809,
+      "last_ms": 1796387056827,
       "status": "operational",
       "accomplishments": [
         {
@@ -4853,10 +4853,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796385256809,
+          "last_ms": 1796387056827,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 104473,
+          "dur_ms": 50585,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5072,7 +5072,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796384958148,
+      "last_ms": 1796386758202,
       "status": "operational",
       "accomplishments": [
         {
@@ -5292,10 +5292,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796384958148,
+          "last_ms": 1796386758202,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 265867,
+          "dur_ms": 265968,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5492,7 +5492,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796384929897,
+      "last_ms": 1796386729923,
       "status": "operational",
       "accomplishments": [
         {
@@ -5671,10 +5671,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796384929897,
+          "last_ms": 1796386729923,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 290324,
+          "dur_ms": 289871,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5860,9 +5860,19 @@
       "n_jobs": 10,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796385300065,
+      "last_ms": 1796386768625,
       "status": "operational",
       "accomplishments": [
+        {
+          "date": "2026-12-04",
+          "title": "TACC Morning Brief \u2014 Fri Dec 04",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-04-morning-brief"
+        },
+        {
+          "date": "2026-12-04",
+          "title": "Email back-brief (2026-12-04)",
+          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
+        },
         {
           "date": "2026-12-03",
           "title": "TACC Morning Brief \u2014 Thu Dec 03",
@@ -5932,16 +5942,6 @@
           "date": "2026-11-26",
           "title": "TACC Morning Brief \u2014 Thu Nov 26",
           "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-11-26-morning-brief"
-        },
-        {
-          "date": "2026-11-26",
-          "title": "Updated. Your additions are in and marked: leaves in the back yard, toys in the living room, the shower drain, the whole-house filters every 3 to 5 months, and ",
-          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=house-chore-inventory-2026-11-25"
-        },
-        {
-          "date": "2026-11-26",
-          "title": "Email back-brief (2026-11-26)",
-          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
         }
       ],
       "name": "Pops Henderson",
@@ -6011,6 +6011,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-pops",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796386768625,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 258367,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "Pops Daily Captain's Creed (6:55 AM) \u2014 Discord #study + TG link",
           "enabled": true,
           "expr": "55 6 * * *",
@@ -6021,18 +6033,6 @@
           "errors": 0,
           "dur_ms": 37124,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "heartbeat-pops",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796384968557,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 258095,
-          "model": "lmstudio/gemma-4-31b-it"
         },
         {
           "name": "Daily Father Outreach Reminder (Pops)",
@@ -6214,7 +6214,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1796384550807,
+      "last_ms": 1796386350819,
       "status": "operational",
       "accomplishments": [
         {
@@ -6375,10 +6375,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796384550807,
+          "last_ms": 1796386350819,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 47349,
+          "dur_ms": 46549,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6524,7 +6524,7 @@
       "n_jobs": 8,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1796384963620,
+      "last_ms": 1796386763681,
       "status": "operational",
       "accomplishments": [
         {
@@ -6709,10 +6709,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796384963620,
+          "last_ms": 1796386763681,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 206468,
+          "dur_ms": 205996,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6845,5 +6845,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-04T07:01:08-05:00"
+  "cowork_date": "2026-12-04T07:33:35-05:00"
 }

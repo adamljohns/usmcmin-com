@@ -174,10 +174,22 @@ def main():
     # office is 'real' -- it flags them and excludes them from passes 1-3
     # entirely so they are never silently mishandled; a human fixes the
     # underlying record (split or relevel it) before/after running this.
+    import re
     conflated = []
     for c in fed:
         office = (c.get('office') or '').lower()
-        mentions_senate_win = ('senate' in office or 'senator' in office) and 'won' in office
+        # Narrowed 2026-12-03 round 2 (SRC-1203-CONGRESS-HANDOVER): the original
+        # broad 'senate'/'senator' + 'won' substring match produced 4 false
+        # positives confirmed against live data — Mike Collins (LOST his Senate
+        # race; 'won' appeared only in an unrelated 'won R runoff first' clause),
+        # Dave Min and Scott Wiener (both mention a past/unrelated 'state senator'
+        # title, with an unrelated House-seat 'won' elsewhere in the string), and
+        # Jon Bonck (mentions a DIFFERENT person's Senate run). A real conflated
+        # record states THIS person won a Senate seat specifically: either the
+        # literal phrase 'senator-elect', or 'won ... <state> senate general'
+        # (WON must precede SENATE GENERAL in the same clause, not LOST).
+        mentions_senate_win = ('senator-elect' in office) or \
+            bool(re.search(r'\bwon\b[^.]*\bsenate general\b', office))
         looks_like_house_record = (c.get('district') is not None) or \
             'house of representatives' in (c.get('jurisdiction') or '').lower()
         if mentions_senate_win and looks_like_house_record and not is_senate(c):
@@ -272,7 +284,9 @@ def main():
         backup = SCORECARD.parent / f'scorecard.json.bak-handover-{now_et.strftime("%Y%m%d-%H%M%S")}'
         shutil.copy2(SCORECARD, backup)
         print(f"\nBackup written: {backup} (not committed — gitignored)")
-        SCORECARD.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False))
+        # indent=2: matches the repo's actual convention (confirmed on origin/main
+        # 2026-12-03 round 2, 93.7MB+ indented) — do NOT minify, see build-data.py note.
+        SCORECARD.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
         print(f"Wrote {SCORECARD}")
         print("\nNEXT STEPS (not run automatically by this script):")
         print("  python3 build-data.py")

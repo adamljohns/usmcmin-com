@@ -56,20 +56,30 @@ def atomic_write(path, data, compact=False):
 
     compact=True produces a single-line, fully-minified JSON file (no spaces
     after separators) — used for the per-state data/states/*.json files to
-    minimize browser download size, AND for the master scorecard.json, which
-    at ~8970 candidates renders to ~60MB under indent=2 (>50MB GitHub warns,
-    >100MB GitHub rejects). Minified it is ~36MB, leaving headroom as the
-    enrichment passes keep appending claims. All real content is preserved;
-    only pretty-print whitespace is dropped.
-    compact=False (default) produces indent=2 with a trailing newline — used
-    only for index.json, which is tiny (~42KB) and occasionally eyeballed.
+    minimize browser download size.
+    compact=False (default) produces indent=2 with a trailing newline.
+    CONVENTION UPDATE 2026-12-03 (SRC-1203-CONGRESS-HANDOVER round 2): the
+    master data/scorecard.json is NOT minified in this repo's actual current
+    practice — confirmed live on origin/main at 93.7MB+, indent=2, written
+    that way by the most recent mill scripts (e.g. add-fl-new-members-batch1-
+    2026-12-03.py uses json.dumps(data, indent=2)). A 2026-12-03 pass that
+    "corrected" this to minified was itself wrong and got overwritten by the
+    next mill run. GitHub's hard reject is 100MB; this file must be watched
+    (print its size before every push, stop above ~97MB) but staying indented
+    is the real convention going forward, not a bug to fix. Do not minify
+    scorecard.json from this function or any other.
     """
     tmp = path + '.tmp'
-    with open(tmp, 'w') as f:
+    with open(tmp, 'w', encoding='utf-8') as f:
         if compact:
-            json.dump(data, f, separators=(',', ':'))
+            json.dump(data, f, separators=(',', ':'), ensure_ascii=False)
         else:
-            json.dump(data, f, indent=2)
+            # ensure_ascii=False: matches the repo's real convention — default
+            # True would \uXXXX-escape every em dash/curly quote/accented name,
+            # producing a diff across tens of thousands of unrelated lines on any
+            # run that rewrites this file. Fixed live (SRC-1203-CONGRESS-HANDOVER
+            # round 2) after it blew up a pilot diff from 15 lines to 117,584.
+            json.dump(data, f, indent=2, ensure_ascii=False)
             f.write('\n')
     os.replace(tmp, path)
 
@@ -269,7 +279,12 @@ def main():
     # ---- Prune + optionally rewrite scorecard meta ----
     scorecard_changed = prune_scorecard_meta(scorecard, by_state)
     if scorecard_changed and not dry:
-        atomic_write(SCORECARD_PATH, scorecard, compact=True)
+        # compact=False (indent=2): matches the repo's actual current convention,
+        # confirmed on origin/main 2026-12-03 round 2 (SRC-1203-CONGRESS-HANDOVER).
+        # Minifying here would reformat the whole 93.7MB+ file and swamp any real
+        # diff with pure whitespace churn — exactly the mistake round 1 made and
+        # then had to revert.
+        atomic_write(SCORECARD_PATH, scorecard, compact=False)
 
     # ---- Remove stale per-state files for states that no longer exist ----
     removed = []

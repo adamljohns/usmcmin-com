@@ -1031,6 +1031,10 @@ def generate_profile(candidate, categories, meta, nav=None):
         )
         grade_aria = f'Letter grade {grade_letter} ({pct_of_max} of 100)'
 
+    # No answers at all is not a score of zero: say so instead of printing 0 / 100.
+    unscored = answered_count == 0 and not adjusted_score
+    score_text = 'Not scored yet' if unscored else f'{pct_of_max}/100 ({grade_letter})'
+
     # Data-freshness: latest verified_date across this candidate's claims
     # (if any are verified), else fall back to scorecard-level last_updated.
     # Renders under the candidate's name so a visitor instantly knows how
@@ -1942,6 +1946,15 @@ def generate_profile(candidate, categories, meta, nav=None):
     else:
         tier_callout_html = ''
 
+    if unscored:
+        total_headline_html = ('        <span class="prof-total-score" '
+                               'style="font-size:1.6rem;">Not scored yet</span>\n')
+    else:
+        total_headline_html = f'''        <span class="prof-total-score" style="color:{total_color};" title="{thin_score_title}">{pct_of_max}</span>
+        <span class="prof-total-max" title="Uniform /100 display scale — every official is shown on the same 100-point visual whether they're scored on 22, 43, or 50 questions. The underlying math is unchanged: {adjusted_score} earned of {max_possible} dynamic max (2 pts × {answered_count} answered).">/ 100</span>
+        <span class="prof-grade" style="color:{total_color};border-color:{total_color};" aria-label="{grade_aria}">{grade_letter}</span>
+'''
+
     _adj_sign = '+' if adj_total > 0 else ''
     _adj_dir = 'plus' if adj_total > 0 else 'minus'
     _adj_section_html = (
@@ -1957,7 +1970,7 @@ def generate_profile(candidate, categories, meta, nav=None):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{c['name']}{(' (' + html_escape(c['title_qualifier']) + ')') if c.get('title_qualifier') else ''} — RESOLUTE Citizen Scorecard | U.S.M.C. Ministries</title>
-  <meta name="description" content="RESOLUTE Citizen Scorecard for {c['name']} ({party_label(c['party'])}). {c['office']}, {c['jurisdiction']}. Score: {pct_of_max}/100 ({grade_letter}).">
+  <meta name="description" content="RESOLUTE Citizen Scorecard for {c['name']} ({party_label(c['party'])}). {c['office']}, {c['jurisdiction']}. Score: {score_text}.">
 
   <!-- Canonical URL for SEO + social previews -->
   <link rel="canonical" href="https://usmcmin.com/candidates/{state_code.lower()}/{c.get('slug','')}.html">
@@ -1965,15 +1978,15 @@ def generate_profile(candidate, categories, meta, nav=None):
   <!-- Open Graph (Facebook, LinkedIn, iMessage previews) -->
   <meta property="og:site_name" content="RESOLUTE Citizen Scorecard">
   <meta property="og:type" content="profile">
-  <meta property="og:title" content="{c['name']} — {pct_of_max}/100 ({grade_letter}) on the RESOLUTE Citizen Scorecard">
-  <meta property="og:description" content="{party_label(c['party'])} · {c['office']}, {c['jurisdiction']}. Score {pct_of_max}/100 ({grade_letter}) on the RESOLUTE Citizen {candidate_tier} rubric. Click to see voting record + sources.">
+  <meta property="og:title" content="{c['name']} — {score_text} on the RESOLUTE Citizen Scorecard">
+  <meta property="og:description" content="{party_label(c['party'])} · {c['office']}, {c['jurisdiction']}. {'Not scored yet' if unscored else 'Score ' + score_text} on the RESOLUTE Citizen {candidate_tier} rubric. Click to see voting record + sources.">
   <meta property="og:url" content="https://usmcmin.com/candidates/{state_code.lower()}/{c.get('slug','')}.html">
   <meta property="og:image" content="{('https://usmcmin.com/' + photo_path) if photo_path else 'https://usmcmin.com/assets/og/og-citizen.jpg'}">
   <meta property="og:image:alt" content="{c['name']}">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{c['name']} — {pct_of_max}/100 ({grade_letter})">
+  <meta name="twitter:title" content="{c['name']} — {score_text}">
   <meta name="twitter:description" content="{party_label(c['party'])} · {c['office']}. RESOLUTE Citizen Scorecard.">
   <meta name="twitter:image" content="{('https://usmcmin.com/' + photo_path) if photo_path else 'https://usmcmin.com/assets/og/og-citizen.jpg'}">
 
@@ -2054,10 +2067,7 @@ def generate_profile(candidate, categories, meta, nav=None):
     <div class="prof-total-main">
       <div class="prof-total-label">RESOLUTE Citizen Score</div>
       <div class="prof-total-headline">
-        <span class="prof-total-score" style="color:{total_color};" title="{thin_score_title}">{pct_of_max}</span>
-        <span class="prof-total-max" title="Uniform /100 display scale — every official is shown on the same 100-point visual whether they're scored on 22, 43, or 50 questions. The underlying math is unchanged: {adjusted_score} earned of {max_possible} dynamic max (2 pts × {answered_count} answered).">/ 100</span>
-        <span class="prof-grade" style="color:{total_color};border-color:{total_color};" aria-label="{grade_aria}">{grade_letter}</span>
-      </div>
+{total_headline_html}      </div>
       <div class="prof-total-detail">
         <span class="prof-raw" title="Raw dynamic-max number: 2 points × {answered_count} answered questions. Federal officials max out at /100 when all 50 questions are scored. State officials max out at /86 (43 applicable × 2). Local officials max out at /44 (22 applicable × 2). The headline above normalizes all of these to a uniform /100 visual; this caption keeps the raw integer for transparency.">Raw: <strong>{adjusted_score}</strong> of <strong>{max_possible}</strong> dynamic max</span>
         &middot; <span class="prof-answered" title="Number of questions with researched public-record evidence. Out of {applicable_total} applicable at this office tier (or 50 total if federal). The remaining are unanswered — see scoring-system.html for methodology.">{answered_count} of {applicable_total} answered</span>
@@ -2070,11 +2080,11 @@ def generate_profile(candidate, categories, meta, nav=None):
       <div class="prof-subtotals" aria-label="Subtotals — God First {gf_score} of {max_god}, {pillar_b_label} {af_score} of {max_gov}">
         <div class="prof-sub prof-sub-gf" title="{god_title}">
           <span class="prof-sub-label">&#10013; God First</span>
-          <span class="prof-sub-val" style="color:{gf_color};">{gf_score}<span class="prof-sub-max">/ {max_god}</span></span>
+          <span class="prof-sub-val" style="color:{gf_color};">{"&mdash;" if unscored else gf_score}<span class="prof-sub-max">/ {max_god}</span></span>
         </div>
         <div class="prof-sub prof-sub-af" title="{pillar_b_title}">
           <span class="prof-sub-label">{pillar_b_emoji} {pillar_b_label}</span>
-          <span class="prof-sub-val" style="color:{af_color};">{af_score}<span class="prof-sub-max">/ {max_gov}</span></span>
+          <span class="prof-sub-val" style="color:{af_color};">{"&mdash;" if unscored else af_score}<span class="prof-sub-max">/ {max_gov}</span></span>
         </div>
       </div>
       <div class="prof-total-bar" aria-hidden="true">

@@ -107,6 +107,9 @@ you need to locate a historical batch.
 |--------|---------|
 | `fetch-photos.py` | Wikipedia / Wikimedia Commons portrait fetcher. Filter flags: `--state XX`, `--level X`, `--office X`, `--retry`, `--all`. Idempotent — skips candidates with photos already on disk. |
 | `fetch-bioguide-photos.py` | Official Congressional headshots from `bioguide.congress.gov`. 99% federal coverage. Run AFTER `enrich-phones.py` so bioguide IDs are populated. |
+| `fxbg-portraits-apply-2026-12-04.py` | One-off: official portraits for sitting Fredericksburg (city) officials, sourced from fredericksburgva.gov and fxbgschools.us. Converts pre-fetched sources (city site is Cloudflare-blocked to plain HTTP/non-signed-in browsers — use the `browser` tool with a signed-in profile) to the standard `assets/photos/{state}/{slug}.jpg` convention. Idempotent, `--dry` supported. Provenance: `assets/photos/va/FREDERICKSBURG-SOURCES.md`. |
+
+**2026-12-04, Principal's decision:** official portraits published by a local government on its own website may be used for that government's sitting officials, with source and credit recorded; removed on request from the official or the government. (CID SRC-1204-FXBG-PORTRAITS — supersedes the stricter no-local-photos stance from the same-day SRC-1204-FXBG-PROFILES pass, which had stopped short pending exactly this authorization.)
 
 ### 🩹 Fix / one-off
 

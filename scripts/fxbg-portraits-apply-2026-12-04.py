@@ -34,6 +34,27 @@ SCORECARD = BASE / 'data' / 'scorecard.json'
 PHOTOS_DIR = BASE / 'assets' / 'photos' / 'va'
 SOURCE_DIR = Path('/tmp/fxbg-portraits-src')
 
+# Follow-up pass, 2026-12-04 (CID SRC-1204-FXBG-PORTRAITS-2): the three
+# officials the first pass left with initials (checked city/board bio
+# pages only, per that pass's notes). Adam asked for a wider search within
+# official-only sources. Found via:
+#   - Cowles: the city's own alternate directory template
+#     (/Directory/Home/SingleStaff?EID=376), which embeds an actual photo
+#     where the /m/directory/employee?eid=376 mobile template the first
+#     pass checked does not (same underlying city CMS, different skin).
+#   - Humphries: not on her individual bio page (confirmed still no photo
+#     there — it serves a generic ProfilePlaceholder.png), but IS on the
+#     Commonwealth's Attorney Office department page
+#     (fredericksburgva.gov/330/Commonwealths-Attorney), alt="Libby
+#     Humphries", served from the same city ImageRepository CMS.
+#   - Carter: Fredericksburg City Public Schools' own swearing-in
+#     announcement, posted 2026-12-04 (the same day he took his oath),
+#     syndicated to each school's SmartSites feed (fetched via
+#     les.fxbgschools.us); image alt="Justin Carter", hosted on FCPS's
+#     own ParentSquare CDN (posts.parentsquare.com), same official-comms
+#     family as the 5 already-used school board photos.
+SOURCE_DIR2 = Path('/tmp/fxbg-portraits-src-pt2')
+
 MAX_WIDTH = 400
 QUALITY = 78  # matches optimize-photos.py's 75 default, slightly higher
               # since these are freshly downsized from large originals
@@ -90,8 +111,23 @@ RECORDS = {
              'Photo: Fredericksburg City Public Schools'),
 }
 
-# Checked, confirmed no portrait available on the official page as of
-# 2026-12-04 — left with initials, not touched by this script:
+RECORDS2 = {
+    '8589': ('rashawn-cowles', 'rashawn-cowles-source.jpg',
+             'https://www.fredericksburgva.gov/Directory/Home/SingleStaff?EID=376',
+             'https://www.fredericksburgva.gov/ImageRepository/Document?documentID=31175',
+             'Photo: City of Fredericksburg'),
+    '172': ('libby-humphries', 'libby-humphries-source.jpg',
+            'https://www.fredericksburgva.gov/330/Commonwealths-Attorney',
+            'https://www.fredericksburgva.gov/ImageRepository/Document?documentId=20415',
+            'Photo: City of Fredericksburg'),
+    '9165': ('justin-carter', 'justin-carter-source.jpg',
+              'https://les.fxbgschools.us/index.php?pageID=smartSiteFeed&psqFeed=true&articleID=98943466',
+              'https://posts.parentsquare.com/inline_images_c18b7d5351432a26_1796413432915-IMG_3950.jpeg',
+              'Photo: Fredericksburg City Public Schools'),
+}
+
+# Prior checks (still true as of this follow-up for the first pass's own
+# bio-page-only search; superseded for these 3 ids by RECORDS2 above):
 #   172  Libby Humphries (Commonwealth's Attorney) — bio page has no image
 #   8589 Rashawn Cowles (Sheriff) — bio/directory page has no image
 #   9165 Justin Carter (School Board, At-Large) — listed on the School
@@ -132,43 +168,48 @@ def main():
     skipped = 0
     missing_src = 0
 
-    for cid, (slug, srcname, page_url, img_url, credit) in RECORDS.items():
-        c = by_id.get(cid)
-        if c is None:
-            print(f'[{cid}] NOT FOUND in scorecard — skipping')
-            continue
-        target_rel = f'assets/photos/va/{slug}.jpg'
-        target_abs = BASE / target_rel
-        src_abs = SOURCE_DIR / srcname
+    def process(records, source_dir, cid_tag):
+        nonlocal changed, skipped, missing_src
+        for cid, (slug, srcname, page_url, img_url, credit) in records.items():
+            c = by_id.get(cid)
+            if c is None:
+                print(f'[{cid}] NOT FOUND in scorecard — skipping')
+                continue
+            target_rel = f'assets/photos/va/{slug}.jpg'
+            target_abs = BASE / target_rel
+            src_abs = source_dir / srcname
 
-        already = c.get('photo') == target_rel and target_abs.exists()
-        if already and not force:
-            print(f'[{cid}] {slug}: already set + file exists — skip (idempotent)')
-            skipped += 1
-            continue
+            already = c.get('photo') == target_rel and target_abs.exists()
+            if already and not force:
+                print(f'[{cid}] {slug}: already set + file exists — skip (idempotent)')
+                skipped += 1
+                continue
 
-        if not src_abs.exists():
-            print(f'[{cid}] {slug}: MISSING source file {src_abs} — skip')
-            missing_src += 1
-            continue
+            if not src_abs.exists():
+                print(f'[{cid}] {slug}: MISSING source file {src_abs} — skip')
+                missing_src += 1
+                continue
 
-        print(f'[{cid}] {slug}: {"(dry) " if dry else ""}convert {src_abs.name} -> {target_rel}')
-        if dry:
+            print(f'[{cid}] {slug}: {"(dry) " if dry else ""}convert {src_abs.name} -> {target_rel}')
+            if dry:
+                changed += 1
+                continue
+
+            if not sips_convert(src_abs, target_abs):
+                print(f'    FAILED converting {slug}')
+                continue
+
+            c['photo'] = target_rel
+            # Record provenance in notes, repo convention (dated bracket tag)
+            note = (f'[2026-12-04 {cid_tag}] Photo added from official '
+                    f'page: {page_url} (image: {img_url}). {credit}. Retrieved 2026-12-04.')
+            notes = c.get('notes') or ''
+            if cid_tag not in notes:
+                c['notes'] = (notes + ' ' + note).strip() if notes else note
             changed += 1
-            continue
 
-        if not sips_convert(src_abs, target_abs):
-            print(f'    FAILED converting {slug}')
-            continue
-
-        c['photo'] = target_rel
-        # Record provenance in notes, repo convention (dated bracket tag)
-        note = (f'[2026-12-04 SRC-1204-FXBG-PORTRAITS] Photo added from official '
-                f'page: {page_url} (image: {img_url}). {credit}. Retrieved 2026-12-04.')
-        notes = c.get('notes') or ''
-        if 'SRC-1204-FXBG-PORTRAITS' not in notes:
-            c['notes'] = (notes + ' ' + note).strip() if notes else note
-        changed += 1
+    process(RECORDS, SOURCE_DIR, 'SRC-1204-FXBG-PORTRAITS')
+    process(RECORDS2, SOURCE_DIR2, 'SRC-1204-FXBG-PORTRAITS-2')
 
     if dry:
         print(f'\nDRY RUN — would change {changed}, skip {skipped}, missing-src {missing_src}')

@@ -29,22 +29,61 @@ campaign site.
 | Malvina Rollins Kay, School Board Ward 4 | malvina-rollins-kay | https://www.fxbgschools.us/school-board-home | https://files.smartsites.parentsquare.com/11561/_variants/contain-750w/28ropps2bo629ejabkb.jpg | Photo: Fredericksburg City Public Schools |
 | Molly McFadden, School Board At-Large | molly-mcfadden | https://www.fxbgschools.us/school-board-home | https://files.smartsites.parentsquare.com/11561/_variants/contain-750w/bf9j62hnmqft0ccllnk.png | Photo: Fredericksburg City Public Schools |
 
-## Checked, no portrait found (left with initials)
+## Follow-up pass, 2026-12-04 (CID SRC-1204-FXBG-PORTRAITS-2)
 
-- **Libby Humphries**, Commonwealth's Attorney — her official bio page
-  (`https://www.fredericksburgva.gov/593/Libby-K-Humphries`) carries no
-  photo, only text biography.
-- **Rashawn Cowles**, Sheriff — both the Sheriff's Office page
-  (`https://www.fredericksburgva.gov/479/Sheriff`) and his individual
-  staff-directory bio (`https://www.fredericksburgva.gov/m/directory/employee?eid=376`)
-  carry no photo.
-- **Justin Carter**, School Board At-Large — listed by name on the School
-  Board roster page (`https://www.fxbgschools.us/school-board-home`) but
-  with no accompanying photo (the five other members each have one).
+Adam's question that evening ("I know both the attorney and Sheriff have
+public profiles though") prompted a wider official-source search for the
+three left above. All three were found — not on the exact pages the first
+pass checked, but on other official pages of the same bodies:
 
-If any of these three officials' pages are later updated with a portrait,
-re-run `scripts/fxbg-portraits-apply-2026-12-04.py` after adding the new
-source file and a RECORDS entry.
+| Official | Slug | Source page | Image URL (as served) | Credit |
+|---|---|---|---|---|
+| Rashawn Cowles, Sheriff | rashawn-cowles | https://www.fredericksburgva.gov/Directory/Home/SingleStaff?EID=376 | https://www.fredericksburgva.gov/ImageRepository/Document?documentID=31175 | Photo: City of Fredericksburg |
+| Libby Humphries, Commonwealth's Attorney | libby-humphries | https://www.fredericksburgva.gov/330/Commonwealths-Attorney | https://www.fredericksburgva.gov/ImageRepository/Document?documentId=20415 | Photo: City of Fredericksburg |
+| Justin Carter, School Board At-Large | justin-carter | https://les.fxbgschools.us/index.php?pageID=smartSiteFeed&psqFeed=true&articleID=98943466 (FCPS swearing-in announcement, posted 2026-12-04, the same day he took his oath) | https://posts.parentsquare.com/inline_images_c18b7d5351432a26_1796413432915-IMG_3950.jpeg | Photo: Fredericksburg City Public Schools |
+
+Notes:
+- **Cowles**: his individual bio page (`/488/Sheriff-Rashawn-Cowles`,
+  which redirects to the mobile `/m/directory/employee?eid=376` template
+  the first pass checked) genuinely has no `<img>`. But the city's OTHER
+  staff-directory template for the same person
+  (`/Directory/Home/SingleStaff?EID=376`, same underlying CMS record, a
+  different front-end skin) does embed a photo. Source resolution:
+  162×244 — smaller than the first 7 city photos (2080×2600+), so it was
+  proportionally upscaled by the same `sips -Z 400` conversion step
+  rather than downscaled; this is the smallest-original photo in the set
+  and will look softer than the others if compared side by side.
+- **Humphries**: her own bio page (`/593/Libby-K-Humphries`) still has no
+  photo (checked again — confirmed). The Commonwealth's Attorney Office
+  *department* page (`/330/Commonwealths-Attorney`, a different page —
+  the office's page, not her personal one) carries her photo,
+  `alt="Libby Humphries"`, served from the same city ImageRepository CMS
+  as every other photo in this set. Source resolution 199×250, also
+  proportionally upscaled to 400px tall by the same pipeline.
+- **Carter**: not on the School Board roster page (checked again — still
+  no photo there, confirmed). FCPS itself published a dedicated
+  swearing-in announcement the same day he took his Oath of Office
+  (December 4, 2026), syndicated across each school's SmartSites feed;
+  the fetched copy came via Lafayette Elementary School's feed mirror of
+  that same FCPS-authored article. The photo (`alt="Justin Carter"`,
+  1200×1600, the highest-resolution source in the whole set) is hosted on
+  FCPS's own ParentSquare CDN (`posts.parentsquare.com`), the same
+  official-communications platform as the 5 already-used School Board
+  photos (`files.smartsites.parentsquare.com`). It is a solo, head-and-
+  shoulders shot (not cropped from the ceremony photo) — not a studio
+  headshot like the other 5 board photos (he's in a work polo in front of
+  a brick wall), but clearly him, clearly published by the division he
+  now serves.
+
+All three fetched via the `browser` tool under Adam's own signed-in
+Chrome profile (`live-personal`), one tab opened and closed per download,
+same as the first pass — except Carter's FCPS/ParentSquare image, which
+(like the other school-board photos) was never Cloudflare-gated and
+downloaded directly via `curl`.
+
+If any source page is later updated or an official asks for removal,
+re-run `scripts/fxbg-portraits-apply-2026-12-04.py` after adjusting
+`RECORDS`/`RECORDS2` and the source file.
 
 ## Processing
 

@@ -235,11 +235,11 @@ def office_family(office):
     return o[:20]
 
 
-def seat_taken(cands, new, exclude_slug, state):
+def seat_taken(cands, new, exclude_slug, state, shared_with=()):
     """Return a conflicting active/member_elect record holding the exact
     same (state, level, district, jurisdiction, office-family), if any."""
     for c in cands:
-        if c.get('slug') == exclude_slug:
+        if c.get('slug') == exclude_slug or c.get('slug') in shared_with:
             continue
         if c.get('state') != state:
             continue
@@ -420,7 +420,8 @@ def apply_one(data, spec, do_write, sidecar_lines, report_lines):
             report_lines.append(f"  ! {p}")
         return False
 
-    conflict = seat_taken(cands, new, slug, state)
+    # seat_shared_with: named colleagues in a genuine multi-member district (WV Senate: two per district).
+    conflict = seat_taken(cands, new, slug, state, tuple(spec.get('seat_shared_with') or ()))
     if conflict is not None:
         report_lines.append(f"### {slug}: REFUSED -- seat already held")
         report_lines.append(f"  ! conflicting record: {conflict.get('slug')} "
@@ -501,7 +502,7 @@ def apply_one(data, spec, do_write, sidecar_lines, report_lines):
         p = c.setdefault('profile', {})
         bg = spec.get('background')
         if bg:
-            existing = p.get('background')
+            existing = None if spec.get('background_replace') else p.get('background')
             if existing:
                 p['background'] = bg + ' ' + existing
             else:

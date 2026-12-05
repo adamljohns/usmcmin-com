@@ -285,23 +285,35 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
     footnotes.pop('_pd', None)
     old_af = rec.get('answer_footnotes') or {}
     answer_footnotes = {}
-    # Seed url->fid from the EXISTING footnotes so (a) a repeated source reuses its id and
+    # url->fid is seeded from the EXISTING footnotes so (a) a repeated source reuses its id and
     # (b) a freshly-minted id can never collide with — and silently overwrite — an existing
     # footnote pointing at a different URL.
-    url_to_fnid = {v.get('url'): k for k, v in footnotes.items()
-                   if isinstance(v, dict) and v.get('url')}
+    # Keyed by (url, note): two cells citing one page with DIFFERENT quotes get two
+    # footnotes (MBP-1205-FOOTNOTE — URL-only keying showed the first cell's quote on
+    # every cell). Same url + same quote still shares one id. A note-less cell reuses
+    # any existing footnote for that URL (old behaviour).
+    url_to_fnid = {}
+    url_any_fnid = {}
+    for k, v in footnotes.items():
+        if isinstance(v, dict) and v.get('url'):
+            url_to_fnid.setdefault((v.get('url'), v.get('excerpt') or ''), k)
+            url_any_fnid.setdefault(v.get('url'), k)
     cells_changed = 0
     cells_with_evidence = 0
 
-    def fnid_for(url):
-        if url in url_to_fnid:
-            return url_to_fnid[url]
+    def fnid_for(url, note=''):
+        note = note or ''
+        if (url, note) in url_to_fnid:
+            return url_to_fnid[(url, note)]
+        if not note and url in url_any_fnid:
+            return url_any_fnid[url]
         n = len(url_to_fnid) + 1
         fid = f'r{n}'
         while fid in footnotes:      # never clobber an existing footnote id
             n += 1
             fid = f'r{n}'
-        url_to_fnid[url] = fid
+        url_to_fnid[(url, note)] = fid
+        url_any_fnid.setdefault(url, fid)
         return fid
 
     for cat in categories:
@@ -327,7 +339,7 @@ def apply_record(rec, dossier_entry, categories, categories_by_id, rubrics, fres
                 row.append(v)
                 cells_with_evidence += 1
                 for u in (cell.get('src') or []):
-                    fid = fnid_for(u)
+                    fid = fnid_for(u, cell.get('note') if isinstance(cell.get('note'), str) else '')
                     if fid not in fn_row[q]:
                         fn_row[q].append(fid)
                     if fid not in footnotes:

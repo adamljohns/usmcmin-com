@@ -169,6 +169,16 @@ def contact_panel(biz: dict, tags: dict) -> str:
 </div>"""
 
 
+def logo_img(biz: dict) -> str:
+    """Logo or lead image from the business's own website, hot-linked (2026-12-05, MBP-1205-BIZ-APPLY).
+    Same pattern as the church directory pages: hidden if it fails to load. https only (no mixed content)."""
+    url = str(biz.get("image") or "")
+    if not url.startswith("https://") or not (biz.get("image_source") or {}).get("url"):
+        return ""
+    return (f'<img class="biz-logo" src="{esc(url)}" alt="{esc(biz.get("name", ""))} logo" loading="lazy" '
+            f'referrerpolicy="no-referrer" onerror="this.style.display=\'none\'">')
+
+
 def own_words_panel(biz: dict) -> str:
     """The business's own one-line self-description, quoted verbatim from its website."""
     text, src = biz.get("description"), biz.get("description_source") or {}
@@ -389,7 +399,7 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(biz.get("name", ""))}{(", " + esc(where)) if where else ""} — {esc(category_label(cat))}, {esc(biz.get("city") or "Fredericksburg")} · Christ-Centered Commerce</title>
   <meta name="description" content="{esc(biz.get('name', ''))}{((" " if where.startswith(("near ", "in ")) else " at ") + esc(where)) if where else ""} ({esc(category_label(cat))}, {esc(biz.get('city') or 'Fredericksburg area')}) — {esc(contact)} on file, and the 10-Factor Christ-Centered Commerce scorecard." />
-  <link rel="stylesheet" href="../assets/commerce.css?v=20261031-c5isr" />
+  <link rel="stylesheet" href="../assets/commerce.css?v=20261205-logo" />
   {json_ld(biz, tags)}
 </head>
 <body>
@@ -405,6 +415,7 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
   <div class="wrap-narrow">
     <a class="back" href="../categories/{esc(cat_slug)}.html">← All {esc(category_label(cat))} listings</a>
     <header class="profile-header">
+      {logo_img(biz)}
       <div class="overall-band {overall}">{BAND_LABEL.get(overall, overall.upper())}</div>
       <h1 class="profile-title">{esc(biz.get("name", ""))}</h1>
       <div class="meta">{" · ".join(x for x in meta_bits if x)}</div>

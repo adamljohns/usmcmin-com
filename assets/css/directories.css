@@ -100,3 +100,54 @@ html.has-dirbar { --dirbar-h: 46px; }
   .dirbar button.dirbar-search { min-width: 40px; }
 }
 @media print { .dirbar { display: none; } }
+
+/* ── Official profile pages (generate-profiles.py, 2026-12-05) ─────────────
+   Kept here, under the bar's own ?v=, so profile.css / ASSET_VERSION and the
+   hand pages' cache keys stay untouched. */
+
+/* Score line in the hero: score, grade, coverage, and the method link. */
+.prof-hero-score { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; }
+.prof-hero-score .phs-main {
+  display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px;
+  min-height: 44px; box-sizing: border-box; padding: 8px 14px;
+  border: 1px solid var(--border, rgba(168,176,188,0.3)); border-radius: 10px;
+  background: rgba(255,255,255,0.04); color: inherit; text-decoration: none;
+}
+.prof-hero-score .phs-main:hover { background: rgba(255,255,255,0.08); }
+.prof-hero-score .phs-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px; color: var(--gray, #A8B0BC); }
+.prof-hero-score strong { font-size: 1.35rem; line-height: 1; }
+.prof-hero-score .phs-max { font-size: 0.85rem; color: var(--gray, #A8B0BC); }
+.prof-hero-score .phs-grade { display: inline-block; min-width: 1.6em; text-align: center; padding: 1px 6px; border: 1.5px solid; border-radius: 6px; font-weight: 800; font-size: 0.9rem; }
+.prof-hero-score .phs-ans { font-size: 0.8rem; color: var(--gray, #A8B0BC); }
+.prof-hero-score .phs-how { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent, #A8B0BC); font-size: 0.88rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) {
+  .prof-header-text .prof-hero-score { justify-content: center; }
+}
+
+/* "On this page": wrap instead of a hidden sideways scroller on narrower screens. */
+@media (max-width: 1099px) {
+  .prof-toc .prof-toc-nav { flex-wrap: wrap; overflow-x: visible; gap: 4px 6px; }
+  .prof-toc .prof-toc-link { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--border, rgba(168,176,188,0.3)); border-radius: 20px; }
+}
+/* Wide screens: the pinned TOC starts below the Directories bar. */
+@media (min-width: 1100px) {
+  html.has-dirbar .prof-toc { top: calc(88px + var(--dirbar-h, 46px)); }
+}
+
+/* Answer sources: bigger tap targets, and an inline source card on tap
+   (assets/js/directories.js) instead of a jump to the bottom of the page. */
+.prof-fn-sup .prof-fn-link { display: inline-block; min-width: 1.5em; text-align: center; padding: 2px 3px; }
+@media (pointer: coarse) {
+  .prof-fn-sup { font-size: 0.8rem; }
+  .prof-fn-sup .prof-fn-link { min-width: 28px; min-height: 28px; line-height: 28px; padding: 0 2px; margin: -4px 0; border-radius: 6px; }
+}
+.prof-fn-sup .prof-fn-link[aria-expanded="true"] { background: rgba(255,255,255,0.12); }
+.fn-pop {
+  margin: 8px 0 4px; padding: 10px 12px 10px 14px; border-left: 3px solid var(--accent, #A8B0BC);
+  background: rgba(255,255,255,0.04); border-radius: 0 8px 8px 0; font-size: 0.86rem; line-height: 1.5;
+}
+.fn-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.fn-pop-head span { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gray, #A8B0BC); }
+.fn-pop-close { min-width: 40px; min-height: 36px; border: 1px solid var(--border, rgba(168,176,188,0.3)); border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fn-pop .prof-fn-title { font-weight: 700; }
+.fn-pop-all { display: inline-block; margin-top: 6px; font-size: 0.8rem; }

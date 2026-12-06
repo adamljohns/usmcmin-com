@@ -611,7 +611,7 @@
     footer a { color: var(--accent); text-decoration: none; }
 
   </style>
-  <link rel="stylesheet" href="/assets/css/directories.css?v=1205c"><script src="/assets/js/directories.js?v=1205c" defer></script>
+  <link rel="stylesheet" href="/assets/css/directories.css?v=1205d"><script src="/assets/js/directories.js?v=1205d" defer></script>
 </head>
 <body>
 
@@ -782,7 +782,7 @@
   <!-- Filter Bar (simplified: 5 controls). Visible labels pair each -->
   <!-- control with its meaning so sighted users see the filter hierarchy -->
   <!-- at a glance; the live-region #filterAnnounce announces counts. -->
-  <div class="sc-filter" role="search" aria-label="Scorecard card filters">
+  <div class="sc-filter" id="scFilters" role="search" aria-label="Scorecard card filters">
     <div class="sc-field">
       <label for="filterState" class="sc-label">State</label>
       <select id="filterState" onchange="switchState(this.value)" aria-label="Filter by state" style="font-weight:600;color:var(--accent);border-color:rgba(168,176,188,0.4);">
@@ -1617,6 +1617,17 @@ function resetCitizenFilters() {
   } catch(e) {}
   renderCards();
 }
+
+// ?q= prefills the card search (2026-12-05): an official's breadcrumb links here
+// with the locality, e.g. citizen.html?state=VA&q=Stafford%20County#scFilters,
+// so "back to the list" lands on that county's or city's officials.
+(function prefillSearchFromUrl() {
+  try {
+    var q = new URL(window.location).searchParams.get('q');
+    var el = document.getElementById('searchInput');
+    if (q && el) el.value = q.slice(0, 120);
+  } catch(e) {}
+})();
 
 // Initialize the sort dropdown from URL ?sort= or localStorage on first paint.
 function initSortDropdown() {

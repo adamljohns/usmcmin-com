@@ -9,6 +9,7 @@
    Nothing is loaded on page view. */
 (function () {
   'use strict';
+  initSourceCards();
   var bar = document.querySelector('.dirbar');
   if (!bar) return;
   var btn = bar.querySelector('.dirbar-search');
@@ -141,4 +142,41 @@
   document.addEventListener('click', function (e) {
     if (!panel.hidden && !bar.contains(e.target)) open(false);
   });
+
+  // Official profiles: tapping an answer's footnote number shows that source
+  // right under the answer (title, outlet, archive link) instead of jumping
+  // to the reference list at the bottom. The list itself is unchanged.
+  function initSourceCards() {
+    if (!document.querySelector('.prof-fn-link')) return;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.prof-fn-link');
+      if (!a) return;
+      var id = (a.getAttribute('href') || '').replace(/^#/, '');
+      var src = id && document.getElementById(id);
+      var body = src && src.querySelector('.prof-fn-body');
+      var host = a.closest('.prof-q') || a.closest('.prof-q-answer') || a.parentNode;
+      if (!body || !host) return;
+      e.preventDefault();
+      var open = host.querySelector(':scope > .fn-pop');
+      var was = open && open.getAttribute('data-for') === id;
+      if (open) { open.remove(); }
+      host.querySelectorAll('.prof-fn-link[aria-expanded="true"]').forEach(function (x) { x.setAttribute('aria-expanded', 'false'); });
+      if (was) return;
+      var num = (src.querySelector('.prof-fn-num') || {}).textContent || '';
+      var pop = document.createElement('div');
+      pop.className = 'fn-pop';
+      pop.setAttribute('data-for', id);
+      pop.setAttribute('role', 'note');
+      pop.innerHTML = '<div class="fn-pop-head"><span>Source ' + esc(num.trim()) + '</span>' +
+        '<button type="button" class="fn-pop-close" aria-label="Close source">&times;</button></div>' +
+        body.innerHTML +
+        '<a class="fn-pop-all" href="#' + esc(id) + '">See it in the full source list &darr;</a>';
+      host.appendChild(pop);
+      a.setAttribute('aria-expanded', 'true');
+      pop.querySelector('.fn-pop-close').addEventListener('click', function () {
+        pop.remove(); a.setAttribute('aria-expanded', 'false'); a.focus();
+      });
+    });
+  }
 })();
+

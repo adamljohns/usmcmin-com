@@ -9,6 +9,13 @@ import source_bias as sb
 from public_notes import public_notes
 from public_citations import public_citation
 import dirbar  # Directories bar shared across the three directories (2026-12-05)
+from urllib.parse import quote
+
+# Localities with their own officials page; the profile breadcrumb links there.
+LOCALITY_PAGES = {
+    ('VA', 'City of Fredericksburg'): 'fredericksburg.html',
+    ('VA', 'Fredericksburg'): 'fredericksburg.html',
+}
 # v5.6 — tier-aware label/description helpers (per-tier rubric drill-down).
 # Federal profiles show canonical labels; state/local profiles show tier-
 # specific subtitles ("Sanctity of Life — Protect the Vulnerable" at local).
@@ -1313,15 +1320,22 @@ def generate_profile(candidate, categories, meta, nav=None):
     group_size = nav.get('group_size', 1)
     group_label = nav.get('group_label') or c.get('jurisdiction') or ''
 
-    # ---- Breadcrumb (replaces single back link) ----
+    # ---- Breadcrumb: Scorecard > State > Locality > Name (2026-12-05) ----
+    # The locality crumb used to point at the whole state list. It now lands on
+    # that locality: its own watch page where one exists, otherwise the state
+    # list pre-filtered to it (citizen.html reads ?q=).
     crumbs = [
-        '<a href="../../citizen.html">RESOLUTE Citizen</a>',
-        '<a href="../../find-my-reps.html">Find My Reps</a>',
+        '<a href="../../citizen.html">Scorecard</a>',
         f'<a href="../../citizen.html?state={state_code}">{state_name}</a>',
     ]
-    if group_label and group_label != state_name:
-        crumbs.append(f'<a href="../../citizen.html?state={state_code}">{group_label}</a>')
-    crumbs.append(f'<span class="crumb-current">{c["name"]}</span>')
+    if group_label and group_label != state_name and group_label != 'Unsorted':
+        _local_page = LOCALITY_PAGES.get((state_code, group_label))
+        if _local_page:
+            _gl_href = f'../../{_local_page}'
+        else:
+            _gl_href = f'../../citizen.html?state={state_code}&amp;q={quote(group_label)}#scFilters'
+        crumbs.append(f'<a href="{_gl_href}">{group_label}</a>')
+    crumbs.append(f'<span class="crumb-current" aria-current="page">{c["name"]}</span>')
     breadcrumb_html = '<nav class="prof-breadcrumb" aria-label="Breadcrumb">' + ' <span class="crumb-sep">›</span> '.join(crumbs) + '</nav>'
 
     # ---- Prev / Next nav ----
@@ -1947,6 +1961,21 @@ def generate_profile(candidate, categories, meta, nav=None):
     else:
         tier_callout_html = ''
 
+    # Score line in the hero (2026-12-05): the same numbers as the score box
+    # below, shown next to the photo/office/party so a phone visitor sees the
+    # score on the first screen, with the method one tap away.
+    if unscored:
+        hero_score_html = ('<div class="prof-hero-score"><a class="phs-main" href="#prof-score">'
+                           '<span class="phs-label">RESOLUTE score</span> <strong>Not scored yet</strong></a>'
+                           '<a class="phs-how" href="../../scoring-system.html">How this is scored &rarr;</a></div>')
+    else:
+        hero_score_html = (f'<div class="prof-hero-score"><a class="phs-main" href="#prof-score" aria-label="RESOLUTE score {pct_of_max} of 100, {grade_aria}. Jump to the score breakdown">'
+                           f'<span class="phs-label">RESOLUTE score</span> '
+                           f'<strong style="color:{total_color};">{pct_of_max}</strong><span class="phs-max">/100</span> '
+                           f'<span class="phs-grade" style="color:{total_color};border-color:{total_color};">{grade_letter}</span> '
+                           f'<span class="phs-ans">{answered_count} of {applicable_total} answered</span></a>'
+                           '<a class="phs-how" href="../../scoring-system.html">How this is scored &rarr;</a></div>')
+
     if unscored:
         total_headline_html = ('        <span class="prof-total-score" '
                                'style="font-size:1.6rem;">Not scored yet</span>\n')
@@ -2033,20 +2062,6 @@ def generate_profile(candidate, categories, meta, nav=None):
 <div class="prof-container">
   {breadcrumb_html}
 
-  {render_profile_toc(c)}
-
-  <div class="prof-jump-row">
-    <div class="prof-jump">
-      <label for="profJumpSelect">Jump to:</label>
-      <select id="profJumpSelect" data-state="{state_code}" data-current-slug="{c.get('slug','')}">
-        <option value="">Loading {state_name} officials…</option>
-      </select>
-    </div>
-    {render_share_button(c)}
-  </div>
-
-  {prevnext_bar}
-
   <div class="prof-header">
     <div class="prof-header-row">
       {photo_html}
@@ -2056,6 +2071,7 @@ def generate_profile(candidate, categories, meta, nav=None):
         <div class="prof-office">{c['office']}</div>
         <span class="prof-party {party_class(c['party'])}">{party_label(c['party'])}</span>
         {f'<a href="{website}" target="_blank" rel="noopener" style="margin-left:12px;color:var(--accent);font-size:0.85rem;">Campaign Website &rarr;</a>' if website else ''}
+        {hero_score_html}
       </div>
     </div>
     {status_banner_html}
@@ -2065,6 +2081,8 @@ def generate_profile(candidate, categories, meta, nav=None):
     {civic_tool_html}
     {civic_voting_html}
   </div>
+
+  {render_profile_toc(c)}
 
   <div id="prof-score" class="prof-total">
     <div class="prof-total-main">
@@ -2095,6 +2113,18 @@ def generate_profile(candidate, categories, meta, nav=None):
       </div>
     </div>
   </div>
+
+  <div class="prof-jump-row">
+    <div class="prof-jump">
+      <label for="profJumpSelect">Jump to:</label>
+      <select id="profJumpSelect" data-state="{state_code}" data-current-slug="{c.get('slug','')}">
+        <option value="">Loading {state_name} officials…</option>
+      </select>
+    </div>
+    {render_share_button(c)}
+  </div>
+
+  {prevnext_bar}
 
   {render_rank_callout(c, meta)}
 

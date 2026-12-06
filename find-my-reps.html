@@ -927,16 +927,31 @@
           '</div>';
 
         var html = selected;
+        if (place.kind === 'zip') {
+          // A ZIP pins the U.S. House district only; local offices need the town.
+          html += '<div class="fmr-zip-local" style="margin:0 0 18px;padding:12px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);font-size:0.88rem;line-height:1.55;color:var(--gray);">' +
+            '<strong style="color:var(--white);">City council, county board and school board</strong> are not matched to a ZIP yet. ' +
+            'Type your town or county in the box above to add them.' +
+            ' <button type="button" class="fmr-change" style="margin-top:8px;" onclick="var i=document.getElementById(\'fmrSearch\'); i.value=\'\'; i.focus(); window.scrollTo({top:0,behavior:\'smooth\'});">Type my town</button>' +
+            '</div>';
+        }
 
         // Federal
         var federalWithDistrict = grouped.federal.slice();
         federalWithDistrict.sort(function(a, b){
-          // Senators first (no district), then House by district
-          var aJ = (a.jurisdiction || '').toLowerCase();
-          var bJ = (b.jurisdiction || '').toLowerCase();
-          var aSen = aJ.indexOf('senate') !== -1 ? 0 : 1;
-          var bSen = bJ.indexOf('senate') !== -1 ? 0 : 1;
-          if (aSen !== bSen) return aSen - bSen;
+          // Senators first (no district), then YOUR House member(s) when the
+          // ZIP pins the district (2026-12-05: they used to sit wherever their
+          // district number fell, below members for other districts), then
+          // the rest of the House by district.
+          var yrs = grouped.yourUsHouseDistricts || [];
+          function rank(c){
+            var j = (c.jurisdiction || '').toLowerCase();
+            if (j.indexOf('senate') !== -1) return 0;
+            if (yrs.length && j.indexOf('house') !== -1 && yrs.indexOf(c.district) !== -1) return 1;
+            return 2;
+          }
+          var ra = rank(a), rb = rank(b);
+          if (ra !== rb) return ra - rb;
           return (a.district || 0) - (b.district || 0);
         });
 
@@ -1033,7 +1048,9 @@
         // Update URL for shareability
         try {
           var url = new URL(window.location);
-          url.searchParams.set('place', place.kind + ':' + stateCode + (place.county ? ':' + place.county : '') + (place.kind === 'city' ? ':' + place.name : ''));
+          url.searchParams.set('place', place.kind === 'zip' && place.zip
+            ? 'zip:' + stateCode + ':' + place.zip   // keep the ZIP so Back / a shared link restores it
+            : place.kind + ':' + stateCode + (place.county ? ':' + place.county : '') + (place.kind === 'city' ? ':' + place.name : ''));
           window.history.replaceState({}, '', url);
         } catch(e) {}
 
@@ -1067,6 +1084,11 @@
           place = { kind: 'county', name: parts[2] + ' County', state: state, display: parts[2] + ' County, ' + STATE_NAMES[state] };
         } else if (kind === 'state') {
           place = { kind: 'state', name: STATE_NAMES[state], state: state, display: STATE_NAMES[state] };
+        } else if (kind === 'zip' && /^\d{5}$/.test(parts[2] || '')) {
+          return loadZips().then(function(){
+            var z = zipLookup(parts[2]);
+            if (z) selectPlace(z);
+          });
         }
         if (place) selectPlace(place);
       });

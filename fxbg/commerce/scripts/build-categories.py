@@ -80,8 +80,7 @@ def render_category(cat: str, listings: list[dict]) -> str:
     <a href="../suggest.html">Suggest</a>
   </nav>
   <div class="wrap">
-    <a class="back" href="index.html">← All categories</a>
-    <div class="module-tag">{esc(label(cat))}</div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Businesses</a> <span aria-hidden="true">›</span> <a href="index.html">Categories</a> <span aria-hidden="true">›</span> <span aria-current="page">{esc(label(cat))}</span></nav>
     <h1 class="profile-title">{esc(label(cat))}</h1>
     <p class="meta">{len(listings)} listing{'s' if len(listings) != 1 else ''} · {esc(bands)} · scored listings first · <a href="../directory.html?cat={esc(cat)}">search &amp; filter these →</a></p>
     <div class="panel">
@@ -131,12 +130,13 @@ def render_index(counts: list[tuple[str, int]]) -> str:
         items = sorted(grouped.get(name, []), key=lambda x: label(x[0]))
         if not items:
             continue
-        links = " · ".join(
-            f'<a href="{esc(slugify(cat))}.html">{esc(label(cat))}</a> <span class="meta">({n})</span>' for cat, n in items)
+        # Tap-sized chips (2026-12-05); was a run-on " · " paragraph of 24px links.
+        links = "".join(
+            f'<a class="cat-chip" href="{esc(slugify(cat))}.html">{esc(label(cat))} <span class="cat-n">{n}</span></a>' for cat, n in items)
         total = sum(n for _, n in items)
         sections.append(f"""<div class="panel">
   <h2>{esc(name)} <span class="meta">· {total} listings</span></h2>
-  <p class="cat-links">{links}</p>
+  <div class="cat-links">{links}</div>
 </div>""")
     rows = "\n".join(sections)
     return f"""<!DOCTYPE html>
@@ -147,7 +147,12 @@ def render_index(counts: list[tuple[str, int]]) -> str:
   <title>Browse Fredericksburg businesses by category · Christ-Centered Commerce</title>
   <meta name="description" content="{len(counts)} categories of Fredericksburg, VA-area businesses — food, trades, health, retail and services — each listing with a 10-Factor Christ-Centered Commerce scorecard." />
   <link rel="stylesheet" href="../assets/commerce.css?v=20261031-c5isr" />
-  <style>.cat-links {{ line-height:2; }} .cat-links a {{ white-space:nowrap; }} .cat-links .meta {{ display:inline; margin:0; }}</style>
+  <style>
+    .cat-links {{ display:flex; flex-wrap:wrap; gap:8px; }}
+    .cat-chip {{ display:inline-flex; align-items:center; gap:6px; min-height:42px; padding:0 14px; border:1px solid var(--line, #d9d4c7); border-radius:21px; text-decoration:none; background:#fff; }}
+    .cat-chip:hover {{ border-color: var(--gold, #8a6d1f); }}
+    .cat-n {{ font-size:0.8rem; color: var(--gray, #6b6b6b); }}
+  </style>
   {dirbar.HEAD_TAGS}
 </head>
 <body>
@@ -162,6 +167,7 @@ def render_index(counts: list[tuple[str, int]]) -> str:
     <a href="../suggest.html">Suggest</a>
   </nav>
   <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Businesses</a> <span aria-hidden="true">›</span> <span aria-current="page">Categories</span></nav>
     <div class="module-tag">Categories</div>
     <h1 class="profile-title">Browse by <span style="color:var(--gold)">Category</span></h1>
     <p class="meta">{len(counts)} categories · tap for filtered listings · <a href="../directory.html">or search the directory →</a></p>

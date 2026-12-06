@@ -418,7 +418,7 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
     <a href="../suggest.html">Suggest</a>
   </nav>
   <div class="wrap-narrow">
-    <a class="back" href="../categories/{esc(cat_slug)}.html">← All {esc(category_label(cat))} listings</a>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Businesses</a> <span aria-hidden="true">›</span> <a href="../categories/{esc(cat_slug)}.html">{esc(category_label(cat))}</a> <span aria-hidden="true">›</span> <span aria-current="page">{esc(biz.get("name", ""))}</span></nav>
     <header class="profile-header">
       {logo_img(biz)}
       <div class="overall-band {overall}">{BAND_LABEL.get(overall, overall.upper())}</div>

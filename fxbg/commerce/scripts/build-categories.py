@@ -11,6 +11,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for dirbar.py
 import dirbar  # noqa: E402  Directories bar shared with the scorecard (2026-12-05)
 
+from public_text import public_text  # staff-only sentences stay off public cards (2026-12-05)
 from commerce_common import category_label, display_phone, load_osm_tags, osm_tags_for, real_address, search_terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -208,7 +209,7 @@ def write_directory_index(data: dict, businesses: list[dict]) -> None:
     for b in businesses:
         if b.get("publish") is False:
             continue
-        summary = b.get("summary") or ""
+        summary = public_text(b.get("summary"))
         if summary.startswith(BOILERPLATE_PREFIX):
             summary = ""
         row = {

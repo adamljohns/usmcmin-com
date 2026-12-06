@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for dirbar.py
 import dirbar  # noqa: E402  Directories bar shared with the scorecard (2026-12-05)
 
+from public_text import public_text  # staff-only sentences stay off the page (2026-12-05)
 from commerce_common import (
     category_label, directions_url, display_phone, load_osm_tags, location_note, osm_tags_for, pretty_hours, real_address,
     tel_href,
@@ -338,13 +339,9 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
   <ul>{items}</ul>
 </div>"""
 
-    network = biz.get("network_path") or ""
+    # network_path is the review desk's introduction routing, not reader text
+    # (2026-12-05): it is never rendered.
     network_html = ""
-    if network:
-        network_html = f"""<div class="panel">
-  <h2>Network path</h2>
-  <p>{esc(network)}</p>
-</div>"""
 
     owner = biz.get("owner_operator") or ""
     owner_html = ""
@@ -356,13 +353,14 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
     # rendering verbatim under "Who owns / operates it" on live profile
     # pages — a pipeline status note presented to the public as the answer.
     # Suppress the panel until the field has been actually reviewed.
+    owner = public_text(owner) if PENDING_REVIEW_MARKER not in owner else owner
     if owner and PENDING_REVIEW_MARKER not in owner:
         owner_html = f"""<div class="panel">
   <h2>Who owns / operates it</h2>
   <p>{esc(owner)}</p>
 </div>"""
 
-    summary = biz.get("summary") or ""
+    summary = public_text(biz.get("summary")) or "The 10-factor scorecard below shows how this listing was rated and why."
     unreviewed = all(str(scores.get(k, "gray")).lower() == "gray" for k, _ in FACTORS)
     suggest_href = "../suggest.html?" + urlencode({
         "type": "correct", "business_name": biz.get("name", ""), "business_id": biz.get("slug", ""),

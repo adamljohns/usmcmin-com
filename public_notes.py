@@ -39,6 +39,8 @@ _REWORD = [
     (re.compile(r' Principal 2A recage\]'), lambda m: ']'),
     (re.compile(r' \(Principal lock\)'), lambda m: ''),
     (re.compile(r' \(MBP-\d{4}-[A-Z]+(?: r\d+)?\)'), lambda m: ''),
+    # "Term data added MBP-1205-QUALITY (2026-12-05): ..." -> "Term data added (2026-12-05): ..."
+    (re.compile(r' MBP-\d{4}-[A-Z]+(?:-[A-Z]+)*(?= \(\d{4}-\d{2}-\d{2}\))'), lambda m: ''),
 ]
 
 

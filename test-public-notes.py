@@ -19,6 +19,7 @@ CASES = [
     ('Roster-only scaffold pending grind evidence — sitting sheriff; not scored.',
      'Roster listing, not yet reviewed — sitting sheriff; not scored.'),
     ('Candidacy currency 2026-10-03 (MBP-1003-NIGHT r2): lost.', 'Candidacy currency 2026-10-03: lost.'),
+    ('Term data added MBP-1205-QUALITY (2026-12-05): elected 2023.', 'Term data added (2026-12-05): elected 2023.'),
     ({'a': 'One.', 'b': 'Two.'}, 'One.\n\nTwo.'),
     (['One.'], 'One.'),
     ('Nothing to change.', 'Nothing to change.'),

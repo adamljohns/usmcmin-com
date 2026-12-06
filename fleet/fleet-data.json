@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-06T23:07:48.049519+00:00",
+  "generated": "2026-12-06T23:45:07.824144+00:00",
   "totals": {
     "agents": 17,
-    "operational": 10,
-    "degraded": 6,
+    "operational": 12,
+    "degraded": 4,
     "jobs": 193,
     "enabled": 115,
     "accomplishments": 443,
@@ -12,10 +12,10 @@
   "health": {
     "cron": {
       "enabled": 115,
-      "ran26h": 56,
-      "delivered": 21,
+      "ran26h": 58,
+      "delivered": 24,
       "fails": [
-        "scheduled job \u00d7 9"
+        "scheduled job \u00d7 8"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -97,9 +97,9 @@
       ],
       "n_jobs": 39,
       "n_enabled": 27,
-      "err": 1,
-      "last_ms": 1796583600020,
-      "status": "degraded",
+      "err": 0,
+      "last_ms": 1796598600009,
+      "status": "operational",
       "accomplishments": [
         {
           "date": "2026-12-04",
@@ -438,6 +438,18 @@
       },
       "jobs": [
         {
+          "name": "Fleet write-back sweep (daily 18:10 ET)",
+          "enabled": true,
+          "expr": "10 18 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796598600009,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 315150,
+          "model": "anthropic/claude-haiku-4-5"
+        },
+        {
           "name": "Skill: psa-skill-honing (weekly audit) \u2014 Discord #command-deck + TG link",
           "enabled": true,
           "expr": "0 14 * * 0",
@@ -520,18 +532,6 @@
           "errors": 0,
           "dur_ms": 913035,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet write-back sweep (daily 18:10 ET)",
-          "enabled": true,
-          "expr": "10 18 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796512200023,
-          "status": "error",
-          "errors": 1,
-          "dur_ms": 1912,
-          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Weekly Self-Audit (Sat 05:57 ET)",
@@ -922,9 +922,9 @@
       "skills": [],
       "n_jobs": 11,
       "n_enabled": 11,
-      "err": 1,
-      "last_ms": 1796576420042,
-      "status": "degraded",
+      "err": 0,
+      "last_ms": 1796600119782,
+      "status": "operational",
       "accomplishments": [
         {
           "date": "2026-07-21",
@@ -1063,6 +1063,30 @@
       },
       "jobs": [
         {
+          "name": "MOOP Command Nightly Reconciliation",
+          "enabled": true,
+          "expr": "15 18 * * *",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1796600119782,
+          "status": "delivery_queued",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Weekly Automation Review",
+          "enabled": true,
+          "expr": "30 18 * * 0",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1796600118211,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "MOOP Command Noon Capture",
           "enabled": true,
           "expr": "0 12 * * *",
@@ -1123,18 +1147,6 @@
           "model": "lmstudio/qwen/qwen3.6-35b-a3b"
         },
         {
-          "name": "MOOP Command Nightly Reconciliation",
-          "enabled": true,
-          "expr": "15 18 * * *",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1796513724370,
-          "status": "error",
-          "errors": 1,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
           "name": "Email Autopilot After-Action Report",
           "enabled": true,
           "expr": "30 10 * * 1-5",
@@ -1166,18 +1178,6 @@
           "channel": "origin",
           "last_ms": 1796047274857,
           "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Weekly Automation Review",
-          "enabled": true,
-          "expr": "30 18 * * 0",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1795995701833,
-          "status": "delivery_failed",
           "errors": 0,
           "dur_ms": null,
           "model": "anthropic/claude-sonnet-5"
@@ -2015,7 +2015,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796598225063,
+      "last_ms": 1796600025076,
       "status": "operational",
       "accomplishments": [
         {
@@ -2490,10 +2490,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796598225063,
+          "last_ms": 1796600025076,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 56230,
+          "dur_ms": 118335,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3294,7 +3294,7 @@
       "n_jobs": 17,
       "n_enabled": 10,
       "err": 0,
-      "last_ms": 1796595300017,
+      "last_ms": 1796600062410,
       "status": "operational",
       "accomplishments": [
         {
@@ -3474,6 +3474,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-sally",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796600062410,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 85114,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "Sally: Tiffany pay check",
           "enabled": true,
           "expr": "15 17,21 * * *",
@@ -3496,18 +3508,6 @@
           "errors": 0,
           "dur_ms": 232104,
           "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "heartbeat-sally",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796578462397,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 159826,
-          "model": "lmstudio/gemma-4-31b-it"
         },
         {
           "name": "Sally: host-inbox sweep AM",
@@ -3870,7 +3870,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1796597804458,
+      "last_ms": 1796600354822,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4153,10 +4153,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796597804458,
+          "last_ms": 1796600354822,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 16054,
+          "dur_ms": 47586,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4717,7 +4717,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796598387158,
+      "last_ms": 1796600187178,
       "status": "operational",
       "accomplishments": [
         {
@@ -4890,10 +4890,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796598387158,
+          "last_ms": 1796600187178,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 24393,
+          "dur_ms": 23931,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5109,7 +5109,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796597395361,
+      "last_ms": 1796599195377,
       "status": "operational",
       "accomplishments": [
         {
@@ -5344,10 +5344,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796597395361,
+          "last_ms": 1796599195377,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 13228,
+          "dur_ms": 26460,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5544,7 +5544,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796596914107,
+      "last_ms": 1796600514123,
       "status": "operational",
       "accomplishments": [
         {
@@ -5723,10 +5723,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796596914107,
+          "last_ms": 1796600514123,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 11238,
+          "dur_ms": 10931,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5912,7 +5912,7 @@
       "n_jobs": 10,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796597582429,
+      "last_ms": 1796599382442,
       "status": "operational",
       "accomplishments": [
         {
@@ -6068,11 +6068,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796597582429,
+          "last_ms": 1796599382442,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 12428,
+          "dur_ms": 12320,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Skill: calendar-apple (Sun family week)",
+          "enabled": true,
+          "expr": "12 18 * * 0",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796598720007,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 97267,
+          "model": "anthropic/claude-opus-5-5"
         },
         {
           "name": "Pops Sunday Family Huddle Agenda Draft (Sun 12:30 PM)",
@@ -6133,18 +6145,6 @@
           "errors": 0,
           "dur_ms": 47526,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Skill: calendar-apple (Sun family week)",
-          "enabled": true,
-          "expr": "12 18 * * 0",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1795993920013,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 32868,
-          "model": "anthropic/claude-opus-5-5"
         },
         {
           "name": "Dev Loop: pops daily reflection (implement-or-escalate)",
@@ -6266,7 +6266,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1796596949547,
+      "last_ms": 1796600549581,
       "status": "operational",
       "accomplishments": [
         {
@@ -6427,10 +6427,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796596949547,
+          "last_ms": 1796600549581,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 16633,
+          "dur_ms": 16600,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6768,6 +6768,18 @@
           "model": "anthropic/claude-sonnet-5"
         },
         {
+          "name": "Weekly Strategic Note (Sun 5:17 PM) \u2014 Gus",
+          "enabled": true,
+          "expr": "17 17 * * 0",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796597251171,
+          "status": "error",
+          "errors": 2,
+          "dur_ms": 1801072,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "Skill: theology-research (Sun prep)",
           "enabled": true,
           "expr": "30 17 * * 0",
@@ -6777,18 +6789,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 28530,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Weekly Strategic Note (Sun 5:17 PM) \u2014 Gus",
-          "enabled": true,
-          "expr": "17 17 * * 0",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796595420016,
-          "status": "error",
-          "errors": 1,
-          "dur_ms": 1801134,
           "model": "anthropic/claude-sonnet-5"
         },
         {

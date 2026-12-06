@@ -1031,6 +1031,13 @@ if (typeof esc !== 'function') {
 </footer>
 
 <script>
+function surnameOf(name) {
+  // Last name for "Know where X attends?" / "Dear Senator X": skip suffixes such as Jr., Sr., II, III, IV (2026-12-05).
+  var parts = String(name || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/,/g, ' ').trim().split(/\s+/);
+  while (parts.length > 1 && /^(jr|sr|ii|iii|iv|v|vi)\.?$/i.test(parts[parts.length - 1])) parts.pop();
+  return parts[parts.length - 1] || '';
+}
+
 var DATA = { categories: [], candidates: [], meta: {} };
 var POINTS_PER_TRUE = 2;
 var MAX_PER_TOPIC = 10;
@@ -1686,12 +1693,23 @@ function renderCards() {
   var partyLabel = (partySel && partySel.selectedOptions && partySel.selectedOptions[0] && partySel.selectedOptions[0].textContent) || 'All Parties';
   var sortSel = document.getElementById('filterSort');
   var sortLabel = (sortSel && sortSel.selectedOptions && sortSel.selectedOptions[0] && sortSel.selectedOptions[0].textContent) || 'Score High → Low';
-  document.getElementById('summaryCount').textContent = filtered.length.toLocaleString() + ' officials';
+  // The state menu counts every record on file; this list hides former,
+  // defeated and not-yet-sworn officials unless you search. Say so, so the
+  // two numbers add up (2026-12-05).
+  document.getElementById('summaryCount').textContent = filtered.length.toLocaleString() + (search ? ' officials' : ' officials in office');
+  var hiddenOnFile = search ? 0 : DATA.candidates.filter(function(c) {
+    var sts = c.status || 'active';
+    if (sts === 'active' || sts === 'lame_duck') return false;
+    if (view !== 'all' && c.level !== view) return false;
+    if (party !== 'all' && c.party !== party) return false;
+    return true;
+  }).length;
   var parts = [
     stateName,
     viewLabel,
   ];
   if (party !== 'all') parts.push(partyLabel);
+  if (hiddenOnFile) parts.push(hiddenOnFile.toLocaleString() + ' former, defeated or not yet sworn in not shown (search by name to find them)');
   parts.push('sorted by ' + sortLabel.toLowerCase());
   parts.push(jurs.size.toLocaleString() + ' jurisdictions');
   document.getElementById('summaryDetail').innerHTML = '<span style="color:var(--gray);">·</span> ' + parts.map(function(p){ return '<span style="color:var(--white);">' + p + '</span>'; }).join(' <span style="color:var(--gray);">·</span> ');
@@ -1788,7 +1806,7 @@ function renderCards() {
         ') attends church.%0A%0AChurch name: %0ADenomination: %0ALocation (city, state): %0APublic-source URL: %0A%0AThanks.';
       html += '<div class="sc-affil" style="opacity:0.85;">' +
         '<span class="ca-icon" aria-hidden="true">&#9962;</span>' +
-        '<span class="ca-meta">Know where ' + esc(c.name.split(' ').slice(-1)[0]) + ' attends? </span>' +
+        '<span class="ca-meta">Know where ' + esc(surnameOf(c.name)) + ' attends? </span>' +
         '<a href="mailto:usmcministries2022@gmail.com?subject=Church%20affiliation%20tip%20%E2%80%94%20' +
         encodeURIComponent(c.name) + '&body=' + mailBody +
         '" style="font-size:0.78rem;">Tip us &rarr;</a>' +

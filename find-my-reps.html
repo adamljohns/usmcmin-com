@@ -750,7 +750,16 @@
     // district — which we don't know without the user's exact address.
     var stateAll = all.filter(function(c){ return sameState(c) && c.level === 'state'; });
     var stateName = STATE_NAMES[state] || state;
+    // A legislator never counts as a statewide office, even when the record's
+    // jurisdiction reads "Commonwealth of Virginia": a district number or a
+    // legislative title sends it to the State Legislature group (2026-12-05).
+    var LEGISLATIVE_TITLE = /^\s*(?:State Senator|State Sen\.|Senator|State Representative|State Rep\.|Representative|Delegate|Assembly ?(?:member|woman|man)|Member(?:,| of the)? (?:State )?(?:House|Senate|Assembly))/i;
+    var isLegislator = function(c){
+      return (c.district !== null && c.district !== undefined && c.district !== '') ||
+             LEGISLATIVE_TITLE.test(c.office || '');
+    };
     var statewide = stateAll.filter(function(c){
+      if (isLegislator(c)) return false;
       var j = (c.jurisdiction || '').toLowerCase();
       return j === ('state of ' + stateName).toLowerCase() ||
              j === ('commonwealth of ' + stateName).toLowerCase() ||

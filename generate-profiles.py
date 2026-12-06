@@ -6,7 +6,7 @@ import re
 from html import escape as html_escape
 
 import source_bias as sb
-from public_notes import public_notes
+from public_notes import profile_notes, public_notes
 from public_citations import public_citation
 import dirbar  # Directories bar shared across the three directories (2026-12-05)
 from urllib.parse import quote
@@ -93,7 +93,8 @@ def _load_civic_voting():
 
 
 CIVIC_TOOL_MAP = {
-    'City of Fredericksburg': 'https://adamljohns.github.io/resolute-local/city/fredericksburg.html',
+    # usmcmin.com/local.html is RESOLUTE Local's public page; github.io is the staging copy (2026-12-05).
+    'City of Fredericksburg': 'https://usmcmin.com/local.html',
 }
 
 def backed_answer_count(c):
@@ -1024,7 +1025,7 @@ def generate_profile(candidate, categories, meta, nav=None):
         thin_score_title = (
             f'Thin evidence \u2014 {answered_count} answered, {backed_count} documented with a cited source. '
             f'Showing absolute {adjusted_score}/100 (not dynamic-max %). '
-            f'Letter grade suppressed until \u2265{MIN_ANSWERED_FOR_DYNAMIC_GRADE} answered cells. '
+            f'Letter grade suppressed until \u2265{MIN_ANSWERED_FOR_DYNAMIC_GRADE} answered questions. '
             f'Raw dynamic max would be {max_possible} pts ({answered_count}\u00d72).'
         )
         grade_aria = (
@@ -1058,7 +1059,7 @@ def generate_profile(candidate, categories, meta, nav=None):
     # records should render a visible warning chip so visitors don't
     # conflate them with the evidence-reviewed records on the same page.
     confidence = profile.get('confidence') or 'evidence'
-    scoring_rationale = profile.get('scoring_rationale') or ''
+    scoring_rationale = public_notes(profile.get('scoring_rationale'))
     # Also detect records that weren't party-default-seeded but have no
     # scored answers at all (all-null across every category + no claims).
     # These should render a neutral "Awaiting review" banner so a visitor
@@ -1783,11 +1784,11 @@ def generate_profile(candidate, categories, meta, nav=None):
     profile_html = ''
     twitter = profile.get('twitter', '')
     fields = [
-        ('Religion', profile.get('religion')),
+        ('Religion', public_notes(profile.get('religion'))),  # research shorthand off the page (2026-12-05)
         ('Education', profile.get('education')),
         ('Residence' if profile.get('residence') else 'Birthplace',
          profile.get('residence') or profile.get('birthplace')),
-        ('Background', profile.get('background')),
+        ('Background', public_notes(profile.get('background'))),
         ('Net Worth', profile.get('net_worth')),
         ('NRA Rating', profile.get('nra_rating')),
         ('Heritage Action Score', profile.get('heritage_action')),
@@ -1817,7 +1818,7 @@ def generate_profile(candidate, categories, meta, nav=None):
         if pretty and not all(p == s and '-' in str(s) for p, s in zip(pretty, contenders)):
             profile_html += f'<div class="prof-detail"><strong>Upcoming Contenders:</strong> {", ".join(pretty)}</div>'
 
-    notes = public_notes(c.get('notes'))  # staff journal -> public wording; data untouched
+    notes = profile_notes(c.get('notes'))  # staff journal -> public wording (standard line if none is public); data untouched
     website = c.get('website', '')
     sources = c.get('sources', [])
     # Smart source labels based on domain
@@ -1921,7 +1922,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             '<a href="https://www.allsides.com/media-bias/ratings" target="_blank" rel="noopener">AllSides</a> '
             'and <a href="https://adfontesmedia.com/interactive-media-bias-chart/" target="_blank" rel="noopener">Ad Fontes Media</a>. '
             'Classifications for government, reference, and advocacy domains are maintained by U.S.M.C. Ministries; '
-            'see <a href="https://github.com/adamljohns/usmcmin-com/blob/main/data/source_bias.json" target="_blank" rel="noopener">source_bias.json</a>.'
+            'see <a href="https://github.com/adamljohns/usmcmin-com/blob/main/data/source_bias.json" target="_blank" rel="noopener">the published source list</a>.'
             '</p>'
         )
         sources_html += '</div>'
@@ -2152,7 +2153,7 @@ def generate_profile(candidate, categories, meta, nav=None):
   {f"""<div id="scoring-rationale" class="prof-rationale" role="note">
     <h2>Scoring rationale</h2>
     <p>{scoring_rationale}</p>
-    <p class="prof-rationale-footnote">This record was seeded from the {c.get('jurisdiction','')} roster using the RESOLUTE Citizen party-default heuristic, documented in <a href="https://github.com/adamljohns/usmcmin-com/blob/main/seed-state-assemblies.py" target="_blank" rel="noopener">seed-state-assemblies.py</a>. Individual voting-record review is pending; when specific claims are promoted via the apply-claims.py pipeline, this confidence label will update and the per-claim evidence will surface in the category breakdown above. If you have evidence that a specific answer above is wrong, please file a dispute using the form below.</p>
+    <p class="prof-rationale-footnote">This record was started from the {c.get('jurisdiction','')} roster with answers set by party, as explained in <a href="../../scoring-system.html">How this is scored</a>. Review of this official's own voting record is pending; as individual answers are checked against sources, this label will change and the evidence for each answer will appear in the category breakdown above. If you have evidence that a specific answer above is wrong, please file a dispute using the form below.</p>
   </div>""" if confidence == 'party_default' else ''}
 
   <!-- Bottom prev/next -->

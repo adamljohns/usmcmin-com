@@ -169,10 +169,24 @@ def build_state_file(state_code, candidates):
     }
 
 
+def _today_et():
+    """Today's date in America/New_York, the site's home time zone.
+
+    Was the UTC date (2026-06-01) so local and cloud builders agreed; an explicit
+    zone keeps that agreement on any machine, and stops the evening build from
+    stamping "data updated" / "Last verified" one day ahead (2026-12-05).
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.datetime.now(ZoneInfo('America/New_York')).date().isoformat()
+    except Exception:  # no tz database on this machine: fixed Eastern offset
+        return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)).date().isoformat()
+
+
 def build_index(scorecard, by_state, state_file_sizes):
     """Construct the new index.json structure. State list excludes orphans
     like '_metadata' by sourcing only from actual candidates."""
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()  # UTC: keeps local + cloud enrichment builds on the same freshness date (no ping-pong)
+    today = _today_et()  # one fixed zone for every builder (no ping-pong), and the date readers see
     state_codes = sorted(by_state.keys())
 
     meta = {}
@@ -206,7 +220,7 @@ def prune_scorecard_meta(scorecard, by_state):
     and refresh total_candidates + last_updated. Returns True if anything
     was changed."""
     changed = False
-    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()  # UTC: keeps local + cloud enrichment builds on the same freshness date (no ping-pong)
+    today = _today_et()  # one fixed zone for every builder (no ping-pong), and the date readers see
 
     actual_states = sorted(by_state.keys())
     existing_states = scorecard['meta'].get('states', [])

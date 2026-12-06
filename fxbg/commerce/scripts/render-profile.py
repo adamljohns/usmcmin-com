@@ -10,6 +10,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for dirbar.py
+import dirbar  # noqa: E402  Directories bar shared with the scorecard (2026-12-05)
+
 from commerce_common import (
     category_label, directions_url, display_phone, load_osm_tags, location_note, osm_tags_for, pretty_hours, real_address,
     tel_href,
@@ -400,9 +403,11 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
   <title>{esc(biz.get("name", ""))}{(", " + esc(where)) if where else ""} — {esc(category_label(cat))}, {esc(biz.get("city") or "Fredericksburg")} · Christ-Centered Commerce</title>
   <meta name="description" content="{esc(biz.get('name', ''))}{((" " if where.startswith(("near ", "in ")) else " at ") + esc(where)) if where else ""} ({esc(category_label(cat))}, {esc(biz.get('city') or 'Fredericksburg area')}) — {esc(contact)} on file, and the 10-Factor Christ-Centered Commerce scorecard." />
   <link rel="stylesheet" href="../assets/commerce.css?v=20261205-logo" />
+  {dirbar.HEAD_TAGS}
   {json_ld(biz, tags)}
 </head>
 <body>
+{dirbar.render("businesses", flow=True)}
   <div class="soft-banner">Rubric v0.4 · Evidence before heat</div>
   <nav class="site-nav">
     <a href="../index.html">Hub</a>

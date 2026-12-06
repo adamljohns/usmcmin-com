@@ -7,6 +7,10 @@ import json
 from collections import Counter
 from pathlib import Path
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for dirbar.py
+import dirbar  # noqa: E402  Directories bar shared with the scorecard (2026-12-05)
+
 from commerce_common import category_label, display_phone, load_osm_tags, osm_tags_for, real_address, search_terms
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,8 +66,10 @@ def render_category(cat: str, listings: list[dict]) -> str:
     .cat-grid {{ display:grid; gap:12px; }}
     @media (min-width:640px) {{ .cat-grid {{ grid-template-columns:1fr 1fr; }} }}
   </style>
+  {dirbar.HEAD_TAGS}
 </head>
 <body>
+{dirbar.render("businesses", flow=True)}
   <div class="soft-banner">Rubric v0.4 · Category browse</div>
   <nav class="site-nav">
     <a href="../index.html">Hub</a>
@@ -142,8 +148,10 @@ def render_index(counts: list[tuple[str, int]]) -> str:
   <meta name="description" content="{len(counts)} categories of Fredericksburg, VA-area businesses — food, trades, health, retail and services — each listing with a 10-Factor Christ-Centered Commerce scorecard." />
   <link rel="stylesheet" href="../assets/commerce.css?v=20261031-c5isr" />
   <style>.cat-links {{ line-height:2; }} .cat-links a {{ white-space:nowrap; }} .cat-links .meta {{ display:inline; margin:0; }}</style>
+  {dirbar.HEAD_TAGS}
 </head>
 <body>
+{dirbar.render("businesses", flow=True)}
   <div class="soft-banner">Rubric v0.4 · Browse by category</div>
   <nav class="site-nav">
     <a href="../index.html">Hub</a>

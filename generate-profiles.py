@@ -8,6 +8,7 @@ from html import escape as html_escape
 import source_bias as sb
 from public_notes import public_notes
 from public_citations import public_citation
+import dirbar  # Directories bar shared across the three directories (2026-12-05)
 # v5.6 — tier-aware label/description helpers (per-tier rubric drill-down).
 # Federal profiles show canonical labels; state/local profiles show tier-
 # specific subtitles ("Sanctity of Life — Protect the Vulnerable" at local).
@@ -1965,7 +1966,7 @@ def generate_profile(candidate, categories, meta, nav=None):
     ) if adj_total != 0 else ''
 
     return f'''<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="has-dirbar">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1999,6 +2000,7 @@ def generate_profile(candidate, categories, meta, nav=None):
   <link rel="icon" type="image/png" sizes="16x16" href="../../assets/icons/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="../../assets/css/profile.min.css?v={ASSET_VERSION}">
+  {dirbar.HEAD_TAGS}
 </head>
 <body>
 
@@ -2026,6 +2028,7 @@ def generate_profile(candidate, categories, meta, nav=None):
   <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">&#9789;</button>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+{dirbar.render("officials")}
 
 <div class="prof-container">
   {breadcrumb_html}

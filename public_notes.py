@@ -80,6 +80,8 @@ _STRIP = [
     (re.compile(r'\bCID\s*'), ''),
     (re.compile(r'\s*\((?:Principal|Max)[^)]*\)'), ''),
     (re.compile(r'\s*\b(?:on |in |during |for )?this (?:pass|batch|turn|hop|run)\b'), ''),
+    (re.compile(r'\bprior scaffold\b'), 'the earlier listing'),
+    (re.compile(r'\b(?:roster )?scaffold(?:ing)?\b', re.I), 'listing'),
     # research shorthand for a scored question -> plain word
     (re.compile(r'(?<![\w-])cells(?!-| phone)'), 'answers'),
     (re.compile(r'(?<![\w-])cell(?![-\w]| phone)(?! (?:tower|site))'), 'answer'),

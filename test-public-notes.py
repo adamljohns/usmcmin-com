@@ -77,6 +77,8 @@ CASES = [
      'Local answers not scored — blank rather than a guessed party default.'),
     ('Opposes funding embryonic stem-cell research.', 'Opposes funding embryonic stem-cell research.'),
     ('[2026-07-17 STATUS UPDATE] Seat filled. Do not show \'seat vacant\' on this card.', '[2026-07-17] Seat filled.'),
+    ('Office corrected from prior scaffold: George Freas is Councilmember.',
+     'Office corrected from the earlier listing: George Freas is Councilmember.'),
     # a note plainly meant for readers stays whole
     ('[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.',
      '[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.'),

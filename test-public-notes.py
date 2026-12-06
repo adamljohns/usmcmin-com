@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from public_notes import public_notes as pn  # noqa: E402
+from public_notes import public_notes as pn, profile_notes, STANDARD_WORDING  # noqa: E402
 
 CASES = [
     ('Local-grind evidence pass 2026-08-14: 1 verbatim-verified position(s).',
@@ -24,11 +24,87 @@ CASES = [
     (['One.'], 'One.'),
     ('Nothing to change.', 'Nothing to change.'),
     (None, ''),
+    # ---- 2026-12-05 com-public-cleanup: every pattern found on live official pages ----
+    # dated work tag (sprint) + conf/dens/evidence_*/promote/banked/score-reset bookkeeping (Ben Cline)
+    ('Voted NAY on RFMA.\n\n[2026-07-18 VA sprint] conf hygiene: 2026-06 federal-tier refinement already banked '
+     '(Heritage 98%) with footnotes — promote conf evidence_curated→evidence_federal. Dens still 19/50; '
+     'more cells optional later. No score reset.\n\n2026-11-03 general election: WON.',
+     'Voted NAY on RFMA.\n\n2026-11-03 general election: WON.'),
+    # refinement tag keeps its date and the finding behind it
+    ('U.S. Rep. since 2019. [2026-06 national refinement, federal tier] Heritage Action 98% lifetime.',
+     'U.S. Rep. since 2019. [2026-06] Heritage Action 98% lifetime.'),
+    ('[2026-06 RESOLUTE refinement, state tier — overnight autopilot] Uniformly progressive record.',
+     '[2026-06] Uniformly progressive record.'),
+    ('[2026-06-11 14:05 RESOLUTE refinement, FRESH research] Roster verified.', '[2026-06-11] Roster verified.'),
+    # status-hygiene tag + "Scores unchanged."
+    ('[2026-07-15 STATUS HYGIENE] Appointed Jan 2025 by Gov. DeSantis. Scores unchanged.',
+     '[2026-07-15] Appointed Jan 2025 by Gov. DeSantis.'),
+    ('[2026-07-15 STATUS HYGIENE · CID SRC-RC-0715-001 Batch 4] Sitting member via special election.',
+     '[2026-07-15] Sitting member via special election.'),
+    # task id in a tag, file path in the text (Kerry Devine)
+    ('[2026-12-04 SRC-1204-FXBG-PROFILES] Party corrected. Voting-record block checked against the live data file '
+     '(~/.openclaw/workspace/resolute-local/data/fredericksburg.json): 177 recorded votes. No correction needed; confirmed current.',
+     '[2026-12-04] Party corrected.'),
+    ('Added SRC-1205-VA-BOARDS (2026-12-05).', 'Added (2026-12-05).'),
+    ('Added SRC-1204-GENERAL-VERIFY round 7 (independent verification against official state results).',
+     'Added (independent verification against official state results).'),
+    ('[2026-07-19 COA2] HARD: city Pride Month page.', '[2026-07-19] HARD: city Pride Month page.'),
+    # agent names: tags, namesake sweep bookkeeping, attribution prefixes
+    ('Pro-border security.  [2026-10-05 Max namesake sweep 2] Twitter handle @tedcruz belongs to ted-cruz — removed (blank beats wrong).',
+     'Pro-border security.'),
+    ('[2026-10-05 Max correction] Website/Twitter previously pointed at U.S. Sen. Mark Warner (warner.senate.gov) — namesake error, removed. '
+     'Official bio: Stafford County Public Schools board page.',
+     '[2026-10-05] Official bio: Stafford County Public Schools board page.'),
+    ('rush 2026-10-07: Own issues page states she supports background checks.',
+     '[2026-10-07] Own issues page states she supports background checks.'),
+    ('roy correction 2026-08-16: SD-8 seat confirmed.', 'Correction [2026-08-16] SD-8 seat confirmed.'),
+    ('[2026-08-18 leftover hunt] Campaign contact on flyer. Roy re-read Q&A — no new TRUE/FALSE.',
+     '[2026-08-18] Campaign contact on flyer.'),
+    # file paths, scaffolds, queue/runbook notes, "this pass"
+    ('Soros-funded prosecutor (see data/soros_adjustments.json for the documented contribution total). Baseline applied.',
+     'Soros-funded prosecutor. Baseline applied.'),
+    ('See data/soros_adjustments.json for the adjustment layer. Charged in 2023.', 'Charged in 2023.'),
+    ('Ungraded roster scaffold -- not scored.', 'Roster listing, not yet reviewed; not scored.'),
+    ('No official long-form bio located this turn. Roster scaffold — not scored.',
+     'No official long-form bio located. Roster listing, not yet reviewed; not scored.'),
+    ('Status=former is the win this batch — record now exits active queue under runbook rules. Lost 2025.', 'Lost 2025.'),
+    ('[2026-06 RESOLUTE LOCAL refinement — slug-collision RESOLVED batch-44 via disambiguate-rick-west.py]. HARD evidence: presided.',
+     '[2026-06] HARD evidence: presided.'),
+    ('VPAP bot-walled for her name on this pass; not pursued per the no-captcha-solving rule. Sworn 2024.', 'Sworn 2024.'),
+    ('Honesty demotion 2026-09-03: evidence label removed — 0 documented cells.', ''),
+    ('Added 2026-05-14 as part of foreign-influence-v2 expansion. Party-default Democrat baseline; refine with primary-source review.', ''),
+    ('Local cells not scored — blank rather than a guessed party default.',
+     'Local answers not scored — blank rather than a guessed party default.'),
+    ('Opposes funding embryonic stem-cell research.', 'Opposes funding embryonic stem-cell research.'),
+    ('[2026-07-17 STATUS UPDATE] Seat filled. Do not show \'seat vacant\' on this card.', '[2026-07-17] Seat filled.'),
+    # a note plainly meant for readers stays whole
+    ('[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.',
+     '[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.'),
+    ('Served in the U.S. Senate. Sen. Kaine endorsed her.', 'Served in the U.S. Senate. Sen. Kaine endorsed her.'),
 ]
 bad = [(i, pn(i), want) for i, want in CASES if pn(i) != want]
 for b in bad:
     print('FAIL', b)
-LEAK = re.compile(r'\bgrind\b|\bthis hop\b|\bMBP-\d|\bNATRESTORE\b|\bCID SRC-', re.I)
+
+# profile_notes: standard line only when the record had notes and none were public
+for raw, want in [(None, ''), ('', ''), ('Real.', 'Real.'),
+                  ('[2026-07-18 VA sprint] Dens 6/30. No score reset.', STANDARD_WORDING)]:
+    if profile_notes(raw) != want:
+        bad.append(('profile_notes', raw))
+        print('FAIL profile_notes', repr(raw), repr(profile_notes(raw)))
+
+# Corpus check: no internal vocabulary survives on any record.
+AGENTS = r'(?:Max|Hermes|Sheriff Roy|Carnegie|Sally|Pops|Prof X|Chaps|Preacher John|Coach Arnie|Gus)'
+LEAK = re.compile('|'.join([
+    r'\bgrind\b', r'\bthis hop\b', r'\bMBP-\d', r'\bNATRESTORE\b', r'\bCID SRC-',
+    r'\[\d{4}-\d{2}(?:-\d{2})?(?:[ T]\d{1,2}:\d{2})?[ ,·]+[^\]\n]{2,}\]',      # work tag after a date
+    r'\bsprints?\b', r'\bhygiene\b', r'\brefinement\b', r'\bbanked\b', r'(?i:\bconf\b)', r'(?i:\bdens\b)',
+    r'\b(?:evidence|roster|platform|inference)_(?:curated|federal|state|local|verified|inferred|only|default)\b',
+    r'\bscore reset\b', r'\bno reset\b', r'\brecage\b', r'\bautopilot\b', r'\bnamesake\b', r'\bslug\b',
+    r'\b(?:SRC|PXA|CAB)-\d{3,4}', r'\bCOA\d\b', r'\b' + AGENTS + r' (?:namesake|correction|sweep)\b',
+    r'~/', r'/Users/', r'\.openclaw', r'\b[\w-]+\.py\b', r'(?<!/)\bscorecard\.json\b', r'\bdata/[\w-]+\.json\b',
+    r'\bthis (?:pass|batch|turn|run)\b', r'\bscaffold\b', r'(?<![\w-])cells?\b(?![- ]phone|-)',
+]))
 for c in json.loads((ROOT / 'data/scorecard.json').read_text())['candidates']:
     m = LEAK.search(pn(c.get('notes')))
     if m:

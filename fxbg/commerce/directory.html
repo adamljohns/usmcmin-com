@@ -158,7 +158,12 @@
         if (hideChains && nameCount[(b.n || '').toLowerCase()] >= 3) return false;
         return matches(b, q);
       });
+      // A word that only appears in the street address ("church" in Salem Church Road)
+      // ranks below listings whose name or trade holds it (2026-12-06).
+      const addrOnly = b => q && !`${b.n} ${label(b.c)} ${b.c} ${b.t || ''} ${b.k || ''}`.toLowerCase().includes(q) && (b.a || '').toLowerCase().includes(q) ? 1 : 0;
       list.sort((a, b) => {
+        const tier = addrOnly(a) - addrOnly(b);
+        if (tier) return tier;
         if (sort === 'name') return a.n.localeCompare(b.n);
         if (sort === 'category') return label(a.c).localeCompare(label(b.c)) || a.n.localeCompare(b.n);
         return (bandOrder[a.o] ?? 9) - (bandOrder[b.o] ?? 9) || (b.p ? 1 : 0) - (a.p ? 1 : 0) || a.n.localeCompare(b.n);

@@ -150,7 +150,7 @@
 
 Roll-call engine 2026-08-21: 1 recorded floor vote(s) via LegiScan API.
 
-Election-currency correction 2026-10-03: this record carried next_election_date 2026-11-03, but Louisiana holds NO state legislative election in 2026. Both chambers serve four-year terms and were last elected October 14 / November 18, 2023; sources place the next legislative election on October 16 / November 20, 2027. Louisiana is one of four states (with Mississippi, New Jersey and Virginia) with zero legislative seats on the 2026 ballot. With no date, build_election_html renders no 'Next Election' banner, so the page no longer tells a Louisiana voter their legislator is on the ballot in 31 days.</div>
+Election-currency correction 2026-10-03: this record listed a next election date of 2026-11-03, but Louisiana holds NO state legislative election in 2026. Both chambers serve four-year terms and were last elected October 14 / November 18, 2023; sources place the next legislative election on October 16 / November 20, 2027. Louisiana is one of four states (with Mississippi, New Jersey and Virginia) with zero legislative seats on the 2026 ballot.</div>
   </div>
 
   <h2 id="prof-categories" style="color:var(--accent);font-family:var(--font-main);margin-bottom:16px;">Category Breakdown</h2>
@@ -668,7 +668,7 @@ Election-currency correction 2026-10-03: this record carried next_election_date 
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Neil Riser');
+    fd.append('_subject', subjectPrefix + "Neil Riser");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

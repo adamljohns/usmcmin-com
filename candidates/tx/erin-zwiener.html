@@ -666,7 +666,7 @@ Evidence finalize 2026-06-19: TX HD-45. TX Right to Life 0% (2019); Planned Pare
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Erin Zwiener');
+    fd.append('_subject', subjectPrefix + "Erin Zwiener");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

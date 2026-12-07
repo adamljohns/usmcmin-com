@@ -95,7 +95,7 @@
         <span class="prof-total-score" style="font-size:1.6rem;">Not scored yet</span>
       </div>
       <div class="prof-total-detail">
-        <span class="prof-raw" title="Raw dynamic-max number: 2 points × 0 answered questions. Federal officials max out at /100 when all 50 questions are scored. State officials max out at /86 (43 applicable × 2). Local officials max out at /44 (22 applicable × 2). The headline above normalizes all of these to a uniform /100 visual; this caption keeps the raw integer for transparency.">Raw: <strong>0</strong> of <strong>0</strong> dynamic max</span>
+        <span class="prof-raw">No question has a sourced answer yet</span>
         &middot; <span class="prof-answered" title="Number of questions with researched public-record evidence. Out of 50 applicable at this office tier (or 50 total if federal). The remaining are unanswered — see scoring-system.html for methodology.">0 of 50 answered</span>
         
       </div>
@@ -144,7 +144,7 @@
   <div class="prof-details">
     <h2>Official Profile</h2>
     <div class="prof-detail"><strong>Background:</strong> Wesley Meier — Richland, WA. Filed an FEC Statement of Candidacy (H6WA04182) on March 16, 2025 as a Republican for the open WA-04 seat (Rep. Dan Newhouse retiring), but did not file with the Washington Secretary of State during the May 2026 filing week and is absent from the confirmed 11-candidate August 4, 2026 top-two primary field.</div>
-    <div class="prof-notes">Party corrected from D to R (FEC candidate record H6WA04182 lists Republican Party; the WA-04 Democrat is John Duresky). Candidacy-currency fix: filed FEC in March 2025 but did NOT file with the WA Secretary of State during filing week, so he is absent from the confirmed August 4, 2026 WA-04 top-two primary ballot — marked not_running / former. No documented issue positions found.</div>
+    <div class="prof-notes">Party corrected from D to R (FEC candidate record H6WA04182 lists Republican Party; the WA-04 Democrat is John Duresky). Candidacy-currency fix: filed FEC in March 2025 but did NOT file with the WA Secretary of State during filing week, so he is absent from the confirmed August 4, 2026 WA-04 top-two primary ballot — marked not running / former. No documented issue positions found.</div>
   </div>
 
   <h2 id="prof-categories" style="color:var(--accent);font-family:var(--font-main);margin-bottom:16px;">Category Breakdown</h2>
@@ -662,7 +662,7 @@
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Wesley Meier');
+    fd.append('_subject', subjectPrefix + "Wesley Meier");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

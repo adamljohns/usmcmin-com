@@ -148,9 +148,9 @@
     
     <div class="prof-notes">Stub seeded 2026-07-24 for race pages (VA-05). Not evidence-scored.
 
-Candidacy currency 2026-10-03: LOST the Democratic primary for VA-5 on 2026-08-04 with 5,483 votes (14.52%); Tom S. P. Perriello won the nomination. Not on the November 3, 2026 general-election ballot, so next_election_date is cleared rather than rolled forward. Official certified results, Virginia Department of Elections (100% of units reporting, as of 2026-08-18): https://enr.elections.virginia.gov/results/public/virginia/elections/2026-August-Democratic-Primary
+Candidacy currency 2026-10-03: LOST the Democratic primary for VA-5 on 2026-08-04 with 5,483 votes (14.52%); Tom S. P. Perriello won the nomination. Not on the November 3, 2026 general-election ballot, so next election date is cleared rather than rolled forward. Official certified results, Virginia Department of Elections (100% of units reporting, as of 2026-08-18): https://enr.elections.virginia.gov/results/public/virginia/elections/2026-August-Democratic-Primary
 
-2026-10-03: status active -> lost to match candidacy_status lost_primary (set earlier tonight in 5833c390163 from the certified VA ENR feed). Scores untouched.</div>
+2026-10-03: status active -> lost to match candidacy status lost primary (set earlier tonight in 5833c390163 from the certified VA ENR feed). Scores untouched.</div>
   </div>
 
   <h2 id="prof-categories" style="color:var(--accent);font-family:var(--font-main);margin-bottom:16px;">Category Breakdown</h2>
@@ -668,7 +668,7 @@ Candidacy currency 2026-10-03: LOST the Democratic primary for VA-5 on 2026-08-0
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Suzanne Krzyzanowski');
+    fd.append('_subject', subjectPrefix + "Suzanne Krzyzanowski");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

@@ -148,7 +148,7 @@
     
     <div class="prof-notes">Roll-call engine 2026-08-25: 1 recorded floor vote(s) via LegiScan API.
 
-Election-currency correction 2026-10-03: this record carried next_election_date 2026-06-02, a MS primary date that has already passed. Mississippi holds NO state legislative election in 2026. Both chambers serve four-year terms; the next legislative election is November 2, 2027. With no date, build_election_html renders no 'Next Election' banner.</div>
+Election-currency correction 2026-10-03: this record listed a next election date of 2026-06-02, a MS primary date that has already passed. Mississippi holds NO state legislative election in 2026. Both chambers serve four-year terms; the next legislative election is November 2, 2027.</div>
   </div>
 
   <h2 id="prof-categories" style="color:var(--accent);font-family:var(--font-main);margin-bottom:16px;">Category Breakdown</h2>
@@ -666,7 +666,7 @@ Election-currency correction 2026-10-03: this record carried next_election_date 
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Zakiya Summers');
+    fd.append('_subject', subjectPrefix + "Zakiya Summers");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

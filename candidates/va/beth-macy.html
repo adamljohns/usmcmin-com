@@ -148,7 +148,7 @@
     
     <div class="prof-notes">Stub seeded 2026-07-24 for race pages (VA-06). Not evidence-scored.
 
-Ballot currency 2026-10-03, official VA Dept of Elections ENR feed for the 2026-11-03 general (asOf 2026-10-02T19:17Z): ON the certified November ballot for VA-06 as Beth A. Macy (D). Candidacy set to general_candidate; next election 2026-11-03.
+Ballot currency 2026-10-03, official VA Dept of Elections ENR feed for the 2026-11-03 general (asOf 2026-10-02T19:17Z): ON the certified November ballot for VA-06 as Beth A. Macy (D). Candidacy set to general-election candidate; next election 2026-11-03.
 
 2026-11-03 general election (unofficial results as of 2026-11-05): LOST Member, House of Representatives (6th District), 140,215 votes (44.4%), 23/23 units reporting. Source: Virginia Dept. of Elections ENR.</div>
   </div>
@@ -668,7 +668,7 @@ Ballot currency 2026-10-03, official VA Dept of Elections ENR feed for the 2026-
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Beth Macy');
+    fd.append('_subject', subjectPrefix + "Beth Macy");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

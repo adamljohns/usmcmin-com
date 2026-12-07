@@ -146,7 +146,7 @@
   <div class="prof-details">
     <h2>Official Profile</h2>
     
-    <div class="prof-notes">Election-currency correction 2026-10-03: this record carried next_election_date 2026-06-09, a NJ primary date that has already passed. New Jersey holds NO state legislative election in 2026. New Jersey runs odd-year legislative elections; its legislature was last on the ballot in 2025. With no date, build_election_html renders no 'Next Election' banner.</div>
+    <div class="prof-notes">Election-currency correction 2026-10-03: this record listed a next election date of 2026-06-09, a NJ primary date that has already passed. New Jersey holds NO state legislative election in 2026. New Jersey runs odd-year legislative elections; its legislature was last on the ballot in 2025.</div>
   </div>
 
   <h2 id="prof-categories" style="color:var(--accent);font-family:var(--font-main);margin-bottom:16px;">Category Breakdown</h2>
@@ -664,7 +664,7 @@
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + 'Paul D. Moriarty');
+    fd.append('_subject', subjectPrefix + "Paul D. Moriarty");  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})

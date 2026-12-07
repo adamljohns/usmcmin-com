@@ -339,7 +339,8 @@
     var sha = commit.sha || '';
     var shortSha = sha.substring(0, 7);
     var msg = (commit.commit && commit.commit.message) || '(no message)';
-    var title = msg.split('\n')[0];
+    // Staff work tags (MBP-1205-FOOTNOTE, SRC-1204-...) are left off the public log (2026-12-06).
+    var title = msg.split('\n')[0].replace(/\s*\[?\(?\b(?:MBP|SRC|PXA|CAB|RSA|HX|CID)-[A-Z0-9]+(?:-[A-Z0-9]+)*\b\)?\]?/g, '').replace(/\s{2,}/g, ' ').trim();
     var author = (commit.commit && commit.commit.author && commit.commit.author.name) || 'unknown';
     var when = (commit.commit && commit.commit.author && commit.commit.author.date) || '';
     var date = fmtDate(when);

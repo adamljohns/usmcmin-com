@@ -505,10 +505,19 @@
   }
 
   // Boot
-  Promise.all([
-    fetch('data/races.json', { cache: 'no-cache' }).then(function(r){ return r.json(); }),
-    fetch('data/scorecard.json', { cache: 'no-cache' }).then(function(r){ return r.json(); }),
-  ]).then(function(arr){
+  // 2026-12-06: load the categories (data/index.json) and only the states that
+  // have races (data/states/xx.json, same records) instead of the whole
+  // data/scorecard.json (96 MB, ~9 MB compressed) on a phone.
+  function getJson(u){ return fetch(u, { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u); return r.json(); }); }
+  Promise.all([getJson('data/races.json'), getJson('data/index.json')]).then(function(base){
+    var states = {};
+    Object.values((base[0] && base[0].races) || {}).forEach(function(r){ if (r.state) states[String(r.state).toLowerCase()] = 1; });
+    return Promise.all(Object.keys(states).map(function(st){ return getJson('data/states/' + st + '.json'); })).then(function(parts){
+      var cands = [];
+      parts.forEach(function(p){ cands = cands.concat((p && p.candidates) || []); });
+      return [base[0], { categories: (base[1] && base[1].categories) || [], candidates: cands }];
+    });
+  }).then(function(arr){
     STATE.races = arr[0];
     STATE.scorecard = arr[1];
     var raceMap = STATE.races.races || {};

@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import full_review_common as fr  # noqa: E402
+import evidence_check  # noqa: E402  (2026-12-07)
 
 TODAY = date.today().isoformat()
 SCRIPTS = Path(__file__).resolve().parent
@@ -61,6 +62,10 @@ def apply_change(b: dict, c: dict, round_id: str) -> str:
             return "skip: already present"
         srcs.append(dict(c["new"]))
         return "applied"
+    if f.startswith("scores.") and not f.endswith("_meta") and c.get("new") == "green":
+        chk = evidence_check.classify(f.split(".", 1)[1], (c.get("evidence") or {}).get("quote") or "")
+        if chk["verdict"] != "sound":
+            return f"skip: evidence check {chk['verdict']} ({chk['kind']})"
     cur = get_field(b, f)
     old = c["old"]
     if f == "hours":

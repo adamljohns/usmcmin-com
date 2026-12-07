@@ -16,6 +16,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import evidence_check  # noqa: E402  (shared with the full review, 2026-12-07)
+
 UA = {"User-Agent": "C5iSR-CommerceBot/0.4 (+https://usmcmin.com/fxbg/commerce/)"}
 CTX = ssl.create_default_context()
 DEFAULT_LLM = "http://127.0.0.1:1234/v1"
@@ -37,8 +40,8 @@ FACTORS = {
 # so a second pass of the same blind spot can't rubber-stamp the first.
 FACTOR_RULES = """Per-factor CHECKABLE evidence (use these, nothing else counts):
 - financial_integrity: a license/registration number, a stated bond or insurance amount, a
-  named regulator or BBB rating, published pricing or a written warranty/guarantee term,
-  501(c)(3)/nonprofit filing status.
+  named regulator or BBB rating, a written warranty/guarantee term, 501(c)(3)/nonprofit filing
+  status. (Prices are NOT evidence: Principal 2026-12-07, "a price is not proof of integrity".)
 - christ_centered_brand: an explicit statement of faith, "Christian-owned", "faith-based",
   a named church/ministry affiliation, scripture quoted as the business's own stated mission.
 - community_fruit: a named local partner, sponsorship, program, or charity the business
@@ -48,6 +51,8 @@ FACTOR_RULES = """Per-factor CHECKABLE evidence (use these, nothing else counts)
   labor-law compliance statement with substance beyond its own heading.
 
 NOT evidence for ANY factor, no matter how confident it sounds:
+- Prices, fees, offers, discounts and opening hours.
+- Customer reviews and testimonials.
 - Slogans, taglines, and value-adjectives alone ("family", "honest", "reputable", "caring",
   "dedicated", "culture of excellence", "unwavering", "empowering", "welcoming").
 - Self-praise / self-description with no checkable fact ("we love our crew", "we treat
@@ -298,6 +303,8 @@ def process_one(base: str, qwen: str, gemma: str | None, item: dict, cross: bool
         if not verbatim_ok(quote, page_text):
             continue
         if is_title_or_value_phrase(quote):
+            continue
+        if band == "green" and not evidence_check.counts(factor, quote):
             continue
         if cross and gemma and not crosscheck(base, gemma, factor, quote, band):
             continue

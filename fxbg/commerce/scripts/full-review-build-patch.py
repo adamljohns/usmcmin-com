@@ -35,6 +35,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import full_review_common as fr  # noqa: E402
+import evidence_check  # noqa: E402  (shared with the local-model round, 2026-12-07)
 from commerce_common import load_osm_tags, osm_tags_for  # noqa: E402
 
 TODAY = date.today().isoformat()
@@ -150,6 +151,11 @@ class Builder:
             return
         if not url or not quote:
             return
+        if field.startswith("scores.") and not field.endswith("_meta") and new == "green":
+            chk = evidence_check.classify(field.split(".", 1)[1], quote)
+            if chk["verdict"] != "sound":
+                self.ruling(f"evidence check: {chk['verdict']} ({chk['kind']})", field.split(".", 1)[1], quote, url, lean="green", why=chk["why"])
+                return
         if etype == "html_text":
             located = self.verify_text(quote, url)
             if not located:

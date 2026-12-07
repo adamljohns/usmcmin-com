@@ -7,6 +7,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import evidence_check  # noqa: E402  (shared with the full review, 2026-12-07)
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "businesses.json"
 
@@ -27,6 +30,8 @@ def apply_finding(biz: dict, f: dict) -> bool:
     scores = biz.setdefault("scores", {})
     old = scores.get(factor, "gray")
     if old not in (None, "", "gray") and band == "green":
+        return False
+    if band == "green" and not evidence_check.counts(factor, quote):
         return False
     scores[factor] = band
     src_count = len(biz.get("sources") or [])

@@ -36,20 +36,32 @@ ISSUE_PATHS = ["", "/issues", "/on-the-issues", "/priorities", "/platform", "/re
 # A single sentence may back at most this many rubric cells. Beyond that it stops being
 # evidence for a specific question and becomes inference from a general vibe.
 MAX_CELLS_PER_QUOTE = 2
+COMBINED_CHARS = 32000
 ISSUEY = re.compile(r"issue|priorit|platform|record|position|agenda|values|beliefs|where-i-stand|"
                     r"on-the-issues|my-plan|solution", re.I)
 HREF_RE = re.compile(r'href=["\']([^"\'#?]+)', re.I)
 SCORECARD = "data/scorecard.json"
 
 
+# 2026-12-07 (CID MBP-1207-CITIZEN): was 500_000. Wix/Squarespace campaign sites and some
+# county CMS pages ship 1-1.5 MB of inline CSS/JS ahead of the body copy (casarforcongress.com
+# /issues: 1.2 MB, issue text at ~1.0 MB). Cutting at 500 KB left an UNCLOSED <style> tag, so
+# to_text() handed the model 11,000 characters of CSS as the "page" and the identity gate
+# then dropped it for not naming the official.
+MAX_PAGE_BYTES = 3_000_000
+
+
 def fetch(url, timeout=12):
     req = urllib.request.Request(url, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
-        return r.read(500_000).decode("utf-8", "replace")
+        return r.read(MAX_PAGE_BYTES).decode("utf-8", "replace")
 
 
 def to_text(html):
     html = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", html, flags=re.S | re.I)
+    # A read cap can still cut a page inside a <style>/<script>; drop the unclosed tail
+    # instead of passing raw CSS/JS through as text (2026-12-07, MBP-1207-CITIZEN).
+    html = re.sub(r"<(script|style|noscript)\b[^>]*>.*\Z", " ", html, flags=re.S | re.I)
     html = re.sub(r"<[^>]+>", " ", html)
     import html as h
     return re.sub(r"\s+", " ", h.unescape(html)).strip()
@@ -288,6 +300,20 @@ def gather_pages(bases, name=None, state=None):
                 got += 1
             time.sleep(0.2)
 
+    # 2026-12-07 (MBP-1207-CITIZEN): drop pages whose text is identical to one already kept.
+    # http/https twins and CMSes that answer every /issues-style suffix with the same bio
+    # (loudoun.gov served one page five times; casar.house.gov/issues six times) were filling
+    # the prompt budget with copies, so the pages that did carry positions never reached
+    # the model. The verbatim gate is unaffected: the text it checks is the same text.
+    seen_txt, uniq = set(), []
+    for u, t in pages:
+        k = norm(t)
+        if k in seen_txt:
+            continue
+        seen_txt.add(k)
+        uniq.append((u, t))
+    pages = uniq
+
     def issue_score(p):
         u, t = p
         bonus = 5 if "legiscan.com" in u else (4 if ISSUEY.search(u) else 0)
@@ -394,7 +420,10 @@ def main():
             return rec, f"{slug}: every applicable cell already answered — nothing to ask"
         qmap = {n + 1: qlist[n] for n in range(len(qlist))}
         numbered = "\n".join(f"{n}. {q}" for n, (_, _, q) in qmap.items())
-        combined = "\n\n".join(f"[{u}]\n{t}" for u, t in pages)[:22000]
+        # 2026-12-07 (MBP-1207-CITIZEN): was 22000 (two 11,000-char pages). Every :1235 slot
+        # has a 65,536-token context, so ~32,000 chars (~9k tokens) plus the question list fits
+        # with room to spare and lets a third page (often the real issues page) be read.
+        combined = "\n\n".join(f"[{u}]\n{t}" for u, t in pages)[:COMBINED_CHARS]
         user = (f"CANDIDATE: {name} ({c.get('party')}, {c.get('office')})\n\n"
                 f"NUMBERED POSITIONS:\n{numbered}\n\nSOURCE TEXT:\n{combined}")
         try:

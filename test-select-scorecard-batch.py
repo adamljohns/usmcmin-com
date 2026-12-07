@@ -155,6 +155,25 @@ def main():
           "relocated questionnaire/VPAP/news URLs",
           all("sources" in c for c in batch), f"batch[0] keys: {list(batch[0].keys())}")
 
+    # ---- 4. 2026-12-07 (MBP-1207-CITIZEN): best source on file wins; local .gov bios sink --
+    in_sources = mk("campaign-in-sources", name="Anthony Bonna")
+    in_sources["sources"] = ["https://www.tcpalm.com/story/news/x", "https://www.anthonybonna.com/issues"]
+    check("yield_tier: a campaign site listed only in `sources` counts as tier 0",
+          sel.yield_tier(in_sources) == 0, f"tier={sel.yield_tier(in_sources)}")
+    county_bio = mk("county-bio", name="Tyrone E. Nelson", website="https://henrico.gov/supervisors/varina-district")
+    county_bio["level"] = "local"
+    check("yield_tier: a LOCAL official whose best page is a county .gov bio ranks behind "
+          "a nothing-on-file legislator (0 cells from ~60 such bios, Dec 2-7)",
+          sel.yield_tier(county_bio) > sel.yield_tier(nothing_on_file),
+          f"county_bio={sel.yield_tier(county_bio)} nothing={sel.yield_tier(nothing_on_file)}")
+    state_bio = mk("state-bio", website="https://mgaleg.maryland.gov/x")
+    check("yield_tier: a STATE legislature bio keeps its tier (the demotion is local-only)",
+          sel.yield_tier(state_bio) < sel.yield_tier(nothing_on_file))
+    ls_only = mk("legiscan-only", name="Karen Lewis Young")
+    ls_only["sources"] = ["https://legiscan.com/MD/people/karen-lewis-young"]
+    check("yield_tier: a LegiScan URL alone does not lift the tier (key expired 2026-08-29)",
+          sel.yield_tier(ls_only) == sel.yield_tier(nothing_on_file))
+
     print(f"\n{len(PASSES)} passed, {len(FAILS)} failed")
     return 0 if not FAILS else 1
 

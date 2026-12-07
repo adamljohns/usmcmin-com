@@ -84,6 +84,18 @@ def main():
           bool(m) and int(m.group(1)) > len(ex.ISSUE_PATHS),
           f"cap={m.group(1) if m else '?'} len(ISSUE_PATHS)={len(ex.ISSUE_PATHS)}")
 
+    # 2026-12-07 (MBP-1207-CITIZEN): a page cut inside an unclosed <style> must not hand the
+    # model raw CSS (casarforcongress.com/issues: 1.2 MB, cut at 500 KB, CSS-only "text").
+    cut = "<html><head><style>.a{color:red}</style><style>.wix{--x:calc(24 * 1px)}.y{gap:1px}"
+    t = ex.to_text(cut)
+    check("to_text: an unclosed <style> tail is dropped, not returned as text",
+          "calc(" not in t and "--x" not in t, f"text={t[:120]!r}")
+    ok = ex.to_text("<style>.a{}</style><p>I will protect the Second Amendment.</p><script>var x=1")
+    check("to_text: body text survives, unclosed <script> tail dropped",
+          ok == "I will protect the Second Amendment.", f"text={ok!r}")
+    check("fetch read cap is at least 1.5 MB (Wix/CMS pages put body copy past 1 MB)",
+          ex.MAX_PAGE_BYTES >= 1_500_000, f"MAX_PAGE_BYTES={ex.MAX_PAGE_BYTES}")
+
     print(f"\n{len(PASSES)} passed, {len(FAILS)} failed")
     return 0 if not FAILS else 1
 

@@ -55,9 +55,26 @@ def yield_tier(c):
     now ranks ahead of a confirmed-empty sheriff/office page (tier 4) or shared roster page
     (tier 5, worst): a legislator who still NEEDS a discovery query is a better bet than one
     whose only page is already proven to carry zero policy text."""
-    camp = (c.get("profile") or {}).get("campaign_website")
-    url = camp or c.get("website") or None
-    return SOURCE_TIER[source_kind(url, c.get("office"), c.get("name"))]
+    # 2026-12-07 (CID MBP-1207-CITIZEN): rank by the BEST source on file, not just the first
+    # URL. The extractor reads website + campaign_website + every useful `sources` entry
+    # (build_sources), but this used to look only at campaign_website-or-website. So a VA
+    # county supervisor whose one URL is a county .gov bio (tier 2) outranked 107 federal and
+    # state officials whose campaign site sits in `sources` (ranked as "none", tier 3).
+    # LegiScan URLs are skipped: the LegiScan key has returned "GAITS Pro trial account has
+    # expired" on every call since 2026-08-29, so a records page yields nothing until renewed.
+    p = c.get("profile") or {}
+    urls = [p.get("campaign_website"), c.get("website")] + list(c.get("sources") or [])
+    urls = [u for u in urls if u and isinstance(u, str) and "legiscan.com" not in u]
+    kinds = [source_kind(u, c.get("office"), c.get("name")) for u in urls] or ["none"]
+    tier = min(SOURCE_TIER[k] for k in kinds)
+    # A LOCAL official whose best page is a county/city .gov bio page is the Dec 2-7 zero-yield
+    # batch: 0 cells from ~60 of them (loudoun.gov, fairfaxcounty.gov, henrico.gov, arlingtonva.us
+    # bios carry committee lists and contact details, never a rubric position; arlingtonva.us is
+    # not a .gov host, so it classifies as "news", the same tier). Rank them with the
+    # confirmed-empty sheriff office pages until a vote-record source exists for them.
+    if c.get("level") == "local" and tier == SOURCE_TIER["legislature_bio"]:
+        tier = SOURCE_TIER["sheriff_office_page"]
+    return tier
 
 
 def rank(c):

@@ -374,7 +374,9 @@ for (const s of data.supplements) {
     general_wellness:'General Wellness', performance:'Performance', blood_flow:'Blood Flow',
     inflammation:'Anti-Inflammatory', anti_aging:'Anti-Aging', bone_health:'Bone Health',
     libido:'Libido', energy:'Energy', focus:'Focus', memory:'Memory', mood:'Mood',
-    micronutrients:'Micronutrients', endurance:'Endurance', absorption:'Absorption', alkalinity:'Alkalinity'
+    micronutrients:'Micronutrients', endurance:'Endurance', absorption:'Absorption', alkalinity:'Alkalinity',
+    // added 2026-12-06 (night-com-debug): raw goal keys were printing as badges
+    blood_pressure:'Blood Pressure', brain:'Brain', cellular_energy:'Cellular Energy', circulation:'Circulation', connective_tissue:'Connective Tissue', cortisol:'Cortisol', joint_health:'Joint Health', recovery:'Recovery'
   };
 
   const html = `<!DOCTYPE html>
@@ -473,7 +475,7 @@ ${supplementNav('')}
     ${(s.goals||[]).length ? `
     <div class="detail-card">
       <h3>What It's For</h3>
-      <div style="margin-top:4px;">${(s.goals||[]).map(g=>`<span class="goal-badge">${escHtml(goalLabels[g]||g)}</span>`).join('')}</div>
+      <div style="margin-top:4px;">${(s.goals||[]).map(g=>`<span class="goal-badge">${escHtml(goalLabels[g]||String(g).replace(/_/g,' '))}</span>`).join('')}</div>
     </div>` : ''}
 
     <!-- Coach + Doc notes -->

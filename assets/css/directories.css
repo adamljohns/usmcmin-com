@@ -156,3 +156,16 @@ html.has-dirbar { --dirbar-h: 46px; }
 .crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 0 0 14px; font-size: 0.9rem; color: var(--gray, #5c6570); }
 .crumbs a { display: inline-flex; align-items: center; min-height: 36px; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .crumbs [aria-current="page"] { color: var(--text, #1a1a1a); font-weight: 600; }
+
+/* Phone tap targets (2026-12-06, night-com-debug): links and buttons people tap on
+   directory pages reach 44px on a phone. Measured at 375px before: breadcrumbs 15-36px,
+   Search 36px, Campaign Website 16px, local/wire top links 16px, theme button 24-28px. */
+@media (max-width: 768px) {
+  .dirbar button.dirbar-search { min-height: 44px; }
+  .prof-breadcrumb a, nav.crumbs a, .race-crumb a,
+  .prof-header-text > a, a.prof-map-link, .profile-header .meta a {
+    display: inline-flex; align-items: center; min-height: 44px;
+  }
+  a.prof-toc-link, nav.site-nav a, nav.view-toggle a { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
+  .topbar .nav a, .topbar .nav button.theme { display: inline-flex; align-items: center; min-height: 44px; }
+}

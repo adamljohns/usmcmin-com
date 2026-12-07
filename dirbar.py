@@ -9,7 +9,7 @@ Bump ASSET_V whenever directories.css or directories.js change: the Worker
 serves .css/.js with a one-year immutable cache.
 """
 
-ASSET_V = "1205e"
+ASSET_V = "1206a"
 
 HEAD_TAGS = (
     f'<link rel="stylesheet" href="/assets/css/directories.css?v={ASSET_V}">'

@@ -83,6 +83,18 @@ CASES = [
     ('[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.',
      '[2026-07-18] Roster re-verified: Mayor At-Large, term Jan 1 2024 – Dec 31 2027.'),
     ('Served in the U.S. Senate. Sen. Kaine endorsed her.', 'Served in the U.S. Senate. Sen. Kaine endorsed her.'),
+    # ---- 2026-12-06 night-com-debug: "null", rubric keys, status codes in words; code talk off ----
+    ('No recorded vote -> null (not inferred from party).', 'No recorded vote → left unscored (not inferred from party).'),
+    ('Endorsement could NOT be confirmed (null). Other answers left NULL.', 'Endorsement could NOT be confirmed (left unscored). Other answers left unscored.'),
+    ('Endorsed by REPRO Rising — sanctity_of_life q0 FALSE.', 'Endorsed by REPRO Rising — Sanctity of Life q0 FALSE.'),
+    ('Marked False (foreign_policy_restraint[q4] for AIPAC).', 'Marked False (Foreign Policy Restraint[q4] for AIPAC).'),
+    ('Cliff Groh filed -> candidacy_status set to not_running.', 'Cliff Groh filed -> candidacy status set to not running.'),
+    ('Null where no evidence.', 'Unscored where no evidence.'),
+    ('Currency 2026-08-25: candidacy_status=lost_primary; status set to lost.', 'Currency 2026-08-25: candidacy status: lost primary; status set to lost.'),
+    ('Election-currency correction 2026-10-03: this record carried next_election_date 2026-06-02, a MS primary date. '
+     "With no date, build_election_html renders no 'Next Election' banner.",
+     'Election-currency correction 2026-10-03: this record listed a next election date of 2026-06-02, a MS primary date.'),
+    ('Source: https://example.gov/null_page/sanctity_of_life.html', 'Source: https://example.gov/null_page/sanctity_of_life.html'),
 ]
 bad = [(i, pn(i), want) for i, want in CASES if pn(i) != want]
 for b in bad:

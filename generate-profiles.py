@@ -2091,7 +2091,7 @@ def generate_profile(candidate, categories, meta, nav=None):
       <div class="prof-total-headline">
 {total_headline_html}      </div>
       <div class="prof-total-detail">
-        <span class="prof-raw" title="Raw dynamic-max number: 2 points × {answered_count} answered questions. Federal officials max out at /100 when all 50 questions are scored. State officials max out at /86 (43 applicable × 2). Local officials max out at /44 (22 applicable × 2). The headline above normalizes all of these to a uniform /100 visual; this caption keeps the raw integer for transparency.">Raw: <strong>{adjusted_score}</strong> of <strong>{max_possible}</strong> dynamic max</span>
+        {'<span class="prof-raw">No question has a sourced answer yet</span>' if unscored else f'<span class="prof-raw" title="Raw dynamic-max number: 2 points × {answered_count} answered questions. Federal officials max out at /100 when all 50 questions are scored. State officials max out at /86 (43 applicable × 2). Local officials max out at /44 (22 applicable × 2). The headline above normalizes all of these to a uniform /100 visual; this caption keeps the raw integer for transparency.">Raw: <strong>{adjusted_score}</strong> of <strong>{max_possible}</strong> dynamic max</span>'}
         &middot; <span class="prof-answered" title="Number of questions with researched public-record evidence. Out of {applicable_total} applicable at this office tier (or 50 total if federal). The remaining are unanswered — see scoring-system.html for methodology.">{answered_count} of {applicable_total} answered</span>
         {_adj_section_html}
       </div>
@@ -2282,7 +2282,7 @@ def generate_profile(candidate, categories, meta, nav=None):
     fd.set('submitted_at', document.getElementById('feedbackSubmittedAt').value);
     var claimId = document.getElementById('feedbackClaimIdHidden').value;
     var subjectPrefix = claimId ? 'RESOLUTE Citizen DISPUTE (' + claimId + '): ' : 'RESOLUTE Citizen Feedback: ';
-    fd.append('_subject', subjectPrefix + '{c["name"]}');
+    fd.append('_subject', subjectPrefix + {json.dumps(c["name"]).replace('</', '<\\/')});  // JSON string: names with apostrophes (O'Quinn) broke this script (2026-12-06)
     fd.append('_template','table');
     fd.append('_captcha','false');
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{{method:'POST',body:fd}})

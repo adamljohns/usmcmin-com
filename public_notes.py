@@ -102,8 +102,45 @@ _DROP_SENTENCE = re.compile('(?i)' + '|'.join([
     r'\bPrincipal (?:order|lock|GO|common-sense)\b',
     r'\bon this card\b', r'\bactive card\b', r'\bpersonal Chrome\b', r'\bbot-walled\b', r'\bno-captcha\b',
     r'\b' + _AGENT + r' (?:re-read|re-checked|verified|checked|confirmed|found|pulled|flagged|noted|added)\b',
+    # code identifiers and scoring-engine bookkeeping (2026-12-06, night-com-debug)
+    r'\bbuild_\w+', r'\bclassify_\w+',
     r'\bstaged\b', r'\bFOLLOW-UP:', r'\bTODO\b', r'\bblank beats wrong\b', r'^\s*No correction needed\b', r'\brefine with\b', r'-v\d+ expansion\b',
 ]))
+
+# Rubric and status field names a reader should see in words (2026-12-06,
+# night-com-debug; Principal accepted option A "reword staff shorthand, scores
+# unchanged"). Only names whose meaning is certain are listed. "null" is the
+# scorecard's word for a question left unanswered; the public method page says
+# "null = unscored", so the notes say "unscored" too.
+_FIELD_WORDS = {
+    'sanctity_of_life': 'Sanctity of Life', 'biblical_marriage': 'Biblical Marriage',
+    'family_child_sovereignty': 'Family & Child Sovereignty', 'family_child_sov': 'Family & Child Sovereignty',
+    'christian_liberty': 'Christian Liberty', 'economic_stewardship': 'Economic Stewardship',
+    'election_integrity': 'Election Integrity', 'border_immigration': 'Border & Immigration',
+    'self_defense': 'Self-Defense & 2A', 'self_def': 'Self-Defense & 2A',
+    'foreign_policy_restraint': 'Foreign Policy Restraint', 'industry_capture': 'Industry Capture & Sovereignty',
+    'public_justice': 'Public Justice & Law/Order', 'pub_justice': 'Public Justice & Law/Order',
+    'refuse_federal_overreach': 'Refuse Federal Overreach', 'refuse_state_overreach': 'Refuse State Overreach',
+    'foreign_policy': 'foreign policy', 'school_choice': 'school choice', 'america_first': 'America First',
+    'candidacy_status': 'candidacy status', 'next_election_date': 'next election date', 'seat_up_next': 'seat up next',
+    'not_running': 'not running', 'lost_primary': 'lost primary', 'lame_duck': 'lame duck',
+    'incumbent_seeking_reelection': 'incumbent seeking re-election', 'general_candidate': 'general-election candidate',
+    'primary_candidate': 'primary candidate', 'running_higher_office': 'running for higher office',
+}
+_FIELD_RE = re.compile(r'(?<![\w/.-])(' + '|'.join(sorted(map(re.escape, _FIELD_WORDS), key=len, reverse=True)) + r')(?![\w/-]|\.\w)')
+_WORDS = [
+    (re.compile(r'\bcandidacy_status\s*=\s*'), 'candidacy status: '),
+    (re.compile(r'\bcarried next_election_date (\d{4}-\d{2}-\d{2})'), r'listed a next election date of \1'),
+    (re.compile(r'\s*(?:->|→)\s*(?:left )?null\b', re.I), ' → left unscored'),
+    (re.compile(r'\bnull per discipline\b', re.I), 'left unscored'),
+    (re.compile(r'\b(left|reset to|set to|kept|stays|stay|remains|remain|marked|is|are|as) null\b', re.I), lambda m: m[1] + ' unscored'),
+    (re.compile(r'\(null\)', re.I), '(left unscored)'),
+    (re.compile(r'(?<![\w/.-])null(?![\w/-]|\.\w)'), 'unscored'),
+    (re.compile(r'(?<![\w/.-])NULL(?![\w/-]|\.\w)'), 'unscored'),
+    (re.compile(r'\bNull scores\b'), 'Unscored answers'),
+    (re.compile(r'(?<![\w/.-])Null(?![\w/-]|\.\w)'), 'Unscored'),
+    (_FIELD_RE, lambda m: _FIELD_WORDS[m[1]]),
+]
 
 _ABBREV = re.compile(r'(?:\b(?:U\.S|D\.C|Sen|Rep|Gov|Lt|Dr|St|Jr|Sr|Mr|Mrs|Ms|No|Inc|Co|Corp|vs|v|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec|Ft|Mt|Gen|Col|Capt|Sgt|Hon|Asst|Dist|Pres|Atty|e\.g|i\.e|approx|est|[A-Z])\.)$')
 
@@ -129,6 +166,8 @@ def _clean_prose(text):
         if _DROP_SENTENCE.search(s):
             continue
         for rx, rep in _STRIP[1:]:
+            s = rx.sub(rep, s)
+        for rx, rep in _WORDS:
             s = rx.sub(rep, s)
         kept.append(s)
     return re.sub(r'^[\s.;,:—–-]+', '', ''.join(kept)).strip()

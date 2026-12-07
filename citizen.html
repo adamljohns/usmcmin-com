@@ -1681,6 +1681,14 @@ function renderCards() {
   // Apply user-selected sort (default: score desc)
   var sortKey = (document.getElementById('filterSort') || {}).value || 'score-desc';
   filtered.sort(makeComparator(sortKey));
+  // A name search lists people whose name holds the words first, then the looser
+  // office/city/typo matches, each group in the chosen order (2026-12-06).
+  if (search) {
+    var nameHit = function(c) { return (c.name || '').toLowerCase().indexOf(search) !== -1 ? 0 : 1; };
+    var bySort = makeComparator(sortKey);
+    filtered.sort(function(a, b) { return nameHit(a) - nameHit(b) || bySort(a, b); });
+  }
+  var plural = function(n, one, many) { return n.toLocaleString() + ' ' + (n === 1 ? one : many); };
 
   // Update counts + summary readout.
   var jurs = new Set();
@@ -1696,7 +1704,7 @@ function renderCards() {
   // The state menu counts every record on file; this list hides former,
   // defeated and not-yet-sworn officials unless you search. Say so, so the
   // two numbers add up (2026-12-05).
-  document.getElementById('summaryCount').textContent = filtered.length.toLocaleString() + (search ? ' officials' : ' officials in office');
+  document.getElementById('summaryCount').textContent = plural(filtered.length, 'official', 'officials') + (search ? '' : ' in office');
   var hiddenOnFile = search ? 0 : DATA.candidates.filter(function(c) {
     var sts = c.status || 'active';
     if (sts === 'active' || sts === 'lame_duck') return false;
@@ -1711,7 +1719,7 @@ function renderCards() {
   if (party !== 'all') parts.push(partyLabel);
   if (hiddenOnFile) parts.push(hiddenOnFile.toLocaleString() + ' former, defeated or not yet sworn in not shown (search by name to find them)');
   parts.push('sorted by ' + sortLabel.toLowerCase());
-  parts.push(jurs.size.toLocaleString() + ' jurisdictions');
+  parts.push(plural(jurs.size, 'jurisdiction', 'jurisdictions'));
   document.getElementById('summaryDetail').innerHTML = '<span style="color:var(--gray);">·</span> ' + parts.map(function(p){ return '<span style="color:var(--white);">' + p + '</span>'; }).join(' <span style="color:var(--gray);">·</span> ');
   // Back-compat: populate the legacy #visibleCount too for any other code path.
   var legacy = document.getElementById('visibleCount');
@@ -1816,13 +1824,20 @@ function renderCards() {
     html += '</article>';
   });
 
+  if (!filtered.length) {
+    html = '<div class="sc-empty" style="grid-column:1/-1;padding:28px 20px;text-align:center;border:1px dashed var(--border);border-radius:12px;color:var(--gray-light);line-height:1.6;">' +
+      (search
+        ? 'No official in ' + esc(String(stateName).replace(/\s*\([\d,]+\)\s*$/, '')) + ' matches &ldquo;' + esc(rawSearch.trim()) + '&rdquo;. Check the spelling, try a last name only, or use <a href="#globalSearchWrap">Search any rep nationwide</a> above.'
+        : 'No officials match these filters. <a href="javascript:void(0)" onclick="resetCitizenFilters()">Reset the filters</a>.') +
+      '</div>';
+  }
   document.getElementById('cardGrid').innerHTML = html;
   // visibleCount was renamed to summaryCount in the v5 redesign; renderCards
   // ran for months calling the old ID and silently logging a TypeError every
   // paint. Update count in whichever element actually exists.
   var countEl = document.getElementById('summaryCount') ||
                 document.getElementById('visibleCount');
-  if (countEl) countEl.textContent = filtered.length.toLocaleString() + ' officials';
+  if (countEl) countEl.textContent = plural(filtered.length, 'official', 'officials') + (search ? '' : ' in office');
 }
 </script>
 

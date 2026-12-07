@@ -528,7 +528,8 @@
           PLACES.all.push({kind:'city', name:p.name, state:p.state, county:p.county, display:p.display, aliases:p.aliases});
         });
         (data.counties || []).forEach(function(p){
-          PLACES.all.push({kind:'county', name:p.name, state:p.state, display:p.display, aliases:p.aliases});
+          // county: the county officials filter and the shareable URL both read place.county (2026-12-06)
+          PLACES.all.push({kind:'county', name:p.name, state:p.state, county:p.name, display:p.display, aliases:p.aliases});
         });
         (data.states || []).forEach(function(p){
           PLACES.all.push({kind:'state', name:p.name, state:p.code, display:p.display, aliases:p.aliases});
@@ -1090,7 +1091,7 @@
         if (kind === 'city' && parts.length >= 4) {
           place = { kind: 'city', name: parts[3], state: state, county: parts[2], display: parts[3] + ', ' + STATE_NAMES[state] + (parts[2] ? ' (' + parts[2] + ' County)' : '') };
         } else if (kind === 'county' && parts.length >= 3) {
-          place = { kind: 'county', name: parts[2] + ' County', state: state, display: parts[2] + ' County, ' + STATE_NAMES[state] };
+          place = { kind: 'county', name: parts[2], state: state, county: parts[2], display: parts[2] + ' County, ' + STATE_NAMES[state] };
         } else if (kind === 'state') {
           place = { kind: 'state', name: STATE_NAMES[state], state: state, display: STATE_NAMES[state] };
         } else if (kind === 'zip' && /^\d{5}$/.test(parts[2] || '')) {

@@ -14,6 +14,21 @@ name: Deploy site to R2
 # this public repo, the Worker edge-gates them by PIN, and the --exclude lines
 # below keep a sync from deleting them. Working copy ~/usmcmin-com-private/,
 # publish with ~/Scripts/usmcmin-com-private-publish.sh. DEPLOY-DOCTRINE.md rule 3b.
+#
+# D02 (Principal, 2026-12-06): internal staff/GRIND work logs and two internal
+# data fields (`notes_internal` on businesses.json, `notes` on scorecard.json and
+# data/states/*.json) must not be served to the public. The repo files themselves
+# keep carrying these exactly as the pipelines write them — nothing upstream of
+# this job changes. Two independent guards strip them from the published copy
+# only, inside this job, before anything reaches R2:
+#   1. fxbg/commerce/GRIND-*.md and the FULL-REVIEW-RUNBOOK.md are excluded from
+#      the sync below (same --exclude mechanism as the private pages above).
+#   2. "Strip staff-only data fields" runs strip_staff_fields.py against this
+#      job's own checked-out tree (never committed back) and deletes the two
+#      field names from businesses.json / scorecard.json / data/states/*.json
+#      in place, before the sync step reads them. If that script fails for any
+#      reason, this step fails and the job stops — the sync step never runs, so
+#      an unstripped file can never ship.
 on:
   push:
     branches: [main]
@@ -31,6 +46,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Strip staff-only data fields (D02)
+        run: python3 strip_staff_fields.py .
       - name: Install rclone
         run: |
           curl -fsSL https://downloads.rclone.org/rclone-current-linux-amd64.zip -o /tmp/rclone.zip
@@ -59,6 +76,8 @@ jobs:
             --exclude 'assets/media/course/**' \
             --exclude 'assets/video/**.mp4' \
             --exclude 'assets/video/**.m4a' \
+            --exclude 'fxbg/commerce/GRIND-*.md' \
+            --exclude 'fxbg/commerce/*RUNBOOK*.md' \
             --exclude 'finance/finance.html' \
             --exclude 'finance/financial-command.html' \
             --exclude 'finance/financial-onboarding.html' \

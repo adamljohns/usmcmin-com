@@ -309,6 +309,26 @@
     .score-low { color: #f44336; }
     .score-none { color: var(--gray); font-weight: 400; }
 
+    /* 2026-12-08 (CID: findmyreps-ship-1208) -- unified letter+number chip,
+       same classes/markup as the profile pages (assets/css/profile.css) so
+       a visitor sees one consistent score display across the site. */
+    .prof-score-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: Georgia, serif;
+    }
+    .prof-score-chip .psc-letter { font-weight: 800; font-size: 1.15em; line-height: 1; }
+    .prof-score-chip .psc-sep { opacity: .45; font-weight: 400; margin: 0 1px; }
+    .prof-score-chip .psc-pts { font-weight: 700; }
+    .prof-score-chip .psc-of { font-weight: 400; opacity: .65; font-size: 0.8em; margin-left: 1px; }
+    .fmr-evidence-note {
+      margin-top: 6px;
+      font-size: 0.68rem;
+      color: var(--gray);
+      line-height: 1.4;
+    }
+
     /* Loading / empty states */
     .fmr-loading, .fmr-empty {
       text-align: center;
@@ -502,6 +522,204 @@
     if (pct >= 40) return 'score-mid';
     if (pct > 0) return 'score-low';
     return 'score-none';
+  }
+  // Mirrors generate-profiles.py's score_color(adjusted_score, MAX_TOTAL=100) --
+  // the profile page colors the chip off the RAW adjusted score out of 100,
+  // not the normalized dynamic-max percentage, even when the two differ
+  // (e.g. Joe Wilson: pct_of_max 89 but colored off adjusted_score 66/100,
+  // which lands in the 0.5-0.8 amber band, not the >=0.8 green one).
+  function scoreColorAbs(score, maxVal) {
+    if (!maxVal) return '#666';
+    var p = score / maxVal;
+    if (p >= 0.8) return '#4CAF50';
+    if (p >= 0.5) return '#FFC107';
+    if (p > 0) return '#f44336';
+    return '#666';
+  }
+
+  // ---- 2026-12-08 (CID: findmyreps-ship-1208) ----
+  // The letter + percentage shown here used to come from this file's own
+  // calcTotal()/letterGrade() summing the raw True/False cells straight out
+  // of the per-state JSON, with no awareness of two rules the profile-page
+  // Python backend (generate-profiles.py) already enforces: the thin-evidence
+  // guard (withhold the letter below 10 answered / 5 documented questions)
+  // and disclosed score_adjustments (AIPAC/Soros/CCP donor-network penalties).
+  // That meant the SAME official could show one grade on this list and a
+  // different one on their own profile page. computeDisplay() below mirrors
+  // generate-profiles.py's backed_answer_count() / thin-record guard /
+  // adjustment math line for line so both pages agree by construction. It
+  // changes NO score or answer -- only which of the already-computed numbers
+  // gets displayed here.
+  var MIN_ANSWERED_FOR_DYNAMIC_GRADE = 10;
+  var MIN_BACKED_FOR_GRADE = 5;
+
+  // Which tiers each rubric category applies to -- mirrors each category's
+  // `pillars` map in data/scorecard.json (locked by test-rubric-lock.py).
+  // Stable rubric metadata, not score data.
+  var CATEGORY_PILLARS = {
+    sanctity_of_life: ['federal','state','local'],
+    biblical_marriage: ['federal','state','local'],
+    family_child_sovereignty: ['federal','state','local'],
+    christian_liberty: ['federal','state','local'],
+    economic_stewardship: ['federal','state','local'],
+    election_integrity: ['federal','state','local'],
+    border_immigration: ['federal','state','local'],
+    self_defense: ['federal','state','local'],
+    foreign_policy_restraint: ['federal'],
+    industry_capture: ['federal'],
+    public_justice: ['state','local'],
+    refuse_federal_overreach: ['state'],
+    refuse_state_overreach: ['local']
+  };
+
+  // Verbatim port of generate-profiles.py's classify_office_tier(). Needed
+  // because that function derives the tier used for dynamic-max grading
+  // from the free-text `office` field, NOT from the record's own `level`
+  // field -- on a handful of messy office strings (e.g. a dropped-out
+  // federal candidate whose office field also mentions a city-council
+  // seat) the two disagree. To show the SAME number as the profile page,
+  // this file has to re-derive the tier the same (occasionally quirky) way,
+  // not read the cleaner `level` field. If generate-profiles.py's version
+  // changes, update this one too.
+  function classifyOfficeTier(c) {
+    var office = c.office || '';
+    if (!office) {
+      var jur = (c.jurisdiction || '').toLowerCase();
+      if (jur.indexOf('executive branch') !== -1 || jur.indexOf('judicial branch') !== -1) return 'federal';
+      return 'state';
+    }
+    var o = office.toLowerCase();
+    if (/\bcity council\b|\btown council\b|\bborough council\b|\bschool board\b|\bboard of education\b/.test(o)) {
+      return 'local';
+    }
+    if (/\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|united states sen|united states hous|united states rep|secretary of|acting attorney general|attorney general of the united states|director of|administrator of|ambassador|chief of staff|deputy chief of staff|homeland security advisor|chief justice|associate justice.+supreme court|special envoy)/.test(o)) {
+      if (/^attorney general$|state attorney general|secretary of state|state treasurer|state auditor|state comptroller/.test(o)
+          && o.indexOf('u.s.') === -1 && o.indexOf('united states') === -1) {
+        return 'state';
+      }
+      return 'federal';
+    }
+    if (/\bgovernor\b|^lt\.?\s+governor|lieutenant governor|state senator|state senate|state representative|state hous|state assembl|^delegate$|delegate \(/.test(o)) {
+      return 'state';
+    }
+    if (/^attorney general$|secretary of state$|state treasurer|state auditor|state comptroller/.test(o)) {
+      return 'state';
+    }
+    if (o.indexOf('state supreme court') !== -1 || /(chief justice|justice).+state/.test(o)) {
+      return 'state';
+    }
+    if (/\bmayor\b|\bpolice chief\b|\bchief of police\b|city council|city commission|town council|borough council|county (commissioner|supervisor|judge|board)|school board|board of education|district attorney|county attorney|state'?s attorney|circuit attorney|sheriff|city clerk|city attorney|commonwealth'?s attorney/.test(o)) {
+      return 'local';
+    }
+    return 'state';
+  }
+
+  // Tier-filtered sibling of calcTotal() -- skips a category entirely when
+  // it is not in this tier's rubric, mirroring generate-profiles.py's
+  // calc_total(scores, categories, office_tier). In practice this rarely
+  // changes anything, because non-applicable cells are normally already
+  // marked 'N/A' in the data; it matters only on the rare record where the
+  // tier the office string implies differs from the record's own `level`.
+  function calcTotalTiered(scores, tier) {
+    if (!scores) return { score: 0, max_possible: 0, answered: 0 };
+    var t = 0, answered = 0;
+    for (var cat in scores) {
+      if (!Object.prototype.hasOwnProperty.call(scores, cat)) continue;
+      var tiers = CATEGORY_PILLARS[cat];
+      if (tiers && tiers.indexOf(tier) === -1) continue;
+      var arr = scores[cat] || [];
+      for (var i = 0; i < arr.length; i++) {
+        if (arr[i] === true) { t += POINTS_PER_TRUE; answered++; }
+        else if (arr[i] === false) { answered++; }
+      }
+    }
+    return { score: t, max_possible: answered * POINTS_PER_TRUE, answered: answered };
+  }
+
+  function backedAnswerCount(c) {
+    var sc = c.scores || {};
+    var backed = {};
+    var fn = c.answer_footnotes || {};
+    for (var cat in fn) {
+      if (!Object.prototype.hasOwnProperty.call(fn, cat)) continue;
+      var arr = sc[cat] || [];
+      var refsPerQ = fn[cat] || [];
+      for (var qi = 0; qi < refsPerQ.length; qi++) {
+        var refs = refsPerQ[qi];
+        if (refs && refs.length && qi < arr.length && (arr[qi] === true || arr[qi] === false)) {
+          backed[cat + ':' + qi] = true;
+        }
+      }
+    }
+    (c.claims || []).forEach(function(cl) {
+      var cat = cl.category, qi = cl.question_idx;
+      if (cat == null || typeof qi !== 'number') return;
+      var arr = sc[cat] || [];
+      if (qi < arr.length && (arr[qi] === true || arr[qi] === false)) {
+        backed[cat + ':' + qi] = true;
+      }
+    });
+    return Object.keys(backed).length;
+  }
+
+  // Stricter than backedAnswerCount(): only a claims[] entry whose kind is
+  // NOT the tier-3 party-platform fallback counts as the official's own
+  // record (docs/scorecard-evidence-policy-2026-08-16.md). Mirrors
+  // generate-profiles.py's documented_own_record_count().
+  function ownRecordCount(c) {
+    var sc = c.scores || {};
+    var own = {};
+    (c.claims || []).forEach(function(cl) {
+      if (cl.kind === 'party_platform') return;
+      var cat = cl.category, qi = cl.question_idx;
+      if (cat == null || typeof qi !== 'number') return;
+      var arr = sc[cat] || [];
+      if (qi < arr.length && (arr[qi] === true || arr[qi] === false)) {
+        own[cat + ':' + qi] = true;
+      }
+    });
+    return Object.keys(own).length;
+  }
+
+  // Returns the single display object both the card chip and the evidence
+  // line read from -- one computation, used everywhere on this page.
+  function computeDisplay(c) {
+    var tier = classifyOfficeTier(c);
+    var totalObj = calcTotalTiered(c.scores, tier);
+    var adjustments = (c.profile && c.profile.score_adjustments) || {};
+    var adjTotal = 0;
+    for (var k in adjustments) {
+      if (Object.prototype.hasOwnProperty.call(adjustments, k)) {
+        adjTotal += (adjustments[k].delta || 0);
+      }
+    }
+    var adjustedScore = totalObj.score + adjTotal;
+    var answeredCount = totalObj.answered;
+    var maxPossible = totalObj.max_possible;
+    var unscored = (answeredCount === 0 && !adjustedScore);
+    var backedCount = backedAnswerCount(c);
+    var thin = !unscored && (answeredCount < MIN_ANSWERED_FOR_DYNAMIC_GRADE || backedCount < MIN_BACKED_FOR_GRADE);
+    var pct, grade;
+    if (unscored) {
+      pct = 0; grade = null;
+    } else if (thin) {
+      pct = Math.max(0, Math.min(100, Math.round(adjustedScore)));
+      grade = '—';
+    } else if (maxPossible > 0) {
+      pct = Math.max(0, Math.min(100, Math.round((adjustedScore / maxPossible) * 100)));
+      grade = letterGrade(pct);
+    } else {
+      pct = 0;
+      grade = letterGrade(0);
+    }
+    var ownCount = ownRecordCount(c);
+    return {
+      pct: pct, grade: grade, unscored: unscored, thin: thin,
+      adjustedScore: adjustedScore, maxPossible: maxPossible,
+      answered: answeredCount, backed: backedCount,
+      ownRecord: ownCount,
+      ownRecordPct: answeredCount > 0 ? Math.round(100 * ownCount / answeredCount) : 0
+    };
   }
 
   // ---- Elements ----
@@ -827,16 +1045,19 @@
   }
 
   function repCardHtml(c, isDirect) {
-    var totalObj = calcTotal(c.scores);
-    var total = totalObj.score;
-    var klass = scoreClass(totalObj.pct);
+    var disp = computeDisplay(c);
     var party = (c.party || '').toUpperCase();
     var partyClass = party === 'R' ? 'party-r' : party === 'D' ? 'party-d' : party === 'I' ? 'party-i' : 'party-unknown';
     var partyLabel = party === 'R' ? 'R' : party === 'D' ? 'D' : party === 'I' ? 'I' : (party || 'N');
 
     var photoHtml;
     if (c.photo) {
-      photoHtml = '<img class="fmr-rep-photo" src="' + c.photo + '" alt="' + c.name + '" loading="lazy">';
+      // 2026-12-08: onerror fallback -- one photo path in the data is
+      // currently dangling; swap to the initials badge rather than show a
+      // broken-image icon.
+      var col0 = colorFor(c.slug);
+      photoHtml = '<img class="fmr-rep-photo" src="' + c.photo + '" alt="' + c.name + '" loading="lazy" ' +
+        'onerror="this.outerHTML=\'<div class=&quot;fmr-rep-initials&quot; style=&quot;background:' + col0[0] + ';color:' + col0[1] + ';&quot; aria-hidden=&quot;true&quot;>' + initials(c.name) + '</div>\';">';
     } else {
       var col = colorFor(c.slug);
       photoHtml = '<div class="fmr-rep-initials" style="background:' + col[0] + ';color:' + col[1] + ';" aria-hidden="true">' + initials(c.name) + '</div>';
@@ -845,6 +1066,20 @@
 
     var href = 'candidates/' + (c.state || 'us').toLowerCase() + '/' + c.slug + '.html';
     var office = c.office || c.jurisdiction || '';
+
+    var scoreHtml, evidenceHtml = '';
+    if (disp.unscored) {
+      scoreHtml = '<span class="fmr-rep-score score-none">Not scored yet</span>';
+    } else {
+      var chipColor = scoreColorAbs(disp.adjustedScore, 100);
+      scoreHtml = '<span class="fmr-rep-score" title="' + disp.answered + ' questions answered' + (disp.thin ? ' -- thin evidence, letter withheld' : '') + '">' +
+        '<span class="prof-score-chip" style="color:' + chipColor + ';">' +
+          '<span class="psc-letter">' + disp.grade + '</span><span class="psc-sep">&middot;</span>' +
+          '<span class="psc-pts">' + disp.pct + '</span><span class="psc-of">of 100</span>' +
+        '</span></span>';
+      evidenceHtml = '<div class="fmr-evidence-note">Documented to own record: ' + disp.ownRecord + '/' + disp.answered + ' (' + disp.ownRecordPct + '%)</div>';
+    }
+
     return '<a class="fmr-rep-card" href="' + href + '">' +
       photoHtml +
       '<div class="fmr-rep-body">' +
@@ -852,8 +1087,9 @@
         '<div class="fmr-rep-office">' + office + '</div>' +
         '<div class="fmr-rep-meta">' +
           '<span class="fmr-rep-party ' + partyClass + '">' + partyLabel + '</span>' +
-          '<span class="fmr-rep-score ' + klass + '" title="' + totalObj.answered + ' of 50 questions answered">' + total + '/' + totalObj.max_possible + ' <span class="fmr-rep-grade" style="font-family:Georgia,serif;font-weight:800;margin-left:3px;">' + letterGrade(totalObj.pct) + '</span></span>' +
+          scoreHtml +
         '</div>' +
+        evidenceHtml +
       '</div>' +
     '</a>';
   }

@@ -630,6 +630,59 @@
 .prof-sub-gf { border-left: 3px solid #D4AF37; }
 .prof-sub-af { border-left: 3px solid var(--accent, #A8B0BC); }
 
+/* 2026-12-08 -- unified letter+number score chip (CID: findmyreps-ship-1208).
+   Replaces the old "number, then separate letter badge" layout with one
+   reading order: letter, dot, points, "of X" -- the same already-computed
+   values the old markup used (grade_letter / pct_of_max / sub-pillar
+   points), template-only. Used in the hero line, the main score box, and
+   both sub-pillar pills; .prof-score-chip-sm sizes it down for the pills. */
+.prof-score-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-main, Georgia, serif);
+}
+.prof-score-chip .psc-letter {
+  font-weight: 800;
+  font-size: 1.5em;
+  line-height: 1;
+}
+.prof-score-chip .psc-sep {
+  opacity: 0.45;
+  font-weight: 400;
+}
+.prof-score-chip .psc-pts {
+  font-weight: 700;
+  font-size: 1em;
+}
+.prof-score-chip .psc-of {
+  font-weight: 400;
+  opacity: 0.65;
+  font-size: 0.78em;
+  margin-left: 1px;
+}
+.prof-score-chip-sm {
+  font-size: 1rem;
+}
+.prof-score-chip-sm .psc-letter { font-size: 1.15em; }
+
+/* "Documented to <name>'s own record" line -- 2026-12-08 evidence-audit
+   follow-on. Plain caption under the score box; no score/grade change. */
+.prof-evidence-note {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--gray);
+  line-height: 1.55;
+  max-width: 560px;
+}
+.prof-evidence-note strong { color: var(--white); }
+@media (max-width: 520px) {
+  .prof-score-chip { gap: 4px; }
+  .prof-score-chip .psc-letter { font-size: 1.3em; }
+}
+
 /* v4.0 — Church affiliation block (cross-pollination with usmcmin.org).
    Sits directly under the score block when c.church_affiliation is set. */
 .prof-church {

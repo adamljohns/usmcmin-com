@@ -121,6 +121,30 @@ def backed_answer_count(c):
     return len(backed)
 
 
+def documented_own_record_count(c):
+    """How many ANSWERED cells cite the official's OWN vote, bill, quote, or an
+    accepted endorsement/rating for this candidacy -- a claims[] entry whose
+    `kind` is not the tier-3 party-platform fallback (see
+    docs/scorecard-evidence-policy-2026-08-16.md). Unlike backed_answer_count()
+    above (which also counts a bare footnote reference or a platform-derived
+    claim as "backed"), this is the stricter reading the 2026-12-08 evidence
+    audit used: footnote-only cells and platform-fallback claims do NOT count
+    here, even though they can clear the looser backed_answer_count() bar.
+    Added so a reader can see, per official, how much of the displayed score
+    rests on the official's own record vs. a party-typical default or no
+    citation at that specific question. Does not change any score or grade."""
+    sc = c.get('scores') or {}
+    own = set()
+    for cl in (c.get('claims') or []):
+        if cl.get('kind') == 'party_platform':
+            continue
+        cat, qi = cl.get('category'), cl.get('question_idx')
+        arr = sc.get(cat) or []
+        if cat is not None and isinstance(qi, int) and qi < len(arr) and arr[qi] in (True, False):
+            own.add((cat, qi))
+    return len(own)
+
+
 def letter_grade(pct):
     """A 90+, B 80, C 70, D 60, F <60 — standard report-card scale.
     Takes a 0-100 percentage. Per Adam's 2026-05-18 directive, candidates
@@ -1004,6 +1028,8 @@ def generate_profile(candidate, categories, meta, nav=None):
     # with ~36 answers but 1 citation display a clean A (2026-08-18 audit).
     MIN_BACKED_FOR_GRADE = 5
     backed_count = backed_answer_count(c)
+    own_record_count = documented_own_record_count(c)
+    own_record_pct = round(100 * own_record_count / answered_count) if answered_count else 0
     thin_record = (answered_count < MIN_ANSWERED_FOR_DYNAMIC_GRADE
                    or backed_count < MIN_BACKED_FOR_GRADE)
     if thin_record:
@@ -1020,6 +1046,23 @@ def generate_profile(candidate, categories, meta, nav=None):
     else:
         pct_of_max = 0
         grade_letter = letter_grade(pct_of_max)
+
+    # 2026-12-08 -- sub-pillar letter grades, for the unified letter+number
+    # chip on the God First / Pillar-B pills. Pure display derivation of
+    # numbers already computed above (gf_score/max_god, af_score/max_gov);
+    # no new scoring. Withheld (em dash) whenever the overall record is thin,
+    # same guard as the headline, so a visitor never sees one confident
+    # sub-pillar letter next to a withheld headline.
+    _unscored_pre = (answered_count == 0 and not adjusted_score)
+    if _unscored_pre or thin_record:
+        gf_pct = max(0, min(100, round((gf_score / max_god) * 100))) if (max_god and not _unscored_pre) else 0
+        af_pct = max(0, min(100, round((af_score / max_gov) * 100))) if (max_gov and not _unscored_pre) else 0
+        gf_grade = af_grade = '—'
+    else:
+        gf_pct = max(0, min(100, round((gf_score / max_god) * 100))) if max_god else 0
+        af_pct = max(0, min(100, round((af_score / max_gov) * 100))) if max_gov else 0
+        gf_grade = letter_grade(gf_pct)
+        af_grade = letter_grade(af_pct)
 
     if thin_record:
         thin_score_title = (
@@ -1052,6 +1095,27 @@ def generate_profile(candidate, categories, meta, nav=None):
                    if cl.get('verified') and cl.get('verified_date')]
     freshness_date = max(claim_dates) if claim_dates else (meta or {}).get('last_updated', '')
     freshness_source = 'claim' if claim_dates else 'scorecard'
+
+    # 2026-12-08 -- "documented to own record" line (CID: findmyreps-ship-1208,
+    # per the 2026-12-08 evidence audit + Adam's 16:26 voice-note ruling: "I
+    # think the documented thing is helpful" / "I just want to cite the
+    # answers"). Plain, non-accusatory: states how many answered questions
+    # cite the official's own vote/bill/quote/rating vs. the rest (a party-
+    # platform document, or the record's general sources). No score/grade
+    # change -- own_record_count/own_record_pct were computed above.
+    if unscored or answered_count == 0:
+        own_record_html = ''
+    else:
+        own_record_html = (
+            '<div class="prof-evidence-note" title="Counts a claims[] entry that names the official\'s own '
+            'vote, bill, quote, or an accepted endorsement/rating for this candidacy -- not a generic '
+            'bio-page link and not the party-platform fallback.">'
+            f'<strong>Documented to {html_escape(c["name"])}\'s own record:</strong> '
+            f'{own_record_count} of {answered_count} answered questions ({own_record_pct}%) cite a vote, bill, '
+            'quote, or an accepted endorsement/rating for this candidacy. The rest rest on a party-platform '
+            f'document or the record\'s general sources. <a href="../../scoring-system.html#evidence-confidence">How we know &rarr;</a>'
+            '</div>'
+        )
 
     # Scoring-confidence chip. profile.confidence == 'party_default' marks
     # records that were seeded from party-line heuristics rather than
@@ -1972,8 +2036,10 @@ def generate_profile(candidate, categories, meta, nav=None):
     else:
         hero_score_html = (f'<div class="prof-hero-score"><a class="phs-main" href="#prof-score" aria-label="RESOLUTE score {pct_of_max} of 100, {grade_aria}. Jump to the score breakdown">'
                            f'<span class="phs-label">RESOLUTE score</span> '
-                           f'<strong style="color:{total_color};">{pct_of_max}</strong><span class="phs-max">/100</span> '
-                           f'<span class="phs-grade" style="color:{total_color};border-color:{total_color};">{grade_letter}</span> '
+                           f'<span class="prof-score-chip" style="color:{total_color};">'
+                           f'<span class="psc-letter">{grade_letter}</span><span class="psc-sep">&middot;</span>'
+                           f'<span class="psc-pts">{pct_of_max}</span><span class="psc-of">of 100</span>'
+                           f'</span> '
                            f'<span class="phs-ans">{answered_count} of {applicable_total} answered</span></a>'
                            '<a class="phs-how" href="../../scoring-system.html">How this is scored &rarr;</a></div>')
 
@@ -1981,9 +2047,9 @@ def generate_profile(candidate, categories, meta, nav=None):
         total_headline_html = ('        <span class="prof-total-score" '
                                'style="font-size:1.6rem;">Not scored yet</span>\n')
     else:
-        total_headline_html = f'''        <span class="prof-total-score" style="color:{total_color};" title="{thin_score_title}">{pct_of_max}</span>
-        <span class="prof-total-max" title="Uniform /100 display scale — every official is shown on the same 100-point visual whether they're scored on 22, 43, or 50 questions. The underlying math is unchanged: {adjusted_score} earned of {max_possible} dynamic max (2 pts × {answered_count} answered).">/ 100</span>
-        <span class="prof-grade" style="color:{total_color};border-color:{total_color};" aria-label="{grade_aria}">{grade_letter}</span>
+        total_headline_html = f'''        <span class="prof-score-chip" style="color:{total_color};" title="{thin_score_title}" aria-label="{grade_aria}">
+          <span class="psc-letter">{grade_letter}</span><span class="psc-sep">&middot;</span><span class="psc-pts">{pct_of_max}</span><span class="psc-of" title="Uniform /100 display scale — every official is shown on the same 100-point visual whether they're scored on 22, 43, or 50 questions. The underlying math is unchanged: {adjusted_score} earned of {max_possible} dynamic max (2 pts × {answered_count} answered).">of 100</span>
+        </span>
 '''
 
     _adj_sign = '+' if adj_total > 0 else ''
@@ -2097,16 +2163,17 @@ def generate_profile(candidate, categories, meta, nav=None):
       </div>
       {tier_callout_html}
       {f'<div class="prof-freshness" title="Data freshness source: {freshness_source}">Last verified: <time datetime="{freshness_date}">{freshness_date}</time>{" · from claim evidence" if freshness_source == "claim" else " · scorecard-level timestamp"}</div>' if freshness_date else ''}
+      {own_record_html}
     </div>
     <div class="prof-total-right">
       <div class="prof-subtotals" aria-label="Subtotals — God First {gf_score} of {max_god}, {pillar_b_label} {af_score} of {max_gov}">
         <div class="prof-sub prof-sub-gf" title="{god_title}">
           <span class="prof-sub-label">&#10013; God First</span>
-          <span class="prof-sub-val" style="color:{gf_color};">{"&mdash;" if unscored else gf_score}<span class="prof-sub-max">/ {max_god}</span></span>
+          {'<span class="prof-sub-val">&mdash;</span>' if unscored else f'<span class="prof-score-chip prof-score-chip-sm" style="color:{gf_color};"><span class="psc-letter">{gf_grade}</span><span class="psc-sep">&middot;</span><span class="psc-pts">{gf_score}</span><span class="psc-of">of {max_god}</span></span>'}
         </div>
         <div class="prof-sub prof-sub-af" title="{pillar_b_title}">
           <span class="prof-sub-label">{pillar_b_emoji} {pillar_b_label}</span>
-          <span class="prof-sub-val" style="color:{af_color};">{"&mdash;" if unscored else af_score}<span class="prof-sub-max">/ {max_gov}</span></span>
+          {'<span class="prof-sub-val">&mdash;</span>' if unscored else f'<span class="prof-score-chip prof-score-chip-sm" style="color:{af_color};"><span class="psc-letter">{af_grade}</span><span class="psc-sep">&middot;</span><span class="psc-pts">{af_score}</span><span class="psc-of">of {max_gov}</span></span>'}
         </div>
       </div>
       <div class="prof-total-bar" aria-hidden="true">

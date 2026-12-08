@@ -32,7 +32,7 @@ STAFF_SENTENCE = re.compile('|'.join([
 # Staff shorthand inside a sentence that stays -> plain words.
 REWORD = [
     (re.compile(r'Adam has operational connection \(fit20 income lane\)\.'),
-     'Disclosure: Adam Johns, who publishes this directory, has a working connection to fit20.'),
+     "Disclosure: Adam Johns, who publishes this directory, is paid as a personal trainer at fit20 Cosner's Corner — not an independent reviewer of this listing."),
     (re.compile(r"\bclaim is the Principal's\b"), "claim is the author's"),
     (re.compile(r'\b(?:legal )?named principal thin\b'), 'owner not publicly named'),
     (re.compile(r'\s+at (?:the )?(?:local|named-[\w]+|[\w-]+-principal|[\w]+) grain\b'), ''),

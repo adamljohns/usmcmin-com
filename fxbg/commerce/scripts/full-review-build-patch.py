@@ -209,9 +209,17 @@ class Builder:
             cand = next((c for c in rv["candidates"] if c.get("accepted")), {})
             ev = cand.get("evidence") or {}
             if ev.get("quote") and fr.locate(ev["quote"], self.pages):
-                self.add("web", "fill", b.get("web") or "", rv["site"], ev["quote"], ev["url"], "medium", False,
-                         [f"website recovery via {cand.get('via')}: always HOLD; page prints {', '.join(m for m in cand.get('matched', []) if not m.startswith('rejected'))}"],
+                dup = rv.get("duplicate_recovery_url")
+                reasons = [f"website recovery via {cand.get('via')}: always HOLD; page prints {', '.join(m for m in cand.get('matched', []) if not m.startswith('rejected'))}"]
+                if dup:
+                    reasons.append(f"same recovered URL ({dup['url']}) was ALSO recovered this round for {', '.join(dup['other_slugs'])} — a "
+                                   "human must confirm which record this page actually belongs to before approving either (branch-identity collision)")
+                self.add("web", "fill", b.get("web") or "", rv["site"], ev["quote"], ev["url"], "medium", False, reasons,
                          note="candidate page prints the business name and this listing's identifiers")
+                if dup:
+                    self.flag("duplicate-recovery-url",
+                              f"same recovered page also used for {', '.join(dup['other_slugs'])} this round — branch/identity check needed before either is approved",
+                              {"url": dup["url"], "quote": ev.get("quote", ""), "evidence_type": "html_text"}, severity="hold")
         dead = o.get("stored_site_dead")
         if dead:
             sts = [a.get("status") for a in dead.get("attempts") or []]

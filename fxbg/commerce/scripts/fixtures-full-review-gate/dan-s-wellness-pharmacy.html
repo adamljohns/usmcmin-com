@@ -1,0 +1,25 @@
+<!--
+Minimal fixture built from Dan's Wellness Pharmacy's verified real facts (name, address,
+phone all independently confirmed against businesses.json and the live page danscare.com,
+2026-12-08). The live page's own markup has an unrelated pre-existing quirk -- a stray line
+"Conveniently located on 610" sits immediately before the real street number, which trips
+STREET_RE/own_location into reading a fabricated "610 418" address pair. That is a separate,
+pre-existing bug in STREET_RE's word-boundary assumptions (not one of the two gate holes this
+ticket fixes) -- flagged for the pipeline owner in the report, not touched here. This fixture
+reproduces the business's REAL own-site identity text cleanly so the gate fix itself (which
+this test is for) isn't blocked by that unrelated defect.
+-->
+<!doctype html>
+<html>
+<head><title>Dan's Wellness Pharmacy - Stafford, VA</title></head>
+<body>
+<header><h1>Dan's Wellness Pharmacy</h1></header>
+<div class="contact">
+  <p>Dan's Wellness Pharmacy is conveniently located at 418 Garrisonville Rd., Suite 100,
+  Stafford, VA 22554.</p>
+  <p>Phone: (540) 657-0006</p>
+  <p>Hours: Monday - Friday 9:00 AM - 6:00 PM, Saturday 9:00 AM - 1:00 PM, Sunday Closed.</p>
+</div>
+<footer><p>&copy; 2026 Dan's Wellness Pharmacy. 418 Garrisonville Rd., Suite 100, Stafford, VA 22554.</p></footer>
+</body>
+</html>

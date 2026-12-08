@@ -94,6 +94,31 @@ def host_of(u: str) -> str:
     return urllib.parse.urlparse(u or "").netloc.lower().removeprefix("www.")
 
 
+_ANCHOR_RE = re.compile(r"<a\b([^>]*)>(.*?)</a>", re.I | re.S)
+_HREF_ATTR_RE = re.compile(r'href\s*=\s*["\']?([^"\'\s>]+)', re.I)
+VISIT_WEBSITE_TEXT_RE = re.compile(
+    r"\bvisit\s+(?:the\s+)?(?:official\s+)?(?:property\s+)?(?:website|site)\b|\bofficial\s+website\b", re.I)
+
+
+def outbound_website_host(raw: str, own_host: str) -> str | None:
+    """Host of this page's own 'Visit Website' / 'Visit Site' / 'Official Website' /
+    'Visit Property Website' outbound anchor, when that anchor points to a DIFFERENT host
+    than the page itself. The clearest proof a candidate page is not the business's own site:
+    its own button says so (e.g. localvintagestores.com's 'Visit Website' -> an Etsy shop).
+    None if no such anchor, or it points back at the page's own host."""
+    for m in _ANCHOR_RE.finditer(raw or ""):
+        attrs, inner = m.group(1), m.group(2)
+        if not VISIT_WEBSITE_TEXT_RE.search(re.sub(r"<[^>]+>", " ", inner)):
+            continue
+        hm = _HREF_ATTR_RE.search(attrs)
+        if not hm:
+            continue
+        h = host_of(hm.group(1))
+        if h and h != own_host:
+            return h
+    return None
+
+
 def polite_fetch(url: str, timeout: int = 15, max_bytes: int = 700_000):
     """(final_url, status, raw_html). Never raises. At most one request per HOST_GAP per host."""
     h = host_of(url)
@@ -203,6 +228,42 @@ def stored_street(biz: dict) -> tuple[str | None, str | None]:
     return m.group(1), m.group(2)
 
 
+def locate_hit(biz: dict, text: str, hit: str):
+    """Regex match object for one identity_hits() string ('street:NO WORD' / 'zip:NNNNN' /
+    'phone') within `text`, or None. Shared by website-recovery evidence snippets
+    (recover_site's try_url) and the accept-time own_location anchoring check
+    (accept_candidate) so both locate the SAME matched text the same way."""
+    if hit.startswith("street:"):
+        no, word = hit[7:].split(" ", 1)
+        return re.search(re.escape(no) + r"\s+(?:[NSEW]\.?\s+)?" + re.escape(word), text, re.I)
+    if hit.startswith("zip:"):
+        return re.search(r"\b" + hit[4:] + r"\b", text)
+    if hit == "phone":
+        ph = digits(biz.get("phone"))
+        for pm in PHONE_RE.finditer(text):
+            if digits(pm.group(0)) == ph:
+                return pm
+    return None
+
+
+def host_matches_brand(host: str, name: str) -> bool:
+    """Looser than name_slugs() (which drops 'and'/'&' for domain-guessing) and looser than
+    name_on_page()'s majority-of-tokens bar: true when ANY ONE of the business's own name
+    tokens appears as a substring of the host. A short domain routinely keeps only the single
+    most distinctive brand word and drops generic suffix words a full business name carries
+    ('Dickey's Barbecue Pit' -> dickeys.com; 'Irby Electrial Distributors' ->
+    irbyutilities.com; 'Blue Ridge Bank' -> mybrb.bank, matching on 'bank') -- a majority
+    threshold (right for matching a full NAME against full PAGE TEXT) over-rejects a short
+    DOMAIN. This is used only as a narrow permission check (does this host even plausibly
+    belong to this brand) alongside, not instead of, the disclaimer/outbound-link/own_location
+    checks that do the precise identity work."""
+    toks = name_tokens(name)
+    if not toks:
+        core = re.sub(r"[^a-z0-9]", "", str(name or "").lower())
+        return bool(core) and len(core) >= 2 and core in host
+    return any(t in host for t in toks)
+
+
 def identity_hits(biz: dict, text: str) -> list[str]:
     """Which stored identifiers a page prints: street (number + street word), ZIP, phone."""
     hits = []
@@ -229,9 +290,17 @@ def name_tokens(name: str) -> list[str]:
 
 def name_on_page(biz: dict, text: str) -> bool:
     toks = name_tokens(biz.get("name"))
+    # name_tokens() already strips apostrophes from the business's own NAME ("Corbin's" ->
+    # "corbins"); strip them from the PAGE text the same way, or a possessive name's own
+    # token never matches its own page ("Corbin's RV" printed verbatim would otherwise fail
+    # to match token "corbins" purely because of the punctuation mark).
+    nt = re.sub(r"['’]", "", nrm(text))
     if not toks:
-        return False
-    nt = nrm(text)
+        # a name made entirely of short/numeric pieces ("5.11") loses every token to the
+        # >=3-char filter; fall back to the whole name's own characters as one unit
+        # ("5.11" -> "511") so a page that prints "5.11 Tactical" still counts.
+        core = re.sub(r"[^a-z0-9]", "", str(biz.get("name") or "").lower())
+        return bool(core) and len(core) >= 2 and core in re.sub(r"[^a-z0-9]", "", nt)
     hit = sum(1 for t in toks if re.search(r"\b" + re.escape(t) + r"\b", nt))
     return hit >= max(1, (len(toks) + 1) // 2)
 

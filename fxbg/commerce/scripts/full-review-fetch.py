@@ -72,7 +72,36 @@ AGGREGATOR_MARKERS = re.compile(r"(claim this (business|listing)|is this your bu
                                 r"reviews? from (regular )?patrons|add your business|business directory|powered by yext|"
                                 r"suggest an edit|report incorrect|people also viewed|nearby (restaurants|businesses))", re.I)
 OWN_PLATFORMS = re.compile(r"(wixsite\.com|square\.site|business\.site|godaddysites\.com|weebly\.com|squarespace\.com|"
-                           r"wordpress\.com|myshopify\.com|webflow\.io|carrd\.co|toasttab\.com|clover\.com)$", re.I)
+                           r"wordpress\.com|myshopify\.com|webflow\.io|carrd\.co|toasttab\.com|clover\.com|"
+                           r"espwebsites\.com)$", re.I)   # espwebsites.com: franchise-corporate micro-site builder
+                                                            # (e.g. FASTSIGNS' own local sites); confirmed own-site
+                                                            # 2026-12-08 gate-fix audit, not a third-party listing platform.
+
+# Confirmed third-party pages wired into `web`/`phone`/`hours` by mistake in past rounds
+# (2026-12-08 back-out, day-biz-thirdparty-audit.md) kept here as a cheap backstop ALONGSIDE
+# the structural checks below (disclaimer / outbound-link / locator-path), which are meant to
+# catch the next one of these that isn't on this list yet.
+CONFIRMED_THIRDPARTY_HOSTS = re.compile(
+    r"storagecafe\.com|localliving\.guide|localvintagestores\.com|goodwillbins\.net|vortexoptics\.com|"
+    r"storeshours\.com", re.I)
+
+# An explicit 'not affiliated' disclaimer on the page itself (goodwillbins.net's own footer:
+# "This website is not affiliated with Goodwill Industries.") is conclusive by itself.
+NOT_AFFILIATED_RE = re.compile(
+    r"\b(?:not|no)\s+affiliat\w*\s+with\b|\bunaffiliated\s+with\b|\bis\s+not\s+(?:the\s+)?official\b", re.I)
+
+# Directory/listing-platform chrome that isn't covered by AGGREGATOR_MARKERS' review-site
+# phrases: 'claim your listing' CMS wording and an explicit OpenStreetMap-republish credit
+# (fredericksburg.localliving.guide: "Own or manage this listing? Claim or update it." /
+# "Source OpenStreetMap"; the same idiom as the four-mile-fork-autoplex catch this morning).
+DIRECTORY_CHROME_RE = re.compile(
+    r"claim or update (?:it|this listing)|own or manage this listing|source openstreetmap|"
+    r"compare this (?:store|location) with|suggest a listing\b", re.I)
+
+# A dealer/store-locator/branch-locations path on a host that isn't this business's own brand
+# is another company's page about us, not our page (vortexoptics.com/storelocator/gander-
+# outdoors-...: Vortex Optics listing Gander Outdoors as one of ITS dealers).
+LOCATOR_PATH_RE = re.compile(r"/(store-?locators?|dealers?|locations?)/", re.I)
 
 
 # ── crawling ────────────────────────────────────────────────────────────────
@@ -414,16 +443,86 @@ def platform_subdomain(host: str, biz: dict) -> bool:
     return any(s and (s in sub or sub in s) for s in fr.name_slugs(biz.get("name")))
 
 
-def accept_candidate(biz: dict, pages: list[dict]) -> tuple[bool, list[str]]:
+def accept_candidate(biz: dict, pages: list[dict], tags: dict | None = None) -> tuple[bool, list[str]]:
+    """Rules that test the page's RELATIONSHIP to the business (checked first, so they
+    generalize to the next directory/locator/marketplace idiom that isn't on any host list
+    yet), with the host lists kept only as a cheap backstop:
+      1. known aggregator phrase / directory-CMS chrome / listing-platform subdomain /
+         confirmed-bad host (backstop)
+      2. an explicit 'not affiliated with <brand>' disclaimer on the page itself
+      3. the page's own 'Visit Website' / 'Official Website' button points at a DIFFERENT
+         host (localvintagestores.com's own button -> an Etsy shop)
+      4. a dealer/store-locator/branch-locations URL path on a host that isn't this
+         business's own brand (vortexoptics.com listing Gander Outdoors as ITS dealer)
+      5. the business's name must actually be on the page
+      6. BRANCH IDENTITY: a street/ZIP/phone hit must be anchored to the page's OWN
+         name-address-phone block (fr.own_location), not merely present anywhere on a
+         multi-address page — this is what stops one page from being wired to several
+         different branches of the same chain (Goodwill x2, Firehouse Subs, Hair Cuttery).
+    Any case these rules can't decide returns False (HOLD/try-the-next-candidate), never
+    True by default — accept_candidate() never auto-applies anything itself; a True here
+    only queues the page as a HOLD row for a human (website recovery is always HOLD
+    downstream, full-review-build-patch.py do_website())."""
+    if not pages:
+        return False, []
     blob = " · ".join(p["text"] for p in pages)
+    host0 = fr.host_of(pages[0]["url"])
     hits = fr.identity_hits(biz, blob)
-    if not pages or AGGREGATOR_MARKERS.search(blob) or platform_subdomain(fr.host_of(pages[0]["url"]), biz):
+    # a documented chain/government operator (OSM brand/brand:wikidata/operator tag) is
+    # allowed its own brand's subdomain shape even when the stored LISTING name differs
+    # (DMV's own dmv.virginia.gov is not "a business name used as someone else's listing
+    # platform subdomain" just because it happens to be shaped like one).
+    is_chain = bool((tags or {}).get("brand") or (tags or {}).get("brand:wikidata") or (tags or {}).get("operator"))
+    # NOTE: AGGREGATORS (the ~30-name regex) is deliberately NOT re-checked against host0
+    # here: it also contains bare county/town words ("stafford", "spotsylvania") that are
+    # legitimate substrings of real local business domains (e.g. staffordjinsgarden.com) —
+    # it stays scoped to filtering raw SearXNG results in recover_site(), its existing job.
+    if (AGGREGATOR_MARKERS.search(blob) or DIRECTORY_CHROME_RE.search(blob)
+            or (not is_chain and platform_subdomain(host0, biz)) or CONFIRMED_THIRDPARTY_HOSTS.search(host0)):
         return False, hits + ["rejected:third-party listing site"]
+    if NOT_AFFILIATED_RE.search(blob):
+        return False, hits + ["rejected:page states it is not affiliated with the brand"]
+    outbound = pages[0].get("outbound_host")
+    if outbound and outbound != host0:
+        return False, hits + [f"rejected:page's own 'visit website' link points elsewhere ({outbound})"]
+    path0 = urllib.parse.urlparse(pages[0]["url"]).path
+    # a documented chain (OSM brand/operator tag) is allowed its own brand's locator path
+    # even when the stored LISTING name differs from the brand ("Fredericksburg Children's
+    # Academy" is Cadence Education's own local center; the chain operates under its own
+    # national brand domain, not the center's storefront name) -- requirement: "the chain's
+    # brand domain allowed for chains".
+    if LOCATOR_PATH_RE.search(path0) and not is_chain and not fr.host_matches_brand(host0, biz.get("name")):
+        return False, hits + ["rejected:dealer/store-locator path on a host that is not this business"]
     # the name may sit only in the <title>/og:site_name/logo alt (image logo); identifiers must be in page text
     named = fr.name_on_page(biz, blob + " · " + " · ".join(p.get("names", "") for p in pages))
-    if hits and not named:
-        hits = hits + ["rejected:business name not on page"]
-    return bool(hits) and named, hits
+    if not named:
+        return False, hits + ["rejected:business name not on page"]
+    if not hits:
+        return False, hits
+    # anchor each hit to the SPECIFIC page/snippet it came from -- own_location's "own-section"
+    # check needs the actual matched text, not an empty quote (a blank quote can only ever
+    # see the "own-page" case: every address on the page is the stored one. A page that is
+    # legitimately this location's own page but ALSO prints one OTHER branch's address in a
+    # "nearby locations" footer -- e.g. KFC's own locations.kfc.com page -- needs the
+    # per-snippet "own-section" check to still be accepted.)
+    own = False
+    for p in pages:
+        for h in fr.identity_hits(biz, p["text"]):
+            m = fr.locate_hit(biz, p["text"], h)
+            if not m:
+                continue
+            quote = fr.snippet(p["text"], m.start(), m.end(), 200)
+            if fr.own_location(biz, p["text"], quote) in ("own-page", "own-section"):
+                own = True
+                break
+        if own:
+            break
+    if not own:
+        no, word = fr.stored_street(biz)
+        if no and word:
+            return False, hits + ["rejected:matched identifiers are not this page's own address (own_location gate)"]
+        hits = hits + ["weak:no stored street to anchor identity (zip/phone only)"]
+    return True, hits
 
 
 def name_bits(raw: str) -> str:
@@ -440,7 +539,8 @@ def probe_home(url: str, biz: dict) -> tuple[list[dict], object, str]:
     pages = []
     t = fr.page_text(raw)
     if t:
-        pages.append({"url": final, "text": t, "norm": fr.nrm(t), "names": name_bits(raw)})
+        pages.append({"url": final, "text": t, "norm": fr.nrm(t), "names": name_bits(raw),
+                     "outbound_host": fr.outbound_website_host(raw, fr.host_of(final))})
     if not fr.identity_hits(biz, t):
         root = f"{urllib.parse.urlparse(final).scheme}://{urllib.parse.urlparse(final).netloc}"
         for p in ("/contact", "/contact-us"):
@@ -474,23 +574,13 @@ def recover_site(biz: dict, tags: dict, exclude_host: str | None) -> dict:
 
     def try_url(url, via):
         pages, status, final = probe_home(url, biz)
-        ok, hits = accept_candidate(biz, pages) if pages else (False, [])
+        ok, hits = accept_candidate(biz, pages, tags) if pages else (False, [])
         ev = None
         if ok:
             for p in pages:
-                if fr.identity_hits(biz, p["text"]):
-                    h = fr.identity_hits(biz, p["text"])[0]
-                    if h.startswith("street:"):
-                        no, word = h[7:].split(" ", 1)
-                        m = re.search(re.escape(no) + r"\s+(?:[NSEW]\.?\s+)?" + re.escape(word), p["text"], re.I)
-                    elif h.startswith("zip:"):
-                        m = re.search(r"\b" + h[4:] + r"\b", p["text"])
-                    else:
-                        m = None
-                        for pm in fr.PHONE_RE.finditer(p["text"]):
-                            if fr.digits(pm.group(0)) == fr.digits(biz.get("phone")):
-                                m = pm
-                                break
+                ph = fr.identity_hits(biz, p["text"])
+                if ph:
+                    m = fr.locate_hit(biz, p["text"], ph[0])
                     if m:
                         ev = {"url": p["url"], "quote": fr.snippet(p["text"], m.start(), m.end(), 200)}
                     break
@@ -515,7 +605,12 @@ def recover_site(biz: dict, tags: dict, exclude_host: str | None) -> dict:
                 rec["site"] = got
                 return rec
     town = re.sub(r"\s+(area|region)$", "", str(biz.get("city") or "Fredericksburg"), flags=re.I)
-    q = f"\"{biz.get('name')}\" {town} VA"
+    # include the record's OWN street so siblings of a multi-location chain (5 Goodwill slugs
+    # all searching "Goodwill" Fredericksburg VA) don't all converge on the same top result
+    # (hole b, day-biz-thirdparty-audit.md §3b).
+    no, word = fr.stored_street(biz)
+    street_bit = f"{no} {word}" if no and word else ""
+    q = re.sub(r"\s+", " ", f"\"{biz.get('name')}\" {street_bit} {town} VA").strip()
     rec["query"] = q
     urls = searx(q)
     if urls is None:
@@ -534,6 +629,19 @@ def recover_site(biz: dict, tags: dict, exclude_host: str | None) -> dict:
         if got:
             rec["site"] = got
             break
+        # the candidate's own 'Visit Website' pointed elsewhere (accept_candidate rejected it
+        # for that reason, not the usual third-party/locator reasons) -> that linked host is a
+        # NEW candidate worth checking in its own right, not a reason to give up on this result.
+        last = rec["candidates"][-1] if rec["candidates"] else {}
+        redirect = next((m for m in last.get("matched", []) if m.startswith("rejected:page's own 'visit website' link points elsewhere (")), None)
+        if redirect:
+            newhost = redirect.rsplit("(", 1)[1].rstrip(")")
+            if newhost and newhost != exclude_host and newhost not in seen:
+                seen.add(newhost)
+                got2 = try_url(f"https://{newhost}/", "outbound-redirect")
+                if got2:
+                    rec["site"] = got2
+                    break
         if len([c for c in rec["candidates"] if c["via"] == "searxng"]) >= 3:
             break
     return rec
@@ -570,6 +678,24 @@ def observe(base, model, biz, site, recovered=False):
         except Exception as e:
             obs["llm_error"] = str(e)[:200]
     return obs
+
+
+def flag_duplicate_recovery_sites(out: list[dict]) -> None:
+    """Two different businesses recovered to the exact same single-location URL in one round
+    is itself a red flag the pipeline already proved real twice today (goodwill-3/goodwill-5
+    both wired to the same storeshours.com/.../centralrd page). Website recovery is already
+    always HOLD downstream; this makes the collision VISIBLE on both records' hold rows
+    instead of relying on a human to notice it unprompted. Mutates `out` in place."""
+    by_url: dict[str, list[str]] = {}
+    for rec in out:
+        site = (rec.get("recovery") or {}).get("site")
+        if site:
+            by_url.setdefault(site, []).append(rec["slug"])
+    for rec in out:
+        site = (rec.get("recovery") or {}).get("site")
+        others = [s for s in by_url.get(site, []) if s != rec["slug"]] if site else []
+        if others:
+            rec["recovery"]["duplicate_recovery_url"] = {"url": site, "other_slugs": others}
 
 
 def main():
@@ -628,6 +754,9 @@ def main():
         out.append(rec)
         fr.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": model, "llm_base": base,
                  "searches_used": _searches["n"], "search_engine_errors": (_searches.get("engine_errors") or [])[-1:], "batch_file": str(batch_path), "observations": out}, Path(out_path))
+    flag_duplicate_recovery_sites(out)
+    fr.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "model": model, "llm_base": base,
+             "searches_used": _searches["n"], "search_engine_errors": (_searches.get("engine_errors") or [])[-1:], "batch_file": str(batch_path), "observations": out}, Path(out_path))
     print(f"wrote {out_path}: {len(out)} observations; searches used {_searches['n']}/{SEARCH_MAX}")
 
 

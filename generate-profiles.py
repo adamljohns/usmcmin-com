@@ -1112,7 +1112,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             'bio-page link and not the party-platform fallback.">'
             f'<strong>Documented to {html_escape(c["name"])}\'s own record:</strong> '
             f'{own_record_count} of {answered_count} answered questions ({own_record_pct}%) cite a vote, bill, '
-            'quote, or an accepted endorsement/rating for this candidacy. The rest rest on a party-platform '
+            'quote, or an accepted endorsement/rating for this candidacy. The others rest on a party-platform '
             f'document or the record\'s general sources. <a href="../../scoring-system.html#evidence-confidence">How we know &rarr;</a>'
             '</div>'
         )

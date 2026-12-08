@@ -48,7 +48,7 @@ CASES = [
     ('Added SRC-1205-VA-BOARDS (2026-12-05).', 'Added (2026-12-05).'),
     ('Added SRC-1204-GENERAL-VERIFY round 7 (independent verification against official state results).',
      'Added (independent verification against official state results).'),
-    ('[2026-07-19 COA2] HARD: city Pride Month page.', '[2026-07-19] HARD: city Pride Month page.'),
+    ('[2026-07-19 COA2] HARD: city Pride Month page.', '[2026-07-19] direct-evidence: city Pride Month page.'),
     # agent names: tags, namesake sweep bookkeeping, attribution prefixes
     ('Pro-border security.  [2026-10-05 Max namesake sweep 2] Twitter handle @tedcruz belongs to ted-cruz — removed (blank beats wrong).',
      'Pro-border security.'),
@@ -69,7 +69,7 @@ CASES = [
      'No official long-form bio located. Roster listing, not yet reviewed; not scored.'),
     ('Status=former is the win this batch — record now exits active queue under runbook rules. Lost 2025.', 'Lost 2025.'),
     ('[2026-06 RESOLUTE LOCAL refinement — slug-collision RESOLVED batch-44 via disambiguate-rick-west.py]. HARD evidence: presided.',
-     '[2026-06] HARD evidence: presided.'),
+     '[2026-06] direct evidence: presided.'),
     ('VPAP bot-walled for her name on this pass; not pursued per the no-captcha-solving rule. Sworn 2024.', 'Sworn 2024.'),
     ('Honesty demotion 2026-09-03: evidence label removed — 0 documented cells.', ''),
     ('Added 2026-05-14 as part of foreign-influence-v2 expansion. Party-default Democrat baseline; refine with primary-source review.', ''),
@@ -86,8 +86,8 @@ CASES = [
     # ---- 2026-12-06 night-com-debug: "null", rubric keys, status codes in words; code talk off ----
     ('No recorded vote -> null (not inferred from party).', 'No recorded vote → left unscored (not inferred from party).'),
     ('Endorsement could NOT be confirmed (null). Other answers left NULL.', 'Endorsement could NOT be confirmed (left unscored). Other answers left unscored.'),
-    ('Endorsed by REPRO Rising — sanctity_of_life q0 FALSE.', 'Endorsed by REPRO Rising — Sanctity of Life q0 FALSE.'),
-    ('Marked False (foreign_policy_restraint[q4] for AIPAC).', 'Marked False (Foreign Policy Restraint[q4] for AIPAC).'),
+    ('Endorsed by REPRO Rising — sanctity_of_life q0 FALSE.', 'Endorsed by REPRO Rising — Sanctity of Life question 0 FALSE.'),
+    ('Marked False (foreign_policy_restraint[q4] for AIPAC).', 'Marked False (Foreign Policy Restraint question 4 for AIPAC).'),
     ('Cliff Groh filed -> candidacy_status set to not_running.', 'Cliff Groh filed -> candidacy status set to not running.'),
     ('Null where no evidence.', 'Unscored where no evidence.'),
     ('Currency 2026-08-25: candidacy_status=lost_primary; status set to lost.', 'Currency 2026-08-25: candidacy status: lost primary; status set to lost.'),
@@ -95,6 +95,24 @@ CASES = [
      "With no date, build_election_html renders no 'Next Election' banner.",
      'Election-currency correction 2026-10-03: this record listed a next election date of 2026-06-02, a MS primary date.'),
     ('Source: https://example.gov/null_page/sanctity_of_life.html', 'Source: https://example.gov/null_page/sanctity_of_life.html'),
+    # ---- 2026-12-08 day-approved-site-cleanups: night-com-debug row 34 (TRUE/FALSE marks,
+    # q-indexes, "HARD"). TRUE/FALSE itself is a label and is never changed. ----
+    ('HARD TRUE Self-Defense & 2A q1 — voted YES on the resolution.',
+     'Confirmed TRUE (direct evidence) Self-Defense & 2A question 1 — voted YES on the resolution.'),
+    ('HARD FALSE Economic Stewardship q2 — voted NO.', 'Confirmed FALSE (direct evidence) Economic Stewardship question 2 — voted NO.'),
+    ('SOFT TRUE Public Justice — inferred from a news story.', 'Likely TRUE (indirect evidence) Public Justice — inferred from a news story.'),
+    ('30 LOCAL answers scored as 1T / 1F / 28 unscored = 50%.', '30 LOCAL answers scored as 1T / 1F / 28 unscored = 50%.'),
+    ('biblical_marriage q0/q1 FALSE.', 'Biblical Marriage questions 0 and 1 FALSE.'),
+    ('Public Justice & Law/Order q1-q4 and refuse_overreach q0+q1+q2+q4 left unscored.',
+     'Public Justice & Law/Order questions 1 through 4 and Refuse Overreach (Federal & State) questions 0, 1, 2 and 4 left unscored.'),
+    ('Strongest single signal: HARD FALSE Public Justice.', 'Strongest single signal: Confirmed FALSE (direct evidence) Public Justice.'),
+    ('Single HARD CELL: voted YES.', 'Single direct-evidence ANSWER: voted YES.'),
+    ('30 LOCAL answers scored as 1T / 0F / 29 unscored = 100% (sparse-data, single-cell denominator).',
+     '30 LOCAL answers scored as 1T / 0F / 29 unscored = 100% (based on a single answer).'),
+    ('30 LOCAL answers scored as 0T / 1F / 29 unscored = 0% (sparse-data signal).',
+     '30 LOCAL answers scored as 0T / 1F / 29 unscored = 0% (based on very limited evidence).'),
+    ('[2026-06-04] CONFIDENCE PROMOTION ONLY — no re-research; prior batch exhaustively swept this official.',
+     ''),
 ]
 bad = [(i, pn(i), want) for i, want in CASES if pn(i) != want]
 for b in bad:

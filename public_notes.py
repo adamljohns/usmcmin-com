@@ -105,6 +105,8 @@ _DROP_SENTENCE = re.compile('(?i)' + '|'.join([
     # code identifiers and scoring-engine bookkeeping (2026-12-06, night-com-debug)
     r'\bbuild_\w+', r'\bclassify_\w+',
     r'\bstaged\b', r'\bFOLLOW-UP:', r'\bTODO\b', r'\bblank beats wrong\b', r'^\s*No correction needed\b', r'\brefine with\b', r'-v\d+ expansion\b',
+    # pure process bookkeeping, no information about the official (2026-12-08, day-approved-site-cleanups)
+    r'\bCONFIDENCE PROMOTION\b',
 ]))
 
 # Rubric and status field names a reader should see in words (2026-12-06,
@@ -120,6 +122,7 @@ _FIELD_WORDS = {
     'self_defense': 'Self-Defense & 2A', 'self_def': 'Self-Defense & 2A',
     'foreign_policy_restraint': 'Foreign Policy Restraint', 'industry_capture': 'Industry Capture & Sovereignty',
     'public_justice': 'Public Justice & Law/Order', 'pub_justice': 'Public Justice & Law/Order',
+    'refuse_overreach': 'Refuse Overreach (Federal & State)',
     'refuse_federal_overreach': 'Refuse Federal Overreach', 'refuse_state_overreach': 'Refuse State Overreach',
     'foreign_policy': 'foreign policy', 'school_choice': 'school choice', 'america_first': 'America First',
     'candidacy_status': 'candidacy status', 'next_election_date': 'next election date', 'seat_up_next': 'seat up next',
@@ -141,6 +144,61 @@ _WORDS = [
     (re.compile(r'(?<![\w/.-])Null(?![\w/-]|\.\w)'), 'Unscored'),
     (_FIELD_RE, lambda m: _FIELD_WORDS[m[1]]),
 ]
+
+# Rubric question numbers, bare or bracketed, singly or in a short list/range
+# (2026-12-08, day-approved-site-cleanups: night-com-debug row 34, "q0" indexes).
+# "q1-q4" is a range (through); "q0/q1", "q0,q1", "q0+q1" are a short list.
+# Scores and labels are untouched -- this only spells out which numbered
+# question a sentence is talking about.
+_QTOKEN = r'\[q[0-9]\]|(?<![\w])q[0-9]'
+_QRUN = re.compile(r'(?:' + _QTOKEN + r')(?:\s*[/,+-]\s*(?:' + _QTOKEN + r'))*(?![\w\]])')
+
+
+def _qrun_sub(m):
+    raw = m.group(0)
+    nums = re.findall(r'q([0-9])', raw)
+    uniq = []
+    for n in nums:
+        if n not in uniq:
+            uniq.append(n)
+    if len(uniq) == 1:
+        out = f'question {uniq[0]}'
+    elif '-' in raw and '/' not in raw and ',' not in raw and '+' not in raw and len(uniq) == 2:
+        out = f'questions {uniq[0]} through {uniq[1]}'
+    elif len(uniq) == 2:
+        out = f'questions {uniq[0]} and {uniq[1]}'
+    else:
+        out = 'questions ' + ', '.join(uniq[:-1]) + f' and {uniq[-1]}'
+    # the bracket form is often glued straight onto the field name with no
+    # space ("Restraint[q4]"); keep a space between words either way.
+    prev = m.string[m.start() - 1:m.start()] if m.start() > 0 else ''
+    if prev and re.match(r'[\w)]', prev):
+        out = ' ' + out
+    return out
+
+
+# "HARD"/"SOFT" mark how direct the evidence behind a TRUE/FALSE call is.
+# The TRUE/FALSE word itself is a label and is never changed; only the
+# unexplained HARD/SOFT marker is spelled out (2026-12-08, day-approved-site-cleanups).
+_HARDSOFT_WORDS = [
+    (re.compile(r'\bHARD[- ](TRUE|FALSE)s\b'), lambda m: f'Confirmed {m[1]} findings (direct evidence)'),
+    (re.compile(r'\bSOFT[- ](TRUE|FALSE)s\b'), lambda m: f'Likely {m[1]} findings (indirect evidence)'),
+    (re.compile(r'\bHARD[- ](TRUE|FALSE)\b'), lambda m: f'Confirmed {m[1]} (direct evidence)'),
+    (re.compile(r'\bSOFT[- ](TRUE|FALSE)\b'), lambda m: f'Likely {m[1]} (indirect evidence)'),
+    (re.compile(r'\bHARD\s+evidence\b'), 'direct evidence'),
+    (re.compile(r'\bSOFT\s+evidence\b'), 'indirect evidence'),
+    (re.compile(r'\bHARD\b'), 'direct-evidence'),
+    (re.compile(r'\bSOFT\b'), 'indirect-evidence'),
+    (re.compile(r'\bCELL\b'), 'ANSWER'),
+]
+
+_WORDS.append((_QRUN, _qrun_sub))
+_WORDS.extend(_HARDSOFT_WORDS)
+
+# A rare, hand-checked phrase naming the research method rather than the
+# official (2026-12-08, day-approved-site-cleanups).
+_WORDS.append((re.compile(r'sparse-data,?\s*single-cell denominator'), 'based on a single answer'))
+_WORDS.append((re.compile(r'sparse-data signal\b'), 'based on very limited evidence'))
 
 _ABBREV = re.compile(r'(?:\b(?:U\.S|D\.C|Sen|Rep|Gov|Lt|Dr|St|Jr|Sr|Mr|Mrs|Ms|No|Inc|Co|Corp|vs|v|Jan|Feb|Mar|Apr|Aug|Sept|Sep|Oct|Nov|Dec|Ft|Mt|Gen|Col|Capt|Sgt|Hon|Asst|Dist|Pres|Atty|e\.g|i\.e|approx|est|[A-Z])\.)$')
 

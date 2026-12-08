@@ -22,6 +22,7 @@ markup trips an unrelated, pre-existing defect (noted inline, not fixed by this 
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 import urllib.parse
 from pathlib import Path
@@ -118,6 +119,72 @@ OWN_LOCATOR_PAGE = [{"url": "https://acmehardware.example/locations/va/frederick
                      "names": "", "outbound_host": None}]
 ok, hits = frf.accept_candidate({"name": "Acme Hardware", "address": "200 Elm St", "zip": "22401"}, OWN_LOCATOR_PAGE)
 check("a /locations/ path on the chain's OWN brand domain is NOT rejected by the locator rule", ok, hits)
+
+# ════════════════════════════════════════════════════════════════════════════════════
+# CHAIN EXEMPTION HOLE (Max review, 2026-12-08): "the listing carries a chain tag" is NOT
+# permission for any locator-shaped host. The exemption must require the HOST to match the
+# CHAIN'S OWN brand/operator -- not merely that the listing is some chain's own branch.
+# ════════════════════════════════════════════════════════════════════════════════════
+
+
+def _no_backstop():
+    """Temporarily blank the confirmed-bad-host backstop list so a test can prove a rejection
+    comes from a STRUCTURAL rule, not merely 'it happens to be on the list'. Caller must
+    restore with the returned value."""
+    orig = frf.CONFIRMED_THIRDPARTY_HOSTS
+    frf.CONFIRMED_THIRDPARTY_HOSTS = re.compile(r"(?!)")  # never matches
+    return orig
+
+
+# (a) Gander Outdoors' REAL OSM brand tag (confirmed in data/businesses.json via OSM import:
+# brand="Gander Outdoors", brand:wikidata="Q5520637") must NOT make vortexoptics.com an
+# allowed host just because Gander Outdoors is itself a chain -- the host has to match
+# Gander Outdoors' OWN brand, and vortexoptics.com is Vortex Optics', a different company.
+# Backstop list emptied for this one check so the structural rule alone is on trial.
+_orig_backstop = _no_backstop()
+try:
+    ok, hits = frf.accept_candidate(
+        {"name": "Gander Outdoors", "address": "3708 Plank Road", "zip": "22407"},
+        load("gander-outdoors.html", "https://vortexoptics.com/storelocator/gander-outdoors-fredericksburg"),
+        tags={"brand": "Gander Outdoors", "brand:wikidata": "Q5520637"})
+finally:
+    frf.CONFIRMED_THIRDPARTY_HOSTS = _orig_backstop
+check("HOLE FIXED: Gander Outdoors' real OSM brand tag does NOT exempt vortexoptics.com "
+      "(a different company's dealer page) even with the backstop host list emptied for this test",
+      not ok, hits)
+
+# (b) a synthetic case: a DIFFERENT chain-tagged listing, on a DIFFERENT company's dealer page
+ok, hits = frf.accept_candidate(
+    {"name": "Acme Hardware", "address": "200 Elm St", "zip": "22401"},
+    [{"url": "https://someoptics.example/storelocator/acme-hardware-fredericksburg",
+      "text": "Acme Hardware · 200 Elm St, Fredericksburg, VA 22401 · 540-555-0100",
+      "names": "", "outbound_host": None}],
+    tags={"brand": "Acme Hardware"})
+check("a chain-tagged listing's own brand must match the HOST -- a different company's "
+      "dealer-locator page for it is still rejected even though the listing carries a brand tag",
+      not ok, hits)
+
+# (c) the two real cases the exemption was written for still pass -- DMV, and Cadence
+# Education shown explicitly: it can ONLY be accepted through the operator tag, because the
+# operator's own name ("Cadence") is what matches the host, not the listing name.
+DMV_PAGE = [{"url": "https://www.dmv.virginia.gov/locations/fredericksburg",
+            "text": "DMV · 5700 Southpoint Centre Boulevard, Fredericksburg, VA 22407 · Hours: Mon-Fri 8am-5pm",
+            "names": "", "outbound_host": None}]
+ok, hits = frf.accept_candidate({"name": "DMV", "address": "5700 Southpoint Centre Boulevard", "zip": "22407"},
+                                DMV_PAGE, tags={"operator": "Virginia Department of Motor Vehicles"})
+check("dmv.virginia.gov is still accepted (host matches the listing's OWN name 'DMV' directly)", ok, hits)
+
+ACADEMY_PAGE = [{"url": "https://www.cadence-education.com/locations/va/fredericksburg/860/",
+                "text": "Fredericksburg Children's Academy · 365 Ferry Road, Fredericksburg, VA 22405",
+                "names": "", "outbound_host": None}]
+academy_biz = {"name": "Fredericksburg Children's Academy", "address": "365 Ferry Road", "zip": "22405"}
+ok_no_tag, hits_no_tag = frf.accept_candidate(academy_biz, ACADEMY_PAGE, tags={})
+check("WITHOUT the operator tag, cadence-education.com is rejected for 'Fredericksburg Children's "
+      "Academy' (host matches neither the listing name nor any chain tag)", not ok_no_tag, hits_no_tag)
+ok_tag, hits_tag = frf.accept_candidate(academy_biz, ACADEMY_PAGE, tags={"operator": "Cadence Education"})
+check("WITH the operator tag ('Cadence Education'), the SAME page is accepted -- it is the "
+      "OPERATOR value that matches the host ('cadence' in cadence-education.com), not the listing name",
+      ok_tag, hits_tag)
 
 # ════════════════════════════════════════════════════════════════════════════
 # HOLE (b): branch identity — the real Goodwill / Firehouse Subs / Hair Cuttery cases.

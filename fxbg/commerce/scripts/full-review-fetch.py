@@ -468,17 +468,23 @@ def accept_candidate(biz: dict, pages: list[dict], tags: dict | None = None) -> 
     blob = " · ".join(p["text"] for p in pages)
     host0 = fr.host_of(pages[0]["url"])
     hits = fr.identity_hits(biz, blob)
-    # a documented chain/government operator (OSM brand/brand:wikidata/operator tag) is
-    # allowed its own brand's subdomain shape even when the stored LISTING name differs
-    # (DMV's own dmv.virginia.gov is not "a business name used as someone else's listing
-    # platform subdomain" just because it happens to be shaped like one).
-    is_chain = bool((tags or {}).get("brand") or (tags or {}).get("brand:wikidata") or (tags or {}).get("operator"))
+    # a documented chain/government operator is allowed its OWN brand's subdomain/locator
+    # shape even when the stored LISTING name differs (DMV's own dmv.virginia.gov; Cadence
+    # Education's own locations page for "Fredericksburg Children's Academy") -- but ONLY
+    # when the HOST actually belongs to THAT brand. A listing carrying a brand tag is not
+    # itself permission for ANY locator-shaped host: Gander Outdoors is itself a chain with
+    # its own OSM brand tag ("Gander Outdoors"), and vortexoptics.com is not Gander
+    # Outdoors' brand -- it's a different company's dealer-locator page about Gander
+    # Outdoors, and must still be rejected. Match the host against the business's own name
+    # OR, if the tags give one, the brand/operator tag's own text -- never bare "has a tag".
+    chain_name = (tags or {}).get("brand") or (tags or {}).get("operator")
+    is_chain_host = fr.host_matches_brand(host0, biz.get("name")) or bool(chain_name) and fr.host_matches_brand(host0, chain_name)
     # NOTE: AGGREGATORS (the ~30-name regex) is deliberately NOT re-checked against host0
     # here: it also contains bare county/town words ("stafford", "spotsylvania") that are
     # legitimate substrings of real local business domains (e.g. staffordjinsgarden.com) —
     # it stays scoped to filtering raw SearXNG results in recover_site(), its existing job.
     if (AGGREGATOR_MARKERS.search(blob) or DIRECTORY_CHROME_RE.search(blob)
-            or (not is_chain and platform_subdomain(host0, biz)) or CONFIRMED_THIRDPARTY_HOSTS.search(host0)):
+            or (not is_chain_host and platform_subdomain(host0, biz)) or CONFIRMED_THIRDPARTY_HOSTS.search(host0)):
         return False, hits + ["rejected:third-party listing site"]
     if NOT_AFFILIATED_RE.search(blob):
         return False, hits + ["rejected:page states it is not affiliated with the brand"]
@@ -486,12 +492,7 @@ def accept_candidate(biz: dict, pages: list[dict], tags: dict | None = None) -> 
     if outbound and outbound != host0:
         return False, hits + [f"rejected:page's own 'visit website' link points elsewhere ({outbound})"]
     path0 = urllib.parse.urlparse(pages[0]["url"]).path
-    # a documented chain (OSM brand/operator tag) is allowed its own brand's locator path
-    # even when the stored LISTING name differs from the brand ("Fredericksburg Children's
-    # Academy" is Cadence Education's own local center; the chain operates under its own
-    # national brand domain, not the center's storefront name) -- requirement: "the chain's
-    # brand domain allowed for chains".
-    if LOCATOR_PATH_RE.search(path0) and not is_chain and not fr.host_matches_brand(host0, biz.get("name")):
+    if LOCATOR_PATH_RE.search(path0) and not is_chain_host:
         return False, hits + ["rejected:dealer/store-locator path on a host that is not this business"]
     # the name may sit only in the <title>/og:site_name/logo alt (image logo); identifiers must be in page text
     named = fr.name_on_page(biz, blob + " · " + " · ".join(p.get("names", "") for p in pages))

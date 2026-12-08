@@ -292,6 +292,67 @@ def main():
           len(url_collisions) == 0,
           str(url_collisions[:5]))
 
+    # 15. OWN-RECORD KIND EXCLUSION (2026-12-08, MBP-1208-WV-INFERRED): a claim whose
+    #     `kind` is 'party_platform' or 'inferred' is a real, named basis but it is the
+    #     PARTY'S or the CAUCUS/APPOINTER'S record, not the official's own vote/bill/quote
+    #     -- it must never be counted by documented_own_record_count() even though it DOES
+    #     count toward the looser backed_answer_count(). (The fault this guards: the first
+    #     cut of the 2026-12-08 WV citation pass attached 19 caucus/appointment-basis claims
+    #     at kind='record' -- the default -- and the public page immediately overstated
+    #     Betsy Kelly's and Ben Queen's "documented to own record" count by exactly that many.)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("genprof_invariant", os.path.join(REPO, "generate-profiles.py"))
+    genprof = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, REPO)
+    spec.loader.exec_module(genprof)
+
+    _synthetic = {
+        "name": "Test Candidate",
+        "scores": {"self_defense": [True, True, True, None, None]},
+        "claims": [
+            {"category": "self_defense", "question_idx": 0, "kind": "record"},
+            {"category": "self_defense", "question_idx": 1, "kind": "party_platform"},
+            {"category": "self_defense", "question_idx": 2, "kind": "inferred"},
+        ],
+    }
+    own = genprof.documented_own_record_count(_synthetic)
+    backed_ct = genprof.backed_answer_count(_synthetic)
+    check("own-record guard: documented_own_record_count counts only the plain-kind cell (1), "
+          "not the party_platform or inferred cells",
+          own == 1, f"got {own}, expected 1")
+    check("backed guard (contrast): backed_answer_count counts ALL THREE cells (3) -- "
+          "party_platform and inferred both still clear the looser backing bar",
+          backed_ct == 3, f"got {backed_ct}, expected 3")
+
+    # Same assertion against the real 2026-12-08 WV data: every one of the 19 claims this
+    # task added with kind='inferred' must be excluded from own-record on its real record.
+    wv_inferred_ids = {
+        'ben-queen-sanctity_of_life-1-bq4', 'ben-queen-sanctity_of_life-2-bq5',
+        'ben-queen-sanctity_of_life-3-bq6', 'ben-queen-sanctity_of_life-4-bq7',
+        'bill-hamilton-sanctity_of_life-1-bh6', 'bill-hamilton-sanctity_of_life-2-bh7',
+        'bill-hamilton-sanctity_of_life-3-bh8', 'bill-hamilton-sanctity_of_life-4-bh9',
+        'jack-woodrum-sanctity_of_life-2-jw5', 'jack-woodrum-sanctity_of_life-3-jw6',
+        'jack-woodrum-sanctity_of_life-4-jw7',
+        'bill-bell-sanctity_of_life-1-899k', 'bill-bell-sanctity_of_life-2-899l',
+        'bill-bell-sanctity_of_life-3-899m', 'bill-bell-sanctity_of_life-4-899n',
+        'betsy-kelly-sanctity_of_life-1-899o', 'betsy-kelly-sanctity_of_life-2-899p',
+        'betsy-kelly-sanctity_of_life-3-899q', 'betsy-kelly-sanctity_of_life-4-899r',
+    }
+    found_inferred = set()
+    wrong_kind = []
+    for c in C:
+        if c.get('state') != 'WV':
+            continue
+        for cl in (c.get('claims') or []):
+            if cl.get('id') in wv_inferred_ids:
+                found_inferred.add(cl['id'])
+                if cl.get('kind') != 'inferred':
+                    wrong_kind.append((cl['id'], cl.get('kind')))
+    check(f"data: all 19 WV 2026-12-08 caucus/appointment-basis claims carry kind='inferred' "
+          f"({len(found_inferred)}/19 found, {len(wrong_kind)} wrong-kind)",
+          len(found_inferred) == 19 and not wrong_kind,
+          str(wrong_kind) or f"only found {len(found_inferred)} of 19")
+
     print(f"\n{'='*60}\n{len(PASSES)} passed, {len(FAILS)} FAILED")
     if FAILS:
         print("BROKEN INVARIANTS:")

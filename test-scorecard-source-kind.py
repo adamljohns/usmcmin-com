@@ -112,6 +112,32 @@ def main():
     check("is_roster_or_office: False for a questionnaire (narrower than the data-repair set)",
           not is_roster_or_office("https://www.fxbgadvance.com/p/questionnaire-x"))
 
+    # ---- claims[].kind own-record exclusion (2026-12-08, MBP-1208-WV-INFERRED) ------
+    # NOTE: this is a DIFFERENT `kind` namespace than source_kind() above -- that one
+    # classifies a URL (roster_only/news/campaign_site/...); this one classifies a
+    # claims[] entry's evidentiary weight (record/party_platform/inferred). Added here
+    # per Max's 2026-12-08 review because it is the file named "kind"; the primary,
+    # fuller regression guard (synthetic candidate + the real 19 WV records) lives in
+    # test-scorecard-invariants.py invariant #15 -- run that one for the authoritative
+    # check. This is a light duplicate so running THIS file alone still catches the fault.
+    import importlib.util
+    import os as _os
+    _repo = _os.path.dirname(_os.path.abspath(__file__))
+    _spec = importlib.util.spec_from_file_location("genprof_src_kind_test", _os.path.join(_repo, "generate-profiles.py"))
+    _genprof = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_genprof)
+    _synthetic = {
+        "name": "Test Candidate",
+        "scores": {"self_defense": [True, True, True]},
+        "claims": [
+            {"category": "self_defense", "question_idx": 0, "kind": "record"},
+            {"category": "self_defense", "question_idx": 1, "kind": "party_platform"},
+            {"category": "self_defense", "question_idx": 2, "kind": "inferred"},
+        ],
+    }
+    check("claims kind: documented_own_record_count excludes 'inferred' same as 'party_platform' (counts only 1 of 3)",
+          _genprof.documented_own_record_count(_synthetic) == 1)
+
     print(f"\n{len(PASSES)} passed, {len(FAILS)} failed")
     return 0 if not FAILS else 1
 

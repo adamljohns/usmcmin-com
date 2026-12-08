@@ -125,18 +125,24 @@ def documented_own_record_count(c):
     """How many ANSWERED cells cite the official's OWN vote, bill, quote, or an
     accepted endorsement/rating for this candidacy -- a claims[] entry whose
     `kind` is not the tier-3 party-platform fallback (see
-    docs/scorecard-evidence-policy-2026-08-16.md). Unlike backed_answer_count()
-    above (which also counts a bare footnote reference or a platform-derived
-    claim as "backed"), this is the stricter reading the 2026-12-08 evidence
-    audit used: footnote-only cells and platform-fallback claims do NOT count
-    here, even though they can clear the looser backed_answer_count() bar.
-    Added so a reader can see, per official, how much of the displayed score
-    rests on the official's own record vs. a party-typical default or no
-    citation at that specific question. Does not change any score or grade."""
+    docs/scorecard-evidence-policy-2026-08-16.md) AND not the 2026-12-08
+    `inferred` kind (caucus membership, leadership role, or appointment used
+    as the stated basis for an answer per Adam's 2026-12-08 ruling -- a real,
+    named, dated basis, but it is the CAUCUS'S or APPOINTER'S record, not the
+    official's own vote/bill/quote; MBP-1208-WV-INFERRED). Unlike
+    backed_answer_count() above (which also counts a bare footnote reference,
+    a platform-derived claim, OR an inferred claim as "backed" -- backing just
+    means some citation exists), this is the stricter reading the 2026-12-08
+    evidence audit used: footnote-only cells, platform-fallback claims, and
+    inferred claims do NOT count here, even though they can clear the looser
+    backed_answer_count() bar. Added so a reader can see, per official, how
+    much of the displayed score rests on the official's own record vs. a
+    party-typical default, a caucus-level inference, or no citation at that
+    specific question. Does not change any score or grade."""
     sc = c.get('scores') or {}
     own = set()
     for cl in (c.get('claims') or []):
-        if cl.get('kind') == 'party_platform':
+        if cl.get('kind') in ('party_platform', 'inferred'):
             continue
         cat, qi = cl.get('category'), cl.get('question_idx')
         arr = sc.get(cat) or []

@@ -663,14 +663,17 @@
   }
 
   // Stricter than backedAnswerCount(): only a claims[] entry whose kind is
-  // NOT the tier-3 party-platform fallback counts as the official's own
-  // record (docs/scorecard-evidence-policy-2026-08-16.md). Mirrors
+  // NOT the tier-3 party-platform fallback, AND NOT the 2026-12-08 'inferred'
+  // kind (caucus/leadership/appointment basis -- real and named, but it is
+  // the caucus's or appointer's record, not the official's own vote/bill/
+  // quote; MBP-1208-WV-INFERRED), counts as the official's own record
+  // (docs/scorecard-evidence-policy-2026-08-16.md). Mirrors
   // generate-profiles.py's documented_own_record_count().
   function ownRecordCount(c) {
     var sc = c.scores || {};
     var own = {};
     (c.claims || []).forEach(function(cl) {
-      if (cl.kind === 'party_platform') return;
+      if (cl.kind === 'party_platform' || cl.kind === 'inferred') return;
       var cat = cl.category, qi = cl.question_idx;
       if (cat == null || typeof qi !== 'number') return;
       var arr = sc[cat] || [];

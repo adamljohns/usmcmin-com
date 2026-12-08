@@ -61,6 +61,15 @@ CHIP_RE = re.compile(
 )
 NOT_SCORED_RE = re.compile(r"Not scored yet")
 
+# 2026-12-08 (MBP-1208-WV-INFERRED): the profile page's own "Documented to
+# <name>'s own record" sentence (generate-profiles.py's own_record_html) uses
+# the SAME documented_own_record_count()/ownRecordCount() split this fault
+# touched -- a future edit to either implementation's kind-exclusion list
+# could silently drift the two apart again (exactly what happened to grade
+# parity before this test existed). Extract "N of M answered questions" from
+# the rendered page and compare against the list page's own computeDisplay().
+OWN_RECORD_RE = re.compile(r"own record:</strong>\s*(\d+) of (\d+) answered questions")
+
 
 def _find_script_with(html, needle):
     for m in re.finditer(r"<script>(.*?)</script>", html, re.S):
@@ -151,6 +160,8 @@ for (const c of data.candidates) {
     slug: c.slug,
     grade: disp.unscored ? null : disp.grade,
     pct: disp.pct,
+    ownRecord: disp.ownRecord,
+    answered: disp.answered,
   });
 }
 process.stdout.write(JSON.stringify(out));
@@ -163,13 +174,15 @@ def ground_truth(state, slug):
         with open(path, encoding="utf-8") as f:
             html = f.read()
     except FileNotFoundError:
-        return "NO_PAGE", None, None
+        return "NO_PAGE", None, None, None
     m = CHIP_RE.search(html)
+    own = OWN_RECORD_RE.search(html)
+    own_pair = (int(own.group(1)), int(own.group(2))) if own else None
     if m:
-        return "OK", m.group(1), int(m.group(2))
+        return "OK", m.group(1), int(m.group(2)), own_pair
     if NOT_SCORED_RE.search(html):
-        return "OK", None, 0
-    return "UNPARSEABLE", None, None
+        return "OK", None, 0, own_pair
+    return "UNPARSEABLE", None, None, None
 
 
 def main():
@@ -203,13 +216,14 @@ def main():
 
     total = 0
     mismatches = []
+    own_record_mismatches = []
     no_page = 0
     js_errors = []
     for row in rows:
         if row.get("error"):
             js_errors.append(row)
             continue
-        status, gt_grade, gt_pct = ground_truth(row["state"], row["slug"])
+        status, gt_grade, gt_pct, gt_own = ground_truth(row["state"], row["slug"])
         if status == "NO_PAGE":
             no_page += 1
             continue
@@ -219,6 +233,13 @@ def main():
         total += 1
         if row["grade"] != gt_grade:
             mismatches.append((row["name"], row["state"], row["grade"], row["pct"], gt_grade, gt_pct))
+        # Own-record parity (MBP-1208-WV-INFERRED): only checked when the profile page
+        # actually rendered the "Documented to own record" sentence (gt_own is not None
+        # -- unscored/zero-answered candidates render neither surface's version of it).
+        if gt_own is not None and (row.get("ownRecord"), row.get("answered")) != gt_own:
+            own_record_mismatches.append(
+                (row["name"], row["state"], row.get("ownRecord"), row.get("answered"), gt_own[0], gt_own[1])
+            )
 
     print(f"  checked {total} candidates with a generated profile page "
           f"({no_page} had no page on disk, {len(js_errors)} raised a JS error)")
@@ -235,8 +256,20 @@ def main():
             print(f"  ... and {len(mismatches) - 25} more")
         return 1
 
+    if own_record_mismatches:
+        print(f"\nFAIL: {len(own_record_mismatches)} official(s) show a different "
+              f"'documented to own record' count on the results list than on their own "
+              f"profile page:")
+        for name, state, list_own, list_ans, profile_own, profile_ans in own_record_mismatches[:25]:
+            print(f"  FAIL  {name} ({state}): list says {list_own}/{list_ans}, "
+                  f"profile says {profile_own}/{profile_ans}")
+        if len(own_record_mismatches) > 25:
+            print(f"  ... and {len(own_record_mismatches) - 25} more")
+        return 1
+
     print(f"\nPASS: list-page grade matches the profile page for all {total} candidates, "
-          f"0 disagreements.")
+          f"0 disagreements. Own-record count also matches for all candidates where the "
+          f"profile page renders it.")
     return 0 if not js_errors else 1
 
 

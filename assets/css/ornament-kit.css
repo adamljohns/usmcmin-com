@@ -72,9 +72,57 @@ body.light-mode .ok-crest { filter: drop-shadow(0 2px 10px rgba(156,122,30,0.22)
 }
 body.light-mode .ok-hero-art { border-color: #d4d0c8; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
 
+/* hero backdrop: brings the engraving into the first screen, held behind
+   the headline with a mask fade + scrim so copy stays readable. z-index:-1
+   keeps it under the in-flow hero copy in .hero's own stacking context. */
+.ok-hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url('../images/home-hero-engraving.webp');
+  background-size: cover;
+  background-position: center 38%;
+  opacity: 0.07;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 72%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 72%, transparent);
+  pointer-events: none;
+}
+.ok-hero-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 60%, rgba(255,255,255,0.8) 100%);
+}
+[data-theme="dark"] .ok-hero-backdrop { opacity: 0.22; }
+[data-theme="dark"] .ok-hero-backdrop::after {
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 60%, rgba(0,0,0,0.78) 100%);
+}
+.ok-crest-wrap { position: relative; z-index: 1; }
+
+/* section-header treatment: emblem, hairline rule, small-caps label --
+   sits directly above the existing .section-label, which stays untouched. */
+.ok-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 0.65rem;
+  color: var(--gold, #A8B0BC);
+}
+.ok-eyebrow .ok-icon { width: 20px; height: 20px; opacity: 0.9; }
+.ok-eyebrow .ok-rule {
+  width: 30px; height: 1px;
+  background: linear-gradient(to right, transparent, currentColor, transparent);
+  opacity: 0.6;
+}
+.ok-eyebrow.ok-eyebrow-left { justify-content: flex-start; }
+.ok-eyebrow.ok-eyebrow-left .ok-rule { background: linear-gradient(to right, currentColor, transparent); }
+
 @media (max-width: 480px) {
   .ok-divider { margin: 34px 0; gap: 10px; }
   .ok-divider .ok-line { max-width: 70px; }
   .ok-crest { width: 52px; height: 62px; }
   .ok-hero-art { margin-bottom: 28px; }
+  .ok-hero-backdrop { opacity: 0.05; }
+  [data-theme="dark"] .ok-hero-backdrop { opacity: 0.16; }
 }

@@ -107,7 +107,7 @@ const fieldManual = {
       { key: 'slides', heading: 'Slide decks', note: 'PDF study decks.' },
       { key: 'infographics', heading: 'Field graphics', note: 'Single-page visual summaries.' },
       { key: 'reports', heading: 'Read', note: 'Study reports as clean, printable PDFs.' },
-      { key: 'ministry', heading: 'From U.S.M.C. Ministries', note: 'Our own writing on questions this module raises.' },
+      { key: 'ministry', heading: 'From Uniting, Serving, Mentoring, and Counseling Ministries', note: 'Our own writing on questions this module raises.' },
       { key: 'quiz', heading: 'Drill', note: 'Interactive knowledge check.' }
     ],
     withheldNotice: null,

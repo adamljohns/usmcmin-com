@@ -90,7 +90,7 @@ MB = 0.72 * inch
 USABLE_W = W - ML - MR
 
 COURSE_NAME = "The Husband Course · The Marriage Academy"
-MINISTRY = "U.S.M.C. Ministries"
+MINISTRY = "Uniting, Serving, Mentoring, and Counseling Ministries"
 
 def ascii_safe(s):
     """Playfair covers the smart punctuation we use, but form-field text and

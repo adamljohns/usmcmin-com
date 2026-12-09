@@ -36,7 +36,7 @@ const CORE_ASSETS = [
   '/tmc-father/module-05.html',
   '/tmc-father/module-06.html',
   '/tmc-father/module-07.html',
-  '/assets/css/main.css?v=1105',
+  '/assets/css/main.css?v=1209n',
   '/assets/css/tmc-father.v2.css',
   '/assets/js/main.js?v=1105',
   '/assets/js/tmc-father.v1.js',

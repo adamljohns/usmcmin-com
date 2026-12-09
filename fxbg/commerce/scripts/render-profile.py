@@ -130,9 +130,10 @@ def visited_panel(biz: dict) -> str:
     data bug (see test-business-markers.py), not a display condition."""
     if not biz.get("personally_visited") or not biz.get("personally_visited_date"):
         return ""
-    when = esc(biz["personally_visited_date"])
+    # The stored date is when the Principal turned the marker on, not a visit date,
+    # so it stays in the data and is not printed.
     return f'''<div class="panel adam-visited">
-  <p>★ {esc(PERSONALLY_VISITED_B)}<br><span class="meta">Visited {when}.</span></p>
+  <p>★ {esc(PERSONALLY_VISITED_B)}</p>
 </div>'''
 
 

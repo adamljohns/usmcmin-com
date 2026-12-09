@@ -178,8 +178,8 @@
         const tel = (b.p || '').split(/\s*(?:x|ext\.?)\s*/i)[0].replace(/[^\d+]/g, '');
         const where = b.a ? `${b.a}${b.t && !b.a.includes(b.t) ? ', ' + b.t : ''}` : (b.t || '');
         return `<article class="biz-card" style="border-color:${c}55">
-          <div class="eyebrow" style="color:${c}">${esc((b.o || 'gray').toUpperCase())}${b.f ? ' · Featured' : ''}</div>
-          ${b.v ? '<div class="visited-marker">★ This business has been personally visited and is personally recommended by Adam Johns.</div>' : ''}
+          <div class="eyebrow" style="color:${c}">${esc((b.o || 'gray').toUpperCase())}${b.f ? ' · Featured' : ''}${b.v ? ' · Visited' : ''}</div>
+          ${b.pv ? '<div class="visited-marker">★ This business has been personally visited and is personally recommended by Adam Johns.</div>' : ''}
           <h3><a href="business/${encodeURIComponent(b.s)}.html">${esc(b.n)}</a></h3>
           <div class="meta">${esc(label(b.c))} · ${esc(where)}${b.p ? ` · <a href="tel:${esc(tel)}">${esc(b.p)}</a>` : ''}</div>
           ${b.d ? `<p style="font-size:0.9rem;color:var(--gray-light);margin:0 0 10px">${esc(b.d)}${b.d.length >= 160 ? '…' : ''}</p>` : ''}

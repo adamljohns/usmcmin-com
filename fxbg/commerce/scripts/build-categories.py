@@ -228,11 +228,13 @@ def write_directory_index(data: dict, businesses: list[dict]) -> None:
             row["y"], row["x"] = round(b["lat"], 5), round(b["lng"], 5)
         if b.get("featured"):
             row["f"] = 1
-        # "v" = the Level-Two public marker (Principal ruling TG10829, M6 C5iSR wording,
-        # 2026-12-09). personally_visited is the public flag; the legacy internal
-        # adam_visited field is a separate stat (build-stats.py) and is never surfaced here.
-        if b.get("personally_visited") and b.get("personally_visited_date"):
+        # "v" = the long-standing "Visited" tag on a card (adam_visited), unchanged.
+        if b.get("adam_visited"):
             row["v"] = 1
+        # "pv" = the Level-Two public marker (Principal ruling TG10829, M6 C5iSR wording).
+        # Only the Principal turns it on, one business at a time.
+        if b.get("personally_visited") and b.get("personally_visited_date"):
+            row["pv"] = 1
         rows.append({k: v for k, v in row.items() if v not in ("", 0, None)})
     out = {
         "updated": data.get("updated"),

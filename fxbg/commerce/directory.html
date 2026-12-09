@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Directory — Christ-Centered Commerce</title>
   <meta name="description" content="Search 2,200+ Fredericksburg-area businesses by name, trade or category — address, phone and a 10-factor Christ-centered commerce scorecard." />
-  <link rel="stylesheet" href="assets/commerce.css?v=20261031-c5isr" />
+  <link rel="stylesheet" href="assets/commerce.css?v=20261209-disclosure" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
   <style>
@@ -42,6 +42,7 @@
     <div class="module-tag">Directory</div>
     <h1 class="profile-title">Fredericksburg <span style="color:var(--gold)">Listings</span></h1>
     <p class="meta">Search by name or trade · filter by category or band · tap a listing for address, phone, hours and the scorecard</p>
+    <p class="c5isr-disclosure">Ratings on this page are compiled by C5iSR staff from publicly available information; none are personal endorsements unless a listing states otherwise.</p>
 
     <div class="panel">
       <div class="filter-bar">
@@ -177,7 +178,8 @@
         const tel = (b.p || '').split(/\s*(?:x|ext\.?)\s*/i)[0].replace(/[^\d+]/g, '');
         const where = b.a ? `${b.a}${b.t && !b.a.includes(b.t) ? ', ' + b.t : ''}` : (b.t || '');
         return `<article class="biz-card" style="border-color:${c}55">
-          <div class="eyebrow" style="color:${c}">${esc((b.o || 'gray').toUpperCase())}${b.f ? ' · Featured' : ''}${b.v ? ' · Visited' : ''}</div>
+          <div class="eyebrow" style="color:${c}">${esc((b.o || 'gray').toUpperCase())}${b.f ? ' · Featured' : ''}</div>
+          ${b.v ? '<div class="visited-marker">★ This business has been personally visited and is personally recommended by Adam Johns.</div>' : ''}
           <h3><a href="business/${encodeURIComponent(b.s)}.html">${esc(b.n)}</a></h3>
           <div class="meta">${esc(label(b.c))} · ${esc(where)}${b.p ? ` · <a href="tel:${esc(tel)}">${esc(b.p)}</a>` : ''}</div>
           ${b.d ? `<p style="font-size:0.9rem;color:var(--gray-light);margin:0 0 10px">${esc(b.d)}${b.d.length >= 160 ? '…' : ''}</p>` : ''}

@@ -228,7 +228,10 @@ def write_directory_index(data: dict, businesses: list[dict]) -> None:
             row["y"], row["x"] = round(b["lat"], 5), round(b["lng"], 5)
         if b.get("featured"):
             row["f"] = 1
-        if b.get("adam_visited"):
+        # "v" = the Level-Two public marker (Principal ruling TG10829, M6 C5iSR wording,
+        # 2026-12-09). personally_visited is the public flag; the legacy internal
+        # adam_visited field is a separate stat (build-stats.py) and is never surfaced here.
+        if b.get("personally_visited") and b.get("personally_visited_date"):
             row["v"] = 1
         rows.append({k: v for k, v in row.items() if v not in ("", 0, None)})
     out = {

@@ -111,6 +111,31 @@ def botb_line(biz: dict) -> str:
     return " · ".join(parts)
 
 
+# Default disclosure (directory-wide) and the Level-Two "personally visited" marker.
+# Wording is fixed by the Principal's ruling, 2026-12-08 (TG10829, "M6 C5iSR wording"):
+# workspace/drafts/c5isr-line-1208/carnegie-two-levels.md section 1 option A (disclosure)
+# and section 3 option B (Level Two). Do not edit the wording here; it is not staff's to write.
+DISCLOSURE_A = ("Ratings on this page are compiled by C5iSR staff from publicly available "
+                "information; none are personal endorsements unless a listing states otherwise.")
+PERSONALLY_VISITED_B = "This business has been personally visited and is personally recommended by Adam Johns."
+
+
+def disclosure_panel() -> str:
+    return f'<p class="c5isr-disclosure">{esc(DISCLOSURE_A)}</p>'
+
+
+def visited_panel(biz: dict) -> str:
+    """Level Two. Only Adam turns this on, one business at a time, after his own visit —
+    never set by staff, never applied in bulk. Requires a date; a flag with no date is a
+    data bug (see test-business-markers.py), not a display condition."""
+    if not biz.get("personally_visited") or not biz.get("personally_visited_date"):
+        return ""
+    when = esc(biz["personally_visited_date"])
+    return f'''<div class="panel adam-visited">
+  <p>★ {esc(PERSONALLY_VISITED_B)}<br><span class="meta">Visited {when}.</span></p>
+</div>'''
+
+
 def closed_panel(biz: dict) -> str:
     if not biz.get("closed"):
         return ""
@@ -400,7 +425,7 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{esc(biz.get("name", ""))}{(", " + esc(where)) if where else ""} — {esc(category_label(cat))}, {esc(biz.get("city") or "Fredericksburg")} · Christ-Centered Commerce</title>
   <meta name="description" content="{esc(biz.get('name', ''))}{((" " if where.startswith(("near ", "in ")) else " at ") + esc(where)) if where else ""} ({esc(category_label(cat))}, {esc(biz.get('city') or 'Fredericksburg area')}) — {esc(contact)} on file, and the 10-Factor Christ-Centered Commerce scorecard." />
-  <link rel="stylesheet" href="../assets/commerce.css?v=20261205-logo" />
+  <link rel="stylesheet" href="../assets/commerce.css?v=20261209-disclosure" />
   {dirbar.HEAD_TAGS}
   {json_ld(biz, tags)}
 </head>
@@ -424,6 +449,9 @@ def render_profile(biz: dict, osm: dict | None = None, alt_tags: dict | None = N
       <div class="meta">{" · ".join(x for x in meta_bits if x)}</div>
       <div class="color-profile-chip"><span>{esc(prof)}</span></div>
     </header>
+
+    {disclosure_panel()}
+    {visited_panel(biz)}
 
     {closed_panel(biz)}
     {contact_panel(biz, tags)}{own_words_panel(biz)}

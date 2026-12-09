@@ -1,4 +1,4 @@
-/* USMC Ministries — shared site JS (nav toggle, theme toggle, accessibility) */
+/* Uniting, Serving, Mentoring, and Counseling Ministries — shared site JS (nav toggle, theme toggle, accessibility) */
 (function () {
   'use strict';
 

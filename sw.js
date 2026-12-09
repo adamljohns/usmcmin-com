@@ -22,7 +22,7 @@ const CORE_ASSETS = [
   '/find-my-reps.html',
   '/citizen-table.html',
   '/citizen-issues.html',
-  '/assets/css/main.min.css?v=1105',
+  '/assets/css/main.min.css?v=1209n',
   '/assets/css/profile.min.css?v=1105',
   '/assets/js/profile.min.js?v=1105',
   '/assets/img/crest-2026.png',

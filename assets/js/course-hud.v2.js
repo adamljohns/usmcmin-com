@@ -1,6 +1,6 @@
 /*
  * course-hud.v2.js — per-page progress HUD for the Watchman's Course
- * (ai-mission-week-*.html) and the USMC Ministries AI Mission boot camp
+ * (ai-mission-week-*.html) and the Uniting, Serving, Mentoring, and Counseling Ministries AI Mission boot camp
  * (ai-boot-camp-*.html).
  *
  * Both courses already track completion, but only on their voyage/log page.
@@ -33,9 +33,9 @@
     },
     // Keyed 'family-captain' for the markup already on the pages, but this HUD
     // only renders on the public ai-boot-camp-*.html track, whose own title is
-    // "USMC Ministries AI Mission". The private Family Captain pages do not use it.
+    // "Uniting, Serving, Mentoring, and Counseling Ministries AI Mission". The private Family Captain pages do not use it.
     'family-captain': {
-      label: 'USMC Ministries AI Mission',
+      label: 'Uniting, Serving, Mentoring, and Counseling Ministries AI Mission',
       progressKey: 'usmc_voyage_progress_v1',
       notesKey: 'fc_voyage_notes_v1',
       timeKey: 'fc_voyage_time_v1',

@@ -1,4 +1,4 @@
-/* U.S.M.C. Ministries — Prayer Lists engine (PJG-0919-PRAY1)
+/* Uniting, Serving, Mentoring, and Counseling Ministries — Prayer Lists engine (PJG-0919-PRAY1)
  *
  * Renders a prayer list from /prayers/data/<slug>.json, substitutes the man's
  * own names into the text, and hands him a print-to-PDF booklet.
@@ -71,7 +71,7 @@
     // Print-only cover page.
     h += '<div class="pr-cover">' +
            '<div class="ct">' + esc(coverTitle()) + '</div>' +
-           '<div class="cs">' + esc(d.items.length) + ' prayers &middot; U.S.M.C. Ministries</div>' +
+           '<div class="cs">' + esc(d.items.length) + ' prayers &middot; Uniting, Serving, Mentoring, and Counseling Ministries</div>' +
            (names.me ? '<div class="cf">Prayed by ' + esc(names.me) + '</div>' : '') +
          '</div>';
 
@@ -151,7 +151,7 @@
     });
     var pb = document.getElementById('pr-print');
     if (pb) pb.addEventListener('click', function () {
-      document.title = coverTitle() + ' — U.S.M.C. Ministries';
+      document.title = coverTitle() + ' — Uniting, Serving, Mentoring, and Counseling Ministries';
       window.print();
     });
     var cb = document.getElementById('pr-clear');

@@ -1,4 +1,4 @@
-/* USMC Ministries — newsletter signup
+/* Uniting, Serving, Mentoring, and Counseling Ministries — newsletter signup
  *
  * Default behavior (2026-05-23 onwards): silently POSTs the email to
  * FormSubmit, which relays it to the USMC business mailbox. No mail-client

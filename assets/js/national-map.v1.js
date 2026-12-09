@@ -371,7 +371,7 @@
       ctx.font = '700 21px ' + FONT; ctx.fillStyle = C.ink; ctx.textAlign = 'right';
       ctx.fillText('usmcmin.com/national-map', W - PAD, y + 30);
       ctx.textAlign = 'left'; ctx.font = '400 19px ' + FONT; ctx.fillStyle = C.muted;
-      ctx.fillText('U.S.M.C. Ministries · Average of each person’s profile score; grey = fewer than ' + DATA.min_n + ' scored.', PAD, y + 30);
+      ctx.fillText('Uniting, Serving, Mentoring, and Counseling Ministries · Average of each person’s profile score; grey = fewer than ' + DATA.min_n + ' scored.', PAD, y + 30);
       return cv;
     });
   }

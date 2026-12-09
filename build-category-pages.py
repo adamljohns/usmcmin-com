@@ -737,7 +737,7 @@ def render_page(cat):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://usmcmin.com/citizen/{cat['slug']}.html">
-  <title>{cat['label']} — RESOLUTE Citizen Scorecard | U.S.M.C. Ministries</title>
+  <title>{cat['label']} — RESOLUTE Citizen Scorecard | Uniting, Serving, Mentoring, and Counseling Ministries</title>
   <meta name="description" content="{cat['label']} ({tier_label}, 10 pts). {cat['description']} — full rubric, 5 scored questions, key bills + orgs we track.">
   <meta property="og:title" content="{cat['label']} — RESOLUTE Citizen Scorecard">
   <meta property="og:description" content="{cat['tagline']} The full rubric for category #{cat['num']} of the RESOLUTE Citizen 100-point Christian voter scorecard.">
@@ -748,7 +748,7 @@ def render_page(cat):
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-citizen-{cat['slug']}.jpg">
-  <link rel="stylesheet" href="/assets/css/main.min.css?v=1105">
+  <link rel="stylesheet" href="/assets/css/main.min.css?v=1209n">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon-16.png">
@@ -909,9 +909,9 @@ def render_page(cat):
 
 <nav>
   <a href="/" class="nav-brand" style="text-decoration:none">
-    <img src="/assets/img/crest-2026.png" alt="U.S.M.C. Ministries" style="object-fit:contain">
+    <img src="/assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
     <div class="nav-brand-text">
-      <div class="name">U.S.M.C. Ministries</div>
+      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
       <div class="tag">Warriors Equipped</div>
     </div>
   </a>
@@ -1005,7 +1005,7 @@ def render_page(cat):
 </div>
 
 <footer>
-  <p><strong>{cat['label']}</strong> &mdash; category #{cat['num']} of 10 &middot; <a href="https://usmcmin.org">U.S.M.C. Ministries</a></p>
+  <p><strong>{cat['label']}</strong> &mdash; category #{cat['num']} of 10 &middot; <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
   <p style="margin-top:6px;font-size:0.75rem;">"When the righteous are in authority, the people rejoice; but when the wicked beareth rule, the people mourn." &mdash; Proverbs 29:2 (KJV)</p>
 </footer>
 

@@ -35,7 +35,7 @@ MAX_AMERICA_FIRST = 40
 # serves .css/.js with a one-year immutable cache, so an edit to main.css, profile.css
 # or profile.js only reaches returning visitors when this value changes. Keep it equal
 # to the ?v= the hand-written pages use (grep "main.min.css?v=" *.html).
-ASSET_VERSION = "1105"
+ASSET_VERSION = "1209n"
 
 # RESOLUTE Local civic-tool links by jurisdiction. Local officials whose city
 # has a live RESOLUTE Local page get a banner linking to it (live agendas +
@@ -961,7 +961,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             f'<div class="prof-church-name"><a href="{org_link}" target="_blank" rel="noopener">{name}</a></div>'
             + (f'<div class="prof-church-meta">{meta_html}</div>' if meta_html else '')
             + f'<div class="prof-church-source">Evidence: <a href="{evidence}" target="_blank" rel="noopener">{evidence[:65]}{("…" if len(evidence) > 65 else "")}</a></div>'
-            + '<div class="prof-church-cross">Cross-referenced from the <a href="https://usmcmin.org/directory-politicians.html" target="_blank" rel="noopener">USMC Ministries church directory</a> &mdash; see the <a href="https://usmcmin.org/churches.html" target="_blank" rel="noopener">Nationwide Church Directory</a> for the full 10-point theological scorecard on this church.</div>'
+            + '<div class="prof-church-cross">Cross-referenced from the <a href="https://usmcmin.org/directory-politicians.html" target="_blank" rel="noopener">Uniting, Serving, Mentoring, and Counseling Ministries church directory</a> &mdash; see the <a href="https://usmcmin.org/churches.html" target="_blank" rel="noopener">Nationwide Church Directory</a> for the full 10-point theological scorecard on this church.</div>'
             '</div>'
         )
 
@@ -1609,7 +1609,7 @@ def generate_profile(candidate, categories, meta, nav=None):
         footnotes_dict.setdefault('_pd', {
             'url': '#scoring-rationale',
             'title': 'Party-default scoring heuristic — see rationale card below',
-            'publisher': 'U.S.M.C. Ministries · RESOLUTE Citizen',
+            'publisher': 'Uniting, Serving, Mentoring, and Counseling Ministries · RESOLUTE Citizen',
             'accessed': freshness_date or '',
             'excerpt': 'This answer was scored via the party-default heuristic. '
                        'See the "Scoring rationale" card below for the full methodology. '
@@ -1991,7 +1991,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             '<p class="prof-bias-attribution">Bias ratings sourced from '
             '<a href="https://www.allsides.com/media-bias/ratings" target="_blank" rel="noopener">AllSides</a> '
             'and <a href="https://adfontesmedia.com/interactive-media-bias-chart/" target="_blank" rel="noopener">Ad Fontes Media</a>. '
-            'Classifications for government, reference, and advocacy domains are maintained by U.S.M.C. Ministries; '
+            'Classifications for government, reference, and advocacy domains are maintained by Uniting, Serving, Mentoring, and Counseling Ministries; '
             'see <a href="https://github.com/adamljohns/usmcmin-com/blob/main/data/source_bias.json" target="_blank" rel="noopener">the published source list</a>.'
             '</p>'
         )
@@ -2072,7 +2072,7 @@ def generate_profile(candidate, categories, meta, nav=None):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{c['name']}{(' (' + html_escape(c['title_qualifier']) + ')') if c.get('title_qualifier') else ''} — RESOLUTE Citizen Scorecard | U.S.M.C. Ministries</title>
+  <title>{c['name']}{(' (' + html_escape(c['title_qualifier']) + ')') if c.get('title_qualifier') else ''} — RESOLUTE Citizen Scorecard | Uniting, Serving, Mentoring, and Counseling Ministries</title>
   <meta name="description" content="RESOLUTE Citizen Scorecard for {c['name']} ({party_label(c['party'])}). {c['office']}, {c['jurisdiction']}. Score: {score_text}.">
 
   <!-- Canonical URL for SEO + social previews -->
@@ -2108,9 +2108,9 @@ def generate_profile(candidate, categories, meta, nav=None):
 
 <nav>
   <a href="/" class="nav-brand" style="text-decoration:none">
-    <img src="../../assets/img/crest-2026.png" alt="U.S.M.C. Ministries" style="object-fit:contain">
+    <img src="../../assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
     <div class="nav-brand-text">
-      <div class="name">U.S.M.C. Ministries</div>
+      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
       <div class="tag">Warriors Equipped</div>
     </div>
   </a>
@@ -2372,7 +2372,7 @@ def generate_profile(candidate, categories, meta, nav=None):
 </div>
 
 <footer>
-  <p><strong>RESOLUTE Citizen</strong> &mdash; a module of <a href="https://usmcmin.org">U.S.M.C. Ministries</a></p>
+  <p><strong>RESOLUTE Citizen</strong> &mdash; a module of <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
   <p style="margin-top:6px;font-size:0.72rem;">Each True = +2 points &middot; Max {MAX_TOTAL} &middot; Primary sources only &middot; <a href="https://usmcmin.org/bible.html?ref=Proverbs+29:2">Proverbs 29:2</a></p>
   <p style="margin-top:6px;font-size:0.7rem;"><span id="pageViews"></span></p>
 </footer>

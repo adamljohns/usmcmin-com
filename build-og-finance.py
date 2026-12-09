@@ -281,10 +281,10 @@ def main():
     render_card(
         "Ministry Shop",
         "Wear the mission.",
-        "Faith-forward gear that supports U.S.M.C. Ministries work.",
+        "Faith-forward gear that supports Uniting, Serving, Mentoring, and Counseling Ministries work.",
         "og-shop.jpg",
         badge="Shop",
-        footer_right="U.S.M.C. Ministries · Gear",
+        footer_right="Uniting, Serving, Mentoring, and Counseling Ministries · Gear",
     )
     render_card(
         "Melaleuca Wellness",

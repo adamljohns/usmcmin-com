@@ -17,12 +17,12 @@ def _json_ld(issue, page_url):
         'inLanguage': 'en-US',
         'author': {
             '@type': 'Organization',
-            'name': 'U.S.M.C. Ministries',
+            'name': 'Uniting, Serving, Mentoring, and Counseling Ministries',
             'url': 'https://usmcmin.com',
         },
         'publisher': {
             '@type': 'Organization',
-            'name': 'U.S.M.C. Ministries',
+            'name': 'Uniting, Serving, Mentoring, and Counseling Ministries',
             'url': 'https://usmcmin.com',
             'logo': {
                 '@type': 'ImageObject',
@@ -109,7 +109,7 @@ def generate_issue_page(issue):
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="{page_url}">
-  <title>{_esc(title)} — RESOLUTE Citizen | U.S.M.C. Ministries</title>
+  <title>{_esc(title)} — RESOLUTE Citizen | Uniting, Serving, Mentoring, and Counseling Ministries</title>
   <meta name="description" content="{_esc(summary)}">
   <meta property="og:title" content="{_esc(title)} — RESOLUTE Citizen">
   <meta property="og:description" content="{_esc(summary)}">
@@ -124,7 +124,7 @@ def generate_issue_page(issue):
   <meta name="twitter:description" content="{_esc(summary)}">
   <meta name="twitter:image" content="{og_image}">
   <script type="application/ld+json">{_json_ld(issue, page_url)}</script>
-  <link rel="stylesheet" href="../assets/css/main.min.css?v=1105">
+  <link rel="stylesheet" href="../assets/css/main.min.css?v=1209n">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
@@ -271,9 +271,9 @@ def generate_issue_page(issue):
 
 <nav>
   <a href="/" class="nav-brand" style="text-decoration:none">
-    <img src="../assets/img/crest-2026.png" alt="U.S.M.C. Ministries" style="object-fit:contain">
+    <img src="../assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
     <div class="nav-brand-text">
-      <div class="name">U.S.M.C. Ministries</div>
+      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
       <div class="tag">Warriors Equipped</div>
     </div>
   </a>
@@ -330,7 +330,7 @@ def generate_issue_page(issue):
 </div>
 
 <footer>
-  <p><strong>RESOLUTE Citizen</strong> &mdash; a module of <a href="https://usmcmin.org">U.S.M.C. Ministries</a></p>
+  <p><strong>RESOLUTE Citizen</strong> &mdash; a module of <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
   <p style="margin-top:6px;font-size:0.72rem;"><a href="../citizen-issues.html">All Issues</a> | <a href="../citizen.html">Candidate Scorecard</a> | <a href="../sitemap.html">Sitemap</a></p>
 </footer>
 

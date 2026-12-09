@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """build-og-fitness.py — 1200×630 Open Graph cards for fitness / fit20 pages.
 
-Brand: USMC Ministries fitness desk — navy / gold / charcoal (Coach Moop lane).
+Brand: Uniting, Serving, Mentoring, and Counseling Ministries fitness desk — navy / gold / charcoal (Coach Moop lane).
 Pattern mirrors build-og-bow-arrow.py (branded cards, not raw photos alone).
 
 Outputs under assets/og/og-fitness*.jpg
@@ -115,7 +115,7 @@ def brand_chrome(draw: ImageDraw.ImageDraw):
     draw.rectangle((0, H - 82, W, H - 78), fill=GOLD)
     f_brand = font(PLAYFAIR, 28, weight=600) if PLAYFAIR.exists() else font(GEORGIA_B, 26)
     f_small = font(HELV, 18, index=0)
-    draw.text((52, H - 54), "U.S.M.C. Ministries · Fitness", font=f_brand, fill=CREAM)
+    draw.text((52, H - 54), "Uniting, Serving, Mentoring, and Counseling Ministries · Fitness", font=f_brand, fill=CREAM)
     place = "Coach Moop · Fredericksburg, VA"
     pw = text_width(draw, place, f_small)
     draw.text((W - 52 - pw, H - 48), place, font=f_small, fill=GOLD_SOFT)

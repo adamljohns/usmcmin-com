@@ -60,9 +60,9 @@ function evidenceBadge(e) {
 const NAV = `
 <nav>
   <a href="/" class="nav-brand" style="text-decoration:none">
-    <img src="../../assets/img/crest-2026.png" alt="U.S.M.C. Ministries" style="object-fit:contain">
+    <img src="../../assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
     <div class="nav-brand-text">
-      <div class="name">U.S.M.C. Ministries</div>
+      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
       <div class="tag">Warriors Equipped</div>
     </div>
   </a>
@@ -87,7 +87,7 @@ const FOOTER = `
   <div class="footer-inner">
     <div class="footer-top">
       <div class="footer-brand">
-        <div class="name">U.S.M.C. Ministries</div>
+        <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
         <div class="tag">Warriors Equipped. Kingdom Advancing.</div>
         <p>Helping men become better husbands, fathers, and citizens as they follow Jesus. Based in Fredericksburg, VA.</p>
       </div>
@@ -119,7 +119,7 @@ const FOOTER = `
       </div>
     </div>
     <div class="footer-bottom">
-      <div style="color:var(--gray);font-size:0.8rem">© 2026 U.S.M.C. Ministries. All rights reserved. &nbsp;|&nbsp; MOOP's Supplement Stack v${escHtml(data.meta.version)} · updated ${escHtml(data.meta.updated)}</div>
+      <div style="color:var(--gray);font-size:0.8rem">© 2026 Uniting, Serving, Mentoring, and Counseling Ministries. All rights reserved. &nbsp;|&nbsp; MOOP's Supplement Stack v${escHtml(data.meta.version)} · updated ${escHtml(data.meta.updated)}</div>
     </div>
   </div>
 </footer>`;
@@ -197,13 +197,13 @@ const indexHtml = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://usmcmin.com/fitness/supplements/">
-  <title>MOOP's Supplement Stack — What I Actually Take | U.S.M.C. Ministries Fitness</title>
+  <title>MOOP's Supplement Stack — What I Actually Take | Uniting, Serving, Mentoring, and Counseling Ministries Fitness</title>
   <meta name="description" content="The supplement protocol I use as a 47-year-old Marine veteran, NASM-certified trainer, and Melaleuca wellness advocate — what I take, why, and what I stopped wasting money on.">
   <meta property="og:title" content="MOOP's Supplement Stack — Real Protocols from a Marine Veteran Trainer">
   <meta property="og:description" content="Not a generic supplement guide. This is the stack I actually use — seeded from years of NASM education, real lab work, and trial and error.">
   <meta property="og:url" content="https://usmcmin.com/fitness/supplements/">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="../../assets/css/main.min.css?v=1105">
+  <link rel="stylesheet" href="../../assets/css/main.min.css?v=1209n">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">
@@ -385,12 +385,12 @@ for (const s of data.supplements) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://usmcmin.com/fitness/supplements/${escHtml(s.id)}.html">
-  <title>${escHtml(s.name)} — MOOP's Supplement Stack | U.S.M.C. Ministries</title>
+  <title>${escHtml(s.name)} — MOOP's Supplement Stack | Uniting, Serving, Mentoring, and Counseling Ministries</title>
   <meta name="description" content="${escHtml((s.why_i_take_it||s.why_i_avoid_it||'').slice(0,155))}">
   <meta property="og:title" content="${escHtml(s.name)} — MOOP's Supplement Protocol">
   <meta property="og:url" content="https://usmcmin.com/fitness/supplements/${escHtml(s.id)}.html">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="../../assets/css/main.min.css?v=1105">
+  <link rel="stylesheet" href="../../assets/css/main.min.css?v=1209n">
   <link rel="icon" type="image/svg+xml" href="../../assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/icons/apple-touch-icon.png">

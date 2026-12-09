@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""make-explainer-video.py — build a U.S.M.C. Ministries branded explainer
+"""make-explainer-video.py — build a Uniting, Serving, Mentoring, and Counseling Ministries branded explainer
 video from a course page, entirely on this Mac.
 
 Adam, 2026-08-07: replace the NotebookLM explainer videos with our own —
@@ -128,7 +128,7 @@ def slide_html(kind, title, body, index=None, total=None):
     .foot{{position:absolute;bottom:34px;right:60px;color:{GOLD};font-size:22px;
       letter-spacing:.1em}}
     </style></head><body><div class="w">
-      <div class="eyebrow">U.S.M.C. Ministries</div>
+      <div class="eyebrow">Uniting, Serving, Mentoring, and Counseling Ministries</div>
       <h2>{html.escape(title)}</h2><p>{html.escape(body)}</p></div>
       <div class="bar" style="width:{int((index/total)*100) if total else 0}%"></div>
       <div class="foot">{index}/{total}</div></body></html>"""
@@ -169,7 +169,7 @@ def main():
     if a.emit_plan:
         cards = [{'kind':'card','title':title,'body':BRAND,'narration':''}] \
               + [dict(kind='slide', **s) for s in slides] \
-              + [{'kind':'card','title':'U.S.M.C. Ministries','body':BRAND,'narration':''}]
+              + [{'kind':'card','title':'Uniting, Serving, Mentoring, and Counseling Ministries','body':BRAND,'narration':''}]
         for i,c in enumerate(cards):
             c['index']=i; c['total']=len(cards)
             c['html']=slide_html(c['kind'], c['title'], c.get('body') or c['narration'],

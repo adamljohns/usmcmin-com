@@ -3,10 +3,19 @@
 
 /* Top padding is --nav-clear (main.css): with 3.2rem the eyebrow sat behind the
    fixed masthead on every width. */
-.fleet-hero{padding:var(--nav-clear) 0 1.8rem;border-bottom:1px solid var(--border);
-  background:linear-gradient(180deg,var(--bg-card),transparent)}
-.fleet-eyebrow{font-family:var(--font-sans);font-size:.72rem;letter-spacing:.28em;
-  font-weight:700;color:var(--gold);margin-bottom:.6rem}
+/* 2026-12-09 (dash-1209): additive look pass to match the root hero backdrop
+   (ea75827e6c7 / 3b1285eb338 design-pass commits) — radial-gradient backdrop,
+   pill eyebrow, crest watermark. No layout/content change, dark+light safe. */
+.fleet-hero{position:relative;padding:var(--nav-clear) 0 1.8rem;border-bottom:1px solid var(--border);
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--bg-card),transparent),
+    radial-gradient(ellipse at center top,rgba(30,58,95,.35) 0%,rgba(0,0,0,0) 60%)}
+.fleet-hero-crest{position:absolute;top:.6rem;right:1.2rem;width:64px;height:64px;
+  opacity:.14;object-fit:contain;pointer-events:none}
+.fleet-eyebrow{position:relative;display:inline-flex;align-items:center;gap:.5rem;
+  font-family:var(--font-sans);font-size:.72rem;letter-spacing:.28em;
+  font-weight:700;color:var(--gold);margin-bottom:.6rem;
+  padding:.32rem .9rem;border:1px solid rgba(168,176,188,.3);border-radius:2rem}
 
 /* Full ministry name (2026-12-09): the eyebrow badge now carries the spelled-out
    name; it sits in a block hero (not the fixed nav bar), so wrap + tighter

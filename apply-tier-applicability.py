@@ -40,6 +40,8 @@ import json
 import re
 import sys
 
+from tier_classify import classify_office_tier
+
 SCORECARD = 'data/scorecard.json'
 
 # Tier matrix: (category_id, q_index_0_based) -> list of tiers
@@ -220,79 +222,6 @@ QUESTION_TIERS = {
     ('industry_capture', 4): ['federal'],
 }
 
-
-def classify_office_tier(c):
-    """Return 'federal' | 'state' | 'local' | None based on candidate.office.
-
-    Rules:
-      federal = US Pres/VP, US Senator, US House Rep, US Cabinet
-                (Secretary/Director/Acting AG/Ambassador/Administrator),
-                SCOTUS Justice, federal agency head
-      state   = Governor, Lt Governor, State Senator/Rep/Delegate/Assembly,
-                State Attorney General, State Secretary of State,
-                State Treasurer/Auditor/Comptroller, state Supreme Court
-      local   = Mayor, City Council, County Commissioner/Supervisor,
-                School Board, District Attorney, Sheriff, City Clerk,
-                local-judicial
-
-    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
-    override, when present and valid, wins over the free-text guess below.
-    """
-    override = c.get('office_tier')
-    if override in ('federal', 'state', 'local'):
-        return override
-    office = c.get('office') or ''
-    if not office:
-        # Empty office field — fall back to jurisdiction
-        jur = (c.get('jurisdiction') or '').lower()
-        if 'executive branch' in jur or 'judicial branch' in jur:
-            return 'federal'
-        return None
-
-    o = office.lower()
-
-    # Federal
-    if re.search(r'\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|'
-                 r'united states sen|united states hous|united states rep|secretary of|'
-                 r'acting attorney general|attorney general of the united states|'
-                 r'director of|administrator of|ambassador|chief of staff|deputy chief of staff|'
-                 r'homeland security advisor|chief justice|associate justice.+supreme court|'
-                 r'special envoy)', o):
-        # But carve out STATE attorneys general which match "attorney general"
-        if re.search(r'^attorney general$|state attorney general', o) and 'united states' not in o:
-            return 'state'
-        return 'federal'
-
-    # State-level — governors, lt govs, state legislators, state AGs, state SoS, state treasurer
-    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
-                 r'state senator|state senate|state representative|state hous|'
-                 r'state assembl|^delegate$|delegate \(', o):
-        return 'state'
-    if re.search(r'^attorney general$|secretary of state$|state treasurer|state auditor|'
-                 r'state comptroller', o):
-        return 'state'
-    # State Supreme Court
-    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
-        return 'state'
-
-    # Local
-    if re.search(r'\bmayor\b|city council|town council|borough council|'
-                 r'county (commissioner|supervisor|judge|board)|'
-                 r'school board|board of education|'
-                 r'district attorney|county attorney|state\'?s attorney|circuit attorney|'
-                 r'sheriff|city clerk|city attorney|'
-                 r'commonwealth\'?s attorney', o):
-        return 'local'
-
-    # Default — try jurisdiction
-    jur = (c.get('jurisdiction') or '').lower()
-    if jur in ('executive branch', 'judicial branch', 'federal'):
-        return 'federal'
-
-    # Final fallback — assume state (most state legislators have office strings
-    # like "Texas State Representative" that should match above, but stragglers
-    # like raw "Representative" are common in less-curated records).
-    return 'state'
 
 
 def main():

@@ -15,8 +15,7 @@ Principal-approved correction — each graded at its OWN record level:
 This test fails if:
   1. Any of the four candidates is missing, or its `office_tier` field is not
      the locked value above.
-  2. classify_office_tier() (generate-profiles.py's copy — the one the
-     profile pages and build-search-index.py both key off) returns a tier
+  2. the one shared classify_office_tier() imported by every Python builder returns a tier
      for any of the four other than the locked value.
   3. ANY candidate in data/scorecard.json carries an `office_tier` field that
      is not one of 'federal' | 'state' | 'local' (a typo'd or stray override
@@ -32,7 +31,7 @@ this test to make a failing build pass.
 import json
 import os
 import sys
-import importlib.util
+from tier_classify import classify_office_tier
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
@@ -54,10 +53,6 @@ def check(name, ok, detail=""):
 
 
 def main():
-    spec = importlib.util.spec_from_file_location('gp', os.path.join(REPO, 'generate-profiles.py'))
-    gp = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gp)
-
     with open(SCORECARD, encoding='utf-8') as f:
         sc = json.load(f)
     by_id = {c.get('id'): c for c in sc['candidates']}
@@ -70,7 +65,7 @@ def main():
         check(f"{cid} ({c.get('name')}): office_tier field is {want_tier!r}",
               c.get('office_tier') == want_tier,
               f"got office_tier={c.get('office_tier')!r}")
-        got_tier = gp.classify_office_tier(c)
+        got_tier = classify_office_tier(c)
         check(f"{cid} ({c.get('name')}): classify_office_tier() returns {want_tier!r}",
               got_tier == want_tier,
               f"got {got_tier!r} — the office_tier override is not being honored")

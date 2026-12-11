@@ -45,6 +45,7 @@ import math
 import os
 import re
 import sys
+from tier_classify import classify_office_tier
 from datetime import datetime, timezone
 
 sys.dont_write_bytecode = True
@@ -101,7 +102,7 @@ def profile_score(c, categories):
     Mirrors the block that renders #prof-score: tier rubric total, plus the
     score_adjustments deltas, dynamic max = 2 x answered, clamp 0-100, and the
     thin-record guard (answered < 10 or documented < 5 -> absolute /100)."""
-    tier = gp.classify_office_tier(c) or 'federal'
+    tier = classify_office_tier(c) or 'federal'
     total = gp.calc_total(c.get('scores') or {}, categories, tier)
     adj = 0
     for info in (((c.get('profile') or {}).get('score_adjustments')) or {}).values():

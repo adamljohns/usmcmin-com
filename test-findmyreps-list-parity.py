@@ -3,8 +3,9 @@
 must always agree with the grade/letter the SAME official's own profile page
 shows. This is a parity guard, not a scoring test: it extracts the actual
 JavaScript functions that compute the results-list chip from find-my-reps.html
-(classifyOfficeTier, calcTotalTiered, letterGrade, backedAnswerCount,
-ownRecordCount, computeDisplay, plus the CATEGORY_PILLARS table and the
+(calcTotalTiered, letterGrade, backedAnswerCount, ownRecordCount,
+computeDisplay, plus the precomputed office_tier in data/states/*.json, the
+CATEGORY_PILLARS table and the
 MIN_ANSWERED/MIN_BACKED constants), runs them for real under Node against
 data/scorecard.json, and compares the result against each candidate's actual
 rendered candidates/<state>/<slug>.html page.
@@ -36,11 +37,10 @@ import tempfile
 
 REPO = os.path.dirname(os.path.abspath(__file__))
 FIND_MY_REPS = os.path.join(REPO, "find-my-reps.html")
-SCORECARD = os.path.join(REPO, "data", "scorecard.json")
+STATES_DIR = os.path.join(REPO, "data", "states")
 CANDIDATES_DIR = os.path.join(REPO, "candidates")
 
 FUNCTIONS_NEEDED = [
-    "classifyOfficeTier",
     "calcTotalTiered",
     "letterGrade",
     "backedAnswerCount",
@@ -132,7 +132,7 @@ def build_js_module(html):
     parts = [extract_var(script, v) for v in VARS_NEEDED]
     parts += [extract_function(script, f) for f in FUNCTIONS_NEEDED]
     parts.append(
-        "module.exports = { classifyOfficeTier, calcTotalTiered, letterGrade, "
+        "module.exports = { calcTotalTiered, letterGrade, "
         "backedAnswerCount, ownRecordCount, computeDisplay };"
     )
     return "\n\n".join(parts)
@@ -142,8 +142,8 @@ RUNNER_JS = r"""
 const fs = require('fs');
 const path = require('path');
 const m = require(process.argv[2]);
-const scorecardPath = process.argv[3];
-const data = JSON.parse(fs.readFileSync(scorecardPath, 'utf8'));
+const builtDataPath = process.argv[3];
+const data = JSON.parse(fs.readFileSync(builtDataPath, 'utf8'));
 const out = [];
 for (const c of data.candidates) {
   if (!c.slug) continue;
@@ -204,8 +204,18 @@ def main():
         with open(runner_path, "w", encoding="utf-8") as f:
             f.write(RUNNER_JS)
 
+        built_candidates = []
+        for filename in sorted(os.listdir(STATES_DIR)):
+            if not filename.endswith(".json"):
+                continue
+            with open(os.path.join(STATES_DIR, filename), encoding="utf-8") as f:
+                built_candidates.extend(json.load(f).get("candidates", []))
+        built_path = os.path.join(tmp, "built-candidates.json")
+        with open(built_path, "w", encoding="utf-8") as f:
+            json.dump({"candidates": built_candidates}, f, ensure_ascii=False)
+
         proc = subprocess.run(
-            [node, runner_path, module_path, SCORECARD],
+            [node, runner_path, module_path, built_path],
             capture_output=True, text=True, timeout=120,
         )
         if proc.returncode != 0:

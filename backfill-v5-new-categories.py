@@ -20,6 +20,8 @@ individual headroom rather than asserting a perfect record.
 import json
 from pathlib import Path
 
+from tier_classify import classify_office_tier
+
 SCORECARD = Path(__file__).parent / 'data' / 'scorecard.json'
 T, F, N = True, False, None
 MIN_ANSWERED = 10  # need a decent sample of God First answers to infer lean
@@ -48,38 +50,6 @@ TIER_NEW_CATS = {
     'federal': [],  # federal rubric has none of the new categories
 }
 
-
-def classify_office_tier(c):
-    import re
-    office = (c.get('office') or '')
-    if not office:
-        jur = (c.get('jurisdiction') or '').lower()
-        return 'federal' if ('executive branch' in jur or 'judicial branch' in jur) else 'state'
-    o = office.lower()
-    if re.search(r'\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|'
-                 r'united states sen|united states hous|united states rep|secretary of|'
-                 r'acting attorney general|attorney general of the united states|director of|'
-                 r'administrator of|ambassador|chief of staff|deputy chief of staff|'
-                 r'homeland security advisor|chief justice|associate justice.+supreme court|'
-                 r'special envoy)', o):
-        if re.search(r'^attorney general$|state attorney general', o) and 'united states' not in o:
-            return 'state'
-        return 'federal'
-    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|state senator|state senate|'
-                 r'state representative|state hous|state assembl|^delegate$|delegate \(|'
-                 r'house of delegates', o):
-        return 'state'
-    if re.search(r'^attorney general$|secretary of state$|state treasurer|state auditor|'
-                 r'state comptroller', o):
-        return 'state'
-    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
-        return 'state'
-    if re.search(r"\bmayor\b|city council|town council|borough council|"
-                 r"county (commissioner|supervisor|judge|board)|school board|board of education|"
-                 r"district attorney|county attorney|state'?s attorney|circuit attorney|"
-                 r"sheriff|city clerk|city attorney|commonwealth'?s attorney", o):
-        return 'local'
-    return 'state'
 
 
 def derive_lean(scores):

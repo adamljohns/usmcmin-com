@@ -27,6 +27,8 @@ import sys
 import datetime
 from collections import Counter, defaultdict
 
+from tier_classify import classify_office_tier
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 SCORECARD_PATH = os.path.join(DATA_DIR, 'scorecard.json')
@@ -159,13 +161,24 @@ def sanity_check_pre_write(scorecard, by_state):
 
 
 def build_state_file(state_code, candidates):
-    """Return the dict to write for data/states/{st}.json."""
+    """Return the public state payload with one precomputed office tier.
+
+    The master record's explicit ``office_tier`` override wins inside
+    ``classify_office_tier``.  Writing the resolved value here lets browser
+    pages consume the Python build's decision instead of maintaining a second
+    JavaScript classifier.
+    """
+    public_candidates = []
+    for candidate in candidates:
+        built = dict(candidate)
+        built['office_tier'] = classify_office_tier(candidate)
+        public_candidates.append(built)
     return {
         'meta': {
             'state': state_code,
             'count': len(candidates),
         },
-        'candidates': candidates,
+        'candidates': public_candidates,
     }
 
 

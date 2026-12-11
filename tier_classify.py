@@ -10,13 +10,18 @@ import re
 
 
 def classify_office_tier(c):
-    """Return 'federal' | 'state' | 'local' for a candidate based on office.
-    (Extracted from generate-profiles.py 2026-05-21 for v5.0 — keep behavior
-    identical to the profile generator.)
+    """v4.1+ — return 'federal' | 'state' | 'local' for a candidate based on office.
+    Mirror of apply-tier-applicability.py's classifier (kept inline here to avoid
+    package-imports). Updates to this function should also update the apply
+    script's version.
 
     v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
-    override, when present and valid, wins over the free-text guess below.
-    Keep in sync with generate-profiles.py's copy."""
+    override, when present and one of the three valid tiers, wins over the
+    free-text `office` guess below. For the rare record whose office string
+    names a second office (e.g. a sitting Senator who is also the Governor-
+    elect) the classifier below picks the tier of whichever office its regex
+    sees first, not the record's own level. `office_tier` lets a human pin the
+    correct tier without having to rewrite the regexes for everyone else."""
     override = c.get('office_tier')
     if override in ('federal', 'state', 'local'):
         return override
@@ -36,19 +41,21 @@ def classify_office_tier(c):
                  r'director of|administrator of|ambassador|chief of staff|deputy chief of staff|'
                  r'homeland security advisor|chief justice|associate justice.+supreme court|'
                  r'special envoy)', o):
-        if re.search(r'^attorney general$|state attorney general', o) and 'united states' not in o:
+        if (re.search(r'^attorney general$|state attorney general|secretary of state|'
+                      r'state treasurer|state auditor|state comptroller', o)
+                and 'u.s.' not in o and 'united states' not in o):
             return 'state'
         return 'federal'
     if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
                  r'state senator|state senate|state representative|state hous|'
-                 r'state assembl|^delegate$|delegate \(|house of delegates', o):
+                 r'state assembl|^delegate$|delegate \(', o):
         return 'state'
     if re.search(r'^attorney general$|secretary of state$|state treasurer|state auditor|'
                  r'state comptroller', o):
         return 'state'
     if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
         return 'state'
-    if re.search(r'\bmayor\b|\bpolice chief\b|\bchief of police\b|city council|town council|borough council|'
+    if re.search(r'\bmayor\b|\bpolice chief\b|\bchief of police\b|city council|city commission|town council|borough council|'
                  r'county (commissioner|supervisor|judge|board)|'
                  r'school board|board of education|'
                  r'district attorney|county attorney|state\'?s attorney|circuit attorney|'

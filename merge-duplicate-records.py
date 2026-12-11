@@ -75,9 +75,9 @@ BACKUP_DIR = os.path.join(REPO, 'data', '.backups')
 sys.path.insert(0, REPO)
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location('refine_records', os.path.join(REPO, 'refine-records.py'))
+from tier_classify import classify_office_tier
 _rr = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rr)
-classify_office_tier = _rr.classify_office_tier
 tier_score_100 = _rr.tier_score_100
 
 INACTIVE = {'former', 'lost', 'deceased', 'retired', 'withdrawn'}

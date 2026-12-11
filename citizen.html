@@ -1047,27 +1047,7 @@ var MAX_TOTAL = 100; // v2 rubric (10 categories × 10 pts = 100 pts; 60 God Fir
 var MAX_GOD_FIRST = 60;
 var MAX_AMERICA_FIRST = 40;
 
-// v5.0 — tier-aware rubric helpers (mirror of tier_classify.py + generate-profiles.py
-// so home-page cards match profile pages: federal 60/40, state/local 70/30).
-// v5.7 (four-grades-fix, 2026-12-10): officeTier is the record's explicit
-// office_tier override (c.office_tier); when it is a valid tier it wins over
-// the free-text `office` guess below. Optional so existing callers keep working.
-function classifyOfficeTier(office, officeTier) {
-  if (officeTier === 'federal' || officeTier === 'state' || officeTier === 'local') {
-    return officeTier;
-  }
-  var o = (office || '').toLowerCase();
-  if (!o) return 'state';
-  if (/\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|united states sen|united states hous|united states rep|secretary of|acting attorney general|attorney general of the united states|director of|administrator of|ambassador|chief of staff|deputy chief of staff|homeland security advisor|chief justice|associate justice.+supreme court|special envoy)/.test(o)) {
-    if (/^attorney general$|state attorney general/.test(o) && o.indexOf('united states') === -1) return 'state';
-    return 'federal';
-  }
-  if (/\bgovernor\b|^lt\.?\s+governor|lieutenant governor|state senator|state senate|state representative|state hous|state assembl|^delegate$|delegate \(|house of delegates/.test(o)) return 'state';
-  if (/^attorney general$|secretary of state$|state treasurer|state auditor|state comptroller/.test(o)) return 'state';
-  if (o.indexOf('state supreme court') !== -1 || /(chief justice|justice).+state/.test(o)) return 'state';
-  if (/\bmayor\b|city council|town council|borough council|county (commissioner|supervisor|judge|board)|school board|board of education|district attorney|sheriff|city clerk|city attorney|commonwealth'?s attorney/.test(o)) return 'local';
-  return 'state';
-}
+// Tier-aware scoring consumes office_tier precomputed by build-data.py.
 // Pillar of a category at a tier: 'god_first' | 'america_first' | 'state_first' |
 // 'local_first', or null if not in that tier's rubric. Legacy categories without
 // `pillars` fall back to their flat `tier` field (federal-style).
@@ -1410,12 +1390,12 @@ function calcCategoryScore(answers) {
            answered: answered, na: na };
 }
 
-function calcTotalScore(scores, profile, office, officeTier) {
+function calcTotalScore(scores, profile, officeTier) {
   // v5.0 — tier-aware. Count ONLY categories in the candidate's tier rubric;
   // split God First (Pillar A) vs the tier's Government pillar (Pillar B:
   // America/State/Local First). Maxes derive from category counts (federal 60/40,
   // state/local 70/30).
-  var tier = classifyOfficeTier(office, officeTier);
+  var tier = officeTier;
   var total = 0, maxAnswered = 0;
   var godFirst = 0, govFirst = 0, godMax = 0, govMax = 0;
   DATA.categories.forEach(function(cat) {
@@ -1551,7 +1531,7 @@ function fuzzyMatch(haystack, needle) {
 var LEVEL_RANK = { executive: 1, judicial: 2, federal: 3, state: 4, local: 5 };
 var PARTY_RANK = { R: 1, D: 2, I: 3 }; // Republican first, then Democrat, Independent, Unknown
 function makeComparator(sortKey) {
-  function totalOf(c) { return calcTotalScore(c.scores, c.profile, c.office, c.office_tier).score; }
+  function totalOf(c) { return calcTotalScore(c.scores, c.profile, c.office_tier).score; }
   function nameOf(c) { return (c.name || '').toLowerCase(); }
   function nameTiebreak(a, b) { return nameOf(a).localeCompare(nameOf(b)); }
   function levelRank(c) { return LEVEL_RANK[c.level] || 6; }
@@ -1743,7 +1723,7 @@ function renderCards() {
 
   var html = '';
   filtered.forEach(function(c, idx) {
-    var total = calcTotalScore(c.scores, c.profile, c.office, c.office_tier);
+    var total = calcTotalScore(c.scores, c.profile, c.office_tier);
     // Color based on percentage of dynamic max (matches letter grade)
     var totalColor = getScoreColor(total.pct, 100);
     var barWidth = total.max > 0 ? Math.round((Math.max(0, Math.min(total.max, total.score)) / total.max) * 100) : 0;

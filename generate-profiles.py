@@ -19,7 +19,7 @@ LOCALITY_PAGES = {
 # v5.6 — tier-aware label/description helpers (per-tier rubric drill-down).
 # Federal profiles show canonical labels; state/local profiles show tier-
 # specific subtitles ("Sanctity of Life — Protect the Vulnerable" at local).
-from tier_classify import tier_label, tier_description
+from tier_classify import classify_office_tier, tier_label, tier_description
 
 # Resolve once at import — used to check for sibling .webp photos at
 # generation time (so we only emit <picture> when a WebP actually exists).
@@ -200,61 +200,6 @@ def calc_total(scores, categories, office_tier=None):
         total += cs['score']
         answered += cs['answered']
     return {'score': total, 'answered': answered}
-
-def classify_office_tier(c):
-    """v4.1+ — return 'federal' | 'state' | 'local' for a candidate based on office.
-    Mirror of apply-tier-applicability.py's classifier (kept inline here to avoid
-    package-imports). Updates to this function should also update the apply
-    script's version.
-
-    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
-    override, when present and one of the three valid tiers, wins over the
-    free-text `office` guess below. For the rare record whose office string
-    names a second office (e.g. a sitting Senator who is also the Governor-
-    elect) the classifier below picks the tier of whichever office its regex
-    sees first, not the record's own level. `office_tier` lets a human pin the
-    correct tier without having to rewrite the regexes for everyone else."""
-    override = c.get('office_tier')
-    if override in ('federal', 'state', 'local'):
-        return override
-    office = c.get('office') or ''
-    if not office:
-        jur = (c.get('jurisdiction') or '').lower()
-        if 'executive branch' in jur or 'judicial branch' in jur:
-            return 'federal'
-        return 'state'
-    o = office.lower()
-    if re.search(r'\bcity council\b|\btown council\b|\bborough council\b|'
-                 r'\bschool board\b|\bboard of education\b', o):
-        return 'local'
-    if re.search(r'\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|'
-                 r'united states sen|united states hous|united states rep|secretary of|'
-                 r'acting attorney general|attorney general of the united states|'
-                 r'director of|administrator of|ambassador|chief of staff|deputy chief of staff|'
-                 r'homeland security advisor|chief justice|associate justice.+supreme court|'
-                 r'special envoy)', o):
-        if (re.search(r'^attorney general$|state attorney general|secretary of state|'
-                      r'state treasurer|state auditor|state comptroller', o)
-                and 'u.s.' not in o and 'united states' not in o):
-            return 'state'
-        return 'federal'
-    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
-                 r'state senator|state senate|state representative|state hous|'
-                 r'state assembl|^delegate$|delegate \(', o):
-        return 'state'
-    if re.search(r'^attorney general$|secretary of state$|state treasurer|state auditor|'
-                 r'state comptroller', o):
-        return 'state'
-    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
-        return 'state'
-    if re.search(r'\bmayor\b|\bpolice chief\b|\bchief of police\b|city council|city commission|town council|borough council|'
-                 r'county (commissioner|supervisor|judge|board)|'
-                 r'school board|board of education|'
-                 r'district attorney|county attorney|state\'?s attorney|circuit attorney|'
-                 r'sheriff|city clerk|city attorney|'
-                 r'commonwealth\'?s attorney', o):
-        return 'local'
-    return 'state'
 
 
 def question_text_for_tier(cat, q_idx, tier):

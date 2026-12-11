@@ -18,7 +18,7 @@
   var LS_KEY = 'bbInstallSnooze';
   var SNOOZE_DAYS = 60;
   var SHOW_AFTER_MS = 2500;
-  var ICON_SRC = '/family-captain/battle-bro-form/icons/battle-brother-192.png';
+  var ICON_SRC = '/family-captain/battle-bro-form/icons/battle-brother-192.png?v=20261211';
 
   function isStandalone() {
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||

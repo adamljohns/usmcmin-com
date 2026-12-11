@@ -9,59 +9,99 @@ scores never diverge.
 import re
 
 
-def classify_office_tier(c):
-    """v4.1+ — return 'federal' | 'state' | 'local' for a candidate based on office.
-    Mirror of apply-tier-applicability.py's classifier (kept inline here to avoid
-    package-imports). Updates to this function should also update the apply
-    script's version.
+def classify_office_tier(c, *, title_only=False):
+    """Return the one resolved federal/state/local tier for a record.
 
-    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
-    override, when present and one of the three valid tiers, wins over the
-    free-text `office` guess below. For the rare record whose office string
-    names a second office (e.g. a sitting Senator who is also the Governor-
-    elect) the classifier below picks the tier of whichever office its regex
-    sees first, not the record's own level. `office_tier` lets a human pin the
-    correct tier without having to rewrite the regexes for everyone else."""
-    override = c.get('office_tier')
-    if override in ('federal', 'state', 'local'):
-        return override
+    Resolution order is deliberately shared by every Python builder:
+      1. a valid per-record ``office_tier`` override;
+      2. a recognized office-title signal;
+      3. the record's own ``level`` when it already names a tier;
+      4. jurisdiction, then the historical state fallback.
+
+    ``title_only=True`` is an audit mode: it skips overrides/fallbacks and
+    returns only a tier explicitly recognized in the free-text title (or
+    ``None``).  It lets the level-review report identify genuine title/record
+    conflicts without maintaining a second classifier.
+    """
+    if not title_only:
+        override = (c.get('office_tier') or '').lower()
+        if override in ('federal', 'state', 'local'):
+            return override
     office = c.get('office') or ''
     if not office:
+        if title_only:
+            return None
+        level = (c.get('level') or '').lower()
+        if level in ('federal', 'state', 'local'):
+            return level
+        if level == 'state-executive':
+            return 'state'
+        if level in ('executive', 'judicial'):
+            return 'federal'
         jur = (c.get('jurisdiction') or '').lower()
         if 'executive branch' in jur or 'judicial branch' in jur:
             return 'federal'
         return 'state'
     o = office.lower()
-    if re.search(r'\bcity council\b|\btown council\b|\bborough council\b|'
-                 r'\bschool board\b|\bboard of education\b', o):
+
+    # Local body names come first so a role such as "President of the Board of
+    # Supervisors" is not mistaken for President of the United States.
+    if re.search(r'\b(?:city|town|borough|common|dc) council\b|'
+                 r'\bcity commission(?:er)?\b|'
+                 r'\bboard of (?:supervisors|aldermen|education)\b|'
+                 r'\bschool board\b|'
+                 r'\bcounty (?:commissioner|supervisor|judge|board)\b|'
+                 r'\bsupervisor of elections\b|'
+                 r'\bclerk of (?:the )?circuit court\b|'
+                 r'\btax collector\b|\bproperty appraiser\b|'
+                 r'\b(?:district|county|state\'?s|circuit|commonwealth\'?s) attorney\b|'
+                 r'\bsheriff\b|\bcity (?:clerk|attorney)\b|'
+                 r'\bmayor\b|\bpolice chief\b|\bchief of police\b', o):
         return 'local'
-    if re.search(r'\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|'
+
+    # State legislative leaders can carry the bare word "President"; the
+    # chamber phrase, not that word alone, determines their tier.
+    if re.search(r'\bpresident(?: pro tempore)? of (?:the )?(?:[a-z .-]+ )?senate\b|'
+                 r'\bsenate president(?: pro tempore)?\b', o):
+        return 'state'
+    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
+                 r'state senator|state senate|state representative|state hous|'
+                 r'state assembl|^delegate$|delegate \(|house of delegates', o):
+        return 'state'
+    if re.search(r'^attorney general$|state attorney general|secretary of state|'
+                 r'state treasurer|state auditor|state comptroller', o):
+        return 'state'
+    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
+        return 'state'
+
+    # Do not use the bare word "president": it also appears in state/local
+    # body titles and in narrative phrases such as "presidential candidate".
+    if re.search(r'\b(president of the united states|u\.?s\.?\s+president|vice president|'
+                 r'u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|'
                  r'united states sen|united states hous|united states rep|secretary of|'
                  r'acting attorney general|attorney general of the united states|'
                  r'director of|administrator of|ambassador|chief of staff|deputy chief of staff|'
                  r'homeland security advisor|chief justice|associate justice.+supreme court|'
                  r'special envoy)', o):
-        if (re.search(r'^attorney general$|state attorney general|secretary of state|'
-                      r'state treasurer|state auditor|state comptroller', o)
-                and 'u.s.' not in o and 'united states' not in o):
-            return 'state'
         return 'federal'
-    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
-                 r'state senator|state senate|state representative|state hous|'
-                 r'state assembl|^delegate$|delegate \(', o):
+
+    if title_only:
+        return None
+
+    # A stored level is the authoritative fallback when the title simply has
+    # no recognized signal.  This is especially important for local boards
+    # and county constitutional offices with uncommon titles.
+    level = (c.get('level') or '').lower()
+    if level in ('federal', 'state', 'local'):
+        return level
+    if level == 'state-executive':
         return 'state'
-    if re.search(r'^attorney general$|secretary of state$|state treasurer|state auditor|'
-                 r'state comptroller', o):
-        return 'state'
-    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
-        return 'state'
-    if re.search(r'\bmayor\b|\bpolice chief\b|\bchief of police\b|city council|city commission|town council|borough council|'
-                 r'county (commissioner|supervisor|judge|board)|'
-                 r'school board|board of education|'
-                 r'district attorney|county attorney|state\'?s attorney|circuit attorney|'
-                 r'sheriff|city clerk|city attorney|'
-                 r'commonwealth\'?s attorney', o):
-        return 'local'
+    if level in ('executive', 'judicial'):
+        return 'federal'
+
+    jur = (c.get('jurisdiction') or '').lower()
+    if 'executive branch' in jur or 'judicial branch' in jur:
+        return 'federal'
     return 'state'
 
 

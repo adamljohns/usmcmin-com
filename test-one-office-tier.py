@@ -10,7 +10,9 @@ import ast
 import json
 import os
 import re
+import subprocess
 import sys
+import tempfile
 
 from tier_classify import classify_office_tier
 
@@ -82,6 +84,42 @@ def main():
         check(f'{name} has no JavaScript office classifier', 'classifyOfficeTier' not in text)
         check(f'{name} consumes built office_tier', 'office_tier' in text)
 
+    fixtures = [
+        ({'office_tier': 'federal', 'office': 'Board of Supervisors', 'level': 'local'}, 'federal',
+         'explicit office_tier wins'),
+        ({'office': 'Board of Supervisors — District 1', 'level': 'local'}, 'local',
+         'Board of Supervisors is local'),
+        ({'office': 'President of the Board of Supervisors — District 8', 'level': 'local'}, 'local',
+         'President of a local board is not federal'),
+        ({'office': 'Board of Aldermen — Ward 1', 'level': 'local'}, 'local',
+         'Board of Aldermen is local'),
+        ({'office': 'Common Council President — District 12', 'level': 'local'}, 'local',
+         'Common Council is local'),
+        ({'office': 'DC Council, At-Large', 'level': 'local'}, 'local',
+         'DC Council is local in this dataset'),
+        ({'office': 'Supervisor of Elections, Brevard County', 'level': 'local'}, 'local',
+         'Supervisor of Elections is local'),
+        ({'office': 'Clerk of the Circuit Court and Comptroller, Brevard County', 'level': 'local'}, 'local',
+         'Clerk of the Circuit Court is local'),
+        ({'office': 'Tax Collector, Brevard County', 'level': 'local'}, 'local',
+         'Tax Collector is local'),
+        ({'office': 'Property Appraiser, Brevard County', 'level': 'local'}, 'local',
+         'Property Appraiser is local'),
+        ({'office': 'President of the Senate', 'level': 'state'}, 'state',
+         'state Senate president is state'),
+        ({'office': 'Former President pro tempore of the Oklahoma Senate', 'level': 'state'}, 'state',
+         'state Senate president pro tempore is state'),
+        ({'office': 'Governor of Maryland (2028 presidential talk)', 'level': 'state'}, 'state',
+         'presidential narrative does not override a state title'),
+        ({'office': 'Unrecognized local body title', 'level': 'local'}, 'local',
+         'unrecognized title falls back to record local level'),
+        ({'office': 'Unrecognized state body title', 'level': 'state'}, 'state',
+         'unrecognized title falls back to record state level'),
+    ]
+    for record, expected, label in fixtures:
+        check(label, classify_office_tier(record) == expected,
+              f"got {classify_office_tier(record)!r}")
+
     master = json.load(open(os.path.join(ROOT, 'data', 'scorecard.json'), encoding='utf-8'))
     by_state = {}
     for candidate in master['candidates']:
@@ -105,6 +143,34 @@ def main():
                 built_bad.append((source.get('slug'), expected, built.get('office_tier')))
     check(f'build-data wrote one valid shared tier for all {built_count} records',
           not built_bad and built_count == len(master['candidates']), str(built_bad[:10]))
+
+    # The refinement engine must accept a local-only rubric cell for a real
+    # San Francisco Board of Supervisors row.  Dry-run proves the shared tier
+    # reaches the engine without changing scorecard.json.
+    with tempfile.TemporaryDirectory() as tmp:
+        dossier_path = os.path.join(tmp, 'sf-board-local-cell.json')
+        with open(dossier_path, 'w', encoding='utf-8') as f:
+            json.dump({
+                '_meta': {'author': 'test', 'date': '2026-12-11'},
+                'records': {
+                    'connie-chan-sf': {
+                        'evidence': {
+                            'refuse_state_overreach': {
+                                '0': {'v': None, 'src': [], 'note': 'classification regression fixture'}
+                            }
+                        }
+                    }
+                }
+            }, f)
+        proc = subprocess.run(
+            [sys.executable, os.path.join(ROOT, 'refine-records.py'), dossier_path, '--dry-run'],
+            cwd=ROOT, capture_output=True, text=True, timeout=120,
+        )
+        refine_output = proc.stdout + proc.stderr
+        check('refine-records accepts a local cell for San Francisco Board of Supervisors',
+              proc.returncode == 0 and 'connie-chan-sf' in refine_output and 'local' in refine_output
+              and 'out-of-tier' not in refine_output,
+              refine_output[-2000:])
 
     search = json.load(open(os.path.join(ROOT, 'data', 'search-index.json'), encoding='utf-8'))
     parity_bad = []

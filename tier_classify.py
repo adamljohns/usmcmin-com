@@ -72,11 +72,15 @@ def category_pillar(cat, tier):
     """Return the pillar key ('god_first' | 'america_first' | 'state_first' |
     'local_first') for this category at the given tier, or None if not in the
     tier's rubric. Falls back to the legacy `tier` field for federal."""
-    pillars = cat.get('pillars') or {}
-    pill = pillars.get(tier)
-    if pill is None and tier == 'federal':
-        return cat.get('tier')
-    return pill
+    pillars = cat.get('pillars')
+    if pillars is None:
+        # Legacy record with no pillars map at all: the old `tier` field is
+        # the federal pillar. A category that HAS a pillars map and does not
+        # list this tier is out of the rubric (2026-12-10: the old fallback
+        # counted public_justice for federal officials here, so the search
+        # index disagreed with the profile page for 17 of them).
+        return cat.get('tier') if tier == 'federal' else None
+    return pillars.get(tier)
 
 
 def tier_label(cat, tier):

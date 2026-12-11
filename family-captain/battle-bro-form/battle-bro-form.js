@@ -8,6 +8,37 @@
   var STORAGE_KEY = 'fc_battle_brother_v1';
   var FORMSUBMIT_URL = 'https://formsubmit.co/ajax/usmcministries2022@gmail.com';
 
+  // The Family Captain team's own Google Form (POP-1210-BBV2-1b). Confidential comments go ONLY here:
+  // never into the FormSubmit copy, D1, localStorage, drafts, cloud sync, or the share pack.
+  var TFC_FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSe8mdONIHwlRTRmb_QdbQ-BUQphFjkks8G2oW4QzQQ7ZfAQqQ';
+  var TFC_FORM_VIEW_URL = TFC_FORM_BASE + '/viewform';
+  var TFC_ENTRY = {
+    name: 'entry.1301383002',
+    brotherName: 'entry.1620860210',
+    brotherLastSaca: 'entry.1813654952',
+    passFail: 'entry.1194443478',
+    brotherSaca: 'entry.796597855',
+    bbCall: 'entry.738386500',
+    threeQ: 'entry.1846009539',
+    armadaCall: 'entry.1703959142',
+    rating: 'entry.2019438249',
+    comments: 'entry.2107212449'
+  };
+  var NOT_MEMBER_MSG = "This page is for members of an armada. Ask your armada's record keeper to add your email.";
+
+  function tfcSubmitEnabled() {
+    return window.BB_TFC_FORM_SUBMIT === true;
+  }
+
+  function tfcPostUrl() {
+    // Local test stub only (127.0.0.1 / localhost). Production always posts to the TFC form.
+    var host = window.location.hostname;
+    if ((host === '127.0.0.1' || host === 'localhost') && window.BB_TFC_FORM_URL_OVERRIDE) {
+      return window.BB_TFC_FORM_URL_OVERRIDE;
+    }
+    return TFC_FORM_BASE + '/formResponse';
+  }
+
   // Armada theme weeks run Sun–Sat (Wed Armada call sits mid-week).
   // Anchor = Sunday opening a known Sabbath week (Jul 5, 2026).
   // Override anytime with ?week=N or ?theme=key, or by tapping a week chip.
@@ -32,6 +63,7 @@
 
   var form = {
     reporterName: '',
+    brotherName: '',
     lastWeekSaca: '',
     sacaPassFail: '',
     thisWeekSaca: '',
@@ -59,6 +91,9 @@
   };
 
   var currentMode = 'habits';
+  var viewMode = ''; // 'board' | 'history' when the page is opened with ?mode=board / ?mode=history
+  var cloudHistoryRows = [];
+  var tfcRetryBody = null; // in memory only; holds comments just long enough to retry one failed send
   var formDirty = false;
   var justSubmitted = false;
 
@@ -247,6 +282,7 @@
   }
 
   function setMode(mode) {
+    if (viewMode) return; // board / history views own the page
     currentMode = mode === 'habits' ? 'habits' : 'form';
     var formBtn = el('modeForm');
     var habitBtn = el('modeHabits');
@@ -589,9 +625,22 @@
     }, 60);
   }
 
+  // Confidential comments never live in local memory (older builds stored them; scrub on every read/write).
+  function scrubComments(store) {
+    if (!store || typeof store !== 'object') return store;
+    (store.submissions || []).forEach(function (s) {
+      if (s && s.data) delete s.data.confidentialComments;
+    });
+    if (store.draft && store.draft.data) delete store.draft.data.confidentialComments;
+    (store.pendingEmails || []).forEach(function (p) {
+      if (p) delete p.confidentialComments;
+    });
+    return store;
+  }
+
   function loadStore() {
     try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      return scrubComments(JSON.parse(localStorage.getItem(STORAGE_KEY)) || {});
     } catch (e) {
       return {};
     }
@@ -599,7 +648,7 @@
 
   function saveStore(store) {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(scrubComments(store)));
     } catch (e) {}
     scheduleCloudPush();
   }
@@ -775,7 +824,7 @@
     ensureHabits(store);
     cloudUpdatedAt = updatedAt || cloudUpdatedAt;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(scrubComments(store)));
     } catch (e) {}
     if (store.profile && store.profile.name && !val('reporterName')) {
       setVal('reporterName', store.profile.name);
@@ -918,6 +967,11 @@
   }
 
   async function renderAccountUI() {
+    await renderAccountUIInner();
+    await renderViews();
+  }
+
+  async function renderAccountUIInner() {
     var signedOut = el('accountSignedOut');
     var signedIn = el('accountSignedIn');
     var who = el('accountWho');
@@ -946,6 +1000,7 @@
     var paired = !!(sess.brother && (sess.brother.email || sess.brother.name));
     if (paired) {
       label += ' · paired with ' + (sess.brother.name || sess.brother.email);
+      if (!val('brotherName') && sess.brother.name) setVal('brotherName', sess.brother.name);
       if (unlink) unlink.hidden = false;
       if (pairWhenUnlinked) pairWhenUnlinked.hidden = true;
       if (pairStatus) pairStatus.textContent = 'Live Shared habits sync with your brother.';
@@ -956,6 +1011,7 @@
       if (pairStatus) pairStatus.textContent = 'Invite your Battle Brother by email, or accept his code.';
       if (sharePack) sharePack.hidden = false;
     }
+    if (sess.armada && sess.armada.name) label += ' · ' + sess.armada.name;
     if (who) who.textContent = label;
     if (hint) hint.textContent = 'Signed in. Habits sync to the cloud; Shared habits appear for your paired brother.';
     var setPinBlock = el('setPinBlock');
@@ -1237,6 +1293,7 @@
 
   function readForm() {
     form.reporterName = val('reporterName');
+    form.brotherName = val('brotherName');
     form.lastWeekSaca = val('lastWeekSaca');
     form.sacaPassFail = val('sacaPassFail');
     form.thisWeekSaca = val('thisWeekSaca');
@@ -1250,14 +1307,21 @@
   function writeForm(data) {
     if (!data) return;
     setVal('reporterName', data.reporterName);
+    if (data.brotherName || !val('brotherName')) setVal('brotherName', data.brotherName);
     setVal('lastWeekSaca', data.lastWeekSaca);
     setVal('sacaPassFail', data.sacaPassFail);
     setVal('thisWeekSaca', data.thisWeekSaca);
     setVal('battleBrotherCall', data.battleBrotherCall);
     setVal('threeQuestionsAsked', data.threeQuestionsAsked);
     setVal('armadaCall', data.armadaCall);
-    setVal('confidentialComments', data.confidentialComments);
+    setVal('confidentialComments', data.confidentialComments || '');
     setStar(data.armadaRating || 0);
+  }
+
+  function formWithoutComments() {
+    var copy = Object.assign({}, form);
+    delete copy.confidentialComments;
+    return copy;
   }
 
   function saveDraft() {
@@ -1267,7 +1331,7 @@
     store.draft = {
       week: selectedWeek,
       step: currentStep,
-      data: Object.assign({}, form),
+      data: formWithoutComments(),
       updatedAt: new Date().toISOString()
     };
     saveStore(store);
@@ -1374,6 +1438,14 @@
     var node = el('myActionText');
     if (node && document.activeElement !== node) {
       node.value = current && current.text ? current.text : '';
+    }
+    var quick = el('quickSacaText');
+    if (quick && document.activeElement !== quick) {
+      quick.value = current && current.text ? current.text : '';
+    }
+    var quickHint = el('quickSacaHint');
+    if (quickHint) {
+      quickHint.textContent = 'Week ' + t.week + ' · ' + t.title + '. Same box as "Your SACA this week" in the form. Saves when you tap away.';
     }
     var prevWeek = prevThemeWeek(selectedWeek);
     var prevTheme = themeByWeek(prevWeek);
@@ -1531,10 +1603,10 @@
       if (!form.threeQuestionsAsked) return miss('threeQuestionsAsked', 'Did your Battle Brother ask the required 3 questions?');
     }
     if (currentStep === 2) {
-      if (!form.armadaCall) return miss('armadaCall', 'Did you have your Armada call?');
-      if (!form.armadaRating) return miss('armadaRating', 'Rate the Armada call (1–5 stars).');
+      if (!form.armadaCall) return miss('armadaCall', 'Did you attend your Armada call?');
+      if (form.armadaCall === 'Yes' && !form.armadaRating) return miss('armadaRating', 'Rate the Armada call (1–5 stars).');
     }
-    if (currentStep === 3) {
+    if (currentStep === 3 && tfcSubmitEnabled()) {
       if (!form.confidentialComments) return miss('confidentialComments', 'Any additional comments? (required — even a short prayer counts)');
     }
     return '';
@@ -1605,15 +1677,16 @@
       week: t.week,
       theme: t.title,
       reporterName: form.reporterName,
+      brotherName: form.brotherName,
       lastWeekSaca: form.lastWeekSaca,
       sacaPassFail: form.sacaPassFail,
       thisWeekSaca: form.thisWeekSaca,
       battleBrotherCall: form.battleBrotherCall,
       threeQuestionsAsked: form.threeQuestionsAsked,
       armadaCall: form.armadaCall,
-      armadaRating: form.armadaRating,
-      armadaRatingLabel: ratingLabel(form.armadaRating),
-      confidentialComments: form.confidentialComments,
+      armadaRating: form.armadaCall === 'Yes' ? form.armadaRating : '',
+      armadaRatingLabel: form.armadaCall === 'Yes' ? ratingLabel(form.armadaRating) : '',
+      // Confidential comments are deliberately NOT in this copy (they go only to the TFC team's form).
       myAction: val('myActionText')
     };
   }
@@ -1638,7 +1711,7 @@
       week: selectedWeek,
       theme: themeByWeek(selectedWeek).title,
       submittedAt: payload.submittedAt,
-      data: Object.assign({}, form)
+      data: formWithoutComments()
     };
     if (editingId) {
       store.submissions = store.submissions.map(function (s) {
@@ -1687,12 +1760,102 @@
     return r;
   }
 
-  function setDoneEmailNote(ok) {
+  function setDoneEmailNote(ok, cloudSaved, tfcState) {
     var note = el('doneEmailNote');
     if (!note) return;
-    note.textContent = ok
-      ? 'A copy was emailed to the TFC team. Your browser also kept the full history locally. Battle Brother / Armada call checks were logged on your Habit Board.'
-      : 'Saved locally — email to TFC failed, will retry. Your browser kept the full history. Battle Brother / Armada call checks were logged on your Habit Board.';
+    var parts = [];
+    parts.push(ok
+      ? 'A copy of your answers was emailed (confidential comments are never in that copy).'
+      : 'Saved locally. The email copy failed and will retry.');
+    if (cloudSaved) parts.push('Saved to your check-in history.');
+    if (tfcState === 'sent') parts.push('Your answers and comments went to the TFC team form.');
+    parts.push('Battle Brother / Armada call checks were logged on your Habit Board.');
+    note.textContent = parts.join(' ');
+    var offsite = el('doneTfcLink');
+    if (offsite) offsite.hidden = tfcSubmitEnabled();
+  }
+
+  function weekStartYmd() {
+    return ymd(sundayOf(new Date()));
+  }
+
+  function checkinPayload(payload) {
+    return {
+      week_start: weekStartYmd(),
+      theme: payload.theme,
+      my_saca: payload.myAction || '',
+      my_last_result: '',
+      brother_name: form.brotherName || '',
+      brother_last_saca: form.lastWeekSaca,
+      brother_pass_fail: form.sacaPassFail,
+      brother_saca: form.thisWeekSaca,
+      bb_call: form.battleBrotherCall,
+      three_q: form.threeQuestionsAsked,
+      armada_call: form.armadaCall,
+      rating: form.armadaCall === 'Yes' && form.armadaRating ? form.armadaRating : null
+    };
+  }
+
+  async function saveCheckinToCloud(payload) {
+    if (!window.BBCloud || !BBCloud.checkin) return false;
+    var sess = BBCloud.loadSession();
+    if (!sess || !sess.sessionToken) return false;
+    try {
+      var r = await BBCloud.checkin(checkinPayload(payload));
+      return !!r.ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function tfcBody() {
+    var p = new URLSearchParams();
+    p.append(TFC_ENTRY.name, form.reporterName);
+    if (form.brotherName) p.append(TFC_ENTRY.brotherName, form.brotherName);
+    p.append(TFC_ENTRY.brotherLastSaca, form.lastWeekSaca);
+    p.append(TFC_ENTRY.passFail, form.sacaPassFail);
+    p.append(TFC_ENTRY.brotherSaca, form.thisWeekSaca);
+    p.append(TFC_ENTRY.bbCall, form.battleBrotherCall);
+    p.append(TFC_ENTRY.threeQ, form.threeQuestionsAsked);
+    p.append(TFC_ENTRY.armadaCall, form.armadaCall);
+    if (form.armadaCall === 'Yes' && form.armadaRating) p.append(TFC_ENTRY.rating, String(form.armadaRating));
+    if (form.confidentialComments) p.append(TFC_ENTRY.comments, form.confidentialComments);
+    p.append('pageHistory', '0,1,2,3,4');
+    return p.toString();
+  }
+
+  async function sendTfcCopy(body) {
+    try {
+      await fetch(tfcPostUrl(), {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body
+      });
+      return true; // an opaque response counts as sent
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showTfcRetry(show) {
+    var box = el('tfcRetry');
+    if (box) box.hidden = !show;
+  }
+
+  async function retryTfcCopy() {
+    if (!tfcRetryBody) { showTfcRetry(false); return; }
+    var btn = el('btnTfcRetry');
+    if (btn) btn.disabled = true;
+    var ok = await sendTfcCopy(tfcRetryBody);
+    if (btn) btn.disabled = false;
+    if (ok) {
+      tfcRetryBody = null;
+      showTfcRetry(false);
+      flash('Sent to the TFC team form.');
+    } else {
+      flash('Still could not reach the TFC form. Check your connection and tap retry again.');
+    }
   }
 
   async function retryPendingEmails() {
@@ -1712,9 +1875,23 @@
     if (err) { showStepError(err, validateStep.field); return; }
     clearStepError();
     var payload = buildPayload();
+    var tfcState = 'off';
+    var tfcSending = null;
+    if (tfcSubmitEnabled()) {
+      var body = tfcBody();
+      tfcSending = sendTfcCopy(body).then(function (ok) {
+        tfcState = ok ? 'sent' : 'failed';
+        tfcRetryBody = ok ? null : body;
+        showTfcRetry(!ok);
+      });
+    }
+    // Comments leave the page now; clear the box so they are not kept anywhere.
+    setVal('confidentialComments', '');
+    form.confidentialComments = '';
     persistSubmission(payload);
     syncHabitsFromSubmission(payload);
     justSubmitted = true;
+    var cloudSaving = saveCheckinToCloud(payload);
     await retryPendingEmails();
     el('formShell').hidden = true;
     el('doneShell').hidden = false;
@@ -1728,8 +1905,10 @@
     } catch (e) {
       queuePendingEmail(payload);
     }
-    setDoneEmailNote(emailed);
-    if (!emailed) flash('Saved locally — email to TFC failed, will retry.');
+    var cloudSaved = await cloudSaving;
+    if (tfcSending) await tfcSending;
+    setDoneEmailNote(emailed, cloudSaved, tfcState);
+    if (!emailed) flash('Saved locally — the email copy failed and will retry.');
     window.scrollTo(0, 0);
   }
 
@@ -1777,6 +1956,7 @@
     editingId = null;
     form = {
       reporterName: val('reporterName'),
+      brotherName: val('brotherName'),
       lastWeekSaca: '',
       sacaPassFail: '',
       thisWeekSaca: '',
@@ -1797,7 +1977,7 @@
   }
 
   function bindInputs() {
-    ['reporterName', 'lastWeekSaca', 'sacaPassFail', 'thisWeekSaca',
+    ['reporterName', 'brotherName', 'lastWeekSaca', 'sacaPassFail', 'thisWeekSaca',
       'battleBrotherCall', 'threeQuestionsAsked', 'armadaCall', 'confidentialComments', 'myActionText'
     ].forEach(function (id) {
       var node = el(id);
@@ -1805,7 +1985,11 @@
       node.addEventListener('input', function () {
         formDirty = true;
         saveDraft();
-        if (id === 'myActionText') persistMyAction(val('myActionText'));
+        if (id === 'myActionText') {
+          persistMyAction(val('myActionText'));
+          var quick = el('quickSacaText');
+          if (quick && document.activeElement !== quick) quick.value = node.value;
+        }
       });
       node.addEventListener('change', function () {
         formDirty = true;
@@ -1879,6 +2063,298 @@
     if (rs) rs.addEventListener('click', resetHabitBoard);
   }
 
+  // ---------------------------------------------------------------------------
+  // v2 (POP-1210-BBV2): quick SACA, armada board, check-in history, Google sign-in
+  // ---------------------------------------------------------------------------
+
+  function bindQuickSaca() {
+    var quick = el('quickSacaText');
+    if (!quick) return;
+    quick.addEventListener('input', function () {
+      var main = el('myActionText');
+      if (main) main.value = quick.value;
+    });
+    quick.addEventListener('blur', function () {
+      var text = String(quick.value || '').trim();
+      var main = el('myActionText');
+      if (main) main.value = text;
+      persistMyAction(text);
+      renderMyActionCard();
+      var status = el('quickSacaStatus');
+      if (status) {
+        status.textContent = text ? 'Saved for this week.' : '';
+        setTimeout(function () { if (status) status.textContent = ''; }, 2500);
+      }
+    });
+  }
+
+  function initViewMode() {
+    var params = new URLSearchParams(window.location.search);
+    var mode = (params.get('mode') || '').toLowerCase();
+    if (mode !== 'board' && mode !== 'history') return;
+    viewMode = mode;
+    document.body.classList.add('bb-view', 'bb-view-' + mode);
+    var board = el('boardView');
+    var hist = el('historyView');
+    if (board) board.hidden = mode !== 'board';
+    if (hist) hist.hidden = mode !== 'history';
+    var links = document.querySelectorAll('.bb-views a[data-view]');
+    Array.prototype.forEach.call(links, function (a) {
+      if (a.getAttribute('data-view') === mode) a.classList.add('active');
+    });
+  }
+
+  function signedInSession() {
+    if (!window.BBCloud) return null;
+    var sess = BBCloud.loadSession();
+    return sess && sess.sessionToken ? sess : null;
+  }
+
+  async function renderViews() {
+    if (viewMode === 'board') await renderBoard();
+    else if (viewMode === 'history') await renderCloudHistory();
+  }
+
+  function viewMessage(node, text) {
+    if (!node) return;
+    node.innerHTML = '<p class="bb-hint">' + escapeHtml(text) + '</p>';
+  }
+
+  function fmtWhen(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  async function renderBoard() {
+    var body = el('boardBody');
+    var title = el('boardTitle');
+    var sharing = el('sharingCard');
+    if (sharing) sharing.hidden = true;
+    if (!body) return;
+    if (!signedInSession()) {
+      viewMessage(body, 'Sign in below to see your armada board.');
+      return;
+    }
+    viewMessage(body, 'Loading the board…');
+    var r;
+    try { r = await BBCloud.armadaBoard(); } catch (e) { viewMessage(body, 'Could not reach the server. Try again in a minute.'); return; }
+    if (r.status === 401) { viewMessage(body, 'Your session ended. Sign in below.'); return; }
+    if (r.status === 403) { viewMessage(body, (r.data && r.data.message) || NOT_MEMBER_MSG); return; }
+    if (!r.ok || !r.data) { viewMessage(body, 'Could not load the board.'); return; }
+    var d = r.data;
+    if (title) title.textContent = (d.armada && d.armada.name ? d.armada.name : 'Armada') + ' — this week';
+    var members = d.members || [];
+    var done = members.filter(function (m) { return m.hasCheckin; }).length;
+    var html = '<p class="bb-hint">Week of ' + escapeHtml(d.weekStart || '') + ' · ' + done + ' of ' + members.length + ' checked in.</p>';
+    if (!members.length) html += '<p class="bb-hint">No one on the list yet.</p>';
+    members.forEach(function (m) {
+      var status = m.hasCheckin ? 'Checked in ' + fmtWhen(m.submittedAt) : (m.signedIn ? 'Not checked in yet' : 'Has not signed in yet');
+      html += '<div class="hist-row board-row' + (m.hasCheckin ? ' board-done' : '') + '">'
+        + '<div><strong>' + escapeHtml(m.name) + (m.me ? ' (you)' : '') + '</strong>'
+        + (m.role === 'owner' ? ' <span class="board-tag">record keeper</span>' : '')
+        + '<div class="hist-meta">' + escapeHtml(status) + '</div>'
+        + (m.mySaca ? '<div class="board-saca">SACA: ' + escapeHtml(m.mySaca) + '</div>' : '')
+        + '</div></div>';
+    });
+    body.innerHTML = html;
+    if (d.armada && d.armada.role === 'owner') await renderSharing();
+  }
+
+  async function renderSharing() {
+    var card = el('sharingCard');
+    var list = el('sharingList');
+    if (!card || !list) return;
+    var r;
+    try { r = await BBCloud.allowlistGet(); } catch (e) { return; }
+    if (!r.ok || !r.data) { card.hidden = true; return; }
+    card.hidden = false;
+    drawSharingList(r.data.entries || []);
+  }
+
+  function drawSharingList(entries) {
+    var list = el('sharingList');
+    if (!list) return;
+    var html = '';
+    entries.forEach(function (e) {
+      html += '<div class="hist-row"><div><strong>' + escapeHtml(e.name || e.email) + '</strong>'
+        + (e.role === 'owner' ? ' <span class="board-tag">record keeper</span>' : '')
+        + '<div class="hist-meta">' + escapeHtml(e.email) + (e.signedIn ? '' : ' · not signed in yet') + '</div></div>'
+        + '<button type="button" class="btn-ghost share-remove" data-email="' + escapeHtml(e.email) + '">Remove</button></div>';
+    });
+    list.innerHTML = html || '<p class="bb-hint">The list is empty.</p>';
+    Array.prototype.forEach.call(list.querySelectorAll('.share-remove'), function (btn) {
+      btn.addEventListener('click', function () { removeShare(btn.getAttribute('data-email')); });
+    });
+  }
+
+  function shareError(r) {
+    var d = r && r.data ? r.data : {};
+    if (d.message) return d.message;
+    if (d.error === 'invalid_email') return 'That email does not look right.';
+    if (d.error === 'not_on_list') return 'That email is not on the list.';
+    if (d.error === 'owner_only') return "Only the armada's record keeper can change the list.";
+    return 'Could not update the list.';
+  }
+
+  async function addShare() {
+    var email = val('shareEmail');
+    if (!email) { flash('Enter an email to add.'); return; }
+    var btn = el('btnShareAdd');
+    if (btn) btn.disabled = true;
+    var r;
+    try { r = await BBCloud.allowlistAdd(email, 'member'); } catch (e) { r = null; }
+    if (btn) btn.disabled = false;
+    if (r && r.ok) {
+      setVal('shareEmail', '');
+      flash('Added. He can sign in with that email now.');
+      await renderBoard();
+    } else {
+      flash(r ? shareError(r) : 'Could not reach the server.');
+    }
+  }
+
+  async function removeShare(email) {
+    if (!email) return;
+    if (!window.confirm('Remove ' + email + ' from the armada list? He will lose access to the board right away.')) return;
+    var r;
+    try { r = await BBCloud.allowlistRemove(email); } catch (e) { r = null; }
+    if (r && r.ok) {
+      flash('Removed.');
+      await renderBoard();
+    } else {
+      flash(r ? shareError(r) : 'Could not reach the server.');
+    }
+  }
+
+  var HISTORY_COLS = [
+    ['week_start', 'Week of'], ['theme', 'Theme'], ['my_saca', 'My SACA'], ['brother_name', 'Battle Brother'],
+    ['brother_last_saca', "Brother's last SACA"], ['brother_pass_fail', 'Pass/Fail'], ['brother_saca', "Brother's SACA"],
+    ['bb_call', 'Battle Brother call'], ['three_q', '3 questions'], ['armada_call', 'Armada call'], ['rating', 'Armada rating'],
+    ['submitted_at', 'Submitted']
+  ];
+
+  async function renderCloudHistory() {
+    var rowsNode = el('historyRows');
+    if (!rowsNode) return;
+    if (!signedInSession()) {
+      viewMessage(rowsNode, 'Sign in below to see your saved check-ins.');
+      return;
+    }
+    viewMessage(rowsNode, 'Loading your check-ins…');
+    var r;
+    try { r = await BBCloud.listCheckins(); } catch (e) { viewMessage(rowsNode, 'Could not reach the server.'); return; }
+    if (r.status === 401) { viewMessage(rowsNode, 'Your session ended. Sign in below.'); return; }
+    if (r.status === 403) { viewMessage(rowsNode, (r.data && r.data.message) || NOT_MEMBER_MSG); return; }
+    if (!r.ok || !r.data) { viewMessage(rowsNode, 'Could not load your check-ins.'); return; }
+    cloudHistoryRows = r.data.checkins || [];
+    var sel = el('historyTheme');
+    if (sel) {
+      var keep = sel.value;
+      var themes = [];
+      cloudHistoryRows.forEach(function (c) { if (c.theme && themes.indexOf(c.theme) < 0) themes.push(c.theme); });
+      sel.innerHTML = '<option value="">All themes</option>' + themes.map(function (t) {
+        return '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>';
+      }).join('');
+      sel.value = themes.indexOf(keep) >= 0 ? keep : '';
+    }
+    drawCloudHistory();
+  }
+
+  function filteredHistory() {
+    var theme = val('historyTheme');
+    return cloudHistoryRows.filter(function (c) { return !theme || c.theme === theme; });
+  }
+
+  function drawCloudHistory() {
+    var rowsNode = el('historyRows');
+    if (!rowsNode) return;
+    var rows = filteredHistory();
+    if (!rows.length) { viewMessage(rowsNode, 'No check-ins saved yet. Submit one from the check-in page while signed in.'); return; }
+    rowsNode.innerHTML = rows.map(function (c) {
+      var lines = [];
+      if (c.my_saca) lines.push('My SACA: ' + c.my_saca);
+      if (c.brother_name || c.brother_saca) lines.push('Brother' + (c.brother_name ? ' (' + c.brother_name + ')' : '') + ': ' + (c.brother_saca || '—') + (c.brother_pass_fail ? ' · last week ' + c.brother_pass_fail : ''));
+      lines.push('BB call: ' + (c.bb_call || '—') + ' · 3 questions: ' + (c.three_q || '—') + ' · Armada call: ' + (c.armada_call || '—') + (c.rating ? ' (' + c.rating + '/5)' : ''));
+      return '<div class="hist-row"><div><strong>Week of ' + escapeHtml(c.week_start) + '</strong> · ' + escapeHtml(c.theme || '')
+        + lines.map(function (l) { return '<div class="hist-meta">' + escapeHtml(l) + '</div>'; }).join('')
+        + '</div></div>';
+    }).join('');
+  }
+
+  function csvCell(v) {
+    var s = v === null || v === undefined ? '' : String(v);
+    if (/^[=+\-@]/.test(s)) s = "'" + s; // keep spreadsheets from running cell text as a formula
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function downloadHistoryCsv() {
+    var rows = filteredHistory();
+    if (!rows.length) { flash('Nothing to download yet.'); return; }
+    var lines = [HISTORY_COLS.map(function (c) { return csvCell(c[1]); }).join(',')];
+    rows.forEach(function (r) {
+      lines.push(HISTORY_COLS.map(function (c) { return csvCell(r[c[0]]); }).join(','));
+    });
+    var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'battle-brother-checkins.csv';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function googleClientId() {
+    return String(window.BB_GOOGLE_CLIENT_ID || '').trim();
+  }
+
+  function initGoogleSignIn() {
+    var clientId = googleClientId();
+    var wrap = el('googleSignInWrap');
+    if (!clientId || !wrap) return;
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client';
+    s.async = true;
+    s.defer = true;
+    s.onload = function () {
+      if (!window.google || !google.accounts || !google.accounts.id) return;
+      google.accounts.id.initialize({ client_id: clientId, callback: handleGoogleCredential });
+      google.accounts.id.renderButton(el('googleSignInBtn'), { theme: 'outline', size: 'large', text: 'signin_with' });
+      wrap.hidden = false;
+    };
+    document.head.appendChild(s);
+  }
+
+  async function handleGoogleCredential(resp) {
+    var status = el('authStatus');
+    if (!resp || !resp.credential) return;
+    if (status) status.textContent = 'Signing in with Google…';
+    try {
+      var r = await BBCloud.googleSignIn(resp.credential);
+      if (!r.ok) {
+        if (status) status.textContent = (r.data && (r.data.message || r.data.error)) || 'Google sign-in failed.';
+        return;
+      }
+      await BBCloud.me();
+      await renderAccountUI();
+      await pullCloudState(false);
+      if (status) status.textContent = '';
+      flash('Signed in.');
+    } catch (e) {
+      if (status) status.textContent = 'Cloud API unreachable.';
+    }
+  }
+
+  function applyCommentsGate() {
+    var on = tfcSubmitEnabled();
+    var inline = el('commentsInline');
+    var offsite = el('commentsOffsite');
+    if (inline) inline.hidden = !on;
+    if (offsite) offsite.hidden = on;
+  }
+
   function init() {
     selectedWeek = weekFromUrl();
     syncWeekToUrl(selectedWeek);
@@ -1886,8 +2362,19 @@
     updateThemeBanner();
     renderWeekRoll();
     restoreProfile();
+    initViewMode();
+    applyCommentsGate();
     bindStars();
     bindInputs();
+    bindQuickSaca();
+    initGoogleSignIn();
+    if (el('btnShareAdd')) el('btnShareAdd').addEventListener('click', addShare);
+    if (el('shareEmail')) el('shareEmail').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addShare(); }
+    });
+    if (el('historyTheme')) el('historyTheme').addEventListener('change', drawCloudHistory);
+    if (el('btnHistoryCsv')) el('btnHistoryCsv').addEventListener('click', downloadHistoryCsv);
+    if (el('btnTfcRetry')) el('btnTfcRetry').addEventListener('click', retryTfcCopy);
     ensureHabits(loadStore());
     renderHistory();
     showStep(currentStep);
@@ -1954,7 +2441,8 @@
 
     var params = new URLSearchParams(window.location.search);
     var mode = (params.get('mode') || '').toLowerCase();
-    if (params.get('share') === '1' || mode === 'share') openHabitsShare();
+    if (viewMode) { /* board / history views: leave the check-in tabs alone */ }
+    else if (params.get('share') === '1' || mode === 'share') openHabitsShare();
     else if (mode === 'form') setMode('form');
     else setMode('habits');
 

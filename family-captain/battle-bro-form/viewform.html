@@ -253,6 +253,27 @@
     .habit-check { max-width: 28px; font-size: 0.72rem; }
     .habit-share-btn { font-size: 0.58rem; padding: 4px 2px; }
   }
+  /* v2 (POP-1210-BBV2): quick SACA, armada board, check-in history */
+  #quickSaca { margin-bottom: 16px; }
+  #quickSaca textarea { width: 100%; min-height: 64px; }
+  #quickSacaStatus { color: #2E7D32; font-weight: 600; }
+  .bb-views { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 16px; font-size: 0.85rem; font-weight: 600; }
+  .bb-views a { color: var(--navy); text-decoration: none; border-bottom: 2px solid transparent; padding-bottom: 2px; }
+  .bb-views a:hover, .bb-views a.active { border-bottom-color: var(--gold); }
+  .bb-views .bb-views-back { display: none; }
+  body.bb-view .bb-views .bb-views-back { display: inline; }
+  body.bb-view #weekPicker, body.bb-view #themeBanner, body.bb-view #weekRoll, body.bb-view .bb-mode,
+  body.bb-view .memory-bar, body.bb-view #bbWorkspace, body.bb-view #draftOffer, body.bb-view #historyPanel,
+  body.bb-view #quickSaca { display: none !important; }
+  #boardView[hidden], #historyView[hidden], #sharingCard[hidden], #tfcRetry[hidden], #googleSignInWrap[hidden],
+  #commentsInline[hidden], #commentsOffsite[hidden], #doneTfcLink[hidden] { display: none !important; }
+  .board-tag { font-size: 0.72rem; font-weight: 600; color: #8B5A1F; border: 1px solid var(--gold); padding: 1px 6px; margin-left: 4px; }
+  .board-saca { font-size: 0.85rem; margin-top: 4px; color: var(--text); }
+  .board-done strong { color: var(--navy); }
+  .history-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .history-tools select { padding: 8px; font-family: inherit; }
+  #tfcRetry { margin: 16px auto 0; max-width: 440px; padding: 12px; border: 1px solid var(--gold); background: #FFF8EC; }
+  #googleSignInWrap { margin-bottom: 12px; }
 </style>
   <link rel="stylesheet" href="../../assets/css/fc-nav.v1.css?v=2">
 </head>
@@ -304,6 +325,52 @@
   <div id="weekPicker" aria-label="Select Armada week theme"></div>
   <div id="themeBanner"></div>
   <div id="weekRoll" hidden role="status"></div>
+
+  <nav class="bb-views" aria-label="Battle Brother pages">
+    <a class="bb-views-back" href="viewform.html?mode=form">&larr; Back to check-in</a>
+    <a href="viewform.html?mode=board" data-view="board">Armada board</a>
+    <a href="viewform.html?mode=history" data-view="history">My check-in history</a>
+  </nav>
+
+  <div class="bb-card" id="quickSaca">
+    <h2 class="section-bar">What&rsquo;s your SACA this week?</h2>
+    <div class="bb-card-body">
+      <textarea id="quickSacaText" aria-label="What's your SACA this week?" placeholder="Your Self-Assigned Captain&rsquo;s Action for this week"></textarea>
+      <p class="bb-hint" style="margin-bottom:0;"><span id="quickSacaHint"></span> <span id="quickSacaStatus" role="status"></span></p>
+    </div>
+  </div>
+
+  <section id="boardView" hidden>
+    <div class="bb-card">
+      <h2 class="section-bar" id="boardTitle">Armada board</h2>
+      <div class="bb-card-body" id="boardBody"></div>
+    </div>
+    <div class="bb-card" id="sharingCard" hidden>
+      <h2 class="section-bar">Sharing list (record keeper only)</h2>
+      <div class="bb-card-body">
+        <p class="bb-hint" style="margin-top:0;">Only the emails on this list can see the board. Remove a man and he loses access on his next page load.</p>
+        <div class="habit-add">
+          <input type="email" id="shareEmail" placeholder="his@email.com" autocomplete="off">
+          <button type="button" class="btn-primary" id="btnShareAdd">Add</button>
+        </div>
+        <div id="sharingList" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="historyView" hidden>
+    <div class="bb-card">
+      <h2 class="section-bar">My check-in history</h2>
+      <div class="bb-card-body">
+        <div class="history-tools">
+          <select id="historyTheme" aria-label="Filter by theme"><option value="">All themes</option></select>
+          <button type="button" class="btn-ghost" id="btnHistoryCsv">Download CSV</button>
+        </div>
+        <div id="historyRows"></div>
+        <p class="bb-hint" style="margin-bottom:0;">Confidential comments are never saved here. They go only to the TFC team&rsquo;s form.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="bb-mode" role="tablist" aria-label="Battle Brother modules">
     <button type="button" class="bb-mode-btn active" id="modeHabits" data-mode="habits" role="tab" aria-selected="true">Habit Board · Share</button>
@@ -372,7 +439,12 @@
   <div id="doneShell" hidden>
     <h2>Your response has been recorded.</h2>
     <p><span class="done-meta" id="doneName"></span> &mdash; <span id="doneWeek"></span></p>
-    <p class="bb-hint" id="doneEmailNote">A copy was emailed to the TFC team. Your browser also kept the full history locally. Battle Brother / Armada call checks were logged on your Habit Board.</p>
+    <p class="bb-hint" id="doneEmailNote">Your answers were saved. Battle Brother / Armada call checks were logged on your Habit Board.</p>
+    <p class="bb-hint" id="doneTfcLink">Confidential comments go straight to the TFC team on their form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8mdONIHwlRTRmb_QdbQ-BUQphFjkks8G2oW4QzQQ7ZfAQqQ/viewform" target="_blank" rel="noopener">open the TFC form</a>.</p>
+    <div id="tfcRetry" hidden role="alert">
+      <p class="bb-hint" style="margin:0 0 8px;">Saved here. The TFC copy did not send; tap to retry.</p>
+      <button type="button" class="btn-primary" id="btnTfcRetry">Retry sending to TFC</button>
+    </div>
     <div class="btn-row" style="justify-content:center;max-width:440px;margin:24px auto 0;">
       <button type="button" class="btn-primary" id="btnAnother">Submit another response</button>
       <button type="button" class="btn-ghost" id="btnGoHabits">Open Habit Board · Share</button>
@@ -391,8 +463,12 @@
         <div class="bb-card-body">
           <p class="bb-hint" style="margin-top:0;margin-bottom:16px;"><span class="req">*</span> Indicates required question</p>
           <div class="bb-field">
-            <label for="reporterName">Name <span class="req">*</span> <span style="font-weight:400;color:var(--gray);">(first and last)</span></label>
+            <label for="reporterName">Your Name (First and Last) <span class="req">*</span></label>
             <input type="text" id="reporterName" name="reporterName" autocomplete="name" placeholder="Your name">
+          </div>
+          <div class="bb-field">
+            <label for="brotherName">Your Battle Brother&rsquo;s Name</label>
+            <input type="text" id="brotherName" name="brotherName" autocomplete="off" placeholder="His first and last name">
           </div>
           <div class="bb-field">
             <label for="lastWeekSaca">What was your Battle Brother&rsquo;s SACA for last week? <span class="req">*</span></label>
@@ -469,7 +545,7 @@
         <h2 class="section-bar">Armada Rating</h2>
         <div class="bb-card-body">
           <div class="bb-field">
-            <label for="armadaCall">Did you have your Armada call? <span class="req">*</span></label>
+            <label for="armadaCall">Did you attend your Armada call? <span class="req">*</span></label>
             <select id="armadaCall" name="armadaCall">
               <option value="">Choose</option>
               <option value="Yes">Yes</option>
@@ -504,10 +580,15 @@
       <div class="bb-card">
         <h2 class="section-bar">Confidential Comments to TFC Team</h2>
         <div class="bb-card-body">
-          <p class="bb-hint" style="margin-top:0;">These additional comments can be <strong>anything</strong> related to your armada, battle brother, and anything else. Comments are confidential and seen only by JM and The Family Captain Team. They are reviewed weekly, and action is taken immediately.</p>
-          <div class="bb-field">
-            <label for="confidentialComments">Any additional comments? <span class="req">*</span></label>
-            <textarea id="confidentialComments" name="confidentialComments" placeholder="A short prayer, a win, or a need for the team…"></textarea>
+          <p class="bb-hint" style="margin-top:0;">These additional comments can be <strong>anything</strong> related to your armada, battle brother, and anything else. Comments sent through the TFC team&rsquo;s form are confidential and seen only by JM and The Family Captain Team. They are reviewed weekly, and action is taken immediately. This page never saves them.</p>
+          <div id="commentsInline" hidden>
+            <div class="bb-field">
+              <label for="confidentialComments">Any additional comments? <span class="req">*</span></label>
+              <textarea id="confidentialComments" name="confidentialComments" placeholder="A short prayer, a win, or a need for the team…"></textarea>
+            </div>
+          </div>
+          <div id="commentsOffsite">
+            <p class="bb-hint">Confidential comments go straight to the TFC team on their form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSe8mdONIHwlRTRmb_QdbQ-BUQphFjkks8G2oW4QzQQ7ZfAQqQ/viewform" target="_blank" rel="noopener">open the TFC form</a>. Then tap Submit here to save your check-in.</p>
           </div>
         </div>
       </div>
@@ -528,6 +609,9 @@
     <div class="bb-card-body">
       <p class="bb-hint" style="margin-top:0;" id="accountHint">Sign in with email + PIN to sync habits across devices. Works in the installed app — no magic link required.</p>
       <div id="accountSignedOut">
+        <div id="googleSignInWrap" hidden>
+          <div id="googleSignInBtn"></div>
+        </div>
         <div id="authSignInPanel" class="auth-panel">
           <div class="habit-add">
             <input type="email" id="authEmail" placeholder="you@email.com" autocomplete="email">
@@ -623,7 +707,12 @@
   <p style="margin-top:6px;">&copy; 2026 Uniting, Serving, Mentoring, and Counseling Ministries</p>
 </footer>
 
-<script src="battle-bro-cloud.js?v=20260907-bb1"></script>
-<script src="battle-bro-form.js?v=20261016-bb5"></script>
+<script>
+  // Google sign-in stays hidden until a client ID is set. TFC form posting stays off until the TFC team approves it.
+  window.BB_GOOGLE_CLIENT_ID = window.BB_GOOGLE_CLIENT_ID || '';
+  window.BB_TFC_FORM_SUBMIT = false;
+</script>
+<script src="battle-bro-cloud.js?v=20261210-bbv2"></script>
+<script src="battle-bro-form.js?v=20261210-bbv2"></script>
 </body>
 </html>

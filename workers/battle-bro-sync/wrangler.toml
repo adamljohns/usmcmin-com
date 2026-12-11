@@ -29,3 +29,15 @@ APP_ORIGIN = "https://usmcmin.com"
 EMAIL_FROM = "The Family Captain <noreply@usmcmin.com>"
 # Comma-separated origins allowed for CORS (form page)
 CORS_ORIGINS = "https://usmcmin.com,http://127.0.0.1:8888,http://localhost:8888"
+# Google Identity Services OAuth web client ID. Empty = Google sign-in hidden / route returns 503.
+GOOGLE_CLIENT_ID = ""
+# Saturday 6 PM ET check-in reminder. "1" = send, anything else = off.
+REMINDERS_ENABLED = "0"
+# Armada 3 record keeper (owner) email, seeded into armada_allowlist at runtime. Empty = skip.
+# Keep it empty in git. To seed without committing an email, insert the owner row with a
+# `wrangler d1 execute --remote` command (dashboard vars are overwritten by the next deploy).
+ARMADA3_OWNER_EMAIL = ""
+
+# Saturday reminder: both UTC hours fire; the worker only sends when New York local hour is 18 (DST-safe).
+[triggers]
+crons = ["0 22 * * 6", "0 23 * * 6"]

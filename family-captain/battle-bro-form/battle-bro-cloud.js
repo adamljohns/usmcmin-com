@@ -127,6 +127,8 @@
       var sess = loadSession() || {};
       sess.user = r.data.user;
       sess.brother = r.data.brother || null;
+      sess.armada = r.data.armada || null;
+      sess.googleEnabled = !!r.data.googleEnabled;
       saveSession(sess);
     }
     if (r.status === 401) saveSession(null);
@@ -160,6 +162,56 @@
     return request('/api/bb/brother');
   }
 
+  async function googleSignIn(credential) {
+    var r = await request('/api/bb/auth/google', {
+      method: 'POST',
+      body: { credential: credential },
+    });
+    if (r.ok && r.data && r.data.sessionToken) {
+      saveSession({
+        sessionToken: r.data.sessionToken,
+        user: r.data.user,
+        armada: r.data.armada || null,
+        signedInAt: new Date().toISOString(),
+      });
+    }
+    return r;
+  }
+
+  async function checkin(payload) {
+    return request('/api/bb/checkin', { method: 'POST', body: payload });
+  }
+
+  async function listCheckins() {
+    return request('/api/bb/checkins');
+  }
+
+  async function armadaInfo() {
+    return request('/api/bb/armada');
+  }
+
+  async function armadaBoard() {
+    return request('/api/bb/armada/board');
+  }
+
+  async function allowlistGet() {
+    return request('/api/bb/armada/allowlist');
+  }
+
+  async function allowlistAdd(email, role) {
+    return request('/api/bb/armada/allowlist', {
+      method: 'POST',
+      body: { email: email, role: role || 'member' },
+    });
+  }
+
+  async function allowlistRemove(email) {
+    return request('/api/bb/armada/allowlist', {
+      method: 'DELETE',
+      body: { email: email },
+    });
+  }
+
   global.BBCloud = {
     apiBase: apiBase,
     loadSession: loadSession,
@@ -180,5 +232,13 @@
     acceptInvite: acceptInvite,
     unlinkBrother: unlinkBrother,
     fetchBrotherPack: fetchBrotherPack,
+    googleSignIn: googleSignIn,
+    checkin: checkin,
+    listCheckins: listCheckins,
+    armadaInfo: armadaInfo,
+    armadaBoard: armadaBoard,
+    allowlistGet: allowlistGet,
+    allowlistAdd: allowlistAdd,
+    allowlistRemove: allowlistRemove,
   };
 })(window);

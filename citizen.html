@@ -1445,6 +1445,47 @@ function letterGrade(pct) {
   return 'F';
 }
 
+// Keep browse-card grades aligned with profile/search/list surfaces: a letter
+// needs at least 10 answered questions and 5 answered cells with citations.
+var MIN_ANSWERED_FOR_DYNAMIC_GRADE = 10;
+var MIN_BACKED_FOR_GRADE = 5;
+
+function backedAnswerCount(c) {
+  var scores = c.scores || {};
+  var backed = {};
+  var footnotes = c.answer_footnotes || {};
+  Object.keys(footnotes).forEach(function(cat) {
+    var answers = scores[cat] || [];
+    (footnotes[cat] || []).forEach(function(refs, qi) {
+      if (refs && refs.length && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+        backed[cat + ':' + qi] = true;
+      }
+    });
+  });
+  (c.claims || []).forEach(function(claim) {
+    var cat = claim.category, qi = claim.question_idx;
+    var answers = scores[cat] || [];
+    if (cat != null && typeof qi === 'number' && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+      backed[cat + ':' + qi] = true;
+    }
+  });
+  return Object.keys(backed).length;
+}
+
+function computeCitizenCardDisplay(c, total) {
+  var unscored = total.answered === 0 && !total.score;
+  var backed = backedAnswerCount(c);
+  var thin = !unscored && (total.answered < MIN_ANSWERED_FOR_DYNAMIC_GRADE || backed < MIN_BACKED_FOR_GRADE);
+  return {
+    thin: thin,
+    grade: thin ? '—' : letterGrade(total.pct),
+    // Thin records use absolute points on the uniform /100 scale, exactly as
+    // find-my-reps and generated profile pages do; no dynamic-max inflation.
+    points: thin ? Math.max(0, Math.min(100, pyRound(total.score))) : total.pct,
+    backed: backed
+  };
+}
+
 function getScoreColor(score, max) {
   var pct = max > 0 ? score / max : 0;
   if (pct >= 0.8) return '#4CAF50';
@@ -1767,15 +1808,19 @@ function renderCards() {
     html += '<div class="sc-sub af"><span class="sc-sub-label">' + total.gov_emoji + ' ' + esc(total.gov_label) + '</span><span class="sc-sub-val">' + total.america_first + '<span class="sc-sub-max">/' + total.america_first_max + '</span></span></div>';
     html += '</div>';
 
-    var letter = letterGrade(total.pct);
-    // 2026-05-20 — normalized /100 display: every card shows score as percentage
-    // out of 100 for uniform comparability (federal/state/local all read the same
-    // visual scale). Raw dynamic-max number stays in the tooltip for transparency.
+    var display = computeCitizenCardDisplay(c, total);
+    // Use the honest absolute thin-record points for the bar/color too.
+    totalColor = getScoreColor(display.points, 100);
+    var letter = display.grade;
+    var displayPoints = display.points;
+    var thinTitle = display.thin ? 'thin evidence, letter withheld' : 'Normalized /100 — every official displays on uniform scale';
+    // Thin cards show absolute earned points, not a percentage of a tiny dynamic
+    // maximum. Records that clear the guard retain their prior display unchanged.
     var rawSuffix = ' · raw ' + total.score + '/' + total.max_possible;
-    html += '<div class="sc-total" aria-label="Score: ' + total.pct + ' of 100 (raw ' + total.score + ' of ' + total.max_possible + ' dynamic max), letter grade ' + letter + (total.adjustment?', includes ' + (total.adjustment>0?'+':'') + total.adjustment + ' foreign-influence adjustment':'') + '">';
+    html += '<div class="sc-total" title="' + thinTitle + '" aria-label="Score: ' + displayPoints + ' of 100 (raw ' + total.score + ' of ' + total.max_possible + ' dynamic max), ' + (display.thin ? 'thin evidence, letter withheld' : 'letter grade ' + letter) + (total.adjustment?', includes ' + (total.adjustment>0?'+':'') + total.adjustment + ' foreign-influence adjustment':'') + '">';
     html += '<span class="sc-total-label" aria-hidden="true">Total · <span class="sc-grade" style="color:' + totalColor + ';">' + letter + '</span> <span style="color:var(--gray);font-size:0.72rem;">(raw ' + total.score + '/' + total.max_possible + ')</span></span>';
-    html += '<div class="sc-total-bar" aria-hidden="true"><div class="sc-total-fill" style="width:' + Math.min(100, total.pct) + '%;background:' + totalColor + ';"></div></div>';
-    html += '<span class="sc-total-score" aria-hidden="true" style="color:' + totalColor + ';" title="Normalized /100 — every official displays on uniform scale. Raw: ' + total.score + adjBadge + ' of ' + total.max_possible + ' dynamic max from ' + total.answered + ' answered questions.">' + total.pct + adjBadge + '<span style="font-size:0.7rem;color:var(--gray);">/100</span></span>';
+    html += '<div class="sc-total-bar" aria-hidden="true"><div class="sc-total-fill" style="width:' + Math.min(100, displayPoints) + '%;background:' + totalColor + ';"></div></div>';
+    html += '<span class="sc-total-score" aria-hidden="true" style="color:' + totalColor + ';" title="' + thinTitle + '. Raw: ' + total.score + adjBadge + ' of ' + total.max_possible + ' dynamic max from ' + total.answered + ' answered questions.">' + displayPoints + adjBadge + '<span style="font-size:0.7rem;color:var(--gray);">/100</span></span>';
     html += '</div>';
 
     // Church affiliation cross-link (renders only if present on candidate record).

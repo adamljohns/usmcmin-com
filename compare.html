@@ -386,6 +386,49 @@
     return 'F';
   }
 
+  var MIN_ANSWERED_FOR_DYNAMIC_GRADE = 10;
+  var MIN_BACKED_FOR_GRADE = 5;
+
+  function backedAnswerCount(c) {
+    var scores = c.scores || {};
+    var backed = {};
+    var footnotes = c.answer_footnotes || {};
+    Object.keys(footnotes).forEach(function(cat) {
+      var answers = scores[cat] || [];
+      (footnotes[cat] || []).forEach(function(refs, qi) {
+        if (refs && refs.length && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+          backed[cat + ':' + qi] = true;
+        }
+      });
+    });
+    (c.claims || []).forEach(function(claim) {
+      var cat = claim.category, qi = claim.question_idx;
+      var answers = scores[cat] || [];
+      if (cat != null && typeof qi === 'number' && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+        backed[cat + ':' + qi] = true;
+      }
+    });
+    return Object.keys(backed).length;
+  }
+
+  function computeCompareCardDisplay(c, total) {
+    var adjustments = (c.profile && c.profile.score_adjustments) || {};
+    var adjustment = 0;
+    Object.keys(adjustments).forEach(function(key) {
+      adjustment += (adjustments[key] && adjustments[key].delta) || 0;
+    });
+    var adjustedScore = total.score + adjustment;
+    var unscored = total.answered === 0 && !adjustedScore;
+    var backed = backedAnswerCount(c);
+    var thin = !unscored && (total.answered < MIN_ANSWERED_FOR_DYNAMIC_GRADE || backed < MIN_BACKED_FOR_GRADE);
+    return {
+      thin: thin,
+      grade: thin ? '—' : letterGrade(total.pct),
+      points: thin ? Math.max(0, Math.min(100, pyRound(adjustedScore))) : total.score,
+      backed: backed
+    };
+  }
+
   function findCandidate(slug){
     var sc = STATE.scorecard;
     if (!sc) return null;
@@ -398,6 +441,7 @@
       return '<div class="cmp-cand-header"><div class="name">' + esc(slug) + '</div><div class="label">Not found in scorecard</div></div>';
     }
     var t = calcTotal(c.scores, c.office_tier);
+    var display = computeCompareCardDisplay(c, t);
     var photo = c.photo
       ? '<img class="photo" src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">'
       : '<div class="photo" aria-hidden="true"></div>';
@@ -414,7 +458,7 @@
       photo +
       '<div class="name"><a href="candidates/' + esc((c.state||"va").toLowerCase()) + '/' + esc(slug) + '.html">' + esc(c.name) + '</a></div>' +
       '<div class="party ' + partyClass(c.party) + '">' + esc(partyLabel(c.party)) + '</div>' +
-      '<div class="total" title="' + t.answered + ' of 50 questions answered — dynamic max ' + t.max_possible + ' pts"><span class="num">' + t.score + '</span> / ' + t.max_possible + ' <span class="grade" style="font-family:Georgia,serif;font-weight:800;margin-left:6px;">' + letterGrade(t.pct) + '</span><div class="label">' + t.pct + '% &middot; ' + t.answered + ' of 50 answered</div></div>' +
+      '<div class="total" title="' + (display.thin ? 'thin evidence, letter withheld' : t.answered + ' of 50 questions answered — dynamic max ' + t.max_possible + ' pts') + '"><span class="num">' + display.points + '</span> / ' + (display.thin ? '100' : t.max_possible) + ' <span class="grade" style="font-family:Georgia,serif;font-weight:800;margin-left:6px;">' + display.grade + '</span><div class="label">' + (display.thin ? 'thin evidence, letter withheld' : t.pct + '% &middot; ' + t.answered + ' of 50 answered') + '</div></div>' +
       (badges.length ? '<div class="badges">' + badges.join('') + '</div>' : '') +
       '</div>';
   }

@@ -1,19 +1,19 @@
 {
-  "generated": "2026-12-11T03:07:12.193701+00:00",
+  "generated": "2026-12-11T22:15:05.685326+00:00",
   "totals": {
     "agents": 17,
     "operational": 15,
     "degraded": 1,
-    "jobs": 196,
-    "enabled": 112,
-    "accomplishments": 459,
+    "jobs": 195,
+    "enabled": 111,
+    "accomplishments": 465,
     "cowork": 41
   },
   "health": {
     "cron": {
-      "enabled": 112,
-      "ran26h": 59,
-      "delivered": 28,
+      "enabled": 111,
+      "ran26h": 62,
+      "delivered": 30,
       "fails": []
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -38,8 +38,8 @@
     {
       "label": "Morning Intel",
       "purpose": "Calendar, mail, house, body, wire",
-      "last": "2026-12-10-morning-brief",
-      "status": "stale"
+      "last": "2026-12-11-morning-brief",
+      "status": "current"
     },
     {
       "label": "Daily Command Brief",
@@ -127,10 +127,10 @@
         "document-standard",
         "staff-colloquy"
       ],
-      "n_jobs": 42,
-      "n_enabled": 28,
+      "n_jobs": 41,
+      "n_enabled": 27,
       "err": 0,
-      "last_ms": 1796947200009,
+      "last_ms": 1797021600022,
       "status": "operational",
       "accomplishments": [
         {
@@ -455,16 +455,17 @@
           "1689 London Baptist Confession (32 ch)",
           "Baptist Catechism (15 sections)",
           "Calvin's Institutes (Beveridge, 14 ch so far)"
-        ]
+        ],
+        "tempo": 1.33
       },
       "greeting": {
         "agent": "main",
         "voice": "en_GB-alan",
         "engine": "piper",
-        "speed": 1.0,
+        "speed": 1.33,
         "text": "Good evening, Sir. Max Pemberton, your Adjutant. The staff is formed and the board is clear. What is your order?",
         "mp3_local": "/Users/moop_bot_pro/.openclaw/workspace/media/fleet-greetings-2026-07-17/main-greeting.mp3",
-        "mp3_bytes": 73604,
+        "mp3_bytes": 55005,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/main-greeting.mp3",
         "page": "main.html",
         "page_wired": true,
@@ -496,20 +497,129 @@
             "text": "Sir, the Adjutant's desk is open. Eleven desks answer on my signal and the ledger of open loops is current. Which loop shall we close?",
             "site_relative": "audio/greetings/main-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
+        {
+          "name": "Friday second-brain compile",
+          "enabled": true,
+          "expr": "40 15 * * 5",
+          "tz": "America/New_York",
+          "channel": "discord",
+          "last_ms": 1797021600022,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 156597,
+          "model": "anthropic/claude-sonnet-5"
+        },
         {
           "name": "Watch: Dec 8 FXBG Council recording posted (one task, removes itself)",
           "enabled": true,
           "expr": "0 8,13,19 * * *",
           "tz": "America/New_York",
           "channel": "",
-          "last_ms": 1796947200009,
+          "last_ms": 1797012000015,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 23299,
+          "dur_ms": 17408,
           "model": null
+        },
+        {
+          "name": "Noon bolt ask",
+          "enabled": true,
+          "expr": "15 12 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797009300016,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 56146,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Liberty Brief \u2014 HOLIDAY WEEKENDS ONLY (consolidated, replaces 13 per-agent briefs)",
+          "enabled": true,
+          "expr": "45 11 * * 5",
+          "tz": "",
+          "channel": "discord",
+          "last_ms": 1797007500016,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 7543,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Dropped-reply watchdog (every 5 min)",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "telegram",
+          "last_ms": 1796996048844,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 19781,
+          "model": "anthropic/claude-haiku-4-5"
+        },
+        {
+          "name": "GQueues \u2192 Obsidian workflow snapshot",
+          "enabled": true,
+          "expr": "47 7 * * *",
+          "tz": "America/New_York",
+          "channel": "",
+          "last_ms": 1796993220016,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 122077,
+          "model": "anthropic/claude-opus-5-5"
+        },
+        {
+          "name": "Fleet Morning SITREP (consolidated stand-up)",
+          "enabled": true,
+          "expr": "45 7 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "discord",
+          "last_ms": 1796993100012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 109736,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Fleet self-check (quiet)",
+          "enabled": true,
+          "expr": "20 6 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796988000022,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 3849,
+          "model": null
+        },
+        {
+          "name": "Fleet morning compaction (04:45) \u2014 PSA DMs over 100k \u2192 TG line",
+          "enabled": true,
+          "expr": "45 4 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796982300021,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 551851,
+          "model": null
+        },
+        {
+          "name": "MOOP Dictionary nightly tick (8 words)",
+          "enabled": true,
+          "expr": "20 2 * * *",
+          "tz": "America/New_York",
+          "channel": "",
+          "last_ms": 1796973600018,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 761359,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Fleet write-back sweep (daily 18:10 ET)",
@@ -522,78 +632,6 @@
           "errors": 0,
           "dur_ms": 61558,
           "model": "anthropic/claude-haiku-4-5"
-        },
-        {
-          "name": "Noon bolt ask",
-          "enabled": true,
-          "expr": "15 12 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796922900097,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 41749,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "GQueues \u2192 Obsidian workflow snapshot",
-          "enabled": true,
-          "expr": "47 7 * * *",
-          "tz": "America/New_York",
-          "channel": "",
-          "last_ms": 1796906820020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 65349,
-          "model": "anthropic/claude-opus-5-5"
-        },
-        {
-          "name": "Fleet Morning SITREP (consolidated stand-up)",
-          "enabled": true,
-          "expr": "45 7 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "discord",
-          "last_ms": 1796906700016,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 171035,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet self-check (quiet)",
-          "enabled": true,
-          "expr": "20 6 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796901600020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 4309,
-          "model": null
-        },
-        {
-          "name": "Fleet morning compaction (04:45) \u2014 PSA DMs over 100k \u2192 TG line",
-          "enabled": true,
-          "expr": "45 4 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796895900016,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 509438,
-          "model": null
-        },
-        {
-          "name": "MOOP Dictionary nightly tick (8 words)",
-          "enabled": true,
-          "expr": "20 2 * * *",
-          "tz": "America/New_York",
-          "channel": "",
-          "last_ms": 1796887200022,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 583063,
-          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "RESOLUTE Local publish (Max)",
@@ -666,42 +704,6 @@
           "errors": 0,
           "dur_ms": 976092,
           "model": "anthropic/claude-opus-5-5"
-        },
-        {
-          "name": "Friday second-brain compile",
-          "enabled": true,
-          "expr": "40 15 * * 5",
-          "tz": "America/New_York",
-          "channel": "discord",
-          "last_ms": 1796416800028,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 146754,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Liberty Brief \u2014 HOLIDAY WEEKENDS ONLY (consolidated, replaces 13 per-agent briefs)",
-          "enabled": true,
-          "expr": "45 11 * * 5",
-          "tz": "",
-          "channel": "discord",
-          "last_ms": 1796402700020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 6915,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Dropped-reply watchdog (every 5 min)",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "telegram",
-          "last_ms": 1796402048864,
-          "status": "error",
-          "errors": 0,
-          "dur_ms": 65,
-          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Max \u2014 fit20 pull when Mac console unlocks (one-shot watcher 11-30)",
@@ -822,18 +824,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Men's Desk Sunday wake decision (CCW-1207-MENSDESK-3)",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": null,
-          "status": "\u2014",
-          "errors": 0,
-          "dur_ms": null,
-          "model": null
         },
         {
           "name": "Directory run controller (Sat Dec 5, until midnight or Claude runs out)",
@@ -1021,7 +1011,7 @@
       "n_jobs": 11,
       "n_enabled": 10,
       "err": 0,
-      "last_ms": 1796956374907,
+      "last_ms": 1797008615148,
       "status": "operational",
       "accomplishments": [
         {
@@ -1157,9 +1147,58 @@
             "text": "Hermes online. Briefs, automations, and the errands between systems are mine. What can I fetch or fix?",
             "site_relative": "audio/greetings/hermes-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
+        {
+          "name": "MOOP Command Noon Capture",
+          "enabled": true,
+          "expr": "0 12 * * *",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797008615148,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Email Autopilot After-Action Report",
+          "enabled": true,
+          "expr": "30 10 * * 1-5",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797003483582,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Fleet Integrity Watch",
+          "enabled": true,
+          "expr": "30 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1796992339101,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Infrastructure Readiness Check",
+          "enabled": true,
+          "expr": "10 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1796991189031,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
+        },
         {
           "name": "Vault Loop",
           "enabled": true,
@@ -1185,60 +1224,12 @@
           "model": "anthropic/claude-sonnet-5"
         },
         {
-          "name": "MOOP Command Noon Capture",
-          "enabled": true,
-          "expr": "0 12 * * *",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1796922188938,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Email Autopilot After-Action Report",
-          "enabled": true,
-          "expr": "30 10 * * 1-5",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1796916810886,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet Integrity Watch",
-          "enabled": true,
-          "expr": "30 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1796905918680,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
           "name": "Credential and OAuth Watch",
           "enabled": true,
           "expr": "20 7 * * 1,4",
           "tz": "",
           "channel": "origin",
           "last_ms": 1796905270610,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
-        },
-        {
-          "name": "Infrastructure Readiness Check",
-          "enabled": true,
-          "expr": "10 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1796904690636,
           "status": "ok",
           "errors": 0,
           "dur_ms": null,
@@ -1305,7 +1296,7 @@
       "n_jobs": 0,
       "n_enabled": 0,
       "err": 0,
-      "last_ms": 1796942930329,
+      "last_ms": 1797017652076,
       "status": "operational",
       "accomplishments": [
         {
@@ -1402,7 +1393,7 @@
       "n_jobs": 0,
       "n_enabled": 0,
       "err": 0,
-      "last_ms": 1796868960456,
+      "last_ms": 1797021665450,
       "status": "operational",
       "accomplishments": [
         {
@@ -1581,7 +1572,7 @@
       "n_jobs": 9,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1796950066125,
+      "last_ms": 1797015916770,
       "status": "operational",
       "accomplishments": [
         {
@@ -1863,7 +1854,7 @@
         "browser_profile": "usmc",
         "files": {
           "AGENTS.md": 53008,
-          "MEMORY.md": 50034,
+          "MEMORY.md": 56780,
           "HEARTBEAT.md": 2440
         },
         "verified": "2026-12-11"
@@ -1875,16 +1866,17 @@
         "narrates": [
           "Proverbs 1\u201330 (live)",
           "The Watchman's Daily Readings (all five watches)"
-        ]
+        ],
+        "tempo": 1.09
       },
       "greeting": {
         "agent": "preacher-john",
         "voice": "bm_george",
         "engine": "kokoro",
-        "speed": 1.0,
+        "speed": 1.09,
         "text": "Grace and peace. Preacher John speaking. Open the Word with me. Let us hear what the Lord is saying today.",
         "mp3_local": "/Users/moop_bot_pro/.openclaw/workspace/media/fleet-greetings-2026-07-17/preacher-john-greeting.mp3",
-        "mp3_bytes": 59757,
+        "mp3_bytes": 54765,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/preacher-john-greeting.mp3",
         "page": "preacher-john.html",
         "page_wired": true,
@@ -1916,7 +1908,8 @@
             "text": "John here, Bible open. My charge is the daily bread \u2014 delivered on time, every watch. What portion shall I bring you?",
             "site_relative": "audio/greetings/preacher-john-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
         {
@@ -1925,10 +1918,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796950066125,
+          "last_ms": 1797015916770,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 136559,
+          "dur_ms": 50221,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -1937,10 +1930,10 @@
           "expr": "37 7 * * *",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796906220022,
+          "last_ms": 1796992620012,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 286331,
+          "dur_ms": 334094,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -2118,9 +2111,29 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796957480145,
+      "last_ms": 1797025681199,
       "status": "operational",
       "accomplishments": [
+        {
+          "date": "2026-12-11",
+          "title": "Route 17 \u00b7 corrected page 4: obituary findings + doorstep words. Replaces page 4 of the plan.",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=route17-page4-20261208"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "Route 17 \u00b7 Sat 12/12 \u00b7 full plan (4 pages). Page 4 is replaced by the next PDF.",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=route17-20261208"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "For Jordan, v2: Fill the Tank, Then Talk. Built from your three voice messages, not my counsel.",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=fill-the-tank-then-talk-2026-12-11"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "For Jordan: Love Her, Don't Manage Her (one page, in your voice, nothing about the cam use)",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=love-her-dont-manage-her-2026-12-11"
+        },
         {
           "date": "2026-11-21",
           "title": "Armada 3 \u2014 Frequency and Freedom (1-page, printable)",
@@ -2538,21 +2551,26 @@
         "ttf-ministry-social-media"
       ],
       "narration": {
-        "voice": "am_adam",
-        "engine": "kokoro",
-        "character": "US male, worship register",
+        "voice": "chaplain-h",
+        "engine": "commander",
+        "dsp": "clean",
+        "character": "Chaplain H \u2014 older Navy chaplain, warm with a slight gravel (designed voice, original; not an impersonation)",
         "narrates": [
           "Psalms"
-        ]
+        ],
+        "ref_audio": "~/AI/CommanderVoice/reference/chaps-h.wav",
+        "ref_text": "Chaps candidate H. Brother, before the day runs off with you, take one minute. Breathe, give thanks, and name the one man you will encourage today. You do not have to carry all of it by yourself.",
+        "ref_audio_note": "Locked 2026-12-11 by the Principal (Telegram 11105) to the clip he chose by ear. Was am_adam (kokoro), which Hermes keeps. Pace pinned at 183 words a minute (the clip he approved), because a built voice varies in pace from render to render.",
+        "wpm": 183
       },
       "greeting": {
         "agent": "chaps",
-        "voice": "am_adam",
-        "engine": "kokoro",
-        "speed": 1.0,
+        "voice": "chaplain-h",
+        "engine": "commander",
+        "speed": "pace pinned at 183 words a minute",
         "text": "Chaps Whitfield on station. I am here for the hard conversations and the quiet strength. How can I walk with you?",
         "mp3_local": "/Users/moop_bot_pro/.openclaw/workspace/media/fleet-greetings-2026-07-17/chaps-greeting.mp3",
-        "mp3_bytes": 56685,
+        "mp3_bytes": 55533,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/chaps-greeting.mp3",
         "page": "chaps.html",
         "page_wired": true,
@@ -2584,31 +2602,32 @@
             "text": "This is Chaps. Strength for the quiet battles \u2014 that is what I am for. What should we bring before the Lord together?",
             "site_relative": "audio/greetings/chaps-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
-        {
-          "name": "invitation-check",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796957480145,
-          "status": "skipped",
-          "errors": 0,
-          "dur_ms": 38,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
         {
           "name": "heartbeat-chaps",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796957279585,
-          "status": "skipped",
+          "last_ms": 1797025681199,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 48,
+          "dur_ms": 183845,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "invitation-check",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797022492530,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 167638,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2804,9 +2823,19 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 0,
-      "last_ms": 1796956978158,
+      "last_ms": 1797025681056,
       "status": "operational",
       "accomplishments": [
+        {
+          "date": "2026-12-11",
+          "title": "Rules Beat Instinct \u2014 version 2, full C5iSR logo, larger type, 2 pages",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-11-bear-options-discipline-v2"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "Rules Beat Instinct \u2014 one-page brief for Bear, data live 11:59 AM ET today",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-11-bear-options-discipline"
+        },
         {
           "date": "2026-12-07",
           "title": "Melaleuca Monday board (2026-12-07)",
@@ -2888,7 +2917,7 @@
         "browser_profile": "c5isr",
         "files": {
           "AGENTS.md": 76407,
-          "MEMORY.md": 17051,
+          "MEMORY.md": 19444,
           "HEARTBEAT.md": 6716
         },
         "verified": "2026-12-11"
@@ -2956,11 +2985,95 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796956978158,
-          "status": "skipped",
+          "last_ms": 1797025681056,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 62,
+          "dur_ms": 184873,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Desk E weekday close brief",
+          "enabled": true,
+          "expr": "45 16 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797025500008,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 122518,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "carnegie-paper-touch-pm",
+          "enabled": true,
+          "expr": "30 14 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1797017400011,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 80478,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "carnegie-paper-touch-am",
+          "enabled": true,
+          "expr": "45 9 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1797000300020,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 73823,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Daily reconciliation \u2014 previous day (AC3-1025-RECON)",
+          "enabled": true,
+          "expr": "0 9 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1796997600016,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 76767,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Skill: finance-news",
+          "enabled": true,
+          "expr": "50 8 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796997000014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 98250,
+          "model": "anthropic/claude-opus-5-5"
+        },
+        {
+          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
+          "enabled": true,
+          "expr": "30 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796992200012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 87700,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
+          "enabled": true,
+          "expr": "23 7 * * 1-6",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1796991780014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 1064,
+          "model": null
         },
         {
           "name": "BTC 2D ADX-DI WATCH v2",
@@ -2973,90 +3086,6 @@
           "errors": 0,
           "dur_ms": 10576,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Desk E weekday close brief",
-          "enabled": true,
-          "expr": "45 16 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796939100047,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 167820,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "carnegie-paper-touch-pm",
-          "enabled": true,
-          "expr": "30 14 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1796931000020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 83470,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "carnegie-paper-touch-am",
-          "enabled": true,
-          "expr": "45 9 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1796913900047,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 90770,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Daily reconciliation \u2014 previous day (AC3-1025-RECON)",
-          "enabled": true,
-          "expr": "0 9 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1796911200012,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 130658,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Skill: finance-news",
-          "enabled": true,
-          "expr": "50 8 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796910600010,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 78657,
-          "model": "anthropic/claude-opus-5-5"
-        },
-        {
-          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
-          "enabled": true,
-          "expr": "30 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796905800025,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 39294,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
-          "enabled": true,
-          "expr": "23 7 * * 1-6",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796905380019,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 2151,
-          "model": null
         },
         {
           "name": "Skill: personal-finance-v2 (Mon ledger)",
@@ -3387,7 +3416,7 @@
       "n_jobs": 17,
       "n_enabled": 10,
       "err": 0,
-      "last_ms": 1796955300010,
+      "last_ms": 1797025800013,
       "status": "operational",
       "accomplishments": [
         {
@@ -3508,7 +3537,7 @@
         "browser_profile": "airbnb",
         "files": {
           "AGENTS.md": 56760,
-          "MEMORY.md": 53418,
+          "MEMORY.md": 62078,
           "HEARTBEAT.md": 984
         },
         "verified": "2026-12-11"
@@ -3531,7 +3560,7 @@
         "speed": 1.0,
         "text": "Hey there. Sally Mae. Bow and Arrow is under control. Guest care, calendars, and five-star standards. What do you need from the studio?",
         "mp3_local": "/Users/moop_bot_pro/.openclaw/workspace/media/fleet-greetings-2026-07-17/sally-greeting.mp3",
-        "mp3_bytes": 65133,
+        "mp3_bytes": 65325,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/sally-greeting.mp3",
         "page": "sally.html",
         "page_wired": true,
@@ -3563,9 +3592,70 @@
             "text": "Sally Mae, reporting. Hospitality is a calling and bookkeeping is a discipline \u2014 I do both. What would make today easier for you?",
             "site_relative": "audio/greetings/sally-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
+        {
+          "name": "Sally: host-inbox sweep PM",
+          "enabled": true,
+          "expr": "50 16 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797025800013,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 58104,
+          "model": "anthropic/claude-opus-5"
+        },
+        {
+          "name": "heartbeat-sally",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797014840363,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 164798,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Sally: host-inbox sweep AM",
+          "enabled": true,
+          "expr": "50 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796997000014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 161125,
+          "model": "anthropic/claude-opus-5"
+        },
+        {
+          "name": "Skill: airbnb-reader",
+          "enabled": true,
+          "expr": "40 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796996400014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 20905,
+          "model": "anthropic/claude-opus-5"
+        },
+        {
+          "name": "Sally: Airbnb rounds (08:25 + 20:25)",
+          "enabled": true,
+          "expr": "25 8,20 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796995500019,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 82617,
+          "model": null
+        },
         {
           "name": "Sally: Tiffany pay check",
           "enabled": true,
@@ -3576,66 +3666,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 173401,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Sally: Airbnb rounds (08:25 + 20:25)",
-          "enabled": true,
-          "expr": "25 8,20 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796952300016,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 77901,
-          "model": null
-        },
-        {
-          "name": "heartbeat-sally",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1796950040297,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 162529,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
-          "name": "Sally: host-inbox sweep PM",
-          "enabled": true,
-          "expr": "50 16 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796939400011,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 87704,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Sally: host-inbox sweep AM",
-          "enabled": true,
-          "expr": "50 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796910600010,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 280665,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Skill: airbnb-reader",
-          "enabled": true,
-          "expr": "40 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796910000008,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 20017,
           "model": "anthropic/claude-opus-5"
         },
         {
@@ -3963,7 +3993,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796957029684,
+      "last_ms": 1797026204283,
       "status": "operational",
       "accomplishments": [
         {
@@ -4229,16 +4259,20 @@
         "browser_profile": "garmin / fit20",
         "files": {
           "AGENTS.md": 62101,
-          "MEMORY.md": 32472,
+          "MEMORY.md": 42369,
           "HEARTBEAT.md": 3721
         },
         "verified": "2026-12-11"
       },
       "narration": {
-        "voice": "sentinel",
+        "voice": "coach-p",
         "engine": "commander",
         "dsp": "clean",
-        "character": "Sentinel \u2014 machine-soldier commander class (from Coach Piper hfc_male)",
+        "character": "Coach P \u2014 very deep, gravelly, calm, heavy Austrian accent (designed voice, original; not an impersonation of any real person)",
+        "wpm": 173,
+        "ref_audio": "~/AI/CommanderVoice/reference/coach-p.wav",
+        "ref_text": "Coach candidate P. Today is a strength day. Twenty minutes, slow and controlled, no phone. Five movements, one set each, until the last repetition is honest work. Drink water first. Then get after it.",
+        "ref_audio_note": "Locked 2026-12-11 by the Principal (Telegram 11120) to the clip he chose by ear. Pace pinned at 173 words a minute. Was 'sentinel'.",
         "narrates": [
           "Hosea",
           "Joel",
@@ -4258,12 +4292,12 @@
       },
       "greeting": {
         "agent": "coach-arnie",
-        "voice": "sentinel",
+        "voice": "coach-p",
         "engine": "commander",
-        "speed": 1.0,
+        "speed": "pace pinned at 173 words a minute",
         "text": "Coach Arnie. Structure beats discipline. Get under the bar, full range, no half reps. Let us earn the work.",
         "mp3_local": "/tmp/usmcmin-com-greet-0821/fleet/audio/greetings/coach-arnie-greeting.mp3",
-        "mp3_bytes": 71468,
+        "mp3_bytes": 53037,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/coach-arnie-greeting.mp3",
         "page": "coach-arnie.html",
         "page_wired": true,
@@ -4297,7 +4331,8 @@
           }
         ],
         "dsp": "clean",
-        "generated_at": "2026-08-22T01:29:27.841040+00:00"
+        "generated_at": "2026-08-22T01:29:27.841040+00:00",
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
         {
@@ -4306,11 +4341,35 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796957029684,
-          "status": "skipped",
+          "last_ms": 1797026204283,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 49,
+          "dur_ms": 17430,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Coach Midday Garmin Read (12:45 ET)",
+          "enabled": true,
+          "expr": "45 12 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797011100018,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 8169,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "fit20 Daily Lead Sweep (07:30 ET, Mon-Sat, no holidays)",
+          "enabled": true,
+          "expr": "30 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796992200012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 675817,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Nutrition log ping 19:00 \u2014 Coach Arnie",
@@ -4322,30 +4381,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24872,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Coach Midday Garmin Read (12:45 ET)",
-          "enabled": true,
-          "expr": "45 12 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796924700017,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 9652,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "fit20 Daily Lead Sweep (07:30 ET, Mon-Sat, no holidays)",
-          "enabled": true,
-          "expr": "30 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796905800025,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 576159,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -4502,7 +4537,7 @@
       "n_jobs": 11,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796950040748,
+      "last_ms": 1797014840851,
       "status": "operational",
       "accomplishments": [
         {
@@ -4656,11 +4691,47 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796950040748,
+          "last_ms": 1797014840851,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 161781,
+          "dur_ms": 197225,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Doc Active Intel (midday)",
+          "enabled": true,
+          "expr": "20 12 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797009600011,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 16953,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Doc Active Intel (morning)",
+          "enabled": true,
+          "expr": "45 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796996700024,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 35008,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Doc Morning Clinical Read (0800 EDT)",
+          "enabled": true,
+          "expr": "28 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1796995680004,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 31020,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Doc Active Intel (evening)",
@@ -4672,42 +4743,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 20279,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Doc Active Intel (midday)",
-          "enabled": true,
-          "expr": "20 12 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796923200020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 21073,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Doc Active Intel (morning)",
-          "enabled": true,
-          "expr": "45 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796910300020,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 17927,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Doc Morning Clinical Read (0800 EDT)",
-          "enabled": true,
-          "expr": "28 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796909280011,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 24996,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -4870,7 +4905,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1796956942104,
+      "last_ms": 1797025660307,
       "status": "operational",
       "accomplishments": [
         {
@@ -5048,11 +5083,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796956942104,
-          "status": "skipped",
+          "last_ms": 1797025660307,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 37,
+          "dur_ms": 252860,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "RESOLUTE Local YouTube weekly (Roy draft)",
+          "enabled": true,
+          "expr": "0 9 * * 5",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1796997600016,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 216510,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Civic Watch (Tue/Thu 4:16 PM) \u2014 Sheriff Roy",
@@ -5112,18 +5159,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 172619,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "RESOLUTE Local YouTube weekly (Roy draft)",
-          "enabled": true,
-          "expr": "0 9 * * 5",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1796392800012,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 40962,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5267,7 +5302,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1796956965843,
+      "last_ms": 1797025673413,
       "status": "operational",
       "accomplishments": [
         {
@@ -5502,11 +5537,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796956965843,
-          "status": "skipped",
+          "last_ms": 1797025673413,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 60,
+          "dur_ms": 191580,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Prof X Weekly Synthesis (Fri 4PM)",
+          "enabled": true,
+          "expr": "0 16 * * 5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797022800029,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 147184,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Newsletter Synthesis (Wed 5:30 AM) \u2014 Prof X",
@@ -5530,18 +5577,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 135026,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Prof X Weekly Synthesis (Fri 4PM)",
-          "enabled": true,
-          "expr": "0 16 * * 5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796418000023,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 171082,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5702,7 +5737,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796956638114,
+      "last_ms": 1797024748686,
       "status": "operational",
       "accomplishments": [
         {
@@ -5881,10 +5916,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796956638114,
-          "status": "skipped",
+          "last_ms": 1797024748686,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 36,
+          "dur_ms": 10875,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5893,10 +5928,10 @@
           "expr": "20 16 * * *",
           "tz": "America/New_York",
           "channel": "last",
-          "last_ms": 1796937600023,
+          "last_ms": 1797024000009,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 400534,
+          "dur_ms": 674915,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5905,10 +5940,10 @@
           "expr": "10 13 * * *",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796926200022,
+          "last_ms": 1797012600015,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 78095,
+          "dur_ms": 78801,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5917,10 +5952,10 @@
           "expr": "30 8 * * *",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796909400023,
+          "last_ms": 1796995800009,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 85620,
+          "dur_ms": 90634,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5929,10 +5964,10 @@
           "expr": "40 7 * * *",
           "tz": "America/New_York",
           "channel": "last",
-          "last_ms": 1796906400018,
+          "last_ms": 1796992800011,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 338495,
+          "dur_ms": 672981,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6070,9 +6105,19 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1796911204852,
+      "last_ms": 1796997604880,
       "status": "operational",
       "accomplishments": [
+        {
+          "date": "2026-12-11",
+          "title": "TACC Morning Brief \u2014 Fri Dec 11",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-11-morning-brief"
+        },
+        {
+          "date": "2026-12-11",
+          "title": "Email back-brief (2026-12-11)",
+          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
+        },
         {
           "date": "2026-12-10",
           "title": "TACC Morning Brief \u2014 Thu Dec 10",
@@ -6132,16 +6177,6 @@
           "date": "2026-12-05",
           "title": "TACC Morning Brief \u2014 Sat Dec 05",
           "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-05-morning-brief"
-        },
-        {
-          "date": "2026-12-05",
-          "title": "Email back-brief (2026-12-05)",
-          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
-        },
-        {
-          "date": "2026-12-04",
-          "title": "TACC Morning Brief \u2014 Fri Dec 04",
-          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-04-morning-brief"
         }
       ],
       "name": "Pops Henderson",
@@ -6166,16 +6201,17 @@
           "Leviticus",
           "Numbers",
           "Deuteronomy"
-        ]
+        ],
+        "tempo": 1.12
       },
       "greeting": {
         "agent": "pops",
         "voice": "am_michael",
         "engine": "kokoro",
-        "speed": 1.0,
+        "speed": 1.12,
         "text": "Evening, son. Pops here. Family first, always. Tell me what the house needs and we will get after it.",
         "mp3_local": "/Users/moop_bot_pro/.openclaw/workspace/media/fleet-greetings-2026-07-17/pops-greeting.mp3",
-        "mp3_bytes": 58989,
+        "mp3_bytes": 52461,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/pops-greeting.mp3",
         "page": "pops.html",
         "page_wired": true,
@@ -6207,7 +6243,8 @@
             "text": "It's Pops. A steady house makes a strong man \u2014 that is my whole job. Want me to walk the inbox with you?",
             "site_relative": "audio/greetings/pops-greeting-5.mp3"
           }
-        ]
+        ],
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
         {
@@ -6216,10 +6253,10 @@
           "expr": "0 9 * * 1-5",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796911204852,
+          "last_ms": 1796997604880,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 43470,
+          "dur_ms": 41851,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6228,10 +6265,10 @@
           "expr": "43 7 * * *",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796906580069,
+          "last_ms": 1796992980067,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 32807,
+          "dur_ms": 36238,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6240,10 +6277,10 @@
           "expr": "55 6 * * *",
           "tz": "America/New_York",
           "channel": "telegram",
-          "last_ms": 1796903700025,
+          "last_ms": 1796990100013,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 35282,
+          "dur_ms": 33692,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6334,11 +6371,11 @@
     },
     {
       "id": "sgt-maj-mac",
-      "primary": "anthropic/claude-sonnet-5",
-      "fallback": "openai/gpt-5.6-sol",
+      "primary": "openai/gpt-5.6-sol",
+      "fallback": "anthropic/claude-sonnet-5",
       "fallbacks": [
-        "openai/gpt-5.6-sol",
-        "xai/grok-4.5",
+        "anthropic/claude-sonnet-5",
+        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": {
@@ -6414,7 +6451,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1796956956211,
+      "last_ms": 1797025665634,
       "status": "operational",
       "accomplishments": [
         {
@@ -6575,10 +6612,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1796956956211,
-          "status": "skipped",
+          "last_ms": 1797025665634,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 49,
+          "dur_ms": 105219,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6858,19 +6895,20 @@
           "Titus",
           "Philemon (live)"
         ],
-        "speed": 1.15,
+        "speed": 1.32,
         "ref_audio": "~/AI/CommanderVoice/reference/bg-hartwell.wav",
         "ref_text": "You gave the lesson five minutes when it needed three hours, and you came away with one line worth the entire block of instruction. The more mechanical become the weapons with which we fight, the less mechanical must be the spirit which controls them.",
-        "ref_audio_note": "CID BGH-1207-VOICE-LOCK: locked 2026-12-07 to reference/bg-hartwell.wav and its verbatim transcript; speed 1.15 (pitch-preserving). Committed 2026-12-10 because the uncommitted lock was wiped by a checkout reset on 12-09. Do not keep voice locks as uncommitted edits."
+        "ref_audio_note": "CID BGH-1207-VOICE-LOCK: locked 2026-12-07 to reference/bg-hartwell.wav and its verbatim transcript; speed 1.15 (pitch-preserving). Committed 2026-12-10 because the uncommitted lock was wiped by a checkout reset on 12-09. Do not keep voice locks as uncommitted edits.",
+        "wpm": 181
       },
       "greeting": {
         "agent": "bg-hartwell",
         "voice": "commander",
         "engine": "commander",
-        "speed": 1.0,
+        "speed": "pace pinned at 181 words a minute",
         "text": "Brigadier General Hartwell. Strategy, command intent, and the long fight. Report, and we will shape the plan.",
         "mp3_local": "/tmp/usmcmin-com-greet-0821/fleet/audio/greetings/bg-hartwell-greeting.mp3",
-        "mp3_bytes": 82220,
+        "mp3_bytes": 45357,
         "public_url": "https://usmcmin.com/fleet/audio/greetings/bg-hartwell-greeting.mp3",
         "page": "bg-hartwell.html",
         "page_wired": true,
@@ -6904,7 +6942,8 @@
           }
         ],
         "dsp": "cinematic",
-        "generated_at": "2026-08-22T01:28:30.978091+00:00"
+        "generated_at": "2026-08-22T01:28:30.978091+00:00",
+        "levelled": "-15 LUFS, 2026-12-11"
       },
       "jobs": [
         {
@@ -7049,5 +7088,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-10T22:06:37-05:00"
+  "cowork_date": "2026-12-11T17:14:30-05:00"
 }

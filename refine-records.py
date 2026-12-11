@@ -109,7 +109,13 @@ PUBLISHER_MAP = {
 
 def classify_office_tier(c):
     """EXACT mirror of generate-profiles.py classify_office_tier (v4.1+).
-    Keep in sync if that function changes."""
+    Keep in sync if that function changes.
+
+    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
+    override, when present and valid, wins over the free-text guess below."""
+    override = c.get('office_tier')
+    if override in ('federal', 'state', 'local'):
+        return override
     office = c.get('office') or ''
     if not office:
         jur = (c.get('jurisdiction') or '').lower()

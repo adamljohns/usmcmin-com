@@ -12,7 +12,14 @@ import re
 def classify_office_tier(c):
     """Return 'federal' | 'state' | 'local' for a candidate based on office.
     (Extracted from generate-profiles.py 2026-05-21 for v5.0 — keep behavior
-    identical to the profile generator.)"""
+    identical to the profile generator.)
+
+    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
+    override, when present and valid, wins over the free-text guess below.
+    Keep in sync with generate-profiles.py's copy."""
+    override = c.get('office_tier')
+    if override in ('federal', 'state', 'local'):
+        return override
     office = c.get('office') or ''
     if not office:
         jur = (c.get('jurisdiction') or '').lower()

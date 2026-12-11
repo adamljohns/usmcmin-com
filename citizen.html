@@ -1049,7 +1049,13 @@ var MAX_AMERICA_FIRST = 40;
 
 // v5.0 — tier-aware rubric helpers (mirror of tier_classify.py + generate-profiles.py
 // so home-page cards match profile pages: federal 60/40, state/local 70/30).
-function classifyOfficeTier(office) {
+// v5.7 (four-grades-fix, 2026-12-10): officeTier is the record's explicit
+// office_tier override (c.office_tier); when it is a valid tier it wins over
+// the free-text `office` guess below. Optional so existing callers keep working.
+function classifyOfficeTier(office, officeTier) {
+  if (officeTier === 'federal' || officeTier === 'state' || officeTier === 'local') {
+    return officeTier;
+  }
   var o = (office || '').toLowerCase();
   if (!o) return 'state';
   if (/\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|united states sen|united states hous|united states rep|secretary of|acting attorney general|attorney general of the united states|director of|administrator of|ambassador|chief of staff|deputy chief of staff|homeland security advisor|chief justice|associate justice.+supreme court|special envoy)/.test(o)) {
@@ -1404,12 +1410,12 @@ function calcCategoryScore(answers) {
            answered: answered, na: na };
 }
 
-function calcTotalScore(scores, profile, office) {
+function calcTotalScore(scores, profile, office, officeTier) {
   // v5.0 — tier-aware. Count ONLY categories in the candidate's tier rubric;
   // split God First (Pillar A) vs the tier's Government pillar (Pillar B:
   // America/State/Local First). Maxes derive from category counts (federal 60/40,
   // state/local 70/30).
-  var tier = classifyOfficeTier(office);
+  var tier = classifyOfficeTier(office, officeTier);
   var total = 0, maxAnswered = 0;
   var godFirst = 0, govFirst = 0, godMax = 0, govMax = 0;
   DATA.categories.forEach(function(cat) {
@@ -1545,7 +1551,7 @@ function fuzzyMatch(haystack, needle) {
 var LEVEL_RANK = { executive: 1, judicial: 2, federal: 3, state: 4, local: 5 };
 var PARTY_RANK = { R: 1, D: 2, I: 3 }; // Republican first, then Democrat, Independent, Unknown
 function makeComparator(sortKey) {
-  function totalOf(c) { return calcTotalScore(c.scores, c.profile, c.office).score; }
+  function totalOf(c) { return calcTotalScore(c.scores, c.profile, c.office, c.office_tier).score; }
   function nameOf(c) { return (c.name || '').toLowerCase(); }
   function nameTiebreak(a, b) { return nameOf(a).localeCompare(nameOf(b)); }
   function levelRank(c) { return LEVEL_RANK[c.level] || 6; }
@@ -1737,7 +1743,7 @@ function renderCards() {
 
   var html = '';
   filtered.forEach(function(c, idx) {
-    var total = calcTotalScore(c.scores, c.profile, c.office);
+    var total = calcTotalScore(c.scores, c.profile, c.office, c.office_tier);
     // Color based on percentage of dynamic max (matches letter grade)
     var totalColor = getScoreColor(total.pct, 100);
     var barWidth = total.max > 0 ? Math.round((Math.max(0, Math.min(total.max, total.score)) / total.max) * 100) : 0;

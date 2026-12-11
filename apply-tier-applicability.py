@@ -234,7 +234,13 @@ def classify_office_tier(c):
       local   = Mayor, City Council, County Commissioner/Supervisor,
                 School Board, District Attorney, Sheriff, City Clerk,
                 local-judicial
+
+    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
+    override, when present and valid, wins over the free-text guess below.
     """
+    override = c.get('office_tier')
+    if override in ('federal', 'state', 'local'):
+        return override
     office = c.get('office') or ''
     if not office:
         # Empty office field — fall back to jurisdiction

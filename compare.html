@@ -345,7 +345,11 @@
   }
 
   // v5.0 — tier-aware rubric helpers (mirror of tier_classify.py).
-  function classifyOfficeTier(office){var o=(office||'').toLowerCase();if(!o)return 'state';
+  // v5.7 (four-grades-fix, 2026-12-10): officeTier is the record's explicit
+  // office_tier override; when valid it wins over the free-text office guess.
+  function classifyOfficeTier(office, officeTier){
+    if (officeTier === 'federal' || officeTier === 'state' || officeTier === 'local') return officeTier;
+    var o=(office||'').toLowerCase();if(!o)return 'state';
     if(/\b(president|vice president|u\.?s\.?\s+sen|u\.?s\.?\s+hous|u\.?s\.?\s+rep|united states sen|united states hous|united states rep|secretary of|acting attorney general|attorney general of the united states|director of|administrator of|ambassador|chief of staff|deputy chief of staff|homeland security advisor|chief justice|associate justice.+supreme court|special envoy)/.test(o)){if(/^attorney general$|state attorney general/.test(o)&&o.indexOf('united states')===-1)return 'state';return 'federal';}
     if(/\bgovernor\b|^lt\.?\s+governor|lieutenant governor|state senator|state senate|state representative|state hous|state assembl|^delegate$|delegate \(|house of delegates/.test(o))return 'state';
     if(/^attorney general$|secretary of state$|state treasurer|state auditor|state comptroller/.test(o))return 'state';
@@ -358,8 +362,8 @@
 
   // v5.0 tier-aware: score ONLY the candidate's tier-rubric categories, split
   // God First vs the tier's Government pillar (60/40 federal, 70/30 state/local).
-  function calcTotal(scores, office){
-    var tier = classifyOfficeTier(office);
+  function calcTotal(scores, office, officeTier){
+    var tier = classifyOfficeTier(office, officeTier);
     if (!scores) return {score:0, max:100, max_possible:0, pct:0, answered:0, na:0, tier:tier, god_first:0, america_first:0, god_first_max:0, america_first_max:0, gov_label:CMP_GOV_LABEL[tier]};
     var total = 0, answered = 0, na = 0;
     var godFirst = 0, govFirst = 0, godMax = 0, govMax = 0;
@@ -404,7 +408,7 @@
     if (!c) {
       return '<div class="cmp-cand-header"><div class="name">' + esc(slug) + '</div><div class="label">Not found in scorecard</div></div>';
     }
-    var t = calcTotal(c.scores, c.office);
+    var t = calcTotal(c.scores, c.office, c.office_tier);
     var photo = c.photo
       ? '<img class="photo" src="' + esc(c.photo) + '" alt="' + esc(c.name) + '">'
       : '<div class="photo" aria-hidden="true"></div>';

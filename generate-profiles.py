@@ -205,7 +205,18 @@ def classify_office_tier(c):
     """v4.1+ — return 'federal' | 'state' | 'local' for a candidate based on office.
     Mirror of apply-tier-applicability.py's classifier (kept inline here to avoid
     package-imports). Updates to this function should also update the apply
-    script's version."""
+    script's version.
+
+    v5.7 (four-grades-fix, 2026-12-10) — an explicit per-record `office_tier`
+    override, when present and one of the three valid tiers, wins over the
+    free-text `office` guess below. For the rare record whose office string
+    names a second office (e.g. a sitting Senator who is also the Governor-
+    elect) the classifier below picks the tier of whichever office its regex
+    sees first, not the record's own level. `office_tier` lets a human pin the
+    correct tier without having to rewrite the regexes for everyone else."""
+    override = c.get('office_tier')
+    if override in ('federal', 'state', 'local'):
+        return override
     office = c.get('office') or ''
     if not office:
         jur = (c.get('jurisdiction') or '').lower()

@@ -584,7 +584,12 @@
   // this file has to re-derive the tier the same (occasionally quirky) way,
   // not read the cleaner `level` field. If generate-profiles.py's version
   // changes, update this one too.
+  // v5.7 (four-grades-fix, 2026-12-10): an explicit per-record office_tier
+  // override, when present and valid, wins over the free-text guess below.
   function classifyOfficeTier(c) {
+    if (c.office_tier === 'federal' || c.office_tier === 'state' || c.office_tier === 'local') {
+      return c.office_tier;
+    }
     var office = c.office || '';
     if (!office) {
       var jur = (c.jurisdiction || '').toLowerCase();

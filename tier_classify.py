@@ -15,7 +15,7 @@ def classify_office_tier(c, *, title_only=False):
     Resolution order is deliberately shared by every Python builder:
       1. a valid per-record ``office_tier`` override;
       2. a recognized office-title signal;
-      3. the record's own ``level`` when it already names a tier;
+      3. the record's own ``level`` when it is already local or state;
       4. jurisdiction, then the historical state fallback.
 
     ``title_only=True`` is an audit mode: it skips overrides/fallbacks and
@@ -32,7 +32,7 @@ def classify_office_tier(c, *, title_only=False):
         if title_only:
             return None
         level = (c.get('level') or '').lower()
-        if level in ('federal', 'state', 'local'):
+        if level in ('state', 'local'):
             return level
         if level == 'state-executive':
             return 'state'
@@ -43,6 +43,10 @@ def classify_office_tier(c, *, title_only=False):
             return 'federal'
         return 'state'
     o = office.lower()
+    # Local signals are evaluated on the leading/current office phrase only.
+    # Parenthetical and dot/dash suffixes commonly describe a former local job
+    # on an otherwise federal or state record.
+    head = re.split(r'\s*(?:\(|·|—|–|;)\s*', o, maxsplit=1)[0]
 
     # Local body names come first so a role such as "President of the Board of
     # Supervisors" is not mistaken for President of the United States.
@@ -56,22 +60,19 @@ def classify_office_tier(c, *, title_only=False):
                  r'\btax collector\b|\bproperty appraiser\b|'
                  r'\b(?:district|county|state\'?s|circuit|commonwealth\'?s) attorney\b|'
                  r'\bsheriff\b|\bcity (?:clerk|attorney)\b|'
-                 r'\bmayor\b|\bpolice chief\b|\bchief of police\b', o):
+                 r'\bmayor\b|\bpolice chief\b|\bchief of police\b', head):
         return 'local'
 
     # State legislative leaders can carry the bare word "President"; the
     # chamber phrase, not that word alone, determines their tier.
     if re.search(r'\bpresident(?: pro tempore)? of (?:the )?(?:[a-z .-]+ )?senate\b|'
-                 r'\bsenate president(?: pro tempore)?\b', o):
+                 r'\bsenate president(?: pro tempore)?\b', head):
         return 'state'
-    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
-                 r'state senator|state senate|state representative|state hous|'
-                 r'state assembl|^delegate$|delegate \(|house of delegates', o):
-        return 'state'
-    if re.search(r'^attorney general$|state attorney general|secretary of state|'
-                 r'state treasurer|state auditor|state comptroller', o):
-        return 'state'
-    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
+    # State executive names that contain "Secretary of" must be carved out
+    # before the federal cabinet pattern below.
+    if (re.search(r'^attorney general$|state attorney general|secretary of state|'
+                  r'state treasurer|state auditor|state comptroller', o)
+            and 'u.s.' not in o and 'united states' not in o):
         return 'state'
 
     # Do not use the bare word "president": it also appears in state/local
@@ -85,6 +86,13 @@ def classify_office_tier(c, *, title_only=False):
                  r'special envoy)', o):
         return 'federal'
 
+    if re.search(r'\bgovernor\b|^lt\.?\s+governor|lieutenant governor|'
+                 r'state senator|state senate|state representative|state hous|'
+                 r'state assembl|^delegate$|delegate \(|house of delegates', o):
+        return 'state'
+    if 'state supreme court' in o or re.search(r'(chief justice|justice).+state', o):
+        return 'state'
+
     if title_only:
         return None
 
@@ -92,7 +100,7 @@ def classify_office_tier(c, *, title_only=False):
     # no recognized signal.  This is especially important for local boards
     # and county constitutional offices with uncommon titles.
     level = (c.get('level') or '').lower()
-    if level in ('federal', 'state', 'local'):
+    if level in ('state', 'local'):
         return level
     if level == 'state-executive':
         return 'state'

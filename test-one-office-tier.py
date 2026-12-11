@@ -29,17 +29,20 @@ def check(label, ok, detail=''):
 
 def source_definitions():
     found = []
-    for name in os.listdir(ROOT):
-        if not name.endswith('.py') or name.startswith('test-'):
-            continue
-        path = os.path.join(ROOT, name)
-        try:
-            tree = ast.parse(open(path, encoding='utf-8').read(), filename=path)
-        except SyntaxError:
-            continue
-        for node in ast.walk(tree):
-            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == 'classify_office_tier':
-                found.append((name, node.lineno))
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in {'.git', 'node_modules', '__pycache__'}]
+        for name in filenames:
+            if not name.endswith('.py') or name.startswith('test-'):
+                continue
+            path = os.path.join(dirpath, name)
+            rel = os.path.relpath(path, ROOT)
+            try:
+                tree = ast.parse(open(path, encoding='utf-8').read(), filename=path)
+            except SyntaxError:
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == 'classify_office_tier':
+                    found.append((rel, node.lineno))
     return found
 
 

@@ -57,6 +57,8 @@ case "$SITE" in
       "https://usmcmin.com/money-mindset.html"
       "https://usmcmin.com/assets/js/money-mindset.js"
       "https://usmcmin.com/fitness/mindset.html"
+      "https://usmcmin.com/credentials.html"
+      "https://usmcmin.com/assets/certs/cert-symbis.jpg"
       "https://usmcmin.com/fitness/mindset-rubric.json"
       "https://usmcmin.com/fitness/fitness-intake.html"
       "https://usmcmin.com/ai-boot-camp.html"

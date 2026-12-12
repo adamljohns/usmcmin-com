@@ -696,6 +696,15 @@
           <div class="slider-labels"><span>1 — Just exploring</span><span>10 — All in</span></div>
         </div>
       </div>
+      <div class="intake-field" id="mindsetBlock">
+        <label>Mindset placement — pick the line closest to true, not the one that sounds best</label>
+        <p style="color:var(--gray);font-size:0.85rem;line-height:1.55;margin:-4px 0 12px">Five questions from the <a href="mindset.html" target="_blank" rel="noopener" style="color:var(--gold)">Fitness Mindset Spectrum</a>. There is no good band and no bad band — the band decides what kind of program actually works for you, and a band-4 program handed to a band-2 man fails every time. That is a prescription error, not a character flaw.</p>
+        <div id="msIntakeQuestions"><p style="color:var(--gray);font-size:0.9rem">Loading the mindset questions&hellip;</p></div>
+        <div id="msIntakeBand" style="display:none;margin-top:14px;border:1px solid var(--gold);border-radius:8px;padding:12px 14px;background:rgba(212,175,55,0.08)">
+          <div style="color:var(--gold);font-weight:700" id="msIntakeBandName">—</div>
+          <div style="color:var(--gray-light);font-size:0.9rem;line-height:1.55;margin-top:4px" id="msIntakeBandNeeds">—</div>
+        </div>
+      </div>
       <div class="intake-field">
         <label>What has prevented you from reaching your goals before?</label>
         <div class="check-group" data-field="pastBarriers">
@@ -800,6 +809,7 @@
         <h4>Fitness</h4>
         <ul>
           <li><a href="supplements/">Supplement Stack</a></li>
+          <li><a href="mindset.html">Mindset Spectrum</a></li>
           <li><a href="/fitness/">Coaching Intake</a></li>
           <li><a href="trainer.html">About the Trainer</a></li>
           <li><a href="cert-cpt.html">NASM PTC</a></li>
@@ -910,6 +920,7 @@ function buildSummary() {
     ['Goal Timeline', formData.goalTimeline || '—'],
     ['Readiness Score', (getVal('readinessScore') || '7') + '/10'],
     ['Core Motivation', formData.coreMotivation || '—'],
+    ['Mindset Band', (window.MINDSET && window.MINDSET.summaryLine()) || '—'],
   ];
   document.getElementById('summaryContent').innerHTML = rows.map(([label, val]) =>
     `<div class="metric"><span class="metric-label">${label}</span><span class="metric-value">${val || '—'}</span></div>`
@@ -970,6 +981,16 @@ function submitForm() {
     if (bmr) payload.computedBMR = bmr;
     if (tdee) payload.estTDEE = tdee;
     payload.proteinTarget = proteinTarget;
+    if (window.MINDSET) {
+      var ms = window.MINDSET.score();
+      if (ms) {
+        payload.mindsetBand = ms.band;
+        payload.mindsetBandName = ms.name;
+        payload.mindsetScore = ms.raw.toFixed(1) + '/5 (' + ms.answered + ' of ' + ms.total + ' answered)';
+        payload.mindsetWeakestAxis = ms.weakest;
+        payload.mindsetNeedsNext = ms.needs;
+      }
+    }
     // Local snapshot so Adam can recover client-side even if FormSubmit hiccups.
     try { localStorage.setItem('fitness_intake_' + ((getVal('firstName')||'anon').toLowerCase()), JSON.stringify(payload)); } catch (e) {}
     // The results below are computed on this page, so they still show. But the send
@@ -1016,6 +1037,10 @@ function submitForm() {
   if (bmr) estHtml += `<div class="metric"><span class="metric-label">BMR</span><span class="metric-value">${bmr.toLocaleString()} cal/day</span></div>`;
   if (tdee) estHtml += `<div class="metric"><span class="metric-label">Est. TDEE</span><span class="metric-value">${tdee.toLocaleString()} cal/day</span></div>`;
   estHtml += `<div class="metric"><span class="metric-label">Protein Target</span><span class="metric-value">~${proteinTarget}g/day</span></div>`;
+  if (window.MINDSET) {
+    var msEst = window.MINDSET.score();
+    if (msEst) estHtml += `<div class="metric"><span class="metric-label">Mindset Band</span><span class="metric-value">${msEst.band} — ${msEst.name}</span></div>`;
+  }
   document.getElementById('estimatesSection').innerHTML = estHtml;
 
   const goal = formData.primaryGoal || 'default';
@@ -1049,6 +1074,67 @@ function submitForm() {
     if (isDark) { document.documentElement.removeAttribute('data-theme'); localStorage.setItem('usmc-theme', 'light'); toggle.textContent = '🌙'; }
     else { document.documentElement.setAttribute('data-theme', 'dark'); localStorage.setItem('usmc-theme', 'dark'); toggle.textContent = '☀️'; }
   });
+})();
+</script>
+
+<!-- Mindset placement — renders from fitness/mindset-rubric.json so the intake and
+     mindset.html score the same answers the same way. Added 2026-12-12. -->
+<script>
+window.MINDSET = (function(){
+  var RUBRIC = null, bandByLabel = {}, axisByQ = {};
+  var wrap = document.getElementById('msIntakeQuestions');
+  function esc(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function render(){
+    wrap.innerHTML = RUBRIC.questions.map(function(q){
+      axisByQ[q.id] = q.axis;
+      return '<div style="margin-bottom:16px"><div style="font-weight:600;margin-bottom:8px;line-height:1.45">' + esc(q.prompt) + '</div>' +
+        '<div class="radio-group" data-field="' + esc(q.id) + '">' +
+        q.options.map(function(o){
+          bandByLabel[q.id + '::' + o.label] = o.band;
+          return '<div class="radio-opt" onclick="selectRadio(this,\'' + q.id + '\');window.MINDSET.refresh()">' + esc(o.label) + '</div>';
+        }).join('') + '</div></div>';
+    }).join('');
+  }
+  function score(){
+    if (!RUBRIC) return null;
+    var sum = 0, answered = 0, lowest = 99, lowestQ = null;
+    RUBRIC.questions.forEach(function(q){
+      var picked = (typeof formData !== 'undefined') ? formData[q.id] : null;
+      if (!picked) return;
+      var b = bandByLabel[q.id + '::' + picked];
+      if (!b) return;
+      sum += b; answered++;
+      if (b < lowest) { lowest = b; lowestQ = q; }
+    });
+    if (!answered) return null;
+    var raw = sum / answered;
+    var band = Math.max(1, Math.min(5, Math.round(raw)));
+    var b = RUBRIC.bands.filter(function(x){ return x.n === band; })[0];
+    var ax = lowestQ ? RUBRIC.axes.filter(function(a){ return a.key === lowestQ.axis; })[0] : null;
+    return { band: band, name: b.name, raw: raw, answered: answered, total: RUBRIC.questions.length,
+             needs: b.needs, says: b.says,
+             weakest: ax ? (ax.label + ' — currently "' + ax.low + '" rather than "' + ax.high + '"') : '' };
+  }
+  function summaryLine(){
+    var s = score();
+    return s ? ('Band ' + s.band + ' — ' + s.name + ' (' + s.raw.toFixed(1) + '/5)') : null;
+  }
+  function refresh(){
+    var s = score(), box = document.getElementById('msIntakeBand');
+    if (!box) return;
+    if (!s) { box.style.display = 'none'; return; }
+    document.getElementById('msIntakeBandName').textContent = 'Band ' + s.band + ' — ' + s.name;
+    document.getElementById('msIntakeBandNeeds').textContent = 'What you need next: ' + s.needs;
+    box.style.display = 'block';
+  }
+  if (wrap) {
+    fetch('mindset-rubric.json', {cache:'no-cache'}).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    }).then(function(j){ RUBRIC = j; render(); }).catch(function(){
+      wrap.innerHTML = '<p style="color:var(--gray);font-size:0.9rem;line-height:1.55">The mindset questions could not load. Skip this one — Coach will place you on the call. The spectrum is here: <a href="mindset.html" target="_blank" rel="noopener" style="color:var(--gold)">Fitness Mindset Spectrum</a>.</p>';
+    });
+  }
+  return { score: score, summaryLine: summaryLine, refresh: refresh };
 })();
 </script>
 </body>

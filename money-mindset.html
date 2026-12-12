@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>(function(){try{var s=localStorage.getItem('usmc-theme')||localStorage.getItem('theme');if(s!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://usmcmin.com/money-mindset.html">
+  <title>The Money Mindset Spectrum — Uniting, Serving, Mentoring, and Counseling Ministries</title>
+  <meta name="description" content="A 19-row self-assessment that shows a man where he actually stands between drifting with money and stewarding it. Scores in your own browser, nothing is sent anywhere, and it names the two rows to work next.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://usmcmin.com/money-mindset.html">
+  <meta property="og:title" content="The Money Mindset Spectrum — where do you actually stand?">
+  <meta property="og:description" content="Nineteen honest pairs, scored 1 to 5. Find your band, get your two lowest rows named with a first move for each. Private to your browser.">
+  <meta property="og:image" content="https://usmcmin.com/assets/og/og-books.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Money Mindset Spectrum">
+  <meta name="twitter:description" content="Where do you actually stand between drifting with money and stewarding it? Nineteen pairs, scored in your own browser.">
+  <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-books.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/main.min.css?v=1209n">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+<style>
+  /* ── The Money Mindset Spectrum ──────────────────────────────────────────
+     Scoped to .mm- classes so nothing here can leak into other pages.
+     Reads at 390px. The result band is named in words, never colour alone. */
+  .mm-hero { text-align:left; padding:calc(var(--nav-h,70px) + 46px) 20px 36px; border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(30,58,95,0.10) 0%, transparent 100%); }
+  [data-theme="dark"] .mm-hero { background:linear-gradient(180deg, rgba(30,58,95,0.28) 0%, transparent 100%); }
+  .mm-wrap { max-width:820px; margin:0 auto; }
+  .mm-badge { display:inline-block; font-size:0.66rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:3px; color:var(--gold); background:var(--gold-dim); border:1px solid var(--border);
+    padding:6px 16px; border-radius:20px; margin-bottom:14px; }
+  .mm-hero h1 { font-family:var(--font-main); font-size:clamp(1.9rem,5vw,2.9rem); color:var(--white);
+    margin:0 0 10px; font-weight:800; letter-spacing:-0.01em; line-height:1.1; }
+  .mm-hero h1 .gold { color:var(--gold); }
+  .mm-hero p.sub { color:var(--gray-light); font-size:1rem; line-height:1.72; max-width:660px; margin:0 0 10px; }
+  .mm-hero p.sub b { color:var(--white); }
+  .mm-privacy { margin-top:16px; padding:11px 14px; background:var(--bg-card-2);
+    border-left:3px solid var(--gold); border-radius:6px; color:var(--gray-light);
+    font-size:0.84rem; line-height:1.6; max-width:660px; }
+  .mm-privacy b { color:var(--white); }
+
+  main.mm-main { max-width:820px; margin:0 auto; padding:26px 16px 56px; }
+  .mm-h2 { font-family:var(--font-main); font-size:1.42rem; font-weight:700; color:var(--white);
+    margin:34px 0 6px; letter-spacing:-0.005em; }
+  .mm-p { color:var(--gray-light); font-size:0.95rem; line-height:1.74; margin:0 0 12px; }
+  .mm-p b { color:var(--white); }
+  .mm-verse { font-family:'Playfair Display',Georgia,serif; font-style:italic; color:var(--gold); }
+
+  .mm-how { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px 18px 14px; margin:18px 0 8px; }
+  .mm-how h2 { font-family:var(--font-main); font-size:1.08rem; color:var(--white); margin:0 0 8px; font-weight:700; }
+  .mm-how ol { margin:0; padding-left:20px; color:var(--gray-light); font-size:0.93rem; line-height:1.72; }
+  .mm-how ol li { margin-bottom:6px; }
+  .mm-how ol li b { color:var(--white); }
+
+  /* scale legend */
+  .mm-key { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin:16px 0 6px; }
+  .mm-key div { background:var(--bg-card-2); border:1px solid var(--border); border-radius:6px;
+    padding:8px 6px; text-align:center; }
+  .mm-key .n { display:block; font-weight:800; color:var(--gold); font-size:0.95rem; }
+  .mm-key .d { display:block; color:var(--gray); font-size:0.66rem; line-height:1.35; margin-top:3px; }
+  @media (max-width:560px){ .mm-key { grid-template-columns:repeat(5,1fr); gap:4px; }
+    .mm-key div { padding:6px 2px; } .mm-key .d { font-size:0.58rem; } }
+
+  /* one row */
+  .mm-row { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:14px 16px 12px; margin:0 0 12px; min-width:0; }
+  .mm-row.mm-answered { border-color:var(--gold); }
+  .mm-row-beyond { border-left:3px solid var(--gold); }
+  .mm-legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 8px; }
+  .mm-num { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px;
+    border-radius:50%; background:var(--gold-dim); color:var(--gold); font-weight:800; font-size:0.78rem;
+    border:1px solid var(--border); flex:none; }
+  .mm-title { font-family:var(--font-main); font-weight:700; color:var(--white); font-size:1.02rem; }
+  .mm-tag { font-size:0.58rem; font-weight:800; letter-spacing:2px; text-transform:uppercase;
+    color:var(--gold); background:var(--gold-dim); border-radius:99px; padding:2px 8px; }
+
+  .mm-poles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 12px; }
+  @media (max-width:620px){ .mm-poles { grid-template-columns:1fr; gap:8px; } }
+  .mm-pole { margin:0; font-size:0.9rem; line-height:1.6; color:var(--gray-light);
+    background:var(--bg-card-2); border-radius:6px; padding:9px 11px; }
+  .mm-pole-b { color:var(--white); }
+  .mm-pole-k { display:block; font-size:0.57rem; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; margin-bottom:4px; color:var(--gray); }
+  .mm-pole-b .mm-pole-k { color:var(--gold); }
+
+  .mm-scale { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+  .mm-opt { position:relative; display:flex; flex-direction:column; align-items:center; gap:4px;
+    cursor:pointer; padding:6px 2px; border-radius:6px; min-width:0; }
+  .mm-opt:hover .mm-box { border-color:var(--gold); color:var(--gold); }
+  .mm-radio { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+  .mm-box { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px;
+    border-radius:8px; border:2px solid var(--border); background:var(--bg-card-2);
+    color:var(--gray-light); font-weight:800; font-size:0.9rem; transition:all .13s; flex:none; }
+  .mm-opt-lab { font-size:0.6rem; line-height:1.3; color:var(--gray); text-align:center; }
+  .mm-radio:checked + .mm-box { background:var(--gold); border-color:var(--gold); color:#11161f; }
+  .mm-radio:checked ~ .mm-opt-lab { color:var(--gray-light); font-weight:700; }
+  .mm-radio:focus-visible + .mm-box { outline:3px solid var(--gold); outline-offset:2px; }
+  @media (max-width:560px){ .mm-box { width:30px; height:30px; font-size:0.82rem; }
+    .mm-opt-lab { font-size:0.52rem; } .mm-scale { gap:3px; } }
+
+  /* controls */
+  .mm-bar { position:sticky; bottom:0; z-index:8; display:flex; flex-wrap:wrap; align-items:center;
+    gap:10px; margin:18px 0 0; padding:12px 14px; background:var(--bg-card);
+    border:1px solid var(--border); border-radius:var(--radius); }
+  #mm-progress { font-size:0.85rem; font-weight:700; color:var(--gray-light); }
+  #mm-progress[data-done="1"] { color:var(--gold); }
+  .mm-bar .spacer { flex:1 1 auto; }
+  .mm-btn { font-family:inherit; font-size:0.86rem; font-weight:700; padding:10px 18px;
+    border-radius:8px; border:1px solid var(--border); background:var(--bg-card-2);
+    color:var(--gray-light); cursor:pointer; transition:all .14s; }
+  .mm-btn:hover { border-color:var(--gold); color:var(--gold); }
+  .mm-btn-primary { background:var(--gold); border-color:var(--gold); color:#11161f; }
+  .mm-btn-primary:hover { color:#11161f; filter:brightness(1.08); }
+  .mm-btn:disabled { opacity:.45; cursor:not-allowed; }
+  .mm-btn:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+
+  /* result */
+  #mm-result { margin:26px 0 0; padding:20px 20px 16px; background:var(--bg-card);
+    border:1px solid var(--gold); border-radius:var(--radius); }
+  #mm-result:focus { outline:none; }
+  .mm-res-h { font-family:var(--font-main); font-size:0.66rem; font-weight:800; letter-spacing:3px;
+    text-transform:uppercase; color:var(--gold); margin:0 0 10px; }
+  .mm-res-band { font-family:var(--font-main); font-size:clamp(1.7rem,5vw,2.4rem); font-weight:800;
+    color:var(--white); line-height:1.1; }
+  .mm-res-avg { font-size:0.84rem; color:var(--gray); margin-top:4px; font-weight:700; }
+  .mm-track-wrap { margin:16px 0 14px; }
+  .mm-track { position:relative; height:10px; border-radius:6px;
+    background:linear-gradient(90deg,#8d8d8d 0%,#6d5ca8 50%,#2f8f4e 100%); }
+  .mm-mark { position:absolute; top:-6px; width:4px; height:22px; border-radius:2px;
+    background:var(--white); box-shadow:0 0 0 2px rgba(0,0,0,.45); transform:translateX(-2px); }
+  .mm-track-ends { display:flex; justify-content:space-between; font-size:0.62rem; font-weight:800;
+    letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin-top:6px; }
+  .mm-res-say { color:var(--gray-light); font-size:0.97rem; line-height:1.75; margin:0 0 4px; }
+  .mm-res-partial { color:var(--gold); font-size:0.86rem; line-height:1.65; margin:10px 0 0; }
+  .mm-res-block { margin-top:20px; padding:16px 0 0; background:transparent; border-top:1px solid var(--border); }
+  .mm-res-block h3 { font-family:var(--font-main); font-size:1.08rem; color:var(--white);
+    margin:0 0 6px; font-weight:700; }
+  .mm-res-note { color:var(--gray); font-size:0.85rem; line-height:1.6; margin:0 0 10px; }
+  .mm-res-list { margin:0; padding-left:0; list-style:none; }
+  .mm-res-list li { background:var(--bg-card-2); border-radius:8px; padding:12px 14px;
+    margin-bottom:9px; color:var(--gray-light); font-size:0.93rem; line-height:1.66; }
+  .mm-res-list li b { color:var(--white); }
+  .mm-res-score { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
+    border-radius:5px; background:var(--gold-dim); color:var(--gold); font-weight:800; font-size:0.74rem;
+    margin-right:8px; border:1px solid var(--border); }
+  .mm-res-drift { color:var(--gray); }
+  .mm-res-move { display:block; margin-top:7px; padding-top:7px; border-top:1px dashed var(--border);
+    color:var(--white); font-size:0.9rem; }
+  .mm-res-stamp { margin:18px 0 0; font-size:0.72rem; color:var(--gray); }
+
+  .mm-src { margin:30px 0 0; padding:14px 16px; background:var(--bg-card-2);
+    border:1px solid var(--border); border-radius:var(--radius);
+    color:var(--gray); font-size:0.8rem; line-height:1.68; }
+  .mm-src b { color:var(--gray-light); }
+  .mm-next { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 0; }
+  .mm-next a { font-size:0.85rem; font-weight:700; padding:10px 16px; border-radius:8px;
+    border:1px solid var(--border); background:var(--bg-card); color:var(--gray-light); text-decoration:none; }
+  .mm-next a:hover { border-color:var(--gold); color:var(--gold); }
+  .mm-noscript { margin:18px 0; padding:14px 16px; border:1px solid var(--gold);
+    border-radius:var(--radius); color:var(--gray-light); font-size:0.9rem; line-height:1.7; }
+
+  /* print — the result on one page, the form out of the way */
+  @media print {
+    nav, footer, .mm-bar, .mm-hero, .mm-how, .mm-key, .mm-next, .skip-link,
+    .theme-toggle, .nav-toggle, .mm-src { display:none !important; }
+    #mm-rows { display:none !important; }
+    html, body { background:#fff !important; color:#111 !important; }
+    main.mm-main { padding:0 !important; max-width:none !important; }
+    #mm-result { border:1px solid #444 !important; background:#fff !important; page-break-inside:avoid; }
+    #mm-result * { color:#111 !important; }
+    .mm-res-h, .mm-res-score { color:#6b4b00 !important; }
+    .mm-res-list li { background:#f4f4f4 !important; page-break-inside:avoid; }
+    .mm-track { background:#ddd !important; }
+    .mm-mark { background:#111 !important; box-shadow:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<nav>
+  <a href="/" class="nav-brand" style="text-decoration:none">
+    <img src="assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
+    <div class="nav-brand-text">
+      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
+      <div class="tag">Warriors Equipped</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="mission.html">Mission</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="books.html">Books</a></li>
+    <li><a href="coaching.html">Coaching</a></li>
+    <li><a href="fitness/">Fitness</a></li>
+    <li><a href="finance/" class="active">Finance</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="https://usmcmin.org" target="_blank">Ministry Site</a></li>
+  </ul>
+  <a href="coaching.html" class="btn nav-cta">Book a Session</a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Switch light/dark mode">&#127769;</button>
+  <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<div class="mm-hero">
+  <div class="mm-wrap">
+    <span class="mm-badge">C5iSR &middot; Stewardship Tools</span>
+    <h1>The Money <span class="gold">Mindset Spectrum</span></h1>
+    <p class="sub">Most men do not have a money problem. They have a <b>money sentence</b> &mdash; one they have said at the kitchen table for twenty years without hearing it. Nineteen honest pairs below. On each one, mark where you actually live.</p>
+    <p class="sub">Built for the man who wants the truth more than the compliment: the family captain, the retired Marine, the brother who has had a rough year. <b>Score what you did last month, not what you believe about yourself.</b></p>
+    <div class="mm-privacy"><b>This stays on your device.</b> There is no account, no email, and no send button. Your answers are saved in this browser only, so you can close the page and come back, and the <b>Clear my answers</b> button wipes them for good. Nothing is transmitted anywhere, by us or anyone else.</div>
+  </div>
+</div>
+
+<main class="mm-main" id="main">
+
+  <div class="mm-how" id="mm-start">
+    <h2>How to use it</h2>
+    <ol>
+      <li><b>Answer for the last thirty days.</b> Not your intentions, not your worst year &mdash; the last month of actual behavior.</li>
+      <li><b>1 means the left statement is fully true of you. 5 means the right one is.</b> 3 is an honest middle, not a place to hide.</li>
+      <li><b>Expect some 1s and 2s.</b> A sheet of 5s means you scored the man you want to be. Nobody is reading this but you.</li>
+      <li><b>Then work two rows. Only two.</b> The scoring will name your lowest and give you a first move for each. Take two and leave the rest alone until next quarter.</li>
+    </ol>
+  </div>
+
+  <div class="mm-key" aria-hidden="true">
+    <div><span class="n">1</span><span class="d">Fully the left</span></div>
+    <div><span class="n">2</span><span class="d">Mostly the left</span></div>
+    <div><span class="n">3</span><span class="d">Honest middle</span></div>
+    <div><span class="n">4</span><span class="d">Mostly the right</span></div>
+    <div><span class="n">5</span><span class="d">Fully the right</span></div>
+  </div>
+
+  <noscript>
+    <div class="mm-noscript"><b>This tool needs JavaScript</b> to score in your browser &mdash; which is also how your answers stay on your own device instead of being sent to a server. Turn it on for usmcmin.com, or print this page and mark the rows with a pen; the scoring is a simple average of 1&ndash;5 across the nineteen rows.</div>
+  </noscript>
+
+  <form id="mm-rows" onsubmit="return false;" aria-label="The Money Mindset Spectrum &mdash; nineteen rows"></form>
+
+  <div class="mm-bar">
+    <span id="mm-progress" data-done="0" aria-live="polite">0 of 19 answered</span>
+    <span class="spacer"></span>
+    <button type="button" class="mm-btn" id="mm-clear">Clear my answers</button>
+    <button type="button" class="mm-btn" id="mm-print">Print my result</button>
+    <button type="button" class="mm-btn mm-btn-primary" id="mm-score" disabled>Score me</button>
+  </div>
+
+  <section id="mm-result" hidden aria-live="polite"></section>
+
+  <h2 class="mm-h2">Where Scripture tempers the scale</h2>
+  <p class="mm-p">Read the right-hand column carefully. A high score is not a holy score. The aim of this page is <b>faithfulness and fruitfulness</b>, not being rich: <span class="mm-verse">&ldquo;they that will be rich fall into temptation and a snare&rdquo;</span> (1 Timothy 6:9) stands over every row about ambition, and <span class="mm-verse">&ldquo;thou hast been faithful over a few things, I will make thee ruler over many things&rdquo;</span> (Matthew 25:21) is the standard being measured.</p>
+  <p class="mm-p">Row 6 and row 10 are about the heart, not the balance sheet &mdash; admire other men without envy, receive without squirming. Rows 18 and 19 are the two the money books leave out: giving comes first, and <span class="mm-verse">&ldquo;a good man leaveth an inheritance to his children&rsquo;s children&rdquo;</span> (Proverbs 13:22) includes character and relationships, not only accounts. The bill for the third one comes due late in life, when it can no longer be paid.</p>
+
+  <h2 class="mm-h2">What to do with a low score</h2>
+  <p class="mm-p">Nothing on this page is a diagnosis, and no row on it is a sin. A 1 means a habit was never built &mdash; usually because nobody taught it, and sometimes because a hard season took it. The way out is small and boring: <b>one habit, ninety days, then the next one.</b> Men who try to move all nineteen rows at once move none of them.</p>
+  <p class="mm-p">If the result put a knot in your stomach, that is worth a conversation with someone rather than another article. Take it to a brother, a pastor, or <a href="coaching.html">book a session</a>. Bring the printed result; it is a better opening than &ldquo;things are tight.&rdquo;</p>
+
+  <div class="mm-next">
+    <a href="finance/stewarding.html">Stewarding &mdash; the C5iSR lane</a>
+    <a href="finance/legacy-stewardship.html">Legacy &amp; inheritance</a>
+    <a href="family-captain-tools.html">Family Captain tools</a>
+    <a href="coaching.html">Book a session</a>
+  </div>
+
+  <div class="mm-src">
+    <b>On the sources.</b> Every statement on this page is our own wording. Rows 1&ndash;17 walk the same ground as the seventeen &ldquo;Wealth Files&rdquo; in T. Harv Eker&rsquo;s <em>Secrets of the Millionaire Mind</em> &mdash; that book is the influence, and we recommend reading it with discernment &mdash; but none of its language is reproduced here, and we have deliberately dropped its poor-versus-rich framing for drift versus stewardship. Rows 18 (giving first) and 19 (relational wealth) are not from that book at all; they are the two rows a Christian steward cannot leave out. Scripture quoted from the King James Version.
+    <br><br>
+    <b>Not financial advice.</b> This is a self-assessment for reflection and conversation, not a recommendation about any investment, product, debt, or tax position. Published by Uniting, Serving, Mentoring, and Counseling Ministries, Fredericksburg, Virginia.
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
+        <div class="tag">Warriors Equipped. Kingdom Advancing.</div>
+        <p>Helping men become better husbands, fathers, and citizens as they follow Jesus. Based in Fredericksburg, VA.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="money-mindset.html">Money Mindset Spectrum</a></li>
+          <li><a href="citizen.html">Citizen Scorecard</a></li>
+          <li><a href="shop.html">Ministry Shop</a></li>
+          <li><a href="books.html">Books &amp; Devos</a></li>
+          <li><a href="https://usmcmin.org/watchman.html" target="_blank">Bible Reading Plan</a></li>
+          <li><a href="coaching.html#membership">Warriors Circle</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Coaching</h4>
+        <ul>
+          <li><a href="https://cal.com/usmc-ministries-2022/uniting" target="_blank">Brotherhood Session</a></li>
+          <li><a href="https://cal.com/usmc-ministries-2022/counseling" target="_blank">Pastoral Counsel</a></li>
+          <li><a href="https://cal.com/usmc-ministries-2022/mentoring" target="_blank">Discipleship</a></li>
+          <li><a href="https://cal.com/usmc-ministries-2022/serving" target="_blank">Community Outreach</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Finance</h4>
+        <ul>
+          <li><a href="finance/">C5iSR Overview</a></li>
+          <li><a href="finance/stewarding.html">Stewarding</a></li>
+          <li><a href="finance/financial-intake.html">Coaching Intake</a></li>
+          <li><a href="finance/consulting.html">Book a Session</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ministry</h4>
+        <ul>
+          <li><a href="about.html">About Adam</a></li>
+          <li><a href="about.html#mission">Our Mission</a></li>
+          <li><a href="https://usmcmin.org" target="_blank">usmcmin.org</a></li>
+          <li><a href="mailto:usmcministries2022@gmail.com">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">Looking for ministry resources &amp; Bible study? Visit <a href="https://usmcmin.org" target="_blank" style="color:var(--gold)">usmcmin.org</a></div>
+      <div style="color:var(--gray);font-size:0.8rem">&copy; 2026 Uniting, Serving, Mentoring, and Counseling Ministries. All rights reserved. &nbsp;|&nbsp; <a href="sitemap.html">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=1105" defer></script>
+<script src="assets/js/money-mindset.js?v=1212a" defer></script>
+<script data-goatcounter="https://usmcmin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

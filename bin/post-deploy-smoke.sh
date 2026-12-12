@@ -56,6 +56,9 @@ case "$SITE" in
       "https://usmcmin.com/family-captain.html"
       "https://usmcmin.com/money-mindset.html"
       "https://usmcmin.com/assets/js/money-mindset.js"
+      "https://usmcmin.com/fitness/mindset.html"
+      "https://usmcmin.com/fitness/mindset-rubric.json"
+      "https://usmcmin.com/fitness/fitness-intake.html"
       "https://usmcmin.com/ai-boot-camp.html"
     )
     LABEL="usmcmin.com"

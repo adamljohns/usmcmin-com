@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T23:09:58.661746+00:00",
+  "generated": "2026-12-13T23:47:24.816238+00:00",
   "totals": {
     "agents": 17,
     "operational": 7,
@@ -12,18 +12,18 @@
   "health": {
     "cron": {
       "enabled": 112,
-      "ran26h": 60,
-      "delivered": 10,
+      "ran26h": 62,
+      "delivered": 11,
       "fails": [
-        "scheduled job \u00d7 26",
-        "scheduled skill \u00d7 4"
+        "scheduled job \u00d7 27",
+        "scheduled skill \u00d7 5"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 102,
+      "healthy": 105,
       "fails": [
-        "launchd job \u00d7 6"
+        "launchd job \u00d7 3"
       ]
     }
   },
@@ -98,8 +98,8 @@
       ],
       "n_jobs": 42,
       "n_enabled": 28,
-      "err": 8,
-      "last_ms": 1797188400010,
+      "err": 9,
+      "last_ms": 1797203400009,
       "status": "degraded",
       "accomplishments": [
         {
@@ -481,6 +481,18 @@
       },
       "jobs": [
         {
+          "name": "Fleet write-back sweep (daily 18:10 ET)",
+          "enabled": true,
+          "expr": "10 18 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797203400009,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": 3466,
+          "model": "anthropic/claude-haiku-4-5"
+        },
+        {
           "name": "Skill: psa-skill-honing (weekly audit) \u2014 Discord #command-deck + TG link",
           "enabled": true,
           "expr": "0 14 * * 0",
@@ -623,18 +635,6 @@
           "errors": 0,
           "dur_ms": 450424,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet write-back sweep (daily 18:10 ET)",
-          "enabled": true,
-          "expr": "10 18 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797117000006,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 67581,
-          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Weekly Self-Audit (Sat 05:57 ET)",
@@ -1002,7 +1002,7 @@
       "n_jobs": 11,
       "n_enabled": 10,
       "err": 0,
-      "last_ms": 1797181509263,
+      "last_ms": 1797204875710,
       "status": "operational",
       "accomplishments": [
         {
@@ -1143,6 +1143,30 @@
       },
       "jobs": [
         {
+          "name": "Weekly Automation Review",
+          "enabled": true,
+          "expr": "30 18 * * 0",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797204875710,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "MOOP Command Nightly Reconciliation",
+          "enabled": true,
+          "expr": "15 18 * * *",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797204259571,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "MOOP Command Noon Capture",
           "enabled": true,
           "expr": "0 12 * * *",
@@ -1203,18 +1227,6 @@
           "model": "lmstudio/qwen/qwen3.6-35b-a3b"
         },
         {
-          "name": "MOOP Command Nightly Reconciliation",
-          "enabled": true,
-          "expr": "15 18 * * *",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1797117733442,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
           "name": "Email Autopilot After-Action Report",
           "enabled": true,
           "expr": "30 10 * * 1-5",
@@ -1237,18 +1249,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "lmstudio/qwen/qwen3.6-35b-a3b"
-        },
-        {
-          "name": "Weekly Automation Review",
-          "enabled": true,
-          "expr": "30 18 * * 0",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1796600118211,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Semiannual Email Archive Review",
@@ -2102,7 +2102,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797202492870,
+      "last_ms": 1797203885811,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2603,6 +2603,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-chaps",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797203885811,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 72163,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "invitation-check",
           "enabled": true,
           "expr": "",
@@ -2612,18 +2624,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 130568,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
-          "name": "heartbeat-chaps",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1797202085759,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 97222,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3996,7 +3996,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797201707180,
+      "last_ms": 1797205307240,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4344,10 +4344,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797201707180,
+          "last_ms": 1797205307240,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 18231,
+          "dur_ms": 18054,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4914,7 +4914,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797202061687,
+      "last_ms": 1797203861695,
       "status": "operational",
       "accomplishments": [
         {
@@ -5098,10 +5098,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797202061687,
+          "last_ms": 1797203861695,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 125153,
+          "dur_ms": 100463,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5317,7 +5317,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797202077313,
+      "last_ms": 1797203877367,
       "status": "operational",
       "accomplishments": [
         {
@@ -5553,10 +5553,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797202077313,
+          "last_ms": 1797203877367,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 104753,
+          "dur_ms": 80553,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5753,7 +5753,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 4,
-      "last_ms": 1797202232153,
+      "last_ms": 1797204032159,
       "status": "degraded",
       "accomplishments": [
         {
@@ -5938,16 +5938,16 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797202232153,
+          "last_ms": 1797204032159,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 10205,
+          "dur_ms": 9861,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
           "name": "RESOLUTE PM Wire draft (Rush)",
           "enabled": true,
-          "expr": "20 16 * * *",
+          "expr": "20 16 * * 1-6",
           "tz": "America/New_York",
           "channel": "last",
           "last_ms": 1797196800009,
@@ -5959,7 +5959,7 @@
         {
           "name": "Daily News Brief (1:00 PM) \u2014 Rush",
           "enabled": true,
-          "expr": "10 13 * * *",
+          "expr": "10 13 * * 1-6",
           "tz": "America/New_York",
           "channel": "telegram",
           "last_ms": 1797185400011,
@@ -5971,7 +5971,7 @@
         {
           "name": "Daily Tech/AI Brief (08:30)",
           "enabled": true,
-          "expr": "30 8 * * *",
+          "expr": "30 8 * * 1-6",
           "tz": "America/New_York",
           "channel": "telegram",
           "last_ms": 1797168600008,
@@ -5983,7 +5983,7 @@
         {
           "name": "RESOLUTE AM Wire draft (Rush)",
           "enabled": true,
-          "expr": "40 7 * * *",
+          "expr": "40 7 * * 1-6",
           "tz": "America/New_York",
           "channel": "last",
           "last_ms": 1797165600009,
@@ -6126,8 +6126,8 @@
       ],
       "n_jobs": 10,
       "n_enabled": 6,
-      "err": 3,
-      "last_ms": 1797183000011,
+      "err": 4,
+      "last_ms": 1797203520052,
       "status": "degraded",
       "accomplishments": [
         {
@@ -6270,6 +6270,18 @@
       },
       "jobs": [
         {
+          "name": "Skill: calendar-apple (Sun family week)",
+          "enabled": true,
+          "expr": "12 18 * * 0",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797203520052,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": 3224,
+          "model": "anthropic/claude-opus-5-5"
+        },
+        {
           "name": "Pops Sunday Family Huddle Agenda Draft (Sun 12:30 PM)",
           "enabled": true,
           "expr": "30 12 * * 0",
@@ -6328,18 +6340,6 @@
           "errors": 0,
           "dur_ms": 41851,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Skill: calendar-apple (Sun family week)",
-          "enabled": true,
-          "expr": "12 18 * * 0",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796598720007,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 97267,
-          "model": "anthropic/claude-opus-5-5"
         },
         {
           "name": "heartbeat-pops",
@@ -6473,7 +6473,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797202069587,
+      "last_ms": 1797203869632,
       "status": "operational",
       "accomplishments": [
         {
@@ -6639,10 +6639,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797202069587,
+          "last_ms": 1797203869632,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 43074,
+          "dur_ms": 41148,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {

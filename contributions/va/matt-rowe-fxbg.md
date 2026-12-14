@@ -5,7 +5,7 @@
 
 slug: matt-rowe-fxbg
 state: va
-contributor: USMC Ministries (demo)
+contributor: Uniting, Serving, Mentoring, and Counseling Ministries (demo)
 contributor_email: maintainer@usmcmin.com
 
 # Office: keep existing

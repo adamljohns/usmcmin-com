@@ -21,7 +21,7 @@ A man printing a marriage guide with misspelled words on it does not think
 "AI artifact." He thinks the ministry does not proofread. On a course about
 paying attention, that is the wrong first impression.
 
-**2. No U.S.M.C. Ministries branding.** Every one carries a NotebookLM
+**2. No Uniting, Serving, Mentoring, and Counseling Ministries branding.** Every one carries a NotebookLM
 watermark in the corner and nothing of ours.
 
 ## The method that fixes the spelling
@@ -44,8 +44,8 @@ inside a generated image is where the garbling always happens.
   panels, `#D1D5DB` borders.
 - **Type:** Playfair Display for headings, a clean humanist sans for body.
   Static instances live in `tmc-husband/print/fonts/`.
-- **Mark:** the U.S.M.C. Ministries shield, bottom right, at about 8% of the
-  height, with "U.S.M.C. MINISTRIES · WARRIORS EQUIPPED" set small beside it.
+- **Mark:** the Uniting, Serving, Mentoring, and Counseling Ministries shield, bottom right, at about 8% of the
+  height, with "UNITING, SERVING, MENTORING, AND COUNSELING MINISTRIES · WARRIORS EQUIPPED" set small beside it.
   Remove the NotebookLM watermark.
 - **Tone:** muted and calm. No neon, no gradients doing the work of hierarchy,
   no emoji. Illustration style: warm, realistic, non-cartoonish, mixed ages and

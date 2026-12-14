@@ -115,7 +115,7 @@ def render_card(slug, label, tagline, tier, num):
         draw.text((70, tagline_y), line, font=tagline_font, fill=SILVER_DIM)
         tagline_y += 38
 
-    # Bottom strip — RESOLUTE CITIZEN · USMC MINISTRIES
+    # Bottom strip — RESOLUTE CITIZEN · UNITING, SERVING, MENTORING, AND COUNSELING MINISTRIES
     strip_y = H - 70
     draw.line([(70, strip_y), (W - 70, strip_y)], fill=(60, 60, 60), width=1)
     foot_font = get_font(24, bold=True)

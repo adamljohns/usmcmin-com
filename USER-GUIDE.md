@@ -1,6 +1,6 @@
 # RESOLUTE Citizen + Local — User Guide
 
-A walkthrough of both tools the U.S.M.C. Ministries citizen-engagement stack
+A walkthrough of both tools the Uniting, Serving, Mentoring, and Counseling Ministries citizen-engagement stack
 provides, for everyone who uses them — and for the maintainer (Adam) keeping
 them current.
 

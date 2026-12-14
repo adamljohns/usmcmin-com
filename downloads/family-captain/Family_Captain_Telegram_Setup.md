@@ -29,7 +29,7 @@ When a captain joins the Channel and clicks **Comments** on any post, Telegram a
 2. Tap the pencil/new-chat icon → **New Channel**.
 3. **Channel name:** `Family Captain Boot Camp` (or `USMC Family Captain` — your call)
 4. **Description (paste):**
-   > 5 weeks. 15 tasks. One captain. Christ-centered AI use for husbands, fathers, and leaders. Claude and Cowork primary. AI on the bridge as a trusted aide — not the autopilot. Run by U.S.M.C. Ministries.
+   > 5 weeks. 15 tasks. One captain. Christ-centered AI use for husbands, fathers, and leaders. Claude and Cowork primary. AI on the bridge as a trusted aide — not the autopilot. Run by Uniting, Serving, Mentoring, and Counseling Ministries.
 5. **Channel type:** Public (so captains can find it via link).
 6. **Public link:** try `t.me/FamilyCaptainBootCamp` or `t.me/USMCFamilyCaptain` — Telegram will tell you if it's taken.
 7. Upload your channel **photo** (the USMC logo from `assets/img/logo.png` works).

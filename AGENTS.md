@@ -9,7 +9,7 @@
 
 ## TL;DR
 
-This is the **U.S.M.C. Ministries** website. The flagship feature is
+This is the **Uniting, Serving, Mentoring, and Counseling Ministries** website. The flagship feature is
 **RESOLUTE Citizen** — a Christian voter scorecard for ~8,500 elected
 officials across all 50 states + DC + PR.
 
@@ -212,7 +212,7 @@ download and older browsers transparently fall back to JPEG. Run
 
 | URL | What |
 |-----|------|
-| `/` | U.S.M.C. Ministries home |
+| `/` | Uniting, Serving, Mentoring, and Counseling Ministries home |
 | `/citizen.html` | Main scorecard, card view |
 | `/citizen-table.html` | Scorecard table view |
 | `/citizen-issues.html` | Issue drilldown |

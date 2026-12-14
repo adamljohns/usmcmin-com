@@ -86,4 +86,4 @@ Per-state markdown contributions give you the discoverability benefit (your stat
 
 Open an issue on https://github.com/adamljohns/usmcmin-com/issues — happy to discuss before you spend time on a contribution.
 
-— USMC Ministries · RESOLUTE Citizen
+— Uniting, Serving, Mentoring, and Counseling Ministries · RESOLUTE Citizen

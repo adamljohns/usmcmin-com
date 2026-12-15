@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-15T13:23:58.053243+00:00",
+  "generated": "2026-12-15T13:58:53.962134+00:00",
   "totals": {
     "agents": 17,
-    "operational": 4,
-    "degraded": 12,
+    "operational": 6,
+    "degraded": 10,
     "jobs": 196,
     "enabled": 112,
     "accomplishments": 466,
@@ -13,10 +13,10 @@
     "cron": {
       "enabled": 112,
       "ran26h": 63,
-      "delivered": 23,
+      "delivered": 25,
       "fails": [
-        "scheduled job \u00d7 7",
-        "scheduled skill \u00d7 3"
+        "scheduled job \u00d7 5",
+        "scheduled skill \u00d7 2"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -2102,7 +2102,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797340688417,
+      "last_ms": 1797342488472,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2608,10 +2608,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797340688417,
+          "last_ms": 1797342488472,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 176545,
+          "dur_ms": 133803,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2819,7 +2819,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797338884454,
+      "last_ms": 1797342600015,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2968,15 +2968,27 @@
       },
       "jobs": [
         {
+          "name": "Skill: finance-news",
+          "enabled": true,
+          "expr": "50 8 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797342600015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 154732,
+          "model": "anthropic/claude-opus-4-7"
+        },
+        {
           "name": "heartbeat-carnegie",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797338884454,
+          "last_ms": 1797342484473,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 153958,
+          "dur_ms": 138288,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3062,18 +3074,6 @@
           "errors": 0,
           "dur_ms": 87872,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Skill: finance-news",
-          "enabled": true,
-          "expr": "50 8 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797256200019,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 72072,
-          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Skill: personal-finance-v2 (Mon ledger)",
@@ -3403,8 +3403,8 @@
       ],
       "n_jobs": 17,
       "n_enabled": 10,
-      "err": 2,
-      "last_ms": 1797338840623,
+      "err": 1,
+      "last_ms": 1797342600015,
       "status": "degraded",
       "accomplishments": [
         {
@@ -3585,6 +3585,42 @@
       },
       "jobs": [
         {
+          "name": "Sally: host-inbox sweep AM",
+          "enabled": true,
+          "expr": "50 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797342600015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 36619,
+          "model": "anthropic/claude-opus-5"
+        },
+        {
+          "name": "Skill: airbnb-reader",
+          "enabled": true,
+          "expr": "40 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797342000009,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 16497,
+          "model": "anthropic/claude-opus-5"
+        },
+        {
+          "name": "Sally: Airbnb rounds (08:25 + 20:25)",
+          "enabled": true,
+          "expr": "25 8,20 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797341100011,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 89435,
+          "model": null
+        },
+        {
           "name": "heartbeat-sally",
           "enabled": true,
           "expr": "",
@@ -3609,18 +3645,6 @@
           "model": "anthropic/claude-opus-5"
         },
         {
-          "name": "Sally: Airbnb rounds (08:25 + 20:25)",
-          "enabled": true,
-          "expr": "25 8,20 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797297900011,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 77898,
-          "model": null
-        },
-        {
           "name": "Sally: host-inbox sweep PM",
           "enabled": true,
           "expr": "50 16 * * *",
@@ -3630,30 +3654,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 58449,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Sally: host-inbox sweep AM",
-          "enabled": true,
-          "expr": "50 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797256200019,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 138446,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Skill: airbnb-reader",
-          "enabled": true,
-          "expr": "40 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797255600014,
-          "status": "error",
-          "errors": 2,
-          "dur_ms": 4902,
           "model": "anthropic/claude-opus-5"
         },
         {
@@ -3981,7 +3981,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 2,
-      "last_ms": 1797340365742,
+      "last_ms": 1797342165749,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4329,10 +4329,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797340365742,
+          "last_ms": 1797342165749,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 108237,
+          "dur_ms": 59353,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4524,9 +4524,9 @@
       ],
       "n_jobs": 11,
       "n_enabled": 5,
-      "err": 1,
-      "last_ms": 1797337025855,
-      "status": "degraded",
+      "err": 0,
+      "last_ms": 1797342300010,
+      "status": "operational",
       "accomplishments": [
         {
           "date": "2026-11-14",
@@ -4680,6 +4680,30 @@
       },
       "jobs": [
         {
+          "name": "Doc Active Intel (morning)",
+          "enabled": true,
+          "expr": "45 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797342300010,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 32829,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Doc Morning Clinical Read (0800 EDT)",
+          "enabled": true,
+          "expr": "28 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797341280008,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 22453,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "heartbeat-doc",
           "enabled": true,
           "expr": "",
@@ -4713,30 +4737,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24742,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Doc Active Intel (morning)",
-          "enabled": true,
-          "expr": "45 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797255900010,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 22546,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Doc Morning Clinical Read (0800 EDT)",
-          "enabled": true,
-          "expr": "28 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797254880011,
-          "status": "error",
-          "errors": 2,
-          "dur_ms": 4046,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -4899,7 +4899,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 1,
-      "last_ms": 1797340662690,
+      "last_ms": 1797342462700,
       "status": "degraded",
       "accomplishments": [
         {
@@ -5083,10 +5083,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797340662690,
+          "last_ms": 1797342462700,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 162378,
+          "dur_ms": 18139,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5302,7 +5302,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797340679847,
+      "last_ms": 1797342479904,
       "status": "operational",
       "accomplishments": [
         {
@@ -5538,10 +5538,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797340679847,
+          "last_ms": 1797342479904,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 185028,
+          "dur_ms": 142002,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5737,9 +5737,9 @@
       ],
       "n_jobs": 9,
       "n_enabled": 6,
-      "err": 1,
-      "last_ms": 1797339784174,
-      "status": "degraded",
+      "err": 0,
+      "last_ms": 1797341584180,
+      "status": "operational",
       "accomplishments": [
         {
           "date": "2026-11-03",
@@ -5923,11 +5923,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797339784174,
+          "last_ms": 1797341584180,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 42446,
+          "dur_ms": 11561,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Daily Tech/AI Brief (08:30)",
+          "enabled": true,
+          "expr": "30 8 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797341400007,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 66019,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "RESOLUTE AM Wire draft (Rush)",
@@ -5963,18 +5975,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 86493,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Daily Tech/AI Brief (08:30)",
-          "enabled": true,
-          "expr": "30 8 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797255000010,
-          "status": "error",
-          "errors": 2,
-          "dur_ms": 3988,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6458,7 +6458,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797340672043,
+      "last_ms": 1797342472096,
       "status": "operational",
       "accomplishments": [
         {
@@ -6624,10 +6624,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797340672043,
+          "last_ms": 1797342472096,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 153174,
+          "dur_ms": 96171,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {

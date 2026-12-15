@@ -24,9 +24,9 @@
     'brotherhood-tee': '',       // Brotherhood Formation Tee, $32
 
     // pricing.html (paying ahead for sessions, booking stays on Cal.com)
-    'single-session': '',        // Single Session, $75
-    'four-session-package': '',  // 4-Session Package, $250
-    'monthly-mentoring': ''      // Monthly Mentoring, $200 per month (use a subscription link)
+    'single-session': 'https://buy.stripe.com/8x28wP4Shfs7bH26bB6EU00',        // Single Session, $75
+    'four-session-package': 'https://buy.stripe.com/bJe00jdoNa7NaCY1Vl6EU01',  // 4-Session Package, $250
+    'monthly-mentoring': 'https://buy.stripe.com/14A4gz5Wl93J6mIdE36EU02'      // Monthly Mentoring, $200 per month (use a subscription link)
   };
 
   function live(key) {

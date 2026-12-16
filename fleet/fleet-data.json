@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T13:30:50.301239+00:00",
+  "generated": "2026-12-16T14:03:31.677359+00:00",
   "totals": {
     "agents": 17,
     "operational": 7,
@@ -12,17 +12,17 @@
   "health": {
     "cron": {
       "enabled": 110,
-      "ran26h": 59,
-      "delivered": 27,
+      "ran26h": 60,
+      "delivered": 28,
       "fails": [
         "scheduled job \u00d7 1"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 106,
+      "healthy": 107,
       "fails": [
-        "launchd job \u00d7 2"
+        "launchd job \u00d7 1"
       ]
     }
   },
@@ -133,8 +133,8 @@
       ],
       "n_jobs": 40,
       "n_enabled": 26,
-      "err": 6,
-      "last_ms": 1797425220014,
+      "err": 5,
+      "last_ms": 1797427800012,
       "status": "degraded",
       "accomplishments": [
         {
@@ -521,6 +521,18 @@
       },
       "jobs": [
         {
+          "name": "RESOLUTE Local publish (Max)",
+          "enabled": true,
+          "expr": "30 8 * * 1,3",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797427800012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 444714,
+          "model": null
+        },
+        {
           "name": "GQueues \u2192 Obsidian workflow snapshot",
           "enabled": true,
           "expr": "47 7 * * *",
@@ -627,18 +639,6 @@
           "errors": 0,
           "dur_ms": 6423,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "RESOLUTE Local publish (Max)",
-          "enabled": true,
-          "expr": "30 8 * * 1,3",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797255000010,
-          "status": "error",
-          "errors": 1,
-          "dur_ms": 4156,
-          "model": null
         },
         {
           "name": "Skill: psa-skill-honing (weekly audit) \u2014 Discord #command-deck + TG link",
@@ -2123,7 +2123,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797426874281,
+      "last_ms": 1797428220495,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2624,6 +2624,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-chaps",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797428220495,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 53563,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "invitation-check",
           "enabled": true,
           "expr": "",
@@ -2633,18 +2645,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 98976,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
-          "name": "heartbeat-chaps",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1797426420431,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 121110,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2840,7 +2840,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797426414648,
+      "last_ms": 1797429600017,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2989,6 +2989,30 @@
       },
       "jobs": [
         {
+          "name": "Daily reconciliation \u2014 previous day (AC3-1025-RECON)",
+          "enabled": true,
+          "expr": "0 9 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1797429600017,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 53739,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
+          "name": "Skill: finance-news",
+          "enabled": true,
+          "expr": "50 8 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797429000015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 64203,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
           "name": "heartbeat-carnegie",
           "enabled": true,
           "expr": "",
@@ -3070,30 +3094,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 82060,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Daily reconciliation \u2014 previous day (AC3-1025-RECON)",
-          "enabled": true,
-          "expr": "0 9 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1797343200009,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 112704,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Skill: finance-news",
-          "enabled": true,
-          "expr": "50 8 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797342600015,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 154732,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -3425,7 +3425,7 @@
       "n_jobs": 17,
       "n_enabled": 10,
       "err": 1,
-      "last_ms": 1797427500018,
+      "last_ms": 1797429000015,
       "status": "degraded",
       "accomplishments": [
         {
@@ -3611,6 +3611,30 @@
       },
       "jobs": [
         {
+          "name": "Sally: host-inbox sweep AM",
+          "enabled": true,
+          "expr": "50 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797429000015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 38876,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
+          "name": "Skill: airbnb-reader",
+          "enabled": true,
+          "expr": "40 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797428400013,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 11525,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
           "name": "Sally: Airbnb rounds (08:25 + 20:25)",
           "enabled": true,
           "expr": "25 8,20 * * *",
@@ -3668,30 +3692,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 88030,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Sally: host-inbox sweep AM",
-          "enabled": true,
-          "expr": "50 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797342600015,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 36619,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Skill: airbnb-reader",
-          "enabled": true,
-          "expr": "40 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797342000009,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 16497,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -4007,7 +4007,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 2,
-      "last_ms": 1797426845943,
+      "last_ms": 1797428645971,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4355,10 +4355,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426845943,
+          "last_ms": 1797428645971,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 26972,
+          "dur_ms": 14579,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4551,7 +4551,7 @@
       "n_jobs": 11,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797427680013,
+      "last_ms": 1797428700014,
       "status": "operational",
       "accomplishments": [
         {
@@ -4706,6 +4706,18 @@
       },
       "jobs": [
         {
+          "name": "Doc Active Intel (morning)",
+          "enabled": true,
+          "expr": "45 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797428700014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 40895,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
           "name": "Doc Morning Clinical Read (0800 EDT)",
           "enabled": true,
           "expr": "28 8 * * *",
@@ -4751,18 +4763,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 22147,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Doc Active Intel (morning)",
-          "enabled": true,
-          "expr": "45 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797342300010,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 32829,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -4925,7 +4925,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797426400339,
+      "last_ms": 1797428200395,
       "status": "operational",
       "accomplishments": [
         {
@@ -5109,10 +5109,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426400339,
+          "last_ms": 1797428200395,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 92831,
+          "dur_ms": 34900,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5328,7 +5328,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797426410315,
+      "last_ms": 1797428210373,
       "status": "operational",
       "accomplishments": [
         {
@@ -5564,10 +5564,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426410315,
+          "last_ms": 1797428210373,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 130856,
+          "dur_ms": 29592,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5764,7 +5764,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797426389361,
+      "last_ms": 1797428189385,
       "status": "operational",
       "accomplishments": [
         {
@@ -5949,11 +5949,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426389361,
+          "last_ms": 1797428189385,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 11415,
+          "dur_ms": 11167,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Daily Tech/AI Brief (08:30)",
+          "enabled": true,
+          "expr": "30 8 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797427800012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 100756,
+          "model": "xai/grok-4.7@xai:supergrok"
         },
         {
           "name": "RESOLUTE AM Wire draft (Rush)",
@@ -5989,18 +6001,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 82350,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Daily Tech/AI Brief (08:30)",
-          "enabled": true,
-          "expr": "30 8 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797341400007,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 66019,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -6138,7 +6138,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 3,
-      "last_ms": 1797424980024,
+      "last_ms": 1797429604871,
       "status": "degraded",
       "accomplishments": [
         {
@@ -6286,6 +6286,18 @@
       },
       "jobs": [
         {
+          "name": "Daily Father Outreach Reminder (Pops)",
+          "enabled": true,
+          "expr": "0 9 * * 1-5",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797429604871,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 24022,
+          "model": "xai/grok-4.7@xai:supergrok"
+        },
+        {
           "name": "Pops Daily Wheelhouse Check-in (7:37 AM)",
           "enabled": true,
           "expr": "43 7 * * *",
@@ -6307,18 +6319,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 21764,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Daily Father Outreach Reminder (Pops)",
-          "enabled": true,
-          "expr": "0 9 * * 1-5",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797343204890,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 38863,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -6489,7 +6489,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797426405333,
+      "last_ms": 1797428205348,
       "status": "operational",
       "accomplishments": [
         {
@@ -6655,10 +6655,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426405333,
+          "last_ms": 1797428205348,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 85514,
+          "dur_ms": 30290,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -7131,5 +7131,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-16T08:30:06-05:00"
+  "cowork_date": "2026-12-16T09:02:48-05:00"
 }

@@ -9,11 +9,17 @@
  * On a page:
  *   data-checkout="key"            Buy button, written with display:none; shown with the link once the key has one
  *   data-checkout-off="key"        shown only while the key has no link (old buttons, badges, notes)
+ *   data-checkout-on="key"         written with display:none; shown only once the key has a link (badges, notes)
+ *
+ * Paid downloads: the Stripe link sends the buyer to a thank-you page under
+ * private/purchases/. Those pages and their PDFs are R2-only (never in this public
+ * repo) and excluded from the deploy sync, like the private steward pages.
  */
 (function () {
   var CHECKOUT_LINKS = {
     // books.html
     'real-man-pdf': '',          // REAL MAN: 31 Days in Proverbs, full PDF, $14.99 launch price
+    'brotherhood-guide': '',     // Brotherhood Formation Guide, PDF, $19.99 launch price ($29.99 regular: swap in that link when launch ends)
 
     // shop.html
     'crest-tee': '',             // Crest Tee, $32
@@ -47,6 +53,10 @@
     var off = document.querySelectorAll('[data-checkout-off]');
     for (var j = 0; j < off.length; j++) {
       if (live(off[j].getAttribute('data-checkout-off'))) off[j].style.display = 'none';
+    }
+    var on = document.querySelectorAll('[data-checkout-on]');
+    for (var k = 0; k < on.length; k++) {
+      if (live(on[k].getAttribute('data-checkout-on'))) on[k].style.display = '';
     }
   }
 

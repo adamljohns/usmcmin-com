@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T22:41:23.477387+00:00",
+  "generated": "2026-12-16T23:14:05.533473+00:00",
   "totals": {
     "agents": 17,
     "operational": 8,
@@ -20,9 +20,9 @@
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 106,
+      "healthy": 107,
       "fails": [
-        "launchd job \u00d7 2"
+        "launchd job \u00d7 1"
       ]
     }
   },
@@ -77,7 +77,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -134,7 +133,7 @@
       "n_jobs": 39,
       "n_enabled": 25,
       "err": 5,
-      "last_ms": 1797441300073,
+      "last_ms": 1797462600019,
       "status": "degraded",
       "accomplishments": [
         {
@@ -521,6 +520,18 @@
       },
       "jobs": [
         {
+          "name": "Fleet write-back sweep (daily 18:10 ET)",
+          "enabled": true,
+          "expr": "10 18 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797462600019,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 71715,
+          "model": "anthropic/claude-haiku-4-5"
+        },
+        {
           "name": "Noon bolt ask",
           "enabled": true,
           "expr": "15 12 * * *",
@@ -603,18 +614,6 @@
           "errors": 0,
           "dur_ms": 900632,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet write-back sweep (daily 18:10 ET)",
-          "enabled": true,
-          "expr": "10 18 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797376200012,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 81165,
-          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Skill: agent-self-introspect",
@@ -996,7 +995,6 @@
       "fallback": "anthropic/claude-sonnet-5",
       "fallbacks": [
         "anthropic/claude-sonnet-5",
-        "xai-oauth/grok-4.7",
         "local-qwen-last/qwen3.6-35b-a3b",
         "claude-cli-subscription/sonnet"
       ],
@@ -1480,7 +1478,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": {
@@ -1934,7 +1931,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 202620,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "PJ Sunday GQueues devotion sweep",
@@ -1946,7 +1943,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4504,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Skill: liturgical-calendar",
@@ -1958,7 +1955,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4241,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Skill: scripture-lookup (Sun BTE smoke)",
@@ -2028,7 +2025,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -2111,7 +2107,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797460621628,
+      "last_ms": 1797462421677,
       "status": "operational",
       "accomplishments": [
         {
@@ -2617,10 +2613,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797460621628,
+          "last_ms": 1797462421677,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 87067,
+          "dur_ms": 121296,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2633,7 +2629,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24284,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "invitation-check",
@@ -2657,7 +2653,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 66242,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "chaps-denomination-sample-qa",
@@ -2681,7 +2677,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 28733,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "three-directory-church-intake",
@@ -2751,7 +2747,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -2828,7 +2823,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797458815214,
+      "last_ms": 1797462415252,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2982,10 +2977,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797458815214,
+          "last_ms": 1797462415252,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 70753,
+          "dur_ms": 100567,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2998,7 +2993,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 65919,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "carnegie-paper-touch-pm",
@@ -3010,7 +3005,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 160269,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "carnegie-paper-touch-am",
@@ -3022,7 +3017,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 168621,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Daily reconciliation \u2014 previous day (AC3-1025-RECON)",
@@ -3034,7 +3029,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 53739,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Skill: finance-news",
@@ -3046,7 +3041,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 64203,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
@@ -3058,7 +3053,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 45408,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
@@ -3082,7 +3077,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 8377,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Skill: personal-finance-v2 (Mon ledger)",
@@ -3094,7 +3089,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 2653,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Paper lab Friday weekly-swing scan (AC3-1024-FRISCAN)",
@@ -3106,7 +3101,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 143196,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Skill: tax-deadlines (monthly)",
@@ -3118,7 +3113,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 260691,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "BTC 2D ADX-DI WATCH expiry",
@@ -3332,7 +3327,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -3608,7 +3602,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 100154,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Sally: host-inbox sweep PM",
@@ -3620,7 +3614,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 94587,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "heartbeat-sally",
@@ -3644,7 +3638,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 38876,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Skill: airbnb-reader",
@@ -3656,7 +3650,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 11525,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Sally: Airbnb rounds (08:25 + 20:25)",
@@ -3680,7 +3674,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 88030,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Sally: Monday commercial RE scan",
@@ -3692,7 +3686,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4731,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Monthly Suzanne Check-in Reminder",
@@ -3704,7 +3698,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 81370,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Sally: Airbnb monthly debrief rollup (1st, 08:00)",
@@ -3810,7 +3804,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -3916,7 +3909,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": {
@@ -3995,7 +3987,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 2,
-      "last_ms": 1797459246332,
+      "last_ms": 1797461046354,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4343,10 +4335,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797459246332,
+          "last_ms": 1797461046354,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 18909,
+          "dur_ms": 37878,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4359,7 +4351,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 5663,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "fit20 Daily Lead Sweep (07:30 ET, Mon-Sat, no holidays)",
@@ -4371,7 +4363,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 659726,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Nutrition log ping 19:00 \u2014 Coach Arnie",
@@ -4383,7 +4375,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 17871,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Skill: zoho-crm (fit20 Mon leads)",
@@ -4395,7 +4387,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4678,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Coach Arnie Monday Weekly Audit (Mon 6AM)",
@@ -4407,7 +4399,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 5307,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "recovery-pulse",
@@ -4465,7 +4457,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -4715,7 +4706,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 6569,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Doc Active Intel (morning)",
@@ -4727,7 +4718,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 40895,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Doc Morning Clinical Read (0800 EDT)",
@@ -4739,7 +4730,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 13339,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Doc Active Intel (evening)",
@@ -4751,7 +4742,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 18596,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "vitals-warning",
@@ -4833,7 +4824,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -4913,7 +4903,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797460602965,
+      "last_ms": 1797462402977,
       "status": "operational",
       "accomplishments": [
         {
@@ -5097,10 +5087,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797460602965,
+          "last_ms": 1797462402977,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 79341,
+          "dur_ms": 99790,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5113,7 +5103,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 141740,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "RESOLUTE Local weekly page pass (Roy)",
@@ -5125,7 +5115,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 149199,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "three-directory-citizen-review",
@@ -5137,7 +5127,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 5673,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Sheriff Roy Fxbg Council Brief (Tue 6PM)",
@@ -5149,7 +5139,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 141786,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Civic Watch (Tue/Thu 4:16 PM) \u2014 Sheriff Roy",
@@ -5161,7 +5151,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 140011,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "RESOLUTE Local YouTube weekly (Roy draft)",
@@ -5173,7 +5163,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 216510,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "agenda-this-week",
@@ -5316,7 +5306,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797460611376,
+      "last_ms": 1797462411416,
       "status": "operational",
       "accomplishments": [
         {
@@ -5552,10 +5542,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797460611376,
+          "last_ms": 1797462411416,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 97253,
+          "dur_ms": 107098,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5670,10 +5660,9 @@
     },
     {
       "id": "rush",
-      "primary": "xai/grok-4.7",
-      "fallback": "anthropic/claude-sonnet-5",
+      "primary": "anthropic/claude-sonnet-5",
+      "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
-        "anthropic/claude-sonnet-5",
         "openai/gpt-5.6-sol",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
@@ -5752,7 +5741,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797460589613,
+      "last_ms": 1797462389620,
       "status": "operational",
       "accomplishments": [
         {
@@ -5937,10 +5926,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797460589613,
+          "last_ms": 1797462389620,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 9493,
+          "dur_ms": 11689,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5953,7 +5942,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 181791,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Daily News Brief (1:00 PM) \u2014 Rush",
@@ -5965,7 +5954,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 79616,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Daily Tech/AI Brief (08:30)",
@@ -5977,7 +5966,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 100756,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "RESOLUTE AM Wire draft (Rush)",
@@ -5989,7 +5978,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 134045,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "three-directory-citizen-intake",
@@ -6001,7 +5990,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 16993,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Dev Loop: rush daily reflection (implement-or-escalate)",
@@ -6047,7 +6036,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -6283,7 +6271,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24022,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Pops Daily Wheelhouse Check-in (7:37 AM)",
@@ -6295,7 +6283,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24547,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Pops Daily Captain's Creed (6:55 AM) \u2014 Discord #study + TG link",
@@ -6307,7 +6295,7 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 21764,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Skill: calendar-apple (Sun family week)",
@@ -6319,7 +6307,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 3224,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Pops Sunday Family Huddle Agenda Draft (Sun 12:30 PM)",
@@ -6331,7 +6319,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 3955,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "Pops Sunday Weekly Theme Change",
@@ -6343,7 +6331,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4065,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-opus-4-7"
         },
         {
           "name": "heartbeat-pops",
@@ -6401,7 +6389,6 @@
       "fallback": "anthropic/claude-sonnet-5",
       "fallbacks": [
         "anthropic/claude-sonnet-5",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": {
@@ -6477,7 +6464,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797460606228,
+      "last_ms": 1797462406278,
       "status": "operational",
       "accomplishments": [
         {
@@ -6643,10 +6630,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797460606228,
+          "last_ms": 1797462406278,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 76014,
+          "dur_ms": 93951,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6717,7 +6704,6 @@
       "fallback": "openai/gpt-5.6-sol",
       "fallbacks": [
         "openai/gpt-5.6-sol",
-        "xai/grok-4.7",
         "lmstudio/qwen/qwen3.6-35b-a3b"
       ],
       "voice": null,
@@ -6987,7 +6973,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4620,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Skill: theology-research (Sun prep)",
@@ -6999,7 +6985,7 @@
           "status": "error",
           "errors": 1,
           "dur_ms": 4680,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Weekly Strategic Note (Sun 5:17 PM) \u2014 Gus",
@@ -7011,7 +6997,7 @@
           "status": "error",
           "errors": 5,
           "dur_ms": 2924,
-          "model": "xai/grok-4.7@xai:supergrok"
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "heartbeat-bg-hartwell",
@@ -7119,5 +7105,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-16T17:40:41-05:00"
+  "cowork_date": "2026-12-16T18:13:23-05:00"
 }

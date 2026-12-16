@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16T15:09:18.537863+00:00",
+  "generated": "2026-12-16T16:12:41.286801+00:00",
   "totals": {
     "agents": 17,
     "operational": 7,
@@ -12,10 +12,10 @@
   "health": {
     "cron": {
       "enabled": 110,
-      "ran26h": 60,
+      "ran26h": 61,
       "delivered": 28,
       "fails": [
-        "scheduled job \u00d7 1"
+        "scheduled job \u00d7 2"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -1017,8 +1017,8 @@
       "skills": [],
       "n_jobs": 11,
       "n_enabled": 10,
-      "err": 2,
-      "last_ms": 1797424355013,
+      "err": 3,
+      "last_ms": 1797436224910,
       "status": "degraded",
       "accomplishments": [
         {
@@ -1159,6 +1159,18 @@
       },
       "jobs": [
         {
+          "name": "Email Autopilot After-Action Report",
+          "enabled": true,
+          "expr": "30 10 * * 1-5",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797436224910,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "Fleet Integrity Watch",
           "enabled": true,
           "expr": "30 7 * * *",
@@ -1213,18 +1225,6 @@
           "tz": "",
           "channel": "origin",
           "last_ms": 1797354413107,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Email Autopilot After-Action Report",
-          "enabled": true,
-          "expr": "30 10 * * 1-5",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1797348871823,
           "status": "ok",
           "errors": 0,
           "dur_ms": null,
@@ -2123,7 +2123,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797433620666,
+      "last_ms": 1797437220803,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2629,10 +2629,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433620666,
+          "last_ms": 1797437220803,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 72489,
+          "dur_ms": 71830,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2641,10 +2641,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797426874281,
+          "last_ms": 1797434074297,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 98976,
+          "dur_ms": 98666,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2840,7 +2840,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797433614774,
+      "last_ms": 1797437214848,
       "status": "degraded",
       "accomplishments": [
         {
@@ -2994,10 +2994,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433614774,
+          "last_ms": 1797437214848,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 44656,
+          "dur_ms": 77619,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4007,7 +4007,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 2,
-      "last_ms": 1797432246024,
+      "last_ms": 1797435846067,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4355,10 +4355,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797432246024,
+          "last_ms": 1797435846067,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 15106,
+          "dur_ms": 14810,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4925,7 +4925,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797433600572,
+      "last_ms": 1797437200618,
       "status": "operational",
       "accomplishments": [
         {
@@ -5109,11 +5109,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433600572,
+          "last_ms": 1797437200618,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 42898,
+          "dur_ms": 42470,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Skill: fxbg-city-code (Wed code check)",
+          "enabled": true,
+          "expr": "0 11 * * 3",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797436800012,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 141740,
+          "model": "xai/grok-4.7@xai:supergrok"
         },
         {
           "name": "RESOLUTE Local weekly page pass (Roy)",
@@ -5173,18 +5185,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 216510,
-          "model": "xai/grok-4.7@xai:supergrok"
-        },
-        {
-          "name": "Skill: fxbg-city-code (Wed code check)",
-          "enabled": true,
-          "expr": "0 11 * * 3",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1796832000017,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 54657,
           "model": "xai/grok-4.7@xai:supergrok"
         },
         {
@@ -5328,7 +5328,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797433610533,
+      "last_ms": 1797437210646,
       "status": "operational",
       "accomplishments": [
         {
@@ -5564,10 +5564,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433610533,
+          "last_ms": 1797437210646,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 48784,
+          "dur_ms": 81673,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5764,7 +5764,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797433589432,
+      "last_ms": 1797437189456,
       "status": "operational",
       "accomplishments": [
         {
@@ -5949,10 +5949,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433589432,
+          "last_ms": 1797437189456,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 11250,
+          "dur_ms": 10265,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6489,7 +6489,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797433605399,
+      "last_ms": 1797437205527,
       "status": "operational",
       "accomplishments": [
         {
@@ -6655,10 +6655,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797433605399,
+          "last_ms": 1797437205527,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 35786,
+          "dur_ms": 35202,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -7131,5 +7131,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-16T10:08:15-05:00"
+  "cowork_date": "2026-12-16T11:12:01-05:00"
 }

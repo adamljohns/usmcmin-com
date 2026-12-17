@@ -19,7 +19,7 @@
   var CHECKOUT_LINKS = {
     // books.html
     'real-man-pdf': '',          // REAL MAN: 31 Days in Proverbs, full PDF, $14.99 launch price
-    'brotherhood-guide': '',     // Brotherhood Formation Guide, PDF, $19.99 launch price ($29.99 regular: swap in that link when launch ends)
+    'brotherhood-guide': 'https://buy.stripe.com/dRmaEXbgF7ZF6mI7fF6EU03', // Brotherhood Formation Guide, PDF, $19.99 launch price ($29.99 regular: swap in that link when launch ends). Stripe link is switched OFF until the 1.0 PDF is uploaded.
 
     // shop.html
     'crest-tee': '',             // Crest Tee, $32

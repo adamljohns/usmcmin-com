@@ -1,27 +1,27 @@
 {
-  "generated": "2026-12-19T11:57:01.716360+00:00",
+  "generated": "2026-12-19T16:08:53.412782+00:00",
   "totals": {
     "agents": 17,
     "operational": 9,
     "degraded": 7,
-    "jobs": 199,
-    "enabled": 114,
+    "jobs": 200,
+    "enabled": 115,
     "accomplishments": 473,
     "cowork": 41
   },
   "health": {
     "cron": {
-      "enabled": 114,
-      "ran26h": 61,
-      "delivered": 29,
-      "fails": []
+      "enabled": 115,
+      "ran26h": 48,
+      "delivered": 19,
+      "fails": [
+        "scheduled job \u00d7 2"
+      ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
-      "healthy": 109,
-      "fails": [
-        "launchd job \u00d7 1"
-      ]
+      "healthy": 110,
+      "fails": []
     }
   },
   "rhythm": [
@@ -40,8 +40,8 @@
     {
       "label": "Morning Intel",
       "purpose": "Calendar, mail, house, body, wire",
-      "last": "2026-12-18-morning-brief",
-      "status": "stale"
+      "last": "2026-12-19-morning-brief",
+      "status": "current"
     },
     {
       "label": "Daily Command Brief",
@@ -130,8 +130,8 @@
       ],
       "n_jobs": 44,
       "n_enabled": 30,
-      "err": 5,
-      "last_ms": 1797680700015,
+      "err": 6,
+      "last_ms": 1797696440168,
       "status": "degraded",
       "accomplishments": [
         {
@@ -533,11 +533,35 @@
           "expr": "*/15 * * * *",
           "tz": "America/New_York",
           "channel": "last",
-          "last_ms": 1797680700015,
+          "last_ms": 1797696440168,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 14168,
+          "dur_ms": 18673,
           "model": null
+        },
+        {
+          "name": "Max \u2014 fit20 pull when Mac console unlocks (one-shot watcher 11-30)",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "last",
+          "last_ms": 1797682848490,
+          "status": "error",
+          "errors": 0,
+          "dur_ms": 13583818,
+          "model": null
+        },
+        {
+          "name": "Dropped-reply watchdog (every 5 min)",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "telegram",
+          "last_ms": 1797682808961,
+          "status": "error",
+          "errors": 2,
+          "dur_ms": 30050,
+          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Fleet self-check (quiet)",
@@ -778,30 +802,6 @@
           "errors": 1,
           "dur_ms": 3105,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Dropped-reply watchdog (every 5 min)",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "telegram",
-          "last_ms": 1796996048844,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 19781,
-          "model": "anthropic/claude-haiku-4-5"
-        },
-        {
-          "name": "Max \u2014 fit20 pull when Mac console unlocks (one-shot watcher 11-30)",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "last",
-          "last_ms": null,
-          "status": "\u2014",
-          "errors": 0,
-          "dur_ms": null,
-          "model": null
         },
         {
           "name": "Watch: nimblestore joins Nimble Station HQ Team (until invite expires Dec 8)",
@@ -1072,7 +1072,7 @@
       "n_jobs": 11,
       "n_enabled": 9,
       "err": 0,
-      "last_ms": 1797647703742,
+      "last_ms": 1797682299586,
       "status": "operational",
       "accomplishments": [
         {
@@ -1213,6 +1213,18 @@
       },
       "jobs": [
         {
+          "name": "Infrastructure Readiness Check",
+          "enabled": true,
+          "expr": "10 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1797682299586,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
+        },
+        {
           "name": "Vault Loop",
           "enabled": true,
           "expr": "30 21 * * *",
@@ -1259,18 +1271,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Infrastructure Readiness Check",
-          "enabled": true,
-          "expr": "10 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1797595921131,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
         },
         {
           "name": "Credential and OAuth Watch",
@@ -1454,7 +1454,7 @@
       "n_jobs": 0,
       "n_enabled": 0,
       "err": 0,
-      "last_ms": 1797352690410,
+      "last_ms": 1797696432205,
       "status": "operational",
       "accomplishments": [
         {
@@ -2175,7 +2175,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797680255705,
+      "last_ms": 1797682055766,
       "status": "operational",
       "accomplishments": [
         {
@@ -2681,10 +2681,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680255705,
+          "last_ms": 1797682055766,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 199775,
+          "dur_ms": 160757,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2891,7 +2891,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797678417592,
+      "last_ms": 1797696440078,
       "status": "degraded",
       "accomplishments": [
         {
@@ -3040,15 +3040,27 @@
       },
       "jobs": [
         {
+          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
+          "enabled": true,
+          "expr": "23 7 * * 1-6",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797696440078,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 1940,
+          "model": null
+        },
+        {
           "name": "heartbeat-carnegie",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797678417592,
+          "last_ms": 1797682017649,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 303200,
+          "dur_ms": 189489,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3146,18 +3158,6 @@
           "errors": 0,
           "dur_ms": 33328,
           "model": "anthropic/claude-opus-4-7"
-        },
-        {
-          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
-          "enabled": true,
-          "expr": "23 7 * * 1-6",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1797596580014,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 1120,
-          "model": null
         },
         {
           "name": "Skill: personal-finance-v2 (Mon ledger)",
@@ -3472,10 +3472,10 @@
         "staff-colloquy",
         "image-gen"
       ],
-      "n_jobs": 17,
-      "n_enabled": 10,
+      "n_jobs": 18,
+      "n_enabled": 11,
       "err": 1,
-      "last_ms": 1797662840931,
+      "last_ms": 1797696440440,
       "status": "degraded",
       "accomplishments": [
         {
@@ -3661,6 +3661,18 @@
       },
       "jobs": [
         {
+          "name": "Sally: host-inbox sweep AM",
+          "enabled": true,
+          "expr": "50 8 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797696440440,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 18546,
+          "model": null
+        },
+        {
           "name": "heartbeat-sally",
           "enabled": true,
           "expr": "",
@@ -3706,18 +3718,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 16136,
-          "model": null
-        },
-        {
-          "name": "Sally: host-inbox sweep AM",
-          "enabled": true,
-          "expr": "50 8 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797601800015,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 16207,
           "model": null
         },
         {
@@ -3779,6 +3779,18 @@
           "errors": 0,
           "dur_ms": 456,
           "model": null
+        },
+        {
+          "name": "Host inbox: guests waiting",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "telegram",
+          "last_ms": null,
+          "status": "\u2014",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "Cottage 30-day rule ON weekdays 7 AM",
@@ -4055,7 +4067,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 2,
-      "last_ms": 1797680648421,
+      "last_ms": 1797682448433,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4403,10 +4415,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680648421,
+          "last_ms": 1797682448433,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 21724,
+          "dur_ms": 29086,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4598,7 +4610,7 @@
       "n_jobs": 11,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797661026091,
+      "last_ms": 1797682626100,
       "status": "operational",
       "accomplishments": [
         {
@@ -4758,10 +4770,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797661026091,
-          "status": "skipped",
+          "last_ms": 1797682626100,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 47,
+          "dur_ms": 66686,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4971,7 +4983,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797680205796,
+      "last_ms": 1797682005817,
       "status": "operational",
       "accomplishments": [
         {
@@ -5155,10 +5167,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680205796,
+          "last_ms": 1797682005817,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 174789,
+          "dur_ms": 107084,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5374,7 +5386,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797680215879,
+      "last_ms": 1797682015933,
       "status": "operational",
       "accomplishments": [
         {
@@ -5610,10 +5622,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680215879,
+          "last_ms": 1797682015933,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 239670,
+          "dur_ms": 200420,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5809,7 +5821,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797680191104,
+      "last_ms": 1797681991116,
       "status": "operational",
       "accomplishments": [
         {
@@ -5994,10 +6006,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680191104,
+          "last_ms": 1797681991116,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 185970,
+          "dur_ms": 13811,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6186,6 +6198,16 @@
       "status": "degraded",
       "accomplishments": [
         {
+          "date": "2026-12-19",
+          "title": "TACC Morning Brief \u2014 Sat Dec 19",
+          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-19-morning-brief"
+        },
+        {
+          "date": "2026-12-19",
+          "title": "Email back-brief (2026-12-19)",
+          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
+        },
+        {
           "date": "2026-12-18",
           "title": "TACC Morning Brief \u2014 Fri Dec 18",
           "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-18-morning-brief"
@@ -6253,16 +6275,6 @@
         {
           "date": "2026-12-13",
           "title": "Email back-brief (2026-12-13)",
-          "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
-        },
-        {
-          "date": "2026-12-12",
-          "title": "TACC Morning Brief \u2014 Sat Dec 12",
-          "detail": "PDF shipped via psa-send-pdf.sh \u00b7 file=2026-12-12-morning-brief"
-        },
-        {
-          "date": "2026-12-12",
-          "title": "Email back-brief (2026-12-12)",
           "detail": "Personal-lane digest only (Gmail/iCloud/Yahoo) \u2014 B&A/fit20/USMC excluded per Principal 2026-07-17."
         }
       ],
@@ -6549,7 +6561,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797680211021,
+      "last_ms": 1797682500014,
       "status": "operational",
       "accomplishments": [
         {
@@ -6710,15 +6722,27 @@
       },
       "jobs": [
         {
+          "name": "Mac Weekly VA + Military Briefing (Sat 7AM)",
+          "enabled": true,
+          "expr": "15 7 * * 6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797682500014,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 111932,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "heartbeat-sgt-maj-mac",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797680211021,
+          "last_ms": 1797682011080,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 166197,
+          "dur_ms": 111369,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6731,18 +6755,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 415829,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Mac Weekly VA + Military Briefing (Sat 7AM)",
-          "enabled": true,
-          "expr": "15 7 * * 6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797077700017,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 111411,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -7190,5 +7202,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-19T06:56:40-05:00"
+  "cowork_date": "2026-12-19T11:07:52-05:00"
 }

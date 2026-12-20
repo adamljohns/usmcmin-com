@@ -371,6 +371,16 @@ CARDS: list[dict] = [
 ]
 
 
+# RETIRED 2026-12-20 (Principal's ruling 2026-12-19): The Family Captain keeps its own navy and
+# bronze, and the finance / C5iSR cards keep their own look. The black-and-silver definitions above
+# for those cards were rejected. This script must never write them again: the live Family Captain
+# cards were patched in place and the finance cards come from build-og-finance.py.
+# og-financial.png (legacy gold card, used by no page) is left exactly as it is, by his word.
+def is_retired(name: str) -> bool:
+    return (name.startswith("og-fc-") or name.startswith("og-finance")
+            or name in {"og-family-captain.png", "og-financial.jpg", "og-financial.png"})
+
+
 def main() -> int:
     if not Path(CHROME).exists():
         print(f"Google Chrome not found at {CHROME}", file=sys.stderr)
@@ -381,6 +391,9 @@ def main() -> int:
         tmpdir = Path(td)
         for card in CARDS:
             if only and card["file"] not in only:
+                continue
+            if is_retired(card["file"]):
+                print(f"assets/og/{card['file']} — SKIPPED: retired from this script (see RETIRED note)")
                 continue
             png = render(card, tmpdir)
             dest = OUT / card["file"]

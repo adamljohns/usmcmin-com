@@ -89,7 +89,11 @@ def vertical_gradient(top=BG_TOP, bottom=BG_BOTTOM) -> Image.Image:
     return img
 
 
-def brand_footer(draw, left="USMC MINISTRIES", right="C5iSR · Stewardship Desk"):
+# Ministry name is spelled out in official use (STANDING-ORDERS §F, MBP-1215-MINNAME).
+MINISTRY_NAME = "UNITING, SERVING, MENTORING, AND COUNSELING MINISTRIES"
+
+
+def brand_footer(draw, left=MINISTRY_NAME, right="C5iSR · Stewardship Desk"):
     draw.rectangle((0, H - 72, W, H), fill=NAVY_DEEP)
     draw.rectangle((0, H - 76, W, H - 72), fill=GOLD)
     f_brand = font(PLAYFAIR, 26, weight=600) if PLAYFAIR.exists() else font(GEORGIA_B, 24)
@@ -124,7 +128,7 @@ def render_card(
     badge: str | None = None,
     accent=GOLD,
     footer_right: str = "C5iSR · Stewardship Desk",
-    footer_left: str = "USMC MINISTRIES",
+    footer_left: str = MINISTRY_NAME,
 ):
     base = vertical_gradient()
     # left navy rail + soft gold wash
@@ -294,7 +298,7 @@ def main():
         badge="Wellness",
         accent=GREEN_LIGHT,
         footer_right="Preferred Member path",
-        footer_left="USMC MINISTRIES",
+        footer_left=MINISTRY_NAME,
     )
 
     # Keep a JPEG finance default that replaces the thin PNG when linked

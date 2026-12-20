@@ -3,6 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" id="c5ThemeColor">
+<script>
+/* Dark mode: the visitor's own choice wins; otherwise follow the device setting. Set before first paint so the page never flashes. */
+(function(){try{var s=localStorage.getItem('c5isr-theme');var d=s?s==='dark':(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.setAttribute('data-theme','dark');var m=document.getElementById('c5ThemeColor');if(m)m.setAttribute('content','#060D17');}}catch(e){}})();
+</script>
 <title>C5iSR AI Consulting | You bring the problem. We bring the AI. | Fredericksburg, VA</title>
 <meta name="description" content="Adam Johns of C5iSR LLC takes the repeat work off an owner's plate: the inbox, customer messages, quotes and follow-ups, handled every day with you approving what goes out. Free 30-minute call, a $750 Readiness Check, then a 90-day package at $3,000 for the first three clients and $4,500 after that.">
 <meta property="og:type" content="website" />
@@ -340,6 +346,98 @@
   .nav-links.open a{display:block;color:var(--ink);font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:700;font-size:1rem;padding:.85rem 1.4rem;border-top:1px solid var(--line);}
   .nav-links.open li:first-child a{border-top:0;}
   .nav-links.open a:hover,.nav-links.open a:focus{color:var(--navy);background:var(--paper);}
+  .cta-mail{color:inherit;text-decoration:underline;}
+  .c5-disclaimer{text-align:center;font-size:12px;color:var(--muted);padding:8px 16px 24px;}
+  .c5-logo-dark{display:none;}
+
+  /* Theme switch in the top bar. */
+  .c5-theme{display:inline-flex;align-items:center;gap:8px;margin-left:.6rem;padding:8px 12px;background:transparent;
+    border:1.5px solid var(--line);border-radius:2px;cursor:pointer;color:var(--ink);
+    font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;line-height:1;}
+  .c5-theme:hover{border-color:var(--navy);}
+  body>nav .nav-cta{border-radius:2px;background:var(--navy);color:#fff !important;font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;}
+  body>nav .nav-cta:hover{background:var(--forest) !important;color:#fff !important;}
+  .c5-theme-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;background:linear-gradient(90deg,currentColor 50%,transparent 50%);}
+  @media (max-width:1024px){.c5-theme{margin-left:auto;}.c5-theme + .nav-toggle{margin-left:.5rem;}}
+  :where(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+  ::selection{background:var(--navy);color:#fff;}
+
+  /* ───────── Dark mode ─────────
+     Ground is the premium logo's own near-black (#060D17) so the mark sits in the page with no box.
+     Colours are the logo's brighter set from the brand rules: green #4FA35F, orange #E07A2E,
+     purple #B07ABA, gold #C9A85C. Surfaces step up in two tones; nothing is pure black or pure white. */
+  html[data-theme="dark"]{
+    --navy:#5DB56D; --forest:#C08BCB; --gold:#E8873A; --c5-gold:#C9A85C;
+    --line:#1F2B3A; --paper:#0C1522; --ink:#E9E5DA; --muted:#97A1AD;
+    --surface:#0B1420; --surface-2:#101B2A;
+    color-scheme:dark;
+  }
+  html[data-theme="dark"] body{background:#060D17;color:var(--ink);}
+  html[data-theme="dark"] .c5-logo-light{display:none;}
+  html[data-theme="dark"] .c5-logo-dark{display:block;width:340px;margin-left:-6px;
+    /* Feather only the empty margin of the artwork's own background (the mark starts 9px in from the top
+       and 17px from the left of an 880 by 327 file), so no edge of the picture shows against the page. */
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 1.8%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 2.6%,#000 97.6%,transparent 100%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0,#000 1.8%,#000 95%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 2.6%,#000 97.6%,transparent 100%);
+    mask-composite:intersect;}
+  html[data-theme="dark"] .c5-bar span:nth-child(1){background:#4FA35F;}
+  html[data-theme="dark"] .c5-bar span:nth-child(2){background:#E07A2E;}
+  html[data-theme="dark"] .c5-bar span:nth-child(3){background:#B07ABA;}
+  html[data-theme="dark"] .c5-hero h1{color:#F4F1E8;}
+  html[data-theme="dark"] .c5-hero .kick{color:var(--muted);}
+  html[data-theme="dark"] .c5-hero .tag{color:var(--navy);}
+  html[data-theme="dark"] .c5-hero .lede,
+  html[data-theme="dark"] .primary-offer p,
+  html[data-theme="dark"] .include-grid li,
+  html[data-theme="dark"] .offer p,
+  html[data-theme="dark"] .cost li,
+  html[data-theme="dark"] .cost p,
+  html[data-theme="dark"] .cost .example,
+  html[data-theme="dark"] .authorized,
+  html[data-theme="dark"] .mr-row,
+  html[data-theme="dark"] .plate .prow,
+  html[data-theme="dark"] .prow,
+  html[data-theme="dark"] .pivot{color:#D5D1C6;}
+  html[data-theme="dark"] h2.sec{color:#F4F1E8;border-bottom-color:var(--navy);}
+  html[data-theme="dark"] .pivot b,
+  html[data-theme="dark"] .authorized b,
+  html[data-theme="dark"] .cost .example b{color:var(--navy);}
+  html[data-theme="dark"] .c5-hero .cta-row .btn{background:var(--navy);border-color:var(--navy);color:#06110A;}
+  html[data-theme="dark"] .btn-outline{border-color:#3A4A5E;color:var(--ink);}
+  html[data-theme="dark"] .btn-outline:hover{background:var(--surface-2);border-color:var(--navy);}
+  html[data-theme="dark"] details,
+  html[data-theme="dark"] .path .step,
+  html[data-theme="dark"] .offer,
+  html[data-theme="dark"] .mr,
+  html[data-theme="dark"] .primary-offer,
+  html[data-theme="dark"] .cost{background:var(--surface);border-color:var(--line);}
+  html[data-theme="dark"] .plate{background:transparent;}
+  html[data-theme="dark"] .note,
+  html[data-theme="dark"] .cost .example,
+  html[data-theme="dark"] .mr-head{background:var(--surface-2);}
+  html[data-theme="dark"] .mr-row{border-bottom-color:var(--line);}
+  html[data-theme="dark"] summary .t,
+  html[data-theme="dark"] .path strong,
+  html[data-theme="dark"] .offer h3,
+  html[data-theme="dark"] .mr-head h3{color:#F4F1E8;}
+  html[data-theme="dark"] .primary-offer{border-top-color:var(--forest);}
+  html[data-theme="dark"] .badge{color:#1A0E03;}
+  html[data-theme="dark"] .final-cta{background:var(--surface-2);border:1px solid var(--line);border-top:4px solid var(--navy);color:var(--ink);}
+  html[data-theme="dark"] .final-cta h2{color:#F4F1E8;}
+  html[data-theme="dark"] .final-cta a.btn{background:var(--navy);color:#06110A;}
+  html[data-theme="dark"] ::selection{background:var(--navy);color:#06110A;}
+  /* Top bar and phone menu in the dark. */
+  html[data-theme="dark"] .nav-cta{background:var(--navy);color:#06110A !important;}
+  html[data-theme="dark"] .nav-cta:hover{background:#7CC98A !important;color:#06110A !important;}
+  html[data-theme="dark"] .nav-links.open{background:#0B1420;border-top-color:var(--line);box-shadow:0 14px 30px rgba(0,0,0,.6);}
+  html[data-theme="dark"] .nav-links.open a:hover,html[data-theme="dark"] .nav-links.open a:focus{background:var(--surface-2);}
+  html[data-theme="dark"] body>nav{background:rgba(6,13,23,.94);border-bottom-color:var(--line);}
+  html[data-theme="dark"] footer{background:#040912;border-top:1px solid var(--line);}
+  /* A soft change between the two, unless the visitor has asked for less motion. */
+  @media (prefers-reduced-motion:no-preference){
+    body,details,.path .step,.offer,.mr,.primary-offer,.cost,.note,.final-cta,h2.sec,.c5-theme{transition:background-color .25s ease,border-color .25s ease,color .25s ease;}
+  }
   @media(max-width:720px){
     .offers,.include-grid,.path{grid-template-columns:1fr;}
     .c5-hero h1{font-size:30px;}
@@ -372,13 +470,15 @@
     <li><a href="#faq">Questions</a></li>
   </ul>
   <a href="#book" class="btn nav-cta">Book a Free Consult</a>
+  <button class="c5-theme" id="c5Theme" type="button" aria-pressed="false" aria-label="Switch to dark mode"><span class="c5-theme-dot" aria-hidden="true"></span><span class="c5-theme-word">Dark</span></button>
   <button class="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <main id="main" class="wrap" style="max-width:900px;margin:0 auto;padding:calc(var(--nav-h,70px) + 12px) 22px 30px;">
 
 <section class="c5-hero">
-  <img class="c5-logo" src="../assets/img/c5isr-logo-print.jpg" width="760" height="424" alt="C5iSR LLC, Christ-Centered: Crypto, Consulting, Commerce, Investing, Stewarding, Resourcing">
+  <img class="c5-logo c5-logo-light" src="../assets/img/c5isr-logo-print.jpg" width="760" height="424" alt="C5iSR LLC, Christ-Centered: Crypto, Consulting, Commerce, Investing, Stewarding, Resourcing">
+  <img class="c5-logo c5-logo-dark" src="../assets/img/c5isr-logo-premium-dark.jpg" width="880" height="327" alt="" aria-hidden="true">
   <div class="c5-bar" aria-hidden="true"><span></span><span></span><span></span></div>
   <p class="kick">AI Systems Consulting</p>
   <h1>You bring the problem.<br>We bring the AI.</h1>
@@ -593,7 +693,7 @@
   <p>A free 30-minute Mission Brief call, then a $750 Readiness Check, then the 90-day package at $3,000 for the first three clients.</p>
   <p style="margin-top:14px;"><a class="btn" href="mailto:c5isrllc97@gmail.com?subject=C5iSR%20discovery%20call&amp;body=Business%3A%0ATeam%20size%3A%0AThe%20job%20that%20eats%20the%20most%20hours%3A%0A">Book a free consult</a></p>
   <p class="fine">Adam Johns &middot; C5iSR LLC &middot; Fredericksburg, VA</p>
-  <p class="fine">Email <a href="mailto:c5isrllc97@gmail.com" style="color:#fff;text-decoration:underline;">c5isrllc97@gmail.com</a></p>
+  <p class="fine">Email <a class="cta-mail" href="mailto:c5isrllc97@gmail.com">c5isrllc97@gmail.com</a></p>
 </div>
 
 </main>
@@ -607,8 +707,25 @@
 <li><a href="https://usmcmin.com/about.html">About Adam</a></li>
 <li><a href="https://usmcmin.com/">Uniting, Serving, Mentoring, and Counseling Ministries</a></li></ul></div>
 </div>
-<p style="text-align:center;font-size:12px;color:#777;padding:8px 16px 24px;">C5iSR LLC engagements are educational and operational. Not registered investment, legal, or tax advice.</p>
+<p class="c5-disclaimer">C5iSR LLC engagements are educational and operational. Not registered investment, legal, or tax advice.</p>
 </div></footer>
+<script>
+(function(){
+  var b=document.getElementById('c5Theme'); if(!b) return;
+  var root=document.documentElement, word=b.querySelector('.c5-theme-word'), meta=document.getElementById('c5ThemeColor');
+  function show(){var d=root.getAttribute('data-theme')==='dark';
+    b.setAttribute('aria-pressed',d?'true':'false');
+    b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');
+    if(word) word.textContent=d?'Light':'Dark';
+    if(meta) meta.setAttribute('content',d?'#060D17':'#ffffff');}
+  b.addEventListener('click',function(){
+    var d=root.getAttribute('data-theme')==='dark';
+    if(d) root.removeAttribute('data-theme'); else root.setAttribute('data-theme','dark');
+    try{localStorage.setItem('c5isr-theme',d?'light':'dark');}catch(e){}
+    show();});
+  show();
+})();
+</script>
 <script src="https://usmcmin.com/assets/js/main.js?v=1105" defer></script>
 </body>
 </html>

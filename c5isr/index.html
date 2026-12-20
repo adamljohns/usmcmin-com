@@ -331,6 +331,15 @@
   .final-cta{text-align:left;}
   .final-cta .big{font-style:normal;font-weight:600;}
   .entity{text-align:left;}
+  /* Phone menu (fault found 2026-12-20): the shared site CSS paints the open menu with --navy
+     and sets its links in dark grey. This page redefines --navy, so the menu went green with
+     unreadable links. The menu gets its own colours here. */
+  .nav-links.open{background:#fff;border-top:1px solid var(--line);border-bottom:3px solid var(--navy);box-shadow:0 10px 24px rgba(0,0,0,.12);padding:.4rem 0 .6rem;gap:0;}
+  .nav-links.open li{width:100%;}
+  body>nav .nav-brand-text .name.name-full{font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:0;max-width:none;}
+  .nav-links.open a{display:block;color:var(--ink);font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:700;font-size:1rem;padding:.85rem 1.4rem;border-top:1px solid var(--line);}
+  .nav-links.open li:first-child a{border-top:0;}
+  .nav-links.open a:hover,.nav-links.open a:focus{color:var(--navy);background:var(--paper);}
   @media(max-width:720px){
     .offers,.include-grid,.path{grid-template-columns:1fr;}
     .c5-hero h1{font-size:30px;}

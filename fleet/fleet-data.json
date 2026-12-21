@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T12:15:32.209461+00:00",
+  "generated": "2026-12-21T12:48:26.669153+00:00",
   "totals": {
     "agents": 17,
     "operational": 12,
@@ -12,10 +12,10 @@
   "health": {
     "cron": {
       "enabled": 115,
-      "ran26h": 59,
-      "delivered": 28,
+      "ran26h": 65,
+      "delivered": 29,
       "fails": [
-        "scheduled job \u00d7 2"
+        "scheduled job \u00d7 4"
       ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -133,7 +133,7 @@
       "n_jobs": 43,
       "n_enabled": 29,
       "err": 0,
-      "last_ms": 1797854400016,
+      "last_ms": 1797857100014,
       "status": "operational",
       "accomplishments": [
         {
@@ -560,10 +560,10 @@
           "expr": "*/15 * * * *",
           "tz": "America/New_York",
           "channel": "last",
-          "last_ms": 1797854400016,
+          "last_ms": 1797857100014,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 13086,
+          "dur_ms": 23558,
           "model": null
         },
         {
@@ -1086,8 +1086,8 @@
       "skills": [],
       "n_jobs": 11,
       "n_enabled": 9,
-      "err": 2,
-      "last_ms": 1797855063692,
+      "err": 3,
+      "last_ms": 1797856260091,
       "status": "degraded",
       "accomplishments": [
         {
@@ -1228,6 +1228,30 @@
       },
       "jobs": [
         {
+          "name": "Fleet Integrity Watch",
+          "enabled": true,
+          "expr": "30 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1797856260091,
+          "status": "blocked_config",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
+          "name": "Credential and OAuth Watch",
+          "enabled": true,
+          "expr": "20 7 * * 1,4",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1797855661748,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": null,
+          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
+        },
+        {
           "name": "Infrastructure Readiness Check",
           "enabled": true,
           "expr": "10 7 * * *",
@@ -1298,30 +1322,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet Integrity Watch",
-          "enabled": true,
-          "expr": "30 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1797769995675,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Credential and OAuth Watch",
-          "enabled": true,
-          "expr": "20 7 * * 1,4",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1797510110930,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "lmstudio/qwen/qwen3.6-35b-a3b"
         },
         {
           "name": "Semiannual Email Archive Review",
@@ -1647,7 +1647,7 @@
       "n_jobs": 9,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1797848288108,
+      "last_ms": 1797856620021,
       "status": "operational",
       "accomplishments": [
         {
@@ -2013,6 +2013,18 @@
       },
       "jobs": [
         {
+          "name": "The Watchman's Daily Devotional",
+          "enabled": true,
+          "expr": "37 7 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797856620021,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 302919,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "heartbeat-preacher-john",
           "enabled": true,
           "expr": "",
@@ -2046,18 +2058,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 26949,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "The Watchman's Daily Devotional",
-          "enabled": true,
-          "expr": "37 7 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797770220011,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 242783,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -2210,7 +2210,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797855000964,
+      "last_ms": 1797856801013,
       "status": "operational",
       "accomplishments": [
         {
@@ -2721,10 +2721,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797855000964,
+          "last_ms": 1797856801013,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 72598,
+          "dur_ms": 110818,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2733,10 +2733,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797848283480,
-          "status": "skipped",
+          "last_ms": 1797855483496,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 52,
+          "dur_ms": 104094,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -2931,7 +2931,7 @@
       "n_jobs": 29,
       "n_enabled": 13,
       "err": 1,
-      "last_ms": 1797855028418,
+      "last_ms": 1797856200015,
       "status": "degraded",
       "accomplishments": [
         {
@@ -3080,6 +3080,30 @@
       },
       "jobs": [
         {
+          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
+          "enabled": true,
+          "expr": "30 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797856200015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 53440,
+          "model": "anthropic/claude-opus-4-7"
+        },
+        {
+          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
+          "enabled": true,
+          "expr": "23 7 * * 1-6",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1797855780017,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 1093,
+          "model": null
+        },
+        {
           "name": "heartbeat-carnegie",
           "enabled": true,
           "expr": "",
@@ -3114,30 +3138,6 @@
           "errors": 0,
           "dur_ms": 70479,
           "model": "anthropic/claude-opus-4-7"
-        },
-        {
-          "name": "C5iSR Daily Post \u2014 Carnegie (Mon-Sat 7:30AM, all six themes)",
-          "enabled": true,
-          "expr": "30 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797696557490,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 16200,
-          "model": "anthropic/claude-opus-4-7"
-        },
-        {
-          "name": "C5iSR Price Pre-Fetch (7:23AM Mon-Sat)",
-          "enabled": true,
-          "expr": "23 7 * * 1-6",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1797696440078,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 1940,
-          "model": null
         },
         {
           "name": "Paper lab Friday weekly-swing scan (AC3-1024-FRISCAN)",
@@ -4119,7 +4119,7 @@
       "n_jobs": 10,
       "n_enabled": 6,
       "err": 1,
-      "last_ms": 1797854361767,
+      "last_ms": 1797856200015,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4462,15 +4462,27 @@
       },
       "jobs": [
         {
+          "name": "fit20 Daily Lead Sweep (07:30 ET, Mon-Sat, no holidays)",
+          "enabled": true,
+          "expr": "30 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797856200015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 363912,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "heartbeat-coach-arnie",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797854361767,
+          "last_ms": 1797856161777,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 15246,
+          "dur_ms": 15166,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4507,18 +4519,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 7494,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "fit20 Daily Lead Sweep (07:30 ET, Mon-Sat, no holidays)",
-          "enabled": true,
-          "expr": "30 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797696562540,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 329636,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -4662,7 +4662,7 @@
       "n_jobs": 11,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797833826193,
+      "last_ms": 1797855426208,
       "status": "operational",
       "accomplishments": [
         {
@@ -4822,10 +4822,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797833826193,
-          "status": "skipped",
+          "last_ms": 1797855426208,
+          "status": "ok",
           "errors": 0,
-          "dur_ms": 54,
+          "dur_ms": 37443,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5035,7 +5035,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797854981353,
+      "last_ms": 1797856871577,
       "status": "operational",
       "accomplishments": [
         {
@@ -5219,11 +5219,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797854981353,
+          "last_ms": 1797856871577,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 36487,
+          "dur_ms": 44603,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "RESOLUTE Local weekly page pass (Roy)",
+          "enabled": true,
+          "expr": "30 7 * * 1,3",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1797856200015,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 157978,
+          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "three-directory-citizen-review",
@@ -5271,18 +5283,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 141740,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "RESOLUTE Local weekly page pass (Roy)",
-          "enabled": true,
-          "expr": "30 7 * * 1,3",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1797424200015,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 149199,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -5438,7 +5438,7 @@
       "n_jobs": 10,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1797854991096,
+      "last_ms": 1797856791109,
       "status": "operational",
       "accomplishments": [
         {
@@ -5674,10 +5674,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797854991096,
+          "last_ms": 1797856791109,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 82784,
+          "dur_ms": 121004,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5873,7 +5873,7 @@
       "n_jobs": 9,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1797854973776,
+      "last_ms": 1797856800054,
       "status": "operational",
       "accomplishments": [
         {
@@ -6053,15 +6053,27 @@
       },
       "jobs": [
         {
+          "name": "RESOLUTE AM Wire draft (Rush)",
+          "enabled": true,
+          "expr": "40 7 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1797856800054,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 309742,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "heartbeat-rush",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797854973776,
+          "last_ms": 1797856773790,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 21950,
+          "dur_ms": 14315,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6110,18 +6122,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 32152,
-          "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "RESOLUTE AM Wire draft (Rush)",
-          "enabled": true,
-          "expr": "40 7 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1797696602532,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 16704,
           "model": "anthropic/claude-sonnet-5"
         },
         {
@@ -6246,7 +6246,7 @@
       "n_jobs": 11,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1797854100017,
+      "last_ms": 1797856980018,
       "status": "operational",
       "accomplishments": [
         {
@@ -6399,6 +6399,18 @@
       },
       "jobs": [
         {
+          "name": "Pops Daily Wheelhouse Check-in (7:37 AM)",
+          "enabled": true,
+          "expr": "43 7 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1797856980018,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 20909,
+          "model": "anthropic/claude-opus-4-7"
+        },
+        {
           "name": "Pops Daily Captain's Creed (6:55 AM) \u2014 Discord #study + TG link",
           "enabled": true,
           "expr": "55 6 * * *",
@@ -6444,18 +6456,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 24351,
-          "model": "anthropic/claude-opus-4-7"
-        },
-        {
-          "name": "Pops Daily Wheelhouse Check-in (7:37 AM)",
-          "enabled": true,
-          "expr": "43 7 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797770580008,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 14140,
           "model": "anthropic/claude-opus-4-7"
         },
         {
@@ -6613,7 +6613,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1797854985845,
+      "last_ms": 1797856785858,
       "status": "operational",
       "accomplishments": [
         {
@@ -6779,10 +6779,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1797854985845,
+          "last_ms": 1797856785858,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 31877,
+          "dur_ms": 36822,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -7254,5 +7254,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-21T07:15:12-05:00"
+  "cowork_date": "2026-12-21T07:48:06-05:00"
 }

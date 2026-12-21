@@ -295,16 +295,30 @@
         @media (min-width: 1025px) {
             .container { max-width: 1100px; }
         }
+
+  /* I2 patch 2026-12-20, C5iSR page chrome. Phone menu readable in light and dark mode
+     (same treatment as the sales page), and no ministry shield inside the theme switch. */
+  @media (max-width:1024px){
+    .nav-links.open{background:#FFFFFF;border-top:1px solid #D9DEE3;border-bottom:3px solid #1E4C28;padding:.4rem 0 .6rem;gap:0;}
+    .nav-links.open li{width:100%;}
+    .nav-links.open a{display:block;color:#1A1F1C;font-weight:700;padding:.85rem 1.4rem;border-top:1px solid #D9DEE3;}
+    .nav-links.open li:first-child a{border-top:0;}
+    .nav-links.open a:hover,.nav-links.open a:focus{color:#1E4C28;background:#F7F5F0;}
+    [data-theme="dark"] .nav-links.open{background:#0B1420;border-top-color:#1F2B3A;border-bottom-color:#4FA35F;}
+    [data-theme="dark"] .nav-links.open a{color:#E9E5DA;border-top-color:#1F2B3A;}
+    [data-theme="dark"] .nav-links.open a:hover,[data-theme="dark"] .nav-links.open a:focus{color:#5DB56D;background:#101B2A;}
+  }
+  .theme-toggle::after{display:none;}
+  .theme-toggle::before,[data-theme="dark"] .theme-toggle::before{left:8px;right:8px;justify-content:center;}
     </style>
 </head>
 <body>
     
 <nav>
-  <a href="/" class="nav-brand" style="text-decoration:none">
-    <img src="../assets/img/crest-2026.png" alt="Uniting, Serving, Mentoring, and Counseling Ministries" style="object-fit:contain">
+  <a href="/c5isr/" class="nav-brand" style="text-decoration:none">
     <div class="nav-brand-text">
-      <div class="name name-full">Uniting, Serving, Mentoring, and Counseling Ministries</div>
-      <div class="tag">Warriors Equipped</div>
+      <div class="name name-full">C5iSR LLC</div>
+      <div class="tag">Fredericksburg, VA</div>
     </div>
   </a>
   <!-- Reverted 2026-05-23: Citizen ▾ dropdown removed per Adam's feedback —
@@ -329,7 +343,7 @@
 
 <!-- ══ HERO ══ -->
 <div class="hero">
-    <h1><img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20"> Financial Coaching Intake</h1>
+    <h1>Financial Coaching Intake</h1>
     <p class="c5isr">C5iSR LLC · Christ-Centered Financial Stewardship</p>
     <p class="tagline">Christ-Centered Crypto, Consulting, Commerce, Investing, Stewarding & Resourcing</p>
     <p class="subtitle">Biblical Stewardship · Crypto Strategy · Investment Planning · Debt Freedom</p>
@@ -350,9 +364,9 @@
     <!-- ══ SECTION 1: About You ══ -->
     <div class="section active" id="sec-1">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-leader.png" class="site-icon" alt="icon" width="20" height="20"> About You</h2>
+            <h2>About You</h2>
             <p class="section-desc">C5iSR coaching is for individuals and families who want to align their finances with their faith — and build real wealth from a place of stewardship, not fear. Let's start with who you are.</p>
-            <div class="privacy-note"><img src="https://usmcmin.org/assets/icons/shield-gear.png" class="site-icon" alt="gear" width="20" height="20"> Your financial information is kept strictly confidential and never shared. This intake exists to help your coach provide the best possible guidance.</div>
+            <div class="privacy-note">Your financial information is kept strictly confidential and never shared. This intake exists to help your coach provide the best possible guidance.</div>
             <div class="field"><label>First Name *</label><input type="text" id="firstName" placeholder="Your first name"></div>
             <div class="field"><label>Last Name</label><input type="text" id="lastName" placeholder="Your last name"></div>
             <div class="field"><label>Age</label><input type="number" id="age" placeholder="Your age" min="16" max="100"></div>
@@ -394,7 +408,7 @@
     <!-- ══ SECTION 2: Current Financial Picture ══ -->
     <div class="section" id="sec-2">
         <div class="section-card">
-            <h2 class="green-head"><img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20"> Current Financial Picture</h2>
+            <h2 class="green-head">Current Financial Picture</h2>
             <p class="section-desc">No judgment here — we need to know where you're starting from to map the path forward. Be as honest as you can. Ranges are fine.</p>
 
             <div class="field">
@@ -448,7 +462,7 @@
     <!-- ══ SECTION 3: Assets & Investments ══ -->
     <div class="section" id="sec-3">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20"> Assets & Investments</h2>
+            <h2>Assets & Investments</h2>
             <p class="section-desc">Let's build a clear picture of what you already have. This helps your coach see your full financial landscape, not just the gaps.</p>
 
             <h3 class="green-sub">Savings</h3>
@@ -512,7 +526,7 @@
     <!-- ══ SECTION 4: Biblical Stewardship ══ -->
     <div class="section" id="sec-4">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-cross.png" class="site-icon" alt="cross" width="20" height="20"> Biblical Stewardship</h2>
+            <h2>Biblical Stewardship</h2>
             <p class="section-desc">C5iSR coaching is rooted in the conviction that everything we have belongs to God — and we're stewards, not owners. This section helps your coach understand where faith and finances intersect for you.</p>
 
             <div class="field">
@@ -557,7 +571,7 @@
     <!-- ══ SECTION 5: Goals ══ -->
     <div class="section" id="sec-5">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-target.png" class="site-icon" alt="icon" width="20" height="20"> Financial Goals</h2>
+            <h2>Financial Goals</h2>
             <p class="section-desc">The plans of the diligent lead to profit. Let's build yours. What are you working toward?</p>
 
             <div class="field">
@@ -642,7 +656,7 @@
     <!-- ══ SECTION 7: Readiness ══ -->
     <div class="section" id="sec-7">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-mentoring.png" class="site-icon" alt="mentoring" width="20" height="20"> Readiness to Change</h2>
+            <h2>Readiness to Change</h2>
             <p class="section-desc">Financial transformation requires more than knowledge — it requires commitment to change behavior. How ready are you?</p>
 
             <div class="field">
@@ -678,13 +692,13 @@
     <!-- ══ SECTION 8: Review & Submit ══ -->
     <div class="section" id="sec-8">
         <div class="section-card">
-            <h2><img src="https://usmcmin.org/assets/icons/shield-star.png" class="site-icon" alt="star" width="20" height="20"> Review & Submit</h2>
+            <h2>Review & Submit</h2>
             <p class="section-desc">Review your coaching intake below, then submit. Adam will reach out within 24 hours to schedule your first C5iSR session.</p>
             <div id="summaryContent"></div>
         </div>
         <div class="btn-row">
             <button class="btn btn-back" onclick="prevSec()">← Back</button>
-            <button class="btn btn-submit" onclick="submitForm()"><img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20"> Submit Intake</button>
+            <button class="btn btn-submit" onclick="submitForm()">Submit Intake</button>
         </div>
     </div>
 
@@ -692,7 +706,7 @@
     <div class="section" id="sec-done">
         <div class="results-card">
             <div class="completion-header">
-                <h2><img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20"> Your Stewardship Journey Begins</h2>
+                <h2>Your Stewardship Journey Begins</h2>
                 <p>Your intake is submitted. Adam will reach out within 24 hours.</p>
                 <p id="intakeIdNote" style="color:var(--gold);font-size:0.82rem;letter-spacing:0.06em;margin-top:6px;"></p>
             </div>
@@ -709,7 +723,7 @@
 
             <div class="cta-block">
                 <p>Ready to lock in your first coaching session?</p>
-                <a href="https://cal.com/usmc-ministries-2022/counseling" target="_blank" rel="noopener"><img src="https://usmcmin.org/assets/icons/shield-calendar.png" class="site-icon" alt="calendar" width="20" height="20"> Book Your C5iSR Coaching Session</a>
+                <a href="https://cal.com/usmc-ministries-2022/counseling" target="_blank" rel="noopener">Book Your C5iSR Coaching Session</a>
             </div>
         </div>
     </div>
@@ -916,7 +930,7 @@
             document.getElementById('sec-' + currentSec).classList.remove('active');
             document.getElementById('sec-done').classList.add('active');
             document.getElementById('progressFill').style.width = '100%';
-            document.getElementById('progressText').innerHTML = 'Complete! <img src="https://usmcmin.org/assets/icons/shield-finance.png" class="site-icon" alt="finance" width="20" height="20">';
+            document.getElementById('progressText').innerHTML = 'Complete!';
             window.scrollTo(0, 0);
         }).catch(function(){
             if (submitBtn) submitBtn.disabled = false;

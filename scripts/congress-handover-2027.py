@@ -19,7 +19,7 @@ touched):
      member not currently up for election — see scorecard-person-lifecycle-
      2026-12-03.md §3), and profile.next_election / next_election_date are
      verified/set to their first regular reelection (House: 2028-11-07;
-     Senate Class 2: 2032-11-03) if not already a future date.
+     Senate Class 2: 2032-11-02) if not already a future date.
 
   2. LAME-DUCK -> FORMER. Every federal candidate with status=='lame_duck'
      becomes status='former'. generate-profiles.py's existing former-
@@ -84,7 +84,7 @@ HANDOVER_MOMENT = datetime(2027, 1, 3, 12, 0, 0, tzinfo=ZoneInfo('America/New_Yo
 HOUSE_NEXT_ELECTION_YEAR = 2028
 HOUSE_NEXT_ELECTION_DATE = '2028-11-07'
 SENATE_CLASS2_NEXT_ELECTION_YEAR = 2032
-SENATE_CLASS2_NEXT_ELECTION_DATE = '2032-11-03'
+SENATE_CLASS2_NEXT_ELECTION_DATE = '2032-11-02'
 
 # SPECIAL-ELECTION SEAT OVERRIDE (added 2026-12-03 round 2, SRC-1203-CONGRESS-HANDOVER):
 # a special-election winner serves only the REMAINDER of the predecessor's original term,

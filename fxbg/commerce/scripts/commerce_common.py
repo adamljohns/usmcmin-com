@@ -55,6 +55,20 @@ def real_address(biz: dict) -> str:
     return addr
 
 
+def map_pin(biz: dict) -> tuple[float, float] | None:
+    """Coordinates fit to draw on the map, else None (2026-12-22).
+
+    OpenStreetMap imports are surveyed points. Hand-entered listings carry a rough
+    area centroid typed to 1-4 decimals (62 of them shared one point), often
+    kilometres from the shop, so they only get a pin once `geocode_source` says
+    where the point came from. The rough lat/lng stay on file, unused."""
+    if biz.get("lat") is None or biz.get("lng") is None:
+        return None
+    if biz.get("ingest_source") != "osm" and not biz.get("geocode_source"):
+        return None
+    return round(biz["lat"], 5), round(biz["lng"], 5)
+
+
 def location_note(biz: dict) -> str:
     """A descriptive location on file that is not a street address ('' if none)."""
     addr = (biz.get("address") or "").strip()

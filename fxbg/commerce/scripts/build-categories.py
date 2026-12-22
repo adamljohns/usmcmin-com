@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))  # repo root, for d
 import dirbar  # noqa: E402  Directories bar shared with the scorecard (2026-12-05)
 
 from public_text import public_text  # staff-only sentences stay off public cards (2026-12-05)
-from commerce_common import category_label, display_phone, load_osm_tags, osm_tags_for, real_address, search_terms
+from commerce_common import category_label, display_phone, load_osm_tags, map_pin, osm_tags_for, real_address, search_terms
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data" / "businesses.json"
@@ -115,7 +115,24 @@ GROUPS = [
 ]
 
 
+# Slugs the substring keys above put in the wrong family ("remodeling" contains "deli",
+# "pool-spa" contains "spa") or in no family at all (2026-12-22).
+GROUP_OVERRIDES = {
+    "remodeling": "Home & Trades", "pool-spa": "Home & Trades", "tree-service": "Home & Trades",
+    "power-washing": "Home & Trades",
+    "wine-shop": "Food & Drink", "wine-bar": "Food & Drink", "sandwiches": "Food & Drink",
+    "home-care": "Health & Care", "podiatry": "Health & Care", "ophthalmology": "Health & Care",
+    "obgyn": "Health & Care", "urgent-care": "Health & Care",
+    "yoga": "Personal Care & Fitness", "personal-training": "Personal Care & Fitness",
+    "home-decor-gifts": "Shopping", "home-decor-retail": "Shopping", "skate-shop": "Shopping",
+    "music-store": "Shopping", "childrens-books-toys": "Shopping", "craft-needlework": "Shopping",
+    "property-management": "Money, Legal & Property", "private-lending": "Money, Legal & Property",
+}
+
+
 def group_for(cat: str) -> str:
+    if cat in GROUP_OVERRIDES:
+        return GROUP_OVERRIDES[cat]
     for name, keys in GROUPS:
         if any(k in cat for k in keys):
             return name
@@ -224,8 +241,9 @@ def write_directory_index(data: dict, businesses: list[dict]) -> None:
             "k": search_terms(b, osm_tags_for(b, osm)),
             "d": summary[:160],
         }
-        if b.get("lat") is not None and b.get("lng") is not None:
-            row["y"], row["x"] = round(b["lat"], 5), round(b["lng"], 5)
+        pin = map_pin(b)
+        if pin:
+            row["y"], row["x"] = pin
         if b.get("featured"):
             row["f"] = 1
         # "v" = the long-standing "Visited" tag on a card (adam_visited), unchanged.
@@ -240,6 +258,9 @@ def write_directory_index(data: dict, businesses: list[dict]) -> None:
         "updated": data.get("updated"),
         "rubric_version": data.get("rubric_version"),
         "labels": {c: category_label(c) for c in sorted({r["c"] for r in rows})},
+        # Same families the category page uses, so the filter can offer "All Food & Drink"
+        # (rated restaurants sit in ~30 narrow slugs that "Restaurant" alone misses).
+        "groups": {c: group_for(c) for c in sorted({r["c"] for r in rows})},
         "rows": rows,
     }
     path = ROOT / "data" / "directory-index.json"

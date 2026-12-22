@@ -373,7 +373,7 @@ def generate_issue_page(issue):
     }} else if (kind === 'copy') {{
       var done = function() {{
         btn.classList.add('copied');
-        var prev = btn.textContent;
+        var prev = 'Copy link';
         btn.textContent = 'Copied!';
         setTimeout(function() {{
           btn.classList.remove('copied');

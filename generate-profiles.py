@@ -410,12 +410,26 @@ def build_election_html(candidate, elections_data):
 
     if not next_date:
         return ''
+    # An election that has already happened is not a "Next Election". Without this,
+    # every record whose date had not been rolled forward kept advertising
+    # November 3, 2026 with "0 days until" after the polls closed.
+    from datetime import date as _today_cls
+    try:
+        _ny, _nm, _nd = [int(_x) for _x in next_date.split('-')]
+        if _today_cls(_ny, _nm, _nd) < _today_cls.today():
+            return ''
+    except Exception:
+        _ny = None
 
     # Pull state-level admin info if available
     state_info = (elections_data or {}).get(state) or {}
     admin = state_info.get('elections_admin') or {}
     reg_deadline = state_info.get('registration_deadline_2026')
     early_voting = state_info.get('early_voting_window_2026') or {}
+    if _ny != 2026:
+        # These two fields describe the 2026 general only; do not show them
+        # beside a 2027 or later election.
+        reg_deadline, early_voting = None, {}
 
     banner_class = 'seat-up' if seat_up else 'seat-safe'
     header = ('Seat up at next election' if seat_up
@@ -1268,14 +1282,20 @@ def generate_profile(candidate, categories, meta, nav=None):
         candidacy_note = (profile.get('candidacy_note') or '').strip()
         _cs = c.get('candidacy_status')
         if _cs == 'lost_primary':
-            lame_why = 'lost renomination in 2026 and is not on the November ballot.'
+            lame_why = 'lost renomination in 2026 and serves until the new term begins.'
         elif _cs == 'lost':
             lame_why = ('lost the November 3, 2026 general election (unofficial results) '
                         'and serves until the new term begins.')
+        elif _cs == 'term_limited':
+            lame_why = 'reached the term limit for this seat and serves until the new term begins.'
+        elif _cs in ('running_higher_office', 'lost_higher_office', 'won'):
+            lame_why = 'did not run for this seat again in 2026 and serves until the new term begins.'
+        elif _cs in ('not_running', 'not_seeking_reelection', 'incumbent_not_seeking_reelection'):
+            lame_why = 'did not seek re-election in 2026 and serves until the new term begins.'
         else:
-            lame_why = 'has announced they will not seek re-election in 2026.'
+            lame_why = 'leaves this office when the new term begins.'
         status_banner_html = (
-            '<div class="prof-status-banner prof-status-lame" role="note" aria-label="Not seeking re-election">'
+            '<div class="prof-status-banner prof-status-lame" role="note" aria-label="Leaving office">'
             '<span class="prof-status-chip">LAME DUCK</span>'
             '<div class="prof-status-text">'
             f'<strong>{c.get("name", "This official")}</strong> is still in active office '
@@ -1298,12 +1318,19 @@ def generate_profile(candidate, categories, meta, nav=None):
         # state certifies; the record keeps its scores and the race link as history.
         race_id = cand.get('race_id') or ''
         race_link = (f' <a href="../../races/{race_id}.html">This race &rarr;</a>' if race_id else '')
+        won_seat = cand.get('office') or c.get('office', '')
+        _wd = c.get('district')
+        if not cand.get('office') and _wd not in (None, '') and str(_wd) not in won_seat:
+            won_seat += f', District {_wd}'
+        takes_office = ''
+        if status == 'member_elect' and 'takes office' not in (c.get('office') or '').lower():
+            takes_office = ' Takes office in January 2027.'
         candidacy_banner_html = (
             '<div class="prof-candidacy-banner" role="note" aria-label="Candidacy status">'
             '<span class="prof-candidacy-chip prof-cand-incumbent">Elected</span>'
             '<div class="prof-candidacy-text">'
-            f'Won the November 3, 2026 general election for <strong>{cand.get("office") or c.get("office","")}</strong> '
-            '(unofficial results until certified).'
+            f'Won the {cand.get("won_on") or "November 3, 2026 general election"} for <strong>{won_seat}</strong> '
+            f'(unofficial results until certified).{takes_office}'
             f'{race_link}'
             '</div>'
             '</div>'

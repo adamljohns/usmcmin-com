@@ -84,6 +84,8 @@ def render_nav(depth: int, page_basename: str, in_scorecard_subdir: bool = False
               (the profile template handles this itself; we don't write it here)
     """
     p = "../" * depth  # path prefix to repo root
+    if page_basename == "404.html":
+        p = "/"  # 404.html is served at any missing address, in any folder
     # Which top-level <li> gets .active
     citizen_active = page_basename in SCORECARD_FAMILY or in_scorecard_subdir
     mkt_active = MARKETING_ACTIVE.get(page_basename, "")

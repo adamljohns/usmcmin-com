@@ -265,6 +265,7 @@
 
     function render(tab) {
       var list = document.getElementById('formersList');
+      if (!ALL) return;
       var rows = ALL.filter(function(r) {
         var sts = r.sts || 'active';
         if (tab === 'all') return sts === 'former' || sts === 'lost';
@@ -324,7 +325,7 @@
       .then(function(payload) {
         ALL = payload.rows || [];
         updateCounts();
-        render('all');
+        render(document.querySelector('.fm-tab.active').getAttribute('data-tab'));
       })
       .catch(function(err) {
         document.getElementById('formersList').innerHTML = '<div class="fm-empty">Error loading data: ' + err + '</div>';

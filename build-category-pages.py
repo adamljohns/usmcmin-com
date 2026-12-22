@@ -1005,7 +1005,7 @@ def render_page(cat):
 </div>
 
 <footer>
-  <p><strong>{cat['label']}</strong> &mdash; category #{cat['num']} of 10 &middot; <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
+  <p><strong>{cat['label']}</strong> &mdash; category #{cat['num']} of 13 &middot; <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
   <p style="margin-top:6px;font-size:0.75rem;">"When the righteous are in authority, the people rejoice; but when the wicked beareth rule, the people mourn." &mdash; Proverbs 29:2 (KJV)</p>
 </footer>
 

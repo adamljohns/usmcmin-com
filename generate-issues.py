@@ -130,7 +130,7 @@ def generate_issue_page(issue):
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <script>(function(){{try{{var s=localStorage.getItem('usmc-theme')||localStorage.getItem('theme');if(s!=='light')document.documentElement.setAttribute('data-theme','dark');}}catch(e){{}}}})();</script>
   <style>
-    .issue-container {{ max-width: 900px; margin: 0 auto; padding: 20px; }}
+    .issue-container {{ max-width: 900px; margin: 0 auto; padding: var(--nav-clear) 20px 20px; }}
     .issue-back {{ display: inline-block; color: var(--accent); text-decoration: none; font-size: 0.85rem; margin-bottom: 20px; }}
     .issue-back:hover {{ text-decoration: underline; }}
 

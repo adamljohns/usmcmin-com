@@ -65,7 +65,7 @@
       </div>
       <div id="map-panel">
         <div id="dir-map"></div>
-        <p class="map-note"><span id="map-count">—</span> on the map · the map follows your search and filters · numbers are grouped pins, tap to zoom</p>
+        <p class="map-note"><span id="map-count">—</span> on the map · the map follows your search and filters · numbers are grouped pins, tap to zoom · listings without a confirmed map point are in the list below but not on the map</p>
       </div>
       <p class="count-line" id="count">—</p>
       <div id="biz-grid"></div>
@@ -83,16 +83,17 @@
     const PAGE = 60;
     // Words people type -> category slugs they mean.
     const SYN = {
-      plumber:['plumbing'], plumbing:['plumbing'], electrician:['electrical'], hvac:['hvac'], heating:['hvac'],
-      roofer:['roofing'], roof:['roofing'], landscaper:['landscaping'], lawn:['landscaping'], contractor:['home-services','home-builder'],
+      plumber:['plumbing','plumbing-hvac','hvac-plumbing'], plumbing:['plumbing','plumbing-hvac','hvac-plumbing'], electrician:['electrical'], hvac:['hvac','plumbing-hvac','hvac-plumbing'], heating:['hvac','plumbing-hvac','hvac-plumbing'],
+      roofer:['roofing'], roof:['roofing'], landscaper:['landscaping','lawn-landscaping'], lawn:['landscaping','lawn-landscaping'], contractor:['home-services','home-builder','contractor','remodeling','home-remodeling','construction-trades'],
+      remodeler:['remodeling','home-remodeling','home-builder'],
       coffee:['cafe','coffee-shop','bakery-cafe'], cafe:['cafe','coffee-shop','bakery-cafe'], breakfast:['restaurant-breakfast','restaurant-brunch','restaurant-american-diner'],
-      mechanic:['auto-repair'], tires:['auto-repair'], oil:['auto-repair'], dentist:['dental','dentist','orthodontics'], dental:['dental','dentist'],
-      doctor:['medical','primary-care'], vet:['veterinary'], haircut:['salon','barbershop'], barber:['barbershop'], hair:['salon','barbershop'],
+      mechanic:['auto-repair','auto-service'], tires:['auto-repair'], oil:['auto-repair'], dentist:['dental','dentist','orthodontics'], dental:['dental','dentist'],
+      doctor:['medical','primary-care','urgent-care'], vet:['veterinary'], haircut:['salon','hair-salon','barbershop'], barber:['barbershop'], hair:['salon','hair-salon','barbershop'],
       lawyer:['law-firm'], attorney:['law-firm'], law:['law-firm'],
       cpa:['accounting'], accountant:['accounting'], taxes:['accounting'],
-      gas:['gas-station'], groceries:['grocery'], pharmacy:['pharmacy'], daycare:['childcare','preschool'], gym:['fitness-training'],
+      gas:['gas-station'], groceries:['grocery'], pharmacy:['pharmacy'], daycare:['childcare','preschool'], gym:['fitness-training','gym-fitness','fitness-gym','personal-training'],
       bar:['bar-restaurant','brewery','brewery-restaurant'], beer:['brewery','brewery-restaurant'], realtor:['real-estate'],
-      counselor:['mental-health'], therapist:['mental-health','physical-therapy'], chiropractor:['chiropractic'], florist:['florist'],
+      counselor:['mental-health'], therapist:['mental-health','physical-therapy'], chiropractor:['chiropractic'], florist:['florist'], bookkeeper:['accounting'], urgent:['urgent-care'],
       storage:['self-storage'], 'car wash':['car-wash'], insurance:['insurance','professional-cpa-legal-insurance']
     };
     const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -109,15 +110,32 @@
     const catCount = {};
     all.forEach(b => { catCount[b.c] = (catCount[b.c] || 0) + 1; });
     const catEl = document.getElementById('cat');
-    Object.keys(catCount).sort((a, b) => label(a).localeCompare(label(b))).forEach(c => {
-      const o = document.createElement('option');
-      o.value = c; o.textContent = `${label(c)} (${catCount[c]})`;
-      catEl.appendChild(o);
+    // Categories sit under their family, each family with an "All …" choice: rated restaurants are
+    // spread over ~30 narrow categories that "Restaurant" alone misses (2026-12-22).
+    const groups = data.groups || {};
+    const families = {};
+    Object.keys(catCount).forEach(c => { (families[groups[c] || 'More'] = families[groups[c] || 'More'] || []).push(c); });
+    const GROUP = 'group:';
+    Object.keys(families).sort((a, b) => (a === 'More') - (b === 'More') || a.localeCompare(b)).forEach(g => {
+      const og = document.createElement('optgroup');
+      og.label = g;
+      const total = families[g].reduce((n, c) => n + catCount[c], 0);
+      const everything = document.createElement('option');
+      everything.value = GROUP + g; everything.textContent = `All ${g} (${total})`;
+      og.appendChild(everything);
+      families[g].sort((a, b) => label(a).localeCompare(label(b))).forEach(c => {
+        const o = document.createElement('option');
+        o.value = c; o.textContent = `${label(c)} (${catCount[c]})`;
+        og.appendChild(o);
+      });
+      catEl.appendChild(og);
     });
+    const inCat = (b, cat) => cat.startsWith(GROUP) ? (groups[b.c] || 'More') === cat.slice(GROUP.length) : b.c === cat;
 
     const params = new URLSearchParams(location.search);
     if (params.get('q')) document.getElementById('q').value = params.get('q');
-    if (params.get('cat') && catCount[params.get('cat')]) catEl.value = params.get('cat');
+    const wantCat = params.get('cat') || '';
+    if (catCount[wantCat] || (wantCat.startsWith(GROUP) && families[wantCat.slice(GROUP.length)])) catEl.value = wantCat;
     if (params.get('band')) document.getElementById('band').value = params.get('band');
     let shown = PAGE;
     const cm = window.CommerceMap && window.CommerceMap('dir-map');
@@ -154,7 +172,7 @@
       const sort = document.getElementById('sort').value;
       const hideChains = document.getElementById('local').checked;
       let list = all.filter(b => {
-        if (cat && b.c !== cat) return false;
+        if (cat && !inCat(b, cat)) return false;
         if (band && (b.o || 'gray') !== band) return false;
         if (hideChains && nameCount[(b.n || '').toLowerCase()] >= 3) return false;
         return matches(b, q);

@@ -13,6 +13,7 @@ footnote or grade was changed on any record; the apply script stops if one would
 | Pennsylvania House district numbers corrected | 188 |
 | Governors and other statewide offices | 136 |
 | Legislators elected to another seat, moving in January | 101 |
+| Virginia local offices given a next election date (sheriffs, Commonwealth's attorneys, Spotsylvania School Board) | 139 |
 | Portraits removed because the picture was another official | 68 |
 | U.S. senators whose next election date was wrong | 55 |
 | Legislators now sitting in a different seat | 34 |
@@ -30,6 +31,7 @@ safely. To undo a change, use the `was` value.
 checked against a second published source. Rosters: Open States, December 21, 2026.
 Congress: unitedstates/congress-legislators, December 17, 2026. U.S. House winners and
 the Louisiana runoffs of December 12: callthemap.com, which carries the official counts.
+Virginia local terms: Va. Code § 24.2-217 and the term ends already in the records.
 
 **Not settled, left alone.** Texas House 61 (seven votes apart, recount), Texas House 93
 (special election February 2, 2027), Georgia House 151 (December 1 runoff result not

@@ -24,6 +24,7 @@ Safe to run again: a second run changes nothing.
 
     python3 scripts/officials-refresh-2026-12-22.py            # dry run
     python3 scripts/officials-refresh-2026-12-22.py --apply
+    python3 scripts/officials-refresh-2026-12-22.py --plan va-local-refresh-2026-12-22.json --apply
 """
 import copy
 import hashlib
@@ -37,6 +38,8 @@ from tier_classify import classify_office_tier  # noqa: E402
 
 SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 PLAN = os.path.join(REPO, 'refinements', 'officials-refresh-2026-12-22.json')
+if '--plan' in sys.argv:   # another change file in the same format, e.g. the Virginia local one
+    PLAN = os.path.join(REPO, 'refinements', os.path.basename(sys.argv[sys.argv.index('--plan') + 1]))
 GRADED = ('scores', 'footnotes', 'answer_footnotes', 'claims', 'notes')
 ALLOWED = {'office', 'jurisdiction', 'district', 'status', 'candidacy_status', 'website', 'photo'}
 
@@ -49,6 +52,17 @@ STATE_MASK = {
     'foreign_policy_restraint': [X] * 5, 'industry_capture': [X] * 5,
     'public_justice': [N] * 5, 'refuse_federal_overreach': [N] * 5,
     'refuse_state_overreach': [X] * 5,
+}
+
+# Same questions apply / do not apply as on the existing ungraded local records.
+LOCAL_MASK = {
+    'sanctity_of_life': [N, N, X, X, X], 'biblical_marriage': [N, X, N, X, N],
+    'family_child_sovereignty': [N, N, N, X, X], 'christian_liberty': [N, X, N, N, N],
+    'economic_stewardship': [X, X, N, X, X], 'election_integrity': [N, N, X, X, N],
+    'border_immigration': [X, N, N, X, X], 'self_defense': [N, N, X, X, X],
+    'foreign_policy_restraint': [X] * 5, 'industry_capture': [X] * 5,
+    'public_justice': [N] * 5, 'refuse_federal_overreach': [X] * 5,
+    'refuse_state_overreach': [N] * 5,
 }
 
 FEDERAL_NA = ('public_justice', 'refuse_federal_overreach', 'refuse_state_overreach')
@@ -102,14 +116,14 @@ def main():
     next_id = max(c['id'] for c in cands if isinstance(c['id'], int)) + 1
     added = 0
     adding = list(plan['add_now'])
-    if '--with-seated-house' in sys.argv:
+    if '--with-seated-house' in sys.argv and plan.get('add_later'):
         adding += plan['add_later']['seated_house']
     for r in adding:
         if (r['state'], r['slug']) in slugs:
             continue
         rec = copy.deepcopy(r)
         rec['scores'] = ({k: [X if k in FEDERAL_NA else N] * 5 for k in STATE_MASK} if r['level'] == 'federal'
-                         else copy.deepcopy(STATE_MASK))
+                         else copy.deepcopy(LOCAL_MASK if r['level'] == 'local' else STATE_MASK))
         rec['id'] = next_id
         next_id += 1
         cands.append(rec)

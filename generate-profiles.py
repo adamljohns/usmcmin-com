@@ -1284,7 +1284,8 @@ def generate_profile(candidate, categories, meta, nav=None):
         if _cs == 'lost_primary':
             lame_why = 'lost renomination in 2026 and serves until the new term begins.'
         elif _cs == 'lost':
-            lame_why = ('lost the November 3, 2026 general election (unofficial results) '
+            _unoff = '' if profile.get('result_certified') else ' (unofficial results)'
+            lame_why = (f'lost the November 3, 2026 general election{_unoff} '
                         'and serves until the new term begins.')
         elif _cs == 'term_limited':
             lame_why = 'reached the term limit for this seat and serves until the new term begins.'
@@ -1330,7 +1331,7 @@ def generate_profile(candidate, categories, meta, nav=None):
             '<span class="prof-candidacy-chip prof-cand-incumbent">Elected</span>'
             '<div class="prof-candidacy-text">'
             f'Won the {cand.get("won_on") or "November 3, 2026 general election"} for <strong>{won_seat}</strong> '
-            f'(unofficial results until certified).{takes_office}'
+            f'{"(certified results)" if cand.get("certified") else "(unofficial results until certified)"}.{takes_office}'
             f'{race_link}'
             '</div>'
             '</div>'

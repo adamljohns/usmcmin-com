@@ -29,7 +29,7 @@
 
       var source = form.getAttribute('data-source') || (location.pathname || '/');
       var endpoint = window.USMC_NEWSLETTER_ENDPOINT;
-      var note = form.querySelector('.email-status');
+      var note = form.querySelector('.email-status') || (form.parentNode && form.parentNode.querySelector('.email-status'));
 
       function showStatus(msg, ok) {
         if (note) {

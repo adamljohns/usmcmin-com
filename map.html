@@ -277,7 +277,7 @@
 
   function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  function styleState() { return { color: 'var(--accent)', weight: 2, fillColor: 'var(--accent)', fillOpacity: 0.05, opacity: 0.85 }; }
+  function styleState() { var accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#A8B0BC'; return { color: accent, weight: 2, fillColor: accent, fillOpacity: 0.05, opacity: 0.85 }; }
   function styleCounty() { return { color: '#5eead4', weight: 1, fillColor: '#5eead4', fillOpacity: 0.05, opacity: 0.55 }; }
   function styleCD()    { return { color: '#a855f7', weight: 1.4, fillColor: '#a855f7', fillOpacity: 0.05, opacity: 0.7, dashArray: '4,4' }; }
   function styleHighlight() { return { color: '#22c55e', weight: 3, fillColor: '#22c55e', fillOpacity: 0.32, opacity: 0.95, dashArray: null }; }
@@ -309,6 +309,7 @@
       fetch('data/maps/' + st + '-cities.geojson').then(function(r){ return r.json(); }).catch(function(){ return {features:[]}; }),
       fetch('data/states/' + st + '.json').then(function(r){ return r.json(); }).catch(function(){ return null; }),
     ]).then(function(arr){
+      if (STATE.state !== initialState) return;
       var stateGeo = arr[0], countiesGeo = arr[1], cdsGeo = arr[2], citiesGeo = arr[3], stateData = arr[4];
       STATE.stateData = stateData;
 

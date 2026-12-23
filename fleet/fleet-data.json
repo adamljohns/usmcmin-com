@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T17:57:13.918470+00:00",
+  "generated": "2026-12-23T18:30:13.054145+00:00",
   "totals": {
     "agents": 17,
     "operational": 14,
@@ -13,8 +13,10 @@
     "cron": {
       "enabled": 131,
       "ran26h": 68,
-      "delivered": 29,
-      "fails": []
+      "delivered": 28,
+      "fails": [
+        "scheduled job \u00d7 1"
+      ]
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
     "launchd": {
@@ -131,7 +133,7 @@
       "n_jobs": 53,
       "n_enabled": 38,
       "err": 0,
-      "last_ms": 1798048294250,
+      "last_ms": 1798049700011,
       "status": "operational",
       "accomplishments": [
         {
@@ -558,6 +560,42 @@
       },
       "jobs": [
         {
+          "name": "Calendar and spam checker (every 15 min)",
+          "enabled": true,
+          "expr": "*/15 * * * *",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1798049700011,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 18913,
+          "model": null
+        },
+        {
+          "name": "Sprint 1222: hourly check-in",
+          "enabled": true,
+          "expr": "0 6-22 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1798048800011,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 936,
+          "model": null
+        },
+        {
+          "name": "Sprint 1222: officials lane",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1798048652749,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 1396186,
+          "model": "anthropic/claude-opus-5-6"
+        },
+        {
           "name": "Sprint 1222: checker",
           "enabled": true,
           "expr": "",
@@ -582,30 +620,6 @@
           "model": "anthropic/claude-fable-5-2"
         },
         {
-          "name": "Calendar and spam checker (every 15 min)",
-          "enabled": true,
-          "expr": "*/15 * * * *",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1798047900068,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 15185,
-          "model": null
-        },
-        {
-          "name": "Sprint 1222: officials lane",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1798046852750,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 1368876,
-          "model": "anthropic/claude-opus-5-6"
-        },
-        {
           "name": "Sprint 1222: checker for site pages",
           "enabled": true,
           "expr": "",
@@ -628,18 +642,6 @@
           "errors": 0,
           "dur_ms": 40484,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Sprint 1222: hourly check-in",
-          "enabled": true,
-          "expr": "0 6-22 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1798045200013,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 1026,
-          "model": null
         },
         {
           "name": "Sprint 1222: churches lane",
@@ -1209,8 +1211,8 @@
       "skills": [],
       "n_jobs": 11,
       "n_enabled": 9,
-      "err": 1,
-      "last_ms": 1798045592501,
+      "err": 2,
+      "last_ms": 1798049761199,
       "status": "degraded",
       "accomplishments": [
         {
@@ -1351,6 +1353,18 @@
       },
       "jobs": [
         {
+          "name": "Infrastructure Readiness Check",
+          "enabled": true,
+          "expr": "10 7 * * *",
+          "tz": "",
+          "channel": "local",
+          "last_ms": 1798049761199,
+          "status": "error",
+          "errors": 1,
+          "dur_ms": null,
+          "model": "local-qwen-last/qwen3.6-35b-a3b"
+        },
+        {
           "name": "MOOP Command Noon Capture",
           "enabled": true,
           "expr": "0 12 * * *",
@@ -1397,18 +1411,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Infrastructure Readiness Check",
-          "enabled": true,
-          "expr": "10 7 * * *",
-          "tz": "",
-          "channel": "local",
-          "last_ms": 1797960296137,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "local-qwen-last/qwen3.6-35b-a3b"
         },
         {
           "name": "Credential and OAuth Watch",
@@ -2335,7 +2337,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1798047636075,
+      "last_ms": 1798049883948,
       "status": "operational",
       "accomplishments": [
         {
@@ -2841,27 +2843,27 @@
       },
       "jobs": [
         {
-          "name": "heartbeat-chaps",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1798047636075,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 44470,
-          "model": "lmstudio/gemma-4-31b-it"
-        },
-        {
           "name": "invitation-check",
           "enabled": true,
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798042683935,
+          "last_ms": 1798049883948,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 250912,
+          "dur_ms": 134759,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "heartbeat-chaps",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1798049436111,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 42197,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3057,7 +3059,7 @@
       "n_jobs": 29,
       "n_enabled": 12,
       "err": 0,
-      "last_ms": 1798046310820,
+      "last_ms": 1798049910878,
       "status": "operational",
       "accomplishments": [
         {
@@ -3226,10 +3228,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798046310820,
+          "last_ms": 1798049910878,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 83359,
+          "dur_ms": 66728,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4285,7 +4287,7 @@
       "n_jobs": 21,
       "n_enabled": 17,
       "err": 1,
-      "last_ms": 1798048015210,
+      "last_ms": 1798049815241,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4648,10 +4650,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798048015210,
+          "last_ms": 1798049815241,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 16190,
+          "dur_ms": 43919,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -4975,7 +4977,7 @@
       "n_jobs": 11,
       "n_enabled": 4,
       "err": 0,
-      "last_ms": 1798046400018,
+      "last_ms": 1798049826520,
       "status": "operational",
       "accomplishments": [
         {
@@ -5130,6 +5132,18 @@
       },
       "jobs": [
         {
+          "name": "heartbeat-doc",
+          "enabled": true,
+          "expr": "",
+          "tz": "",
+          "channel": "",
+          "last_ms": 1798049826520,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 42387,
+          "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
           "name": "Doc Active Intel (midday)",
           "enabled": true,
           "expr": "20 12 * * *",
@@ -5152,18 +5166,6 @@
           "errors": 0,
           "dur_ms": 9447,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "heartbeat-doc",
-          "enabled": true,
-          "expr": "",
-          "tz": "",
-          "channel": "",
-          "last_ms": 1798028226450,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 44297,
-          "model": "lmstudio/gemma-4-31b-it"
         },
         {
           "name": "Doc Active Intel (evening)",
@@ -5348,7 +5350,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1798048124419,
+      "last_ms": 1798049924431,
       "status": "operational",
       "accomplishments": [
         {
@@ -5532,10 +5534,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798048124419,
+          "last_ms": 1798049924431,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 11715,
+          "dur_ms": 36382,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6188,7 +6190,7 @@
       "n_jobs": 9,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1798048326098,
+      "last_ms": 1798050126125,
       "status": "operational",
       "accomplishments": [
         {
@@ -6373,11 +6375,23 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798048326098,
+          "last_ms": 1798050126125,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 10244,
+          "dur_ms": 10615,
           "model": "lmstudio/gemma-4-31b-it"
+        },
+        {
+          "name": "Daily News Brief (1:00 PM) \u2014 Rush",
+          "enabled": true,
+          "expr": "10 13 * * 1-6",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1798049400081,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 113943,
+          "model": "anthropic/claude-opus-5"
         },
         {
           "name": "RESOLUTE AM Wire draft (Rush)",
@@ -6401,18 +6415,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 283938,
-          "model": "anthropic/claude-opus-5"
-        },
-        {
-          "name": "Daily News Brief (1:00 PM) \u2014 Rush",
-          "enabled": true,
-          "expr": "10 13 * * 1-6",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1797963000067,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 106694,
           "model": "anthropic/claude-opus-5"
         },
         {
@@ -6928,7 +6930,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1798047591649,
+      "last_ms": 1798049391666,
       "status": "operational",
       "accomplishments": [
         {
@@ -7094,10 +7096,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798047591649,
+          "last_ms": 1798049391666,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 15872,
+          "dur_ms": 16009,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -7569,5 +7571,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-23T12:56:48-05:00"
+  "cowork_date": "2026-12-23T13:29:47-05:00"
 }

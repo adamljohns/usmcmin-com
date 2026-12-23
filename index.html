@@ -136,6 +136,129 @@
       <a href="shop.html" class="btn btn-secondary"><img src="assets/icons/shields/btn-shop.png" alt="" class="shield-icon-sm"> Shop Gear</a>
       <a href="books.html" class="btn btn-secondary"><img src="assets/icons/shields/btn-books.png" alt="" class="shield-icon-sm"> Get the Books</a>
     </div>
+    <!-- ── Sliding finder (2026-12-22, Adam's ask; the usmcmin.org home page has the same one).
+         Every 3 seconds the next search comes in from the right. It waits while a mouse is over it and stops for good
+         once someone taps, types, swipes or uses the controls. No self-movement under prefers-reduced-motion.
+         JavaScript off: the three boxes stack. ── -->
+    <script>document.documentElement.classList.add('fs-js')</script>
+    <style>
+        .find-slide{box-sizing:border-box;max-width:680px;margin:30px auto 0;padding:0;font-family:var(--font-sans);text-align:left}
+        .fs-view{border:1px solid var(--border);border-radius:14px;background:var(--bg-card);overflow:hidden}
+        .fs-item form{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;padding:10px 12px}
+        .fs-item label{display:inline-flex;align-items:center;gap:8px;color:var(--white);font:600 .95rem/1.2 var(--font-sans);white-space:nowrap}
+        .fs-item label img{width:22px;height:22px;object-fit:contain}
+        .fs-item input{box-sizing:border-box;flex:1 1 160px;min-width:0;height:44px;margin:0;padding:0 14px;border:1px solid var(--border);border-radius:22px;background:var(--bg-dark);color:var(--white);font:400 16px/1.2 var(--font-sans)}
+        .fs-item input::placeholder{color:var(--gray);opacity:1}
+        .fs-item input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+        .fs-item button{height:44px;min-width:88px;padding:0 20px;border:0;border-radius:22px;background:#2D3748;color:#fff;font:700 .95rem/1 var(--font-sans);cursor:pointer}
+        [data-theme="dark"] .fs-item button{background:var(--silver);color:#0A0A0A}
+        .fs-ctl{display:none}
+        .fs-js .fs-view{display:grid;touch-action:pan-y}
+        .fs-js .fs-item{grid-area:1/1;min-width:0;align-self:center;visibility:hidden}
+        .fs-js .fs-item.on{visibility:visible}
+        .fs-js .fs-item.go{transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s}
+        .fs-js .fs-ctl{display:flex;align-items:center;justify-content:center;gap:2px;height:32px}
+        .fs-ctl button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--accent);font:700 1.25rem/1 var(--font-sans);cursor:pointer}
+        .fs-dot::before{content:"";box-sizing:border-box;width:9px;height:9px;border:1px solid var(--accent);border-radius:5px;transition:width .3s}
+        .fs-dot[aria-current="true"]::before{width:22px;background:var(--accent)}
+        .fs-play::before{content:"";box-sizing:content-box;width:3px;height:11px;border:solid var(--accent);border-width:0 3px}
+        .fs-play.off::before{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--accent)}
+        .fs-ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
+        @media (max-width:560px){.fs-item label{flex:0 0 100%}}
+        @media (prefers-reduced-motion:reduce){.fs-js .fs-item.go,.fs-dot::before{transition:none}}
+    </style>
+    <section class="find-slide" id="find-slide" aria-roledescription="carousel" aria-label="Search this site">
+        <div class="fs-view" id="fs-view">
+            <div class="fs-item on" role="group" aria-roledescription="slide" aria-label="1 of 3: Find your officials">
+                <form action="/citizen.html#scFilters" method="get" role="search">
+                    <label for="find-official-q"><img src="/assets/icons/shield-star.png" alt="" width="22" height="22">Find your officials</label>
+                    <input id="find-official-q" name="q" type="search" placeholder="Name, office or city" autocomplete="off" enterkeyhint="search" required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="2 of 3: Find a local business">
+                <form action="/fxbg/commerce/directory.html" method="get" role="search">
+                    <label for="find-biz-q"><img src="/assets/icons/shield-shop-48.png" alt="" width="22" height="22">Find a local business</label>
+                    <input id="find-biz-q" name="q" type="search" placeholder="Plumber, coffee, mechanic" autocomplete="off" enterkeyhint="search" required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="3 of 3: Find a church">
+                <form action="https://usmcmin.org/churches.html" method="get" role="search">
+                    <label for="find-church-q"><img src="/assets/icons/shield-church-48.png" alt="" width="22" height="22">Find a church</label>
+                    <input id="find-church-q" name="q" type="search" placeholder="Name, town or ZIP" autocomplete="off" enterkeyhint="search" required>
+                    <button type="submit">Search</button>
+                </form>
+            </div>
+        </div>
+        <div class="fs-ctl" id="fs-ctl">
+            <button type="button" id="fs-prev" aria-label="Previous search">&#8249;</button>
+            <button type="button" class="fs-dot" aria-label="Find your officials" aria-current="true"></button>
+            <button type="button" class="fs-dot" aria-label="Find a local business"></button>
+            <button type="button" class="fs-dot" aria-label="Find a church"></button>
+            <button type="button" id="fs-next" aria-label="Next search">&#8250;</button>
+            <button type="button" class="fs-play" id="fs-play" aria-label="Pause the sliding"></button>
+        </div>
+    </section>
+    <script>
+    (function () {
+        var STEP = 3000;                                   // milliseconds each slide stays
+        var $ = function (id) { return document.getElementById(id); };
+        var root = $('find-slide'), view = $('fs-view'), play = $('fs-play');
+        var slides = [].slice.call(view.children), dots = [].slice.call(root.querySelectorAll('.fs-dot'));
+        var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var at = 0, timer = 0, playing = false, hover = false, inView = true;
+
+        function show(n, dir) {                            // dir 1: next comes in from the right
+            n = (n + slides.length) % slides.length;
+            if (n === at) return;
+            var out = slides[at], inn = slides[n];
+            slides.forEach(function (s) { s.classList.remove('go'); if (s !== out) { s.classList.remove('on'); s.style.transform = ''; } });
+            out.style.transform = 'none';
+            inn.style.transform = 'translateX(' + dir * 100 + '%)';
+            inn.classList.add('on');
+            void inn.offsetWidth;
+            out.classList.add('go'); inn.classList.add('go');
+            out.style.transform = 'translateX(' + -dir * 100 + '%)';
+            inn.style.transform = 'none';
+            at = n;
+            setTimeout(function () { if (slides[at] !== out) out.classList.remove('on', 'go'); }, still ? 0 : 560);
+            dots.forEach(function (d, i) { d.setAttribute('aria-current', i === n ? 'true' : 'false'); });
+        }
+        function run(on) {
+            playing = on;
+            clearInterval(timer); timer = 0;
+            if (on) timer = setInterval(function () {
+                if (!hover && inView && !document.hidden) show(at + 1, 1);
+            }, STEP);
+            play.classList.toggle('off', !on);
+            play.setAttribute('aria-label', on ? 'Pause the sliding' : 'Start the sliding');
+        }
+        function stop() { if (playing) run(false); }
+
+        dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(); show(i, i < at ? -1 : 1); }); });
+        $('fs-prev').addEventListener('click', function () { stop(); show(at - 1, -1); });
+        $('fs-next').addEventListener('click', function () { stop(); show(at + 1, 1); });
+        play.addEventListener('click', function () { run(!playing); });
+        $('fs-ctl').addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); stop(); var d = e.key === 'ArrowRight' ? 1 : -1; show(at + d, d); }
+        });
+        // Using a box stops the sliding for good, so it never moves under someone who is typing.
+        ['focusin', 'click', 'input'].forEach(function (t) { view.addEventListener(t, stop); });
+        root.addEventListener('mouseenter', function () { hover = true; });
+        root.addEventListener('mouseleave', function () { hover = false; });
+        var x0 = null, y0 = 0;
+        view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+        view.addEventListener('touchend', function (e) {
+            if (x0 === null) return;
+            var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) { stop(); show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+        });
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[es.length - 1].isIntersecting; }, { threshold: 0.5 }).observe(view);
+
+        run(!still);
+    })();
+    </script>
   </div>
   <div class="hero-scroll">↓ Scroll</div>
 </section>

@@ -20,7 +20,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v5-2026-11-16';
+const SW_VERSION = 'v8-2026-12-23'; // the SAME string in tmc-husband/sw.js and tmc-father/sw.js: they share the store names below, and each deletes stores that do not end with its own version
 const CORE_CACHE = 'tmc-core-' + SW_VERSION;
 const RUNTIME_CACHE = 'tmc-runtime-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/tmc-father/index.html';
@@ -39,7 +39,7 @@ const CORE_ASSETS = [
   '/assets/css/main.css?v=1209n',
   '/assets/css/tmc-father.v2.css',
   '/assets/js/main.js?v=1105',
-  '/assets/js/tmc-father.v1.js',
+  '/assets/js/tmc-father.v1.js?v=1223b',
   '/assets/icons/icon-192.png',
   '/assets/icons/icon-512.png',
   '/assets/icons/apple-touch-icon.png'

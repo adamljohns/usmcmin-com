@@ -145,6 +145,9 @@
    * interacted within IDLE_LIMIT_MS, so a page left open overnight does not
    * inflate the record.
    */
+  // Set when a save of ticks or answers is refused (storage filled up while the
+  // page was open): this page then holds work that is not in the saved record.
+  let unsaved = false;
   const IDLE_LIMIT_MS = 3 * 60 * 1000;
 
   function loadTime(storage) {
@@ -275,7 +278,7 @@
   }
 
   function saveSections(storage, moduleId, sections) {
-    try { storage.setItem(sectionStorageKey(moduleId), JSON.stringify(sections)); } catch (_error) { /* memory fallback */ }
+    try { storage.setItem(sectionStorageKey(moduleId), JSON.stringify(sections)); } catch (_error) { unsaved = true; }
   }
 
   function loadDrills(storage, moduleId) {
@@ -293,7 +296,7 @@
   }
 
   function saveDrills(storage, moduleId, drills) {
-    try { storage.setItem(drillStorageKey(moduleId), JSON.stringify(drills)); } catch (_error) { /* memory fallback */ }
+    try { storage.setItem(drillStorageKey(moduleId), JSON.stringify(drills)); } catch (_error) { unsaved = true; }
   }
 
   // Every tracked checkbox on a module page, in document order. One list — the
@@ -392,7 +395,7 @@
       return null;
     }
 
-    const table = loadTime(storage);
+    let table = loadTime(storage);
     let elapsed = table[moduleId] || 0;
     let manuallyPaused = false;
     let lastActivity = Date.now();
@@ -421,14 +424,24 @@
       hud.classList.toggle('is-past-target', elapsed >= targetSeconds);
     }
 
+    // Add only the seconds counted since the last save to the record as it stands
+    // now. This page may be an old copy (Back button, second tab), and writing its
+    // own figures back would wipe time recorded, or cleared, elsewhere.
     function persist() {
-      table[moduleId] = elapsed;
-      saveTime(storage, table);
+      const saved = loadTime(storage);
+      saved[moduleId] += sinceSave;
+      saveTime(storage, saved);
+      if (loadTime(storage)[moduleId] !== saved[moduleId]) return; // not saved: keep counting here
+      table = saved;
+      elapsed = saved[moduleId];
       sinceSave = 0;
     }
 
     function tick() {
-      if (!awake()) { render(); return; }
+      // Tracking may have been switched off on another page since this one was opened.
+      const off = !timingOn(storage);
+      hud.classList.toggle('is-timing-off', off);
+      if (off || !awake()) { render(); return; }
       elapsed += 1;
       sinceSave += 1;
       if (sinceSave >= 10) persist();
@@ -445,6 +458,11 @@
     });
     window.addEventListener('pagehide', persist);
     window.addEventListener('beforeunload', persist);
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      persist();
+      render();
+    });
 
     pauseBtn?.addEventListener('click', () => {
       manuallyPaused = !manuallyPaused;
@@ -484,6 +502,8 @@
       const label = `Reset the clock for this module? ${formatDuration(elapsed)} of recorded time will be cleared. This cannot be undone.`;
       if (!window.confirm(label)) return;
       elapsed = 0;
+      sinceSave = 0;
+      saveTime(storage, Object.assign(loadTime(storage), { [moduleId]: 0 }));
       persist();
       render();
     });
@@ -769,6 +789,7 @@
         paint();
         if (typeof onChange === 'function') onChange();
       });
+      window.addEventListener('pageshow', (event) => { if (event.persisted) paint(); });
       paint();
     });
   }
@@ -805,7 +826,27 @@
       const drills = loadDrills(storage, page.moduleId);
       initFlashcards(storage, page.moduleId, drills, page.updateChecklistUI);
       initQuiz(storage, page.moduleId, drills, page.updateChecklistUI);
+
+      // Back button: if the ticks, the answers or the timing choice were changed on
+      // another page since this copy was made, load the page afresh.
+      const timedAtLoad = timingOn(storage);
+      window.addEventListener('pageshow', (event) => {
+        if (!event.persisted || unsaved) return; // never reload over work this page could not save
+        if (timingOn(storage) !== timedAtLoad
+          || JSON.stringify(loadSections(storage, page.moduleId)) !== JSON.stringify(page.sections)
+          || JSON.stringify(loadDrills(storage, page.moduleId)) !== JSON.stringify(drills)) window.location.reload();
+      });
     }
+
+    // Back button: the browser may show this page again without running this script again.
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      state = loadState(storage);
+      updateDocument(state);
+      renderTimeReadouts(storage);
+      renderChecklistReadouts(storage);
+      document.querySelectorAll('[data-reset-message], [data-completion-message]').forEach((node) => { node.textContent = ''; });
+    });
 
     document.querySelectorAll('[data-complete-module]').forEach((button) => {
       button.addEventListener('click', () => {

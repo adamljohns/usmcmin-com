@@ -184,9 +184,11 @@
         ev.preventDefault();
         var form = document.getElementById('shopNotifyForm');
         var note = form.parentNode.querySelector('.email-status');
+        var btn = form.querySelector('button[type="submit"]');
         var fd = new FormData(form);
         var payload = { _subject: 'Uniting, Serving, Mentoring, and Counseling Ministries Shop — Notify Me Signup', _template: 'table', _captcha: 'false' };
         fd.forEach(function(v,k){ payload[k] = v; });
+        if(btn){ btn.disabled = true; btn.style.opacity = '0.6'; }
         fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -197,6 +199,7 @@
           form.style.display = 'none';
           document.getElementById('shopNotifyThanks').style.display = 'block';
         }).catch(function(){
+          if(btn){ btn.disabled = false; btn.style.opacity = ''; }
           if(note) note.textContent = 'Failed to submit. Please check your connection and try again.';
         });
         return false;

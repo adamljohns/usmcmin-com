@@ -888,6 +888,7 @@
     <input type="email" name="email" placeholder="Your email (optional &mdash; only if you want a reply)" style="background:rgba(255,255,255,0.06);border:1px solid var(--border);color:var(--white);padding:10px 14px;border-radius:6px;font-size:0.92rem;outline:none;">
     <button type="submit" style="background:linear-gradient(90deg,var(--accent),var(--accent));color:var(--on-accent,#000);border:none;padding:11px 22px;border-radius:8px;font-weight:700;font-size:0.9rem;cursor:pointer;align-self:center;margin-top:4px;">Submit Tip &rarr;</button>
   </form>
+  <div id="citizenTipStatus" role="status" aria-live="polite" style="display:none;margin-top:14px;text-align:center;font-size:0.9rem;color:var(--gray-light);"></div>
   <div id="citizenTipThanks" style="display:none;margin-top:14px;padding:14px;background:rgba(168,176,188,0.08);border:1px solid rgba(168,176,188,0.3);border-radius:6px;text-align:center;color:var(--accent);font-weight:600;">Thanks &mdash; tip received. We&rsquo;ll review and update with citation.</div>
 </div>
 
@@ -897,16 +898,25 @@
 function submitCitizenTip(ev){
   ev.preventDefault();
   var form = document.getElementById('citizenTipForm');
+  var note = document.getElementById('citizenTipStatus');
+  var btn = form.querySelector('button[type="submit"]');
   var fd = new FormData(form);
   var payload = { _subject: 'RESOLUTE Citizen — Tip / Score Update', _template: 'table', _captcha: 'false' };
   fd.forEach(function(v,k){ payload[k] = v; });
+  if(btn){ btn.disabled = true; btn.style.opacity = '0.6'; }
   fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify(payload)
-  }).catch(function(){});
-  form.style.display = 'none';
-  document.getElementById('citizenTipThanks').style.display = 'block';
+  }).then(function(res){
+    if(!res.ok) throw new Error('Server error');
+    if(note) note.style.display = 'none';
+    form.style.display = 'none';
+    document.getElementById('citizenTipThanks').style.display = 'block';
+  }).catch(function(){
+    if(btn){ btn.disabled = false; btn.style.opacity = ''; }
+    if(note){ note.textContent = 'Failed to submit. Please check your connection and try again.'; note.style.display = 'block'; }
+  });
   return false;
 }
 

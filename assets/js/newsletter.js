@@ -31,7 +31,11 @@
       var endpoint = window.USMC_NEWSLETTER_ENDPOINT;
       var note = form.querySelector('.email-status') || (form.parentNode && form.parentNode.querySelector('.email-status'));
 
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.style.opacity = '0.6'; }
+
       function showStatus(msg, ok) {
+        if (btn) { btn.disabled = false; btn.style.opacity = ''; }
         if (note) {
           note.textContent = msg;
           note.style.color = ok ? '' : 'var(--red, #C0392B)';

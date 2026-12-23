@@ -286,6 +286,8 @@
     fd.append('_subject','Council Watch Request: ' + fd.get('city'));
     fd.append('_template','table');
     fd.append('_captcha','false');
+    var btn=this.querySelector('button[type="submit"]');
+    if(btn){btn.disabled=true;btn.style.opacity='0.6';}
     fetch('https://formsubmit.co/ajax/usmcministries2022@gmail.com',{method:'POST',body:fd})
     .then(function(res){
       if(!res.ok) throw new Error('Server error');
@@ -293,6 +295,7 @@
       document.getElementById('councilWatchSuccess').style.display='block';
     })
     .catch(function(){
+      if(btn){btn.disabled=false;btn.style.opacity='';}
       alert('Failed to submit. Please check your connection and try again.');
     });
   });

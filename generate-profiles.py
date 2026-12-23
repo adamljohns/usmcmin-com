@@ -700,6 +700,32 @@ def compute_nav_groups(candidates, categories):
             }
     return nav
 
+def born_family_html(bio):
+    """Sourced birth date / age / family lines. Bio only: never read by scoring.
+    bio = {'born': {'value': 'YYYY-MM-DD' or 'YYYY', 'source': url, 'checked': date},
+           'died': 'YYYY-MM-DD' (optional), 'family': {'value': text, 'source': url, 'checked': date}}
+    Age is worked out in the reader's browser so it never goes stale; year-only stays year-only."""
+    from datetime import date
+    out = ''
+    src = lambda u: f' <a href="{html_escape(u, quote=True)}" target="_blank" rel="noopener">source</a>'
+    b = (bio or {}).get('born') or {}
+    v = b.get('value') or ''
+    if b.get('source') and re.fullmatch(r'\d{4}-\d{2}-\d{2}', v):
+        d = date.fromisoformat(v)
+        age = '' if bio.get('died') else f'<span data-born="{v}"></span>'
+        out += f'<div class="prof-detail"><strong>Born:</strong> {d:%B} {d.day}, {d.year}{age}{src(b["source"])}</div>'
+    elif b.get('source') and re.fullmatch(r'\d{4}', v):
+        out += f'<div class="prof-detail"><strong>Born:</strong> {v}{src(b["source"])}</div>'
+    f = (bio or {}).get('family') or {}
+    if f.get('value') and f.get('source'):
+        out += f'<div class="prof-detail"><strong>Family:</strong> {html_escape(f["value"])}{src(f["source"])}</div>'
+    if 'data-born' in out:
+        out += ("<script>document.querySelectorAll('[data-born]').forEach(function(e){var b=e.dataset.born.split('-').map(Number),"
+                "n=new Date(),a=n.getFullYear()-b[0];if(n.getMonth()+1<b[1]||(n.getMonth()+1===b[1]&&n.getDate()<b[2]))a--;"
+                "e.textContent=' (age '+a+')';});</script>")
+    return out
+
+
 def generate_profile(candidate, categories, meta, nav=None):
     c = candidate
     profile = c.get('profile', {}) or {}
@@ -1491,6 +1517,9 @@ def generate_profile(candidate, categories, meta, nav=None):
         _death_date = (c.get('profile') or {}).get('death_date')
         if _death_date:
             _ld['deathDate'] = _death_date
+    _born = (((c.get('profile') or {}).get('bio') or {}).get('born') or {})
+    if _born.get('source') and _born.get('value'):
+        _ld['birthDate'] = _born['value']
     if photo_path:
         _ld['image'] = f"https://usmcmin.com/{photo_path}"
     _same_as = []
@@ -1856,6 +1885,7 @@ def generate_profile(candidate, categories, meta, nav=None):
     campaign_website = profile.get('campaign_website', '')
     if campaign_website:
         fields.append(('Campaign Website', f'<a href="{campaign_website}" target="_blank" rel="noopener" style="color:var(--accent);">{campaign_website}</a>'))
+    profile_html += born_family_html(profile.get('bio'))
     for label, val in fields:
         if val:
             profile_html += f'<div class="prof-detail"><strong>{label}:</strong> {val}</div>'

@@ -15,7 +15,10 @@
 (function () {
   'use strict';
 
-  var LS_KEY = 'bbInstallSnooze';
+  // Renamed from 'bbInstallSnooze' on 2026-12-23 so everyone who tapped "Got it"
+  // before then sees the bar once more (Adam asked for it back). Holds only the
+  // dismissal time; habits and form entries live under their own keys.
+  var LS_KEY = 'bbInstallSnooze.v2';
   var SNOOZE_DAYS = 60;
   var SHOW_AFTER_MS = 2500;
   var ICON_SRC = '/family-captain/battle-bro-form/icons/battle-brother-192.png?v=20261211';

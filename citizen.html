@@ -1096,8 +1096,8 @@ var STATE_NAMES = {
 // ---- Location / State Management ----
 function getInitialState() {
   // URL param takes priority (shareable links)
-  var urlState = new URLSearchParams(window.location.search).get('state');
-  if (urlState) return urlState;
+  var urlState = (new URLSearchParams(window.location.search).get('state') || '').trim().toUpperCase();
+  if (urlState && INDEX_DATA && INDEX_DATA.states[urlState]) return urlState;
   // localStorage only used if user hasn't cleared it
   var saved = null;
   try { saved = localStorage.getItem('rc-state'); } catch (e) {}
@@ -1347,6 +1347,8 @@ fetch('data/index.json', { cache: 'no-cache' })
         initSortDropdown();
         updateChurchCallout(st);
         renderCards();
+        var lt = document.getElementById('linkTable');
+        if (lt) lt.href = 'citizen-table.html?state=' + st;
         if (showModal) showLocationModal();
       });
   })

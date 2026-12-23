@@ -638,7 +638,7 @@
       <div class="intake-field">
         <label>Current overall stress level (1–10)</label>
         <div class="slider-wrap">
-          <input type="range" id="stressLevel" min="1" max="10" value="5" oninput="document.getElementById('stressVal').textContent=this.value">
+          <input type="range" id="stressLevel" aria-label="Current overall stress level (1–10)" min="1" max="10" value="5" oninput="document.getElementById('stressVal').textContent=this.value">
           <div class="slider-val" id="stressVal">5</div>
           <div class="slider-labels"><span>1 — Zen</span><span>10 — Overwhelmed</span></div>
         </div>
@@ -692,7 +692,7 @@
       <div class="intake-field">
         <label>How ready are you to make consistent changes right now? (1–10)</label>
         <div class="slider-wrap">
-          <input type="range" id="readinessScore" min="1" max="10" value="7" oninput="document.getElementById('readinessVal').textContent=this.value">
+          <input type="range" id="readinessScore" aria-label="How ready are you to make consistent changes right now? (1–10)" min="1" max="10" value="7" oninput="document.getElementById('readinessVal').textContent=this.value">
           <div class="slider-val" id="readinessVal">7</div>
           <div class="slider-labels"><span>1 — Just exploring</span><span>10 — All in</span></div>
         </div>
@@ -880,8 +880,17 @@ function checkParq() {
   document.getElementById('parqWarning').style.display = hasYes ? 'block' : 'none';
 }
 
+// A double press on 'Next' or 'Back': the second press must not land on the step that has just opened under the pointer.
+var stepHold = 0;
+function holdPresses() {
+  document.body.style.pointerEvents = 'none';
+  clearTimeout(stepHold);
+  stepHold = setTimeout(function () { document.body.style.pointerEvents = ''; }, 500);
+}
+
 function nextSec() {
   if (currentSec >= totalSec) return;
+  holdPresses();
   document.getElementById('sec-' + currentSec).classList.remove('active');
   currentSec++;
   document.getElementById('sec-' + currentSec).classList.add('active');
@@ -892,6 +901,7 @@ function nextSec() {
 
 function prevSec() {
   if (currentSec <= 1) return;
+  holdPresses();
   document.getElementById('sec-' + currentSec).classList.remove('active');
   currentSec--;
   document.getElementById('sec-' + currentSec).classList.add('active');

@@ -378,7 +378,8 @@ var STATE_NAMES = {
 };
 
 function getStateParam() {
-  return new URLSearchParams(window.location.search).get('state') || 'VA';
+  var s = (new URLSearchParams(window.location.search).get('state') || '').trim().toUpperCase();
+  return (INDEX_DATA && INDEX_DATA.states[s]) ? s : 'VA';
 }
 function switchState(st) {
   var url = new URL(window.location);

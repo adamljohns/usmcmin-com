@@ -542,7 +542,7 @@
             <div class="field">
                 <label>On a scale of 1–10, how much does your current financial plan reflect your faith values?</label>
                 <div class="slider-wrap">
-                    <input type="range" id="faithAlignScore" min="1" max="10" value="5" oninput="document.getElementById('faithAlignVal').textContent=this.value">
+                    <input type="range" id="faithAlignScore" aria-label="On a scale of 1–10, how much does your current financial plan reflect your faith values?" min="1" max="10" value="5" oninput="document.getElementById('faithAlignVal').textContent=this.value">
                     <div class="slider-val" id="faithAlignVal">5</div>
                     <div class="slider-labels"><span>1 — Not at all</span><span>10 — Fully aligned</span></div>
                 </div>
@@ -662,7 +662,7 @@
             <div class="field">
                 <label>On a scale of 1–10, how ready are you to make real changes to your finances right now?</label>
                 <div class="slider-wrap">
-                    <input type="range" id="readinessScore" min="1" max="10" value="7" oninput="document.getElementById('readinessVal').textContent=this.value">
+                    <input type="range" id="readinessScore" aria-label="On a scale of 1–10, how ready are you to make real changes to your finances right now?" min="1" max="10" value="7" oninput="document.getElementById('readinessVal').textContent=this.value">
                     <div class="slider-val" id="readinessVal">7</div>
                     <div class="slider-labels"><span>1 — Just curious</span><span>10 — All in, starting today</span></div>
                 </div>
@@ -786,8 +786,17 @@
 // Back button: the browser puts the sliders back without telling this script.
 window.addEventListener('pageshow', function () { document.querySelectorAll('input[type="range"]').forEach(function (r) { r.dispatchEvent(new Event('input')); }); });
 
+    // A double press on 'Next' or 'Back': the second press must not land on the step that has just opened under the pointer.
+    var stepHold = 0;
+    function holdPresses() {
+        document.body.style.pointerEvents = 'none';
+        clearTimeout(stepHold);
+        stepHold = setTimeout(function () { document.body.style.pointerEvents = ''; }, 500);
+    }
+
     function nextSec() {
         if (currentSec >= totalSec) return;
+        holdPresses();
         document.getElementById('sec-' + currentSec).classList.remove('active');
         currentSec++;
         document.getElementById('sec-' + currentSec).classList.add('active');
@@ -798,6 +807,7 @@ window.addEventListener('pageshow', function () { document.querySelectorAll('inp
 
     function prevSec() {
         if (currentSec <= 1) return;
+        holdPresses();
         document.getElementById('sec-' + currentSec).classList.remove('active');
         currentSec--;
         document.getElementById('sec-' + currentSec).classList.add('active');

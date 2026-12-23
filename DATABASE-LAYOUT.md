@@ -93,7 +93,7 @@ odd-year local offices with no 2026/2027 race.
 
 ## 2. Record schema
 
-Each candidate record in `data/scorecard.json` → `candidates[]`:
+Each candidate record in the master → `candidates[]` (read it with `scorecard_store.load()`):
 
 ```jsonc
 {
@@ -146,7 +146,7 @@ remain: two Robert Garcias in CA, two Patrick Longs in NH.)
 ## 3. Current rubric (v4.0 — "v2-god-first-america-first-100pt")
 
 **ONE rubric of 10 categories × 5 true/false questions × 2 pts = 100 pts.**
-Stored in `data/scorecard.json` → `categories[]`. Each True = +2, each
+Stored in the master → `categories[]`. Each True = +2, each
 False/"no evidence" = +0.
 
 | # | Category | Pillar | Fed Q | State Q | Local Q |
@@ -215,13 +215,16 @@ Mayes (D) 0/100.
 ## 5. File & build architecture
 
 **Data (`data/`)**
-- `scorecard.json` (~37 MB, **minified single-line** by `build-data.py`,
-  `separators=(',',':')`) — master: `meta`, `categories`, `candidates`. Kept
-  minified to stay under GitHub's 50 MB warning (`indent=2` ≈ 60 MB); the
-  `refine-records.py` engine writes `indent=2` transiently and the next
-  `build-data.py` re-compacts. Don't hand-expand it.
+- `scorecard/` — **the master** since December 2026: `_head.json` holds `meta`,
+  `categories` and the record order; `va.json`, `tx.json` … hold the records, one
+  file per state, indented. `scorecard_store.py` loads and saves it. A state file
+  that passes 20 MB is continued in `va.2.json` by itself, so nothing in git can
+  reach GitHub's 100 MiB limit.
+- `scorecard.json` — a **built** file: the whole master joined, byte for byte what
+  the single file was. The deploy job makes it for the site; git ignores it.
 - `search-index.json` (~1.8 MB) — client search payload
-- `index.json`, `states/*.json` — per-state slices
+- `index.json`, `states/*.json` — public per-state slices: the same records plus a built
+  `office_tier`, without the original order. Derived, so not a second master.
 - Adjustment tables: `aipac_adjustments.json`, `aipac_full.json`,
   `soros_adjustments.json`, `china_adjustments.json`, `source_bias.json`
 - Reference: `elections.json`, `races.json`, `places.json`, `zips.json`,

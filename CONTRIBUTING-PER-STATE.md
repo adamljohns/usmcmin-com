@@ -43,7 +43,7 @@ See [`contributions/_template/EXAMPLE.md`](contributions/_template/EXAMPLE.md) f
 ## Review process
 
 - A maintainer (initially Adam, eventually a persistent local-LLM agent) reviews the contribution
-- If accepted, the build script `scripts/apply-contributions.py` merges the changes into `data/scorecard.json` and runs the full pipeline (`build-data.py` + `generate-profiles.py` + `build-search-index.py`)
+- If accepted, the build script `scripts/apply-contributions.py` merges the changes into the scorecard master (`data/scorecard/`) and runs the full pipeline (`build-data.py` + `generate-profiles.py` + `build-search-index.py`)
 - The contributor is credited in the commit message
 - The contribution file remains in the repo as the audit trail for the change
 
@@ -78,7 +78,7 @@ Your `contributions/<state>/<slug>.md` file:
 
 ## Why monorepo + contribute-via-markdown instead of 53 separate repos?
 
-The single scorecard architecture is the product. The national rankings page, the heat map, the cross-state comparisons, the foreign-influence adjustments calibrated across all 535 Congress members — all of that depends on a single canonical `scorecard.json`. We split into per-state repos only as **read-only mirrors** (for discoverability), not as separate sources of truth.
+The single scorecard architecture is the product. The national rankings page, the heat map, the cross-state comparisons, the foreign-influence adjustments calibrated across all 535 Congress members — all of that depends on a single canonical master (stored as one file per state in `data/scorecard/`, loaded as one). We split into per-state repos only as **read-only mirrors** (for discoverability), not as separate sources of truth.
 
 Per-state markdown contributions give you the discoverability benefit (your state has its own directory; you don't need to navigate the whole repo) without the maintenance cost of 53 separately-versioned schemas.
 

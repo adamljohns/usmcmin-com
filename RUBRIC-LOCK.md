@@ -34,7 +34,7 @@ can actually decide.
 
 ## How it is enforced
 
-`test-rubric-lock.py` reads `data/scorecard.json` and fails if the categories, the ten per level, or the
+`test-rubric-lock.py` reads the scorecard master and fails if the categories, the ten per level, or the
 weightings stop matching this table. It runs with the other repo tests before every push.
 
 ## Changing it

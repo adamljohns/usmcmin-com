@@ -15,14 +15,15 @@ officials across all 50 states + DC + PR.
 
 - **Live**: https://usmcmin.com — served from **Cloudflare R2** (bucket `usmcmin-com-site`) via the `usmcmin-com` Worker since 2026-07-03; a GitHub Action (`.github/workflows/deploy-r2.yml`) syncs the repo root → R2 on every push to `main` (~2-4 min). **`git push` = deploy, unchanged for all agents.** GitHub Pages is DISABLED entirely (its build exceeded the 1 GB limit and was erroring); rollback procedure lives in `~/usmcmin-com-worker/ROLLBACK.md`. Do NOT hand-upload to R2.
 - **Static site** — no backend, no database
-- **Source of truth**: `data/scorecard.json`. Everything else is derived.
+- **Source of truth**: the scorecard master in `data/scorecard/` (one file per state plus `_head.json`),
+  loaded and saved only through `scorecard_store.py`. Everything else is derived. `data/scorecard.json` is a
+  **built** file since December 2026: git ignores it and the deploy job joins it for the site.
 - **Working branches**: create an isolated task branch (`codex/...` or `claude/...`). Adam reviews and merges to `main`; do not work directly on `main`.
 - **Remote**: SSH (`git@github.com:adamljohns/usmcmin-com.git`).
 
 ## The dev loop
 
-After editing `data/scorecard.json` (by hand or via any of the scripts
-below), ALWAYS run these two commands in order:
+After editing the scorecard master (via any of the scripts below), ALWAYS run these two commands in order:
 
 ```bash
 python3 build-data.py          # regenerates per-state files + index.json
@@ -37,6 +38,18 @@ To preview locally:
 python3 -m http.server 8888    # then open http://localhost:8888/citizen.html
 ```
 
+### Reading and writing the master
+
+```python
+import scorecard_store
+sc = scorecard_store.load()      # {'meta', 'categories', 'candidates'}, same shape as always
+scorecard_store.save(sc)         # writes only the state files that changed
+```
+
+An older script that still opens `data/scorecard.json` itself needs no edit to run once:
+`python3 scorecard_store.py run old-script.py --its-flags` joins the file, runs the script and folds the
+result back in. `python3 scorecard_store.py check` says whether the master is sound.
+
 ## Repo conventions Adam expects
 
 - **Small, sharp commits.** Detailed multi-paragraph messages.
@@ -47,7 +60,7 @@ python3 -m http.server 8888    # then open http://localhost:8888/citizen.html
   primary source, don't add it. Adam would rather have gaps than fakes.
 - **Don't push to `main` directly.** Push to `claude/quick-wins-pr`;
   Adam merges.
-- **Don't skip `build-data.py`** after editing scorecard.json. Per-state
+- **Don't skip `build-data.py`** after editing the master. Per-state
   files will go stale and the site will serve mismatched data.
 
 ---
@@ -62,7 +75,8 @@ you need to locate a historical batch.
 
 | Script | Purpose |
 |--------|---------|
-| `build-data.py` | **Splitter.** scorecard.json → per-state JSONs + index.json. Atomic writes, sanity checks, idempotent. Supports `--dry` and `--quiet`. Run this after ANY scorecard edit. |
+| `build-data.py` | **Splitter.** master → public per-state JSONs + index.json. Atomic writes, sanity checks, idempotent. Supports `--dry` and `--quiet`. Run this after ANY scorecard edit. |
+| `scorecard_store.py` | **Load and save the master.** Also `check`, `join`, `split`, `run`, `sha`, `discard` on the command line. |
 | `generate-profiles.py` | Writes all 8,500+ candidate profile HTMLs. ~12 sec full rebuild. |
 | `generate-issues.py` | Generates per-issue HTMLs from `data/issues.json`. |
 | `build-sitemap-xml.py` | Regenerates `sitemap.xml` from the actual file inventory. Run when adding/removing pages. |
@@ -152,7 +166,7 @@ you need to locate a historical batch.
 
 | File | Description |
 |------|-------------|
-| `data/scorecard.json` | **Master roster + scores.** ~46 MB. Every script that adds/edits candidates writes here. |
+| `data/scorecard/` | **Master roster + scores.** One file per state, plus `_head.json` (meta, categories, record order). Always through `scorecard_store.py`, never by hand. |
 | `data/elections.json` | Per-state elections-admin info (registration deadlines, voter-status URLs, admin phones). |
 | `data/issues.json` | Issue-drilldown content. |
 | `data/source_bias.json` | Domain → media-bias lookup (AllSides, Ad Fontes). |
@@ -161,7 +175,8 @@ you need to locate a historical batch.
 
 | File | Built by | Notes |
 |------|----------|-------|
-| `data/states/*.json` | `build-data.py` | Per-state slices. Fast-loader for citizen.html and find-my-reps.html. |
+| `data/scorecard.json` | `scorecard_store.py join` | The whole master in one file, for the site and for old scripts. Not in git. |
+| `data/states/*.json` | `build-data.py` | Public per-state slices. Fast-loader for citizen.html and find-my-reps.html. |
 | `data/index.json` | `build-data.py` | State directory + meta + categories. |
 | `data/places.json` | `build-places.py` | City/county/state autocomplete. |
 | `data/zips.json` | `build-zips.py` | ZIP → state + US House CD. |

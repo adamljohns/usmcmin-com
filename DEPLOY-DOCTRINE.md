@@ -61,6 +61,13 @@ still contains the old copies; treat anything in them as burned.
 
 Anything that is not R2-only belongs in git, where a sync cannot orphan it.
 
+**3c. `data/scorecard.json` is built by the usmcmin.com deploy job (December 2026).**
+Git holds the scorecard master as `data/scorecard/` (one file per state) because the
+single file reached GitHub's 100 MiB limit. The job checks the folder, joins it, strips
+the staff-only `notes`, then syncs. `data/scorecard/**` carries `notes` and must stay in
+the exclude list. Never put `data/scorecard.json` back in git: the check step stops the
+deploy if it is there.
+
 **4. Do not "simplify" the deploy guards.**
 `bin/rclone-sync-guarded.sh` dry-runs first, counts pending deletions, and
 aborts above the threshold (`RCLONE_MAX_DELETES`, default 50; override with

@@ -15,9 +15,9 @@ if command -v magick >/dev/null 2>&1 || command -v convert >/dev/null 2>&1; then
 else
   echo "  • ImageMagick not found — only for photo/webp/og scripts: brew install imagemagick"
 fi
-[ -f data/scorecard.json ] \
-  && echo "  ✓ data/scorecard.json present (source of truth, ~42MB minified — don't Read into context)" \
-  || echo "  ⚠ data/scorecard.json missing"
+[ -f data/scorecard/_head.json ] \
+  && echo "  ✓ data/scorecard/ present (source of truth, one file per state — use scorecard_store.py, don't Read into context)" \
+  || echo "  ⚠ data/scorecard/ missing"
 
 echo "  ! Don't push to main directly (branch + PR). Commit AND push together —"
 echo "    a background sync hard-resets to origin/main. Never hand-edit data/states/* or candidates/**."

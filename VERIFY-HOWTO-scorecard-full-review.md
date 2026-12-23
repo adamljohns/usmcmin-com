@@ -5,7 +5,7 @@ one is supported by its cited evidence and that its gate is right. This file tel
 is and how each evidence type is checked. It holds no results; write those yourself in a VERIFY file.
 
 Worktree: `/Users/moop_bot_pro/worktrees/scorecard-full-review` (branch `feat/scorecard-full-review`).
-Read-only work. Do not edit `data/scorecard.json` (here or in `~/.openclaw/workspace/usmcmin-com`), do not
+Read-only work. Do not edit the scorecard master, `data/scorecard/` (here or in `~/.openclaw/workspace/usmcmin-com`), do not
 run `apply.py --live`, do not push.
 
 ## Files
@@ -104,7 +104,7 @@ PY
 
 ```
 cat rounds/ROUND_ID/sha256-before.txt rounds/ROUND_ID/sha256-after.txt
-shasum -a 256 /Users/moop_bot_pro/worktrees/scorecard-full-review/data/scorecard.json
+(cd /Users/moop_bot_pro/worktrees/scorecard-full-review && python3 scorecard_store.py sha)
 ```
 All three must be identical.
 

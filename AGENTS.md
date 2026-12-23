@@ -274,3 +274,6 @@ A: `git log --oneline -10` to find the last good commit, then
 ---
 
 *Last updated: 2026-07-13 after the Cloudflare R2 cutover and site-health pass.*
+
+## People: profile rules
+Creating or editing a person (birthdates, family lines, bio sources): read docs/profile-rules.md first. Check: `python3 bin/profile-bio-check.py data/scorecard.json` before push.

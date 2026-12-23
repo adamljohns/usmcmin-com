@@ -383,3 +383,6 @@ Resulting shape (starting proposal — exact assignment is Adam's values call):
 - **Lesson logged:** 2025 mayoral results are a weak spot in model knowledge
   (caught a wrong "Harrell reelected" claim — he lost to Katie Wilson). Defer
   to curated records over model recall for recent local results.
+
+## profile.bio (2026-12-23)
+Sourced birth/family fields under `profile.bio`; schema and rules in docs/profile-rules.md. The old free-text `profile.family` is retired. Section 3 here predates RUBRIC-LOCK.md; where they differ, RUBRIC-LOCK.md wins.

@@ -46,6 +46,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Profile bio check (docs/profile-rules.md)
+        # Fails the deploy on a bio-rule violation (unsourced birthdate, typed age,
+        # children named, etc). Warnings do not fail. RSA-1223-PROFILE-RULES.
+        run: python3 bin/profile-bio-check.py data/scorecard.json
       - name: Strip staff-only data fields (D02)
         run: python3 strip_staff_fields.py .
       - name: Install rclone

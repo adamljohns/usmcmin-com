@@ -16,7 +16,7 @@ officials across all 50 states + DC + PR.
 - **Live**: https://usmcmin.com — served from **Cloudflare R2** (bucket `usmcmin-com-site`) via the `usmcmin-com` Worker since 2026-07-03; a GitHub Action (`.github/workflows/deploy-r2.yml`) syncs the repo root → R2 on every push to `main` (~2-4 min). **`git push` = deploy, unchanged for all agents.** GitHub Pages is DISABLED entirely (its build exceeded the 1 GB limit and was erroring); rollback procedure lives in `~/usmcmin-com-worker/ROLLBACK.md`. Do NOT hand-upload to R2.
 - **Static site** — no backend, no database
 - **Source of truth**: `data/scorecard.json`. Everything else is derived.
-- **Working branches**: create an isolated task branch (`codex/...` or `claude/...`). Adam reviews and merges to `main`; do not work directly on `main`.
+- **Deploy**: `git push origin main` is the deploy (see DEPLOY-DOCTRINE.md and MAINTENANCE.md). Work from a fresh origin/main in a clean worktree; never from a shared dirty checkout.
 - **Remote**: SSH (`git@github.com:adamljohns/usmcmin-com.git`).
 
 ## The dev loop
@@ -45,8 +45,8 @@ python3 -m http.server 8888    # then open http://localhost:8888/citizen.html
   what was deferred vs. forgotten.
 - **No fabricated data.** If you can't verify a name/score from a
   primary source, don't add it. Adam would rather have gaps than fakes.
-- **Don't push to `main` directly.** Push to `claude/quick-wins-pr`;
-  Adam merges.
+- **Push to `main` only per DEPLOY-DOCTRINE.md**: build, run the tests
+  and `bin/profile-bio-check.py`, then push. Score changes to named figures are supervised (MAINTENANCE.md section 6).
 - **Don't skip `build-data.py`** after editing scorecard.json. Per-state
   files will go stale and the site will serve mismatched data.
 
@@ -240,7 +240,7 @@ download and older browsers transparently fall back to JPEG. Run
 
 - ❌ Don't edit `data/states/*.json` or `data/index.json` directly. They're regenerated.
 - ❌ Don't fetch photos to assets/photos manually without running `optimize-photos.py`.
-- ❌ Don't push directly to `main`.
+- ❌ Don't push to `main` without building and running the checks first (DEPLOY-DOCTRINE.md).
 - ❌ Don't skip `--no-verify`, `--force`, or commit-amending without explicit user permission.
 - ❌ Don't fabricate names/scores. Verify from a primary source or skip.
 - ❌ Don't put per-candidate logic in `profile.js` or `profile.css`. Those files are static + cached.

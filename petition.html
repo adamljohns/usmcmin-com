@@ -782,9 +782,9 @@ function surnameOf(name) {
           .replace(/Senator\/Representative/g, salutation);
         if (!letter.trim()) { alert('Draft your letter first — step 3.'); return; }
         var done = function(){
-          var prev = btn.innerHTML;
           btn.innerHTML = '✓ Copied';
-          setTimeout(function(){ btn.innerHTML = prev; }, 2200);
+          clearTimeout(btn._copiedTimer);
+          btn._copiedTimer = setTimeout(function(){ btn.innerHTML = '📋 Copy Letter'; }, 2200);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(letter).then(done).catch(function(){

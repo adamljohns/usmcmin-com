@@ -157,7 +157,13 @@
     }
 
     function flush() {
-      try { localStorage.setItem(cfg.timeKey, String(accrued + session)); } catch (e) { /* ignore */ }
+      // Add this page's unsaved time to what is saved NOW: another page of the
+      // course may have saved more since this one opened (Back button, second tab).
+      try {
+        var sum = (Number(localStorage.getItem(cfg.timeKey)) || 0) + session;
+        localStorage.setItem(cfg.timeKey, String(sum));
+        accrued = sum; session = 0;
+      } catch (e) { /* ignore */ }
     }
 
     function paint() {

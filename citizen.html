@@ -1100,8 +1100,8 @@ function getInitialState() {
   if (urlState && INDEX_DATA && INDEX_DATA.states[urlState]) return urlState;
   // localStorage only used if user hasn't cleared it
   var saved = null;
-  try { saved = localStorage.getItem('rc-state'); } catch (e) {}
-  if (saved) return saved;
+  try { saved = (localStorage.getItem('rc-state') || '').trim().toUpperCase(); } catch (e) {}
+  if (saved && INDEX_DATA && INDEX_DATA.states[saved]) return saved;
   return null; // Will trigger welcome modal
 }
 

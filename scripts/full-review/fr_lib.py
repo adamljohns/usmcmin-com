@@ -29,7 +29,8 @@ import urllib.request
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 STATE_HOME = os.environ.get("FULL_REVIEW_HOME",
                             os.path.expanduser("~/.openclaw/state/scorecard-full-review"))
-SCORECARD = os.path.join(REPO, "data", "scorecard.json")
+sys.path.insert(0, REPO)
+import scorecard_store  # noqa: E402  (the scorecard master: load, save, sha256)
 PUBLIC_STATS = os.path.join(REPO, "data", "full-review-stats.json")
 
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "

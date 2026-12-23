@@ -28,11 +28,12 @@ Usage:
 """
 import argparse, json, re, sys, urllib.request, datetime
 
+import scorecard_store
+
 API = "https://enr.elections.virginia.gov/results/public/api/elections"
 UI = "https://enr.elections.virginia.gov/results/public"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MOOPScorecardBot/1.0; +https://usmcmin.com)",
       "Accept": "application/json"}
-SCORECARD = "data/scorecard.json"
 
 STATE_ABBR = {"virginia": "VA"}
 LOCALITY_JURISDICTION = {
@@ -129,12 +130,12 @@ def main():
     ap.add_argument("--only", default=None, help="regex on contest name")
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", default=None)
-    ap.add_argument("--scorecard", default=SCORECARD)
+    ap.add_argument("--scorecard", default=None, help="read this single file instead of the master")
     a = ap.parse_args()
     if not a.jurisdiction:
         a.jurisdiction = ["virginia"]
 
-    sc = json.load(open(a.scorecard))
+    sc = json.load(open(a.scorecard)) if a.scorecard else scorecard_store.load(".")
     recs = sc["candidates"]
     by_slug = {r["slug"]: r for r in recs}
 

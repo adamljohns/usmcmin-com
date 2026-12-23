@@ -12,6 +12,8 @@ Fields removed, from the files actually served to the public:
   - fxbg/commerce/data/businesses.json  -> each business's `notes_internal`
   - data/scorecard.json                 -> each candidate's `notes`
   - data/states/*.json                  -> each candidate's `notes`
+  - data/scorecard/*.json               -> each candidate's `notes` (the master's own files, which the
+                                           workflow also keeps out of the sync: two locks, not one)
 
 Every other key, value, and record order is left exactly as read. No scoring
 field, no candidate/business count, nothing else is touched. If a target file
@@ -35,6 +37,8 @@ from pathlib import Path
 BUSINESSES_REL = "fxbg/commerce/data/businesses.json"
 SCORECARD_REL = "data/scorecard.json"
 STATES_GLOB = "data/states/*.json"
+MASTER_GLOB = "data/scorecard/*.json"
+MASTER_HEAD = "_head.json"
 
 
 def strip_field_from_list(records: list, field: str) -> int:
@@ -110,6 +114,7 @@ def main(argv: list[str]) -> int:
         print(f"ok  {businesses_path.relative_to(root)}  {before} businesses, {removed} notes_internal removed, {count} after")
 
         count, removed, before = strip_candidates_notes(scorecard_path)
+        scorecard_count = count
         print(f"ok  {scorecard_path.relative_to(root)}  {before} candidates, {removed} notes removed, {count} after")
 
         total_states_removed = 0
@@ -120,6 +125,14 @@ def main(argv: list[str]) -> int:
                 raise ValueError(f"{sp}: candidate count changed")
             total_states_removed += removed
             total_states_candidates += count
+        master_paths = [Path(p) for p in sorted(glob.glob(str(root / MASTER_GLOB))) if Path(p).name != MASTER_HEAD]
+        if master_paths:
+            master = [strip_candidates_notes(mp) for mp in master_paths]
+            if sum(m[0] for m in master) != scorecard_count:
+                raise ValueError(f"data/scorecard/ holds {sum(m[0] for m in master)} candidates, scorecard.json {scorecard_count}")
+            print(f"ok  {len(master_paths)} data/scorecard/*.json files  {sum(m[0] for m in master)} candidates total, "
+                  f"{sum(m[1] for m in master)} notes removed")
+
         print(f"ok  {len(state_paths)} data/states/*.json files  {total_states_candidates} candidates total, {total_states_removed} notes removed")
     except (ValueError, json.JSONDecodeError, OSError) as exc:
         print(f"strip-staff-fields: FAILED: {exc}", file=sys.stderr)

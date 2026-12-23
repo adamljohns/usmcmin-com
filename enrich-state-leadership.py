@@ -24,8 +24,9 @@ import unicodedata
 import urllib.parse
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 
 UA = 'USMCMin-Leadership/1.0 (usmcmin.com)'
 
@@ -203,8 +204,7 @@ def main():
     if '--all' in sys.argv:
         only = list(STATE_NAME.keys())
 
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     # Build state -> slug -> candidate lookup (state-level only)
     by_state_slug = {}
@@ -247,8 +247,7 @@ def main():
 
     print(f'\nAttempted: {attempted} chamber lookups. Tagged: {tagged} officials.')
 
-    with open(SCORECARD_PATH, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
 
     subprocess.run(
         [sys.executable, str(BASE_DIR / 'build-data.py'), '--quiet'],

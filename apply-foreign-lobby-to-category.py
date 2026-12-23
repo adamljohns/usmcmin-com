@@ -38,8 +38,9 @@ import sys
 from pathlib import Path
 from datetime import date
 
+import scorecard_store
+
 ROOT = Path(__file__).parent
-SCORECARD = ROOT / "data" / "scorecard.json"
 
 # (adjustment_key, category_id, question_index)
 LOBBY_TO_QUESTION = [
@@ -50,7 +51,7 @@ LOBBY_TO_QUESTION = [
 
 
 def main():
-    scorecard = json.loads(SCORECARD.read_text())
+    scorecard = scorecard_store.load()
     today = date.today().isoformat()
 
     counts = {key: {"flipped": 0, "already_false": 0, "no_category": 0}
@@ -127,7 +128,7 @@ def main():
                 if fn_id not in cell_fns:
                     cell_fns.append(fn_id)
 
-    SCORECARD.write_text(json.dumps(scorecard, indent=2))
+    scorecard_store.save(scorecard)
 
     print("Foreign-influence findings pushed into category-question answers:")
     for key, cat_id, q_idx in LOBBY_TO_QUESTION:

@@ -13,8 +13,9 @@ import sys
 from pathlib import Path
 from datetime import date
 
+import scorecard_store
+
 ROOT = Path(__file__).parent
-SCORECARD = ROOT / "data" / "scorecard.json"
 SOROS = ROOT / "data" / "soros_adjustments.json"
 
 BRACKET_DELTA = {
@@ -67,7 +68,7 @@ def party_default_scores_d():
 
 def main():
     sx = json.loads(SOROS.read_text())
-    scorecard = json.loads(SCORECARD.read_text())
+    scorecard = scorecard_store.load()
     today = date.today().isoformat()
 
     # 1) Apply to existing scorecard candidates by slug match
@@ -149,7 +150,7 @@ def main():
         next_id += 1
         added += 1
 
-    SCORECARD.write_text(json.dumps(scorecard, indent=2))
+    scorecard_store.save(scorecard)
 
     print(f"Existing scorecard candidates: Soros adjustment set on {existing_set} records")
     if not_found:

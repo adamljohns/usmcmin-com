@@ -29,8 +29,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 
 SOCIAL_URL = 'https://unitedstates.github.io/congress-legislators/legislators-social-media.json'
 OFFICES_URL = 'https://unitedstates.github.io/congress-legislators/legislators-district-offices.json'
@@ -55,8 +56,7 @@ def fetch(url, cache, force=False):
 def main():
     force = '--force' in sys.argv
 
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     # Index both datasets by bioguide
     print('Loading datasets...')
@@ -137,8 +137,7 @@ def main():
     if missing_bg:
         print(f'  (skipped {missing_bg} federal candidates lacking bioguide IDs)')
 
-    with open(SCORECARD_PATH, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
 
     print('\nRebuilding per-state files...')
     subprocess.run(

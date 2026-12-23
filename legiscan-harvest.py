@@ -19,13 +19,14 @@ from pathlib import Path
 
 from legiscan_client import LegiScanClient, LegiScanBudgetExceeded, LegiScanError
 
+import scorecard_store
+
 ROOT = Path(__file__).resolve().parent
-SCORECARD = ROOT / "data" / "scorecard.json"
 INDEX = Path(os.path.expanduser("~/.openclaw/cache/legiscan/harvest-index.json"))
 
 
 def load_scorecard():
-    return json.loads(SCORECARD.read_text())
+    return scorecard_store.load()
 
 
 def state_legislators(data, states=None):
@@ -166,11 +167,8 @@ def harvest(client, *, dry=False, limit=0, states=None, write_scorecard=False):
     save_index(idx)
 
     if write_scorecard and mutated and not dry:
-        # atomic-ish write
-        tmp = SCORECARD.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False) + "\n")
-        tmp.replace(SCORECARD)
-        print(f"wrote scorecard.json (+records_website / legiscan_people_id banks)")
+        scorecard_store.save(data)
+        print(f"wrote the scorecard master (+records_website / legiscan_people_id banks)")
         print("NEXT: python3 build-data.py && python3 generate-profiles.py  (or let grind round do it)")
 
     print(f"done: resolved={resolved} prefetched={prefetched} banked_urls={banked} "

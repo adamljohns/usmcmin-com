@@ -537,7 +537,7 @@ def main():
     a = ap.parse_args()
     rd = a.round_dir
     batch = json.load(open(os.path.join(rd, "batch.json")))
-    sc = json.load(open(L.SCORECARD))
+    sc = L.scorecard_store.load()
     by = {f"{c['slug']}@{(c.get('state') or '').upper()}": c for c in sc["candidates"]}
     F = L.Fetcher(os.path.join(rd, "pages"))
     rules = L.Rules(F)

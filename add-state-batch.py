@@ -20,6 +20,8 @@ import subprocess
 import sys
 import os
 
+import scorecard_store
+
 # State name mappings
 STATE_NAMES = {
     'AL': 'Alabama', 'AK': 'Alaska', 'AZ': 'Arizona', 'AR': 'Arkansas',
@@ -84,10 +86,8 @@ def main():
 
     input_file = sys.argv[1]
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    scorecard_path = os.path.join(base_dir, 'data', 'scorecard.json')
 
-    with open(scorecard_path, 'r') as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     with open(input_file, 'r') as f:
         batch = json.load(f)
@@ -168,8 +168,7 @@ def main():
 
     data['meta']['total_candidates'] = len(data['candidates'])
 
-    with open(scorecard_path, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
 
     print(f'\nTotal added: {total_added}')
     print(f'Grand total: {len(data["candidates"])} candidates across {len(data["meta"]["states"])} states')

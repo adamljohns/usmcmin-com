@@ -20,8 +20,9 @@ import sys
 import time
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 PHOTOS_DIR = BASE_DIR / 'assets' / 'photos'
 UA = 'USMCMin-BioPhoto/1.0 (usmcmin.com)'
 
@@ -53,8 +54,7 @@ def download(url, dest):
 def main():
     force = '--force' in sys.argv
 
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     federal = [c for c in data['candidates']
                if c.get('level') == 'federal'
@@ -98,8 +98,7 @@ def main():
     print(f'\nResults: {fetched} fetched, {already} already had a photo, {failed} failed')
 
     if changed:
-        with open(SCORECARD_PATH, 'w') as f:
-            json.dump(data, f, indent=2)
+        scorecard_store.save(data)
         subprocess.run(
             [sys.executable, str(BASE_DIR / 'build-data.py'), '--quiet'],
             check=True,

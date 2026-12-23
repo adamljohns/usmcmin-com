@@ -95,6 +95,7 @@ class Harness:
         (self.tmpdir / 'data').mkdir()
         shutil.copy(TOOL_SRC, self.tmpdir / 'scripts' / 'relevel-record.py')
         shutil.copy(TIER_SRC, self.tmpdir / 'apply-tier-applicability.py')
+        shutil.copy(TOOL_SRC.parent.parent / 'scorecard_store.py', self.tmpdir / 'scorecard_store.py')
         self.scorecard = self.tmpdir / 'data' / 'scorecard.json'
         self.reset()
 

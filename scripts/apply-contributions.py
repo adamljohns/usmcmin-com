@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 apply-contributions.py — merge per-state contributor markdown files from
-contributions/<state>/<slug>.md into data/scorecard.json.
+contributions/<state>/<slug>.md into the scorecard master.
 
 Architecture per Adam's 2026-05-18 directive on contributor-friendly
 monorepo (instead of 53 separate per-state repos):
@@ -46,7 +46,9 @@ import re
 import sys
 from pathlib import Path
 
-SCORECARD = 'data/scorecard.json'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import scorecard_store  # noqa: E402
+
 CONTRIB_DIR = 'contributions'
 
 VALID_CATEGORIES = {
@@ -395,8 +397,7 @@ def main():
         return 1
 
     # Apply
-    with open(SCORECARD) as f:
-        sc = json.load(f)
+    sc = scorecard_store.load('.')
 
     total_changes = 0
     for fp, fm, body in contribs:
@@ -409,10 +410,8 @@ def main():
     print(f'\n=== TOTAL CHANGES: {total_changes} ===')
 
     if apply_mode:
-        with open(SCORECARD, 'w') as f:
-            json.dump(sc, f, ensure_ascii=False, indent=2)
-            f.write('\n')
-        print(f'\n✓ Wrote {SCORECARD}')
+        scorecard_store.save(sc, '.')
+        print('\n✓ Wrote the scorecard master')
         print('Next: python3 build-data.py && python3 generate-profiles.py && python3 build-search-index.py')
     else:
         print('\nDry-run. Re-run with --apply to write.')

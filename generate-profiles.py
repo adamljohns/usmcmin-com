@@ -49,6 +49,8 @@ ASSET_VERSION = "1209n"
 # for Adam's "make it really really helpful to people who desire to know
 # what happens in their city" bidirectional-linkage ask.
 import os as _os
+
+import scorecard_store
 _CIVIC_VOTING_CACHE = {}  # surname.lower() -> {participated, majority, dissents:[...]}
 _CIVIC_VOTING_LOADED = False
 
@@ -2367,13 +2369,11 @@ def generate_profile(candidate, categories, meta, nav=None):
 
 def main():
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    data_path = os.path.join(base_dir, 'data', 'scorecard.json')
     candidates_dir = os.path.join(base_dir, 'candidates')
 
     os.makedirs(candidates_dir, exist_ok=True)
 
-    with open(data_path, 'r') as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     categories = data['categories']
     meta = data['meta']

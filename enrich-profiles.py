@@ -17,6 +17,8 @@ import subprocess
 import sys
 import os
 
+import scorecard_store
+
 def normalize_name(name):
     """Normalize name for fuzzy matching."""
     return name.lower().replace('.', '').replace("'", '').replace(',', '').strip()
@@ -28,10 +30,8 @@ def main():
 
     research_file = sys.argv[1]
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    scorecard_path = os.path.join(base_dir, 'data', 'scorecard.json')
 
-    with open(scorecard_path, 'r') as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     with open(research_file, 'r') as f:
         research = json.load(f)
@@ -102,8 +102,7 @@ def main():
             if changed:
                 updated += 1
 
-    with open(scorecard_path, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
 
     print(f'Enriched {updated} candidate profiles from {research_file}')
 

@@ -21,8 +21,9 @@ import json
 import os
 import re
 
+import scorecard_store
+
 OUT_DIR = 'citizen'
-SCORECARD_PATH = 'data/scorecard.json'
 
 # Load scorecard.json once at module import — we read three fields per
 # category (questions, questions_state, questions_local, applicable_at)
@@ -33,8 +34,7 @@ SCORECARD_PATH = 'data/scorecard.json'
 # "the most intuitive iteration yet" tier-toggle directive.)
 def _load_scorecard_tier_data():
     try:
-        with open(SCORECARD_PATH) as f:
-            data = json.load(f)
+        data = scorecard_store.load('.')
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
     out = {}

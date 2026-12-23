@@ -108,8 +108,10 @@ import importlib.util
 from pathlib import Path
 from datetime import date
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import scorecard_store  # noqa: E402
+
 REPO = Path(__file__).resolve().parent.parent
-SCORECARD = REPO / 'data' / 'scorecard.json'
 SIDECAR = REPO / 'scripts' / 'relevel-removed-answers.md'
 
 # Import apply-tier-applicability.py's QUESTION_TIERS directly -- the single
@@ -194,11 +196,11 @@ def term_years_for(state, chamber):
 
 
 def load():
-    return json.loads(SCORECARD.read_text())
+    return scorecard_store.load()
 
 
 def save(data):
-    SCORECARD.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
+    scorecard_store.save(data)
 
 
 def find_by_slug(cands, slug):
@@ -565,7 +567,7 @@ def main():
             with open(SIDECAR, 'a') as f:
                 f.write(f"\n## Relevel pass {TODAY} ({CID})\n")
                 f.write('\n'.join(sidecar_lines) + '\n')
-        print(f"Wrote {SCORECARD}")
+        print("Wrote the scorecard master")
         if sidecar_lines:
             print(f"Appended {len(sidecar_lines)} removed-answer / review lines to {SIDECAR}")
     elif do_write and not ok_count:

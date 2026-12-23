@@ -28,8 +28,9 @@ import time
 import urllib.parse
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 PHOTOS_DIR = BASE_DIR / 'assets' / 'photos'
 WIKI_THUMB_SIZE = 300  # px — enough for a 96px avatar at 3x retina
 
@@ -266,8 +267,7 @@ def main():
     opts = parse_args()
     dry, force = opts['dry'], opts['force']
 
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     targets = select_targets(
         data['candidates'],
@@ -346,8 +346,7 @@ def main():
 
     if changed and not dry:
         # Update scorecard.json with photo paths
-        with open(SCORECARD_PATH, 'w') as f:
-            json.dump(data, f, indent=2)
+        scorecard_store.save(data)
         print(f"Updated scorecard.json with {fetched + (1 if already else 0)} photo paths")
 
         # Rebuild per-state files

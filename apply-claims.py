@@ -34,7 +34,7 @@ Safe defaults:
     assumed a specific version of the notes field; a silent drift
     could misattribute a claim. Override with --force.
   - Keeps a backup of scorecard.json at
-    data/scorecard.json.pre-apply so a botched review is one
+    data/.backups/ so a botched review is one
     `cp` away from rescue.
 
 Run:
@@ -54,10 +54,10 @@ import subprocess
 import sys
 from datetime import date, datetime, timezone
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 PROPOSALS = os.path.join(REPO, 'data', 'proposed_claims.json')
-BACKUP    = os.path.join(REPO, 'data', 'scorecard.json.pre-apply')
 
 # Fields that can flow from a proposal into a claim. Anything else the
 # reviewer adds to the proposal JSON is ignored on purpose — keeps the
@@ -117,8 +117,7 @@ def main():
         print(f'ERROR: {PROPOSALS} not found. Run extract-claims.py first.', file=sys.stderr)
         sys.exit(1)
 
-    with open(SCORECARD, 'rb') as f:
-        sc_raw = f.read()
+    sc_raw = scorecard_store.joined_bytes()
     current_md5 = hashlib.md5(sc_raw).hexdigest()
     sc = json.loads(sc_raw.decode('utf-8'))
 
@@ -213,12 +212,10 @@ def main():
         return
 
     # Backup and write scorecard + updated proposals.
-    shutil.copyfile(SCORECARD, BACKUP)
-    print(f'\nBackup: {BACKUP}')
+    print(f"\nBackup: {scorecard_store.backup('pre-apply')}")
 
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        json.dump(sc, f, indent=2, ensure_ascii=False)
-    print(f'Wrote  {SCORECARD}')
+    scorecard_store.save(sc)
+    print('Wrote  the scorecard master')
 
     new_meta = dict(proposals_doc.get('_meta') or {})
     new_meta['last_applied'] = datetime.now(timezone.utc).isoformat()

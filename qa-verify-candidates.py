@@ -18,6 +18,8 @@ import json, re, sys, time, urllib.request
 
 sys.path.insert(0, ".")
 import importlib.util
+
+import scorecard_store
 _spec = importlib.util.spec_from_file_location("lpe", "local-politician-extract.py")
 lpe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lpe)   # reuse fetch/to_text/norm/model_at/chat — ONE implementation
@@ -41,7 +43,7 @@ def main():
         want_slugs = [s.strip() for s in args[args.index("--slugs") + 1].split(",") if s.strip()]
     n = next((int(a) for a in args if a.isdigit()), 3)
 
-    sc = json.load(open("data/scorecard.json"))
+    sc = scorecard_store.load('.')
     cats = {c["id"]: c for c in sc["categories"]}
     pool = [c for c in sc["candidates"]
             if "Local-grind" in str((c.get("profile") or {}).get("confidence_note") or "")]

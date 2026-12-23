@@ -24,8 +24,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 CANDIDATES_DIR = BASE_DIR / 'candidates'
 
 SLUG_FIXES = {
@@ -36,8 +37,7 @@ SLUG_FIXES = {
 
 
 def main():
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     # 1) Slug fixes
     renamed = 0
@@ -70,8 +70,7 @@ def main():
         print("  meta.survey typo fixed")
 
     # Write back
-    with open(SCORECARD_PATH, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
     print(f"\nRenamed: {renamed}. Typo fixes: {1 if typo_fixed else 0}")
 
     # 3) Clean up any orphaned HTML files for the old slugs

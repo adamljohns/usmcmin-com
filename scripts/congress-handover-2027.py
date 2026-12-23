@@ -70,6 +70,9 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import scorecard_store  # noqa: E402
+
 try:
     from zoneinfo import ZoneInfo
 except ImportError:
@@ -77,7 +80,6 @@ except ImportError:
     sys.exit(2)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-SCORECARD = REPO_ROOT / 'data' / 'scorecard.json'
 CID = 'CID SRC-1203-CONGRESS-HANDOVER'
 HANDOVER_MOMENT = datetime(2027, 1, 3, 12, 0, 0, tzinfo=ZoneInfo('America/New_York'))
 
@@ -172,7 +174,7 @@ def main():
         print(f"REFUSING TO APPLY: current time is {now_et.isoformat()}, before the Jan 3, 2027 noon ET guard.")
         sys.exit(1)
 
-    data = json.loads(SCORECARD.read_text())
+    data = scorecard_store.load()
     cands = data['candidates']
     fed = [c for c in cands if c.get('level') == 'federal']
 
@@ -299,13 +301,10 @@ def main():
         if total == 0:
             print("\nNo changes to write.")
             return
-        backup = SCORECARD.parent / f'scorecard.json.bak-handover-{now_et.strftime("%Y%m%d-%H%M%S")}'
-        shutil.copy2(SCORECARD, backup)
+        backup = scorecard_store.backup('pre-handover')
         print(f"\nBackup written: {backup} (not committed — gitignored)")
-        # indent=2: matches the repo's actual convention (confirmed on origin/main
-        # 2026-12-03 round 2, 93.7MB+ indented) — do NOT minify, see build-data.py note.
-        SCORECARD.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n')
-        print(f"Wrote {SCORECARD}")
+        scorecard_store.save(data)
+        print("Wrote the scorecard master (data/scorecard/)")
         print("\nNEXT STEPS (not run automatically by this script):")
         print("  python3 build-data.py")
         print("  python3 generate-profiles.py")

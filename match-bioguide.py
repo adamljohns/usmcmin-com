@@ -1,5 +1,7 @@
 import json, re, unicodedata
 
+import scorecard_store
+
 def norm(s):
     if not s: return ''
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode()
@@ -31,7 +33,7 @@ for leg in all_leg:
             'type': term.get('type'),  # rep/sen
         })
 
-d = json.load(open('data/scorecard.json'))
+d = scorecard_store.load('.')
 cands = d['candidates']
 fed = [c for c in cands if c.get('level') in ('federal','executive')]
 missing = [c for c in fed if not c.get('photo') and not (c.get('profile') or {}).get('bioguide')]

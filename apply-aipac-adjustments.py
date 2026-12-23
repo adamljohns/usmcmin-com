@@ -42,8 +42,9 @@ import os
 import subprocess
 from datetime import date
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 ADJUST = os.path.join(REPO, 'data', 'aipac_adjustments.json')
 
 # Bracket -> point delta mapping.  Source of truth: aipac_adjustments.json
@@ -74,8 +75,7 @@ def bracket_for(dollars: float) -> str:
 
 
 def main():
-    with open(SCORECARD, 'r', encoding='utf-8') as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
     with open(ADJUST, 'r', encoding='utf-8') as f:
         adj = json.load(f)
 
@@ -136,8 +136,7 @@ def main():
     }
     sc['meta']['last_updated'] = today
 
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        json.dump(sc, f, indent=2, ensure_ascii=False)
+    scorecard_store.save(sc)
 
     print(f'Applied AIPAC adjustments to {len(applied_on)} candidate(s):')
     for slug, delta, bracket, dollars in applied_on:

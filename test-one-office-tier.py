@@ -16,6 +16,8 @@ import tempfile
 
 from tier_classify import classify_office_tier
 
+import scorecard_store
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VALID = {'federal', 'state', 'local'}
 FAILS = []
@@ -123,7 +125,7 @@ def main():
         check(label, classify_office_tier(record) == expected,
               f"got {classify_office_tier(record)!r}")
 
-    master = json.load(open(os.path.join(ROOT, 'data', 'scorecard.json'), encoding='utf-8'))
+    master = scorecard_store.load()
     by_state = {}
     for candidate in master['candidates']:
         by_state.setdefault((candidate.get('state') or '').lower(), []).append(candidate)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 build-data.py — regenerate data/states/*.json and data/index.json from
-data/scorecard.json. Also prunes stale entries from scorecard.meta.states
+the scorecard master (data/scorecard/, read through scorecard_store.py). Also prunes stale entries from scorecard.meta.states
 (e.g. the "_metadata" orphan) and refreshes meta.total_candidates and
 meta.last_updated to reflect reality.
 
@@ -19,7 +19,7 @@ Safety:
   * Sanity checks run BEFORE writing. If any fail, nothing is written.
   * Per-state files are written atomically via a temp file + rename.
   * index.json is written atomically.
-  * scorecard.json is rewritten only when meta needs updating.
+  * the master is rewritten only when meta needs updating.
 """
 import json
 import os
@@ -29,9 +29,10 @@ from collections import Counter, defaultdict
 
 from tier_classify import classify_office_tier
 
+import scorecard_store
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
-SCORECARD_PATH = os.path.join(DATA_DIR, 'scorecard.json')
 INDEX_PATH = os.path.join(DATA_DIR, 'index.json')
 STATES_DIR = os.path.join(DATA_DIR, 'states')
 
@@ -60,16 +61,9 @@ def atomic_write(path, data, compact=False):
     after separators) — used for the per-state data/states/*.json files to
     minimize browser download size.
     compact=False (default) produces indent=2 with a trailing newline.
-    CONVENTION UPDATE 2026-12-03 (SRC-1203-CONGRESS-HANDOVER round 2): the
-    master data/scorecard.json is NOT minified in this repo's actual current
-    practice — confirmed live on origin/main at 93.7MB+, indent=2, written
-    that way by the most recent mill scripts (e.g. add-fl-new-members-batch1-
-    2026-12-03.py uses json.dumps(data, indent=2)). A 2026-12-03 pass that
-    "corrected" this to minified was itself wrong and got overwritten by the
-    next mill run. GitHub's hard reject is 100MB; this file must be watched
-    (print its size before every push, stop above ~97MB) but staying indented
-    is the real convention going forward, not a bug to fix. Do not minify
-    scorecard.json from this function or any other.
+    The scorecard master is not written here: scorecard_store.save() writes it,
+    indented, as one file per state, and keeps every file far below GitHub's
+    size limit (2026-12-23).
     """
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
@@ -258,13 +252,8 @@ def main():
     dry = '--dry' in args or '--dry-run' in args
     quiet = '--quiet' in args
 
-    if not os.path.exists(SCORECARD_PATH):
-        warn(f"scorecard.json not found at {SCORECARD_PATH}")
-        return 2
-
-    log(f"Reading {SCORECARD_PATH}", quiet)
-    with open(SCORECARD_PATH, 'r') as f:
-        scorecard = json.load(f)
+    log("Reading the scorecard master", quiet)
+    scorecard = scorecard_store.load()
 
     candidates = scorecard.get('candidates', [])
     log(f"  {len(candidates)} candidates in master", quiet)
@@ -306,12 +295,7 @@ def main():
     # ---- Prune + optionally rewrite scorecard meta ----
     scorecard_changed = prune_scorecard_meta(scorecard, by_state)
     if scorecard_changed and not dry:
-        # compact=False (indent=2): matches the repo's actual current convention,
-        # confirmed on origin/main 2026-12-03 round 2 (SRC-1203-CONGRESS-HANDOVER).
-        # Minifying here would reformat the whole 93.7MB+ file and swamp any real
-        # diff with pure whitespace churn — exactly the mistake round 1 made and
-        # then had to revert.
-        atomic_write(SCORECARD_PATH, scorecard, compact=False)
+        scorecard_store.save(scorecard)
 
     # ---- Remove stale per-state files for states that no longer exist ----
     removed = []

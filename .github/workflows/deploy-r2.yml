@@ -29,6 +29,9 @@ name: Deploy site to R2
 #      in place, before the sync step reads them. If that script fails for any
 #      reason, this step fails and the job stops — the sync step never runs, so
 #      an unstripped file can never ship.
+#
+# data/scorecard/** (the scorecard master, 2026-12-23) carries `notes` too. It is
+# excluded from the sync below AND stripped by the same script.
 on:
   push:
     branches: [main]
@@ -46,6 +49,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The scorecard master is many small files in git (data/scorecard/) because one file
+      # passed GitHub's size limit. Check them, then join them into the data/scorecard.json
+      # the site has always published. Any fault stops the job before anything reaches R2.
+      - name: Put scorecard.json together
+        run: |
+          python3 scorecard_store.py check
+          python3 scorecard_store.py join
       - name: Strip staff-only data fields (D02)
         run: python3 strip_staff_fields.py .
       - name: Install rclone
@@ -76,6 +86,8 @@ jobs:
             --exclude 'assets/media/course/**' \
             --exclude 'assets/video/**.mp4' \
             --exclude 'assets/video/**.m4a' \
+            --exclude 'data/scorecard/**' \
+            --exclude 'data/.scorecard-joined' \
             --exclude 'fxbg/commerce/GRIND-*.md' \
             --exclude 'fxbg/commerce/*RUNBOOK*.md' \
             --exclude 'finance/finance.html' \

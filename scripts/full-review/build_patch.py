@@ -65,7 +65,7 @@ def main():
     a = ap.parse_args()
     rd = a.round_dir
     rid = os.path.basename(rd.rstrip("/"))
-    sc = json.load(open(L.SCORECARD))
+    sc = L.scorecard_store.load()
     cats, rubrics = sc["categories"], sc["meta"]["rubrics"]
     by = {f"{c['slug']}@{(c.get('state') or '').upper()}": c for c in sc["candidates"]}
     name_index = Counter((L.norm(c.get("name")), (c.get("state") or "").upper()) for c in sc["candidates"]
@@ -641,7 +641,7 @@ def main():
         "federal": sum(1 for p in pols if p.get("tier") == "federal"),
     }
     patch = {"_meta": {"round": rid, "dry_run": True, "generated": summary["generated"],
-                       "scorecard_sha256_at_build": __import__("hashlib").sha256(open(L.SCORECARD, "rb").read()).hexdigest(),
+                       "scorecard_sha256_at_build": L.scorecard_store.sha256(),
                        "rules_source": [L.METHOD_URL, "https://usmcmin.com/citizen/<category>.html"],
                        "models": {"extract": os.environ.get("FULL_REVIEW_EXTRACT_MODEL", "qwen/qwen3.6-35b-a3b"),
                                   "crosscheck": os.environ.get("FULL_REVIEW_CHECK_MODEL", "gemma-4-31b-it"),

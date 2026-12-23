@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from public_notes import public_notes as pn, profile_notes, STANDARD_WORDING  # noqa: E402
 
+import scorecard_store
+
 CASES = [
     ('Local-grind evidence pass 2026-08-14: 1 verbatim-verified position(s).',
      '1 position verified against quoted sources (2026-08-14).'),
@@ -137,7 +139,7 @@ LEAK = re.compile('|'.join([
     r'~/', r'/Users/', r'\.openclaw', r'\b[\w-]+\.py\b', r'(?<!/)\bscorecard\.json\b', r'\bdata/[\w-]+\.json\b',
     r'\bthis (?:pass|batch|turn|run)\b', r'\bscaffold\b', r'(?<![\w-])cells?\b(?![- ]phone|-)',
 ]))
-for c in json.loads((ROOT / 'data/scorecard.json').read_text())['candidates']:
+for c in scorecard_store.load()['candidates']:
     m = LEAK.search(pn(c.get('notes')))
     if m:
         bad.append(c['slug'])

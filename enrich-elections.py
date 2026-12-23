@@ -29,8 +29,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 
 # Next federal election dates (as of 2026-04-15)
 NEXT_GENERAL_HOUSE = '2026-11-03'    # US House — all 435 seats up every 2 years
@@ -461,8 +462,7 @@ def enrich_judicial(c):
 
 
 def main():
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     federal_changed = 0
     executive_changed = 0
@@ -532,8 +532,7 @@ def main():
         print('[dry] scorecard.json not written')
         return
     # Minified, matching build-data.py; indent=2 bloated the master to ~85 MB.
-    with open(SCORECARD_PATH, 'w') as f:
-        json.dump(data, f, separators=(',', ':'))
+    scorecard_store.save(data)
 
     subprocess.run(
         [sys.executable, str(BASE_DIR / 'build-data.py'), '--quiet'],

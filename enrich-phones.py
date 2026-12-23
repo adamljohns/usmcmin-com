@@ -29,8 +29,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
+import scorecard_store
+
 BASE_DIR = Path(__file__).parent
-SCORECARD_PATH = BASE_DIR / 'data' / 'scorecard.json'
 SOURCE_URL = 'https://unitedstates.github.io/congress-legislators/legislators-current.json'
 CACHE_PATH = Path('/tmp/legislators-current.json')
 
@@ -216,8 +217,7 @@ def apply(candidate, leg):
 def main():
     force = '--force' in sys.argv[1:]
 
-    with open(SCORECARD_PATH) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     legislators = fetch_legislators(force=force)
     print(f'Loaded {len(legislators)} current legislators')
@@ -246,8 +246,7 @@ def main():
     if len(unmatched) > 10:
         print(f'  ...and {len(unmatched)-10} more')
 
-    with open(SCORECARD_PATH, 'w') as f:
-        json.dump(data, f, indent=2)
+    scorecard_store.save(data)
 
     print('\nRebuilding per-state files...')
     subprocess.run(

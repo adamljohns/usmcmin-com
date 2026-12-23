@@ -45,8 +45,9 @@ import urllib.parse
 from datetime import date
 from pathlib import Path
 
+import scorecard_store
+
 REPO = Path(__file__).parent
-SCORECARD = REPO / 'data' / 'scorecard.json'
 
 # Legacy-backfill heuristic map: domain -> list of (category, [question_idx ...])
 # where the domain primarily speaks to those scoring criteria. We footnote
@@ -177,13 +178,11 @@ def make_footnote_entry(url: str, publisher_hint: str | None = None,
 
 
 def load_sc():
-    with open(SCORECARD, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    return scorecard_store.load()
 
 
 def save_sc(sc):
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        json.dump(sc, f, indent=2, ensure_ascii=False)
+    scorecard_store.save(sc)
 
 
 def blank_answer_footnotes():

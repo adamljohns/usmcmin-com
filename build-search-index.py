@@ -38,6 +38,8 @@ import os
 
 from tier_classify import classify_office_tier, category_pillar
 
+import scorecard_store
+
 SRC = 'data/scorecard.json'
 OUT = 'data/search-index.json'
 
@@ -71,8 +73,7 @@ def letter_grade(pct):
 
 
 def main():
-    with open(SRC) as f:
-        sc = json.load(f)
+    sc = scorecard_store.load('.')
 
     # v5.0 — category objects by id (carry `pillars` map for per-tier rubric)
     cat_by_id = {cat['id']: cat for cat in sc.get('categories', [])}

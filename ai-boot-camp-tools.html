@@ -1422,6 +1422,9 @@
     apply();
   }));
 
+  // Back button: the browser puts the ticks back without telling this script.
+  window.addEventListener('pageshow', () => tierChecks.forEach(cb => cb.dispatchEvent(new Event('change'))));
+
   function selectTier(gb){
     state.ram = (state.ram === gb) ? null : gb;   // tap a selected tier again to clear
     hwCards.forEach(h => {

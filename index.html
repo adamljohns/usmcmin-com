@@ -245,8 +245,8 @@
         });
         // Using a box stops the sliding for good, so it never moves under someone who is typing.
         ['focusin', 'click', 'input'].forEach(function (t) { view.addEventListener(t, stop); });
-        root.addEventListener('mouseenter', function () { hover = true; });
-        root.addEventListener('mouseleave', function () { hover = false; });
+        root.addEventListener('pointerenter', function (e) { hover = e.pointerType === 'mouse'; });
+        root.addEventListener('pointerleave', function () { hover = false; });
         var x0 = null, y0 = 0;
         view.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
         view.addEventListener('touchend', function (e) {

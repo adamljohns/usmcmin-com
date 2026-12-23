@@ -871,6 +871,8 @@ function selectRadio(el, field) {
 }
 
 function toggleCheck(el) { el.classList.toggle('selected'); }
+// Back button: the browser puts the sliders back without telling this script.
+window.addEventListener('pageshow', function () { document.querySelectorAll('input[type="range"]').forEach(function (r) { r.dispatchEvent(new Event('input')); }); });
 
 function checkParq() {
   const hasYes = ['parq1','parq2','parq3','parq4','parq5','parq6'].some(f => formData[f] === 'Yes');

@@ -783,6 +783,8 @@
     }
 
     function toggleCheck(el) { el.classList.toggle('selected'); }
+// Back button: the browser puts the sliders back without telling this script.
+window.addEventListener('pageshow', function () { document.querySelectorAll('input[type="range"]').forEach(function (r) { r.dispatchEvent(new Event('input')); }); });
 
     function nextSec() {
         if (currentSec >= totalSec) return;

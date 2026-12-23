@@ -438,6 +438,41 @@
   @media (prefers-reduced-motion:no-preference){
     body,details,.path .step,.offer,.mr,.primary-offer,.cost,.note,.final-cta,h2.sec,.c5-theme{transition:background-color .25s ease,border-color .25s ease,color .25s ease;}
   }
+  /* ───────── Time saved ticker ───────── */
+  .ts{background:var(--navy);color:#fff;border-radius:2px;padding:26px 26px 22px;margin:34px 0 8px;scroll-margin-top:86px;}
+  .ts h2{font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:800;font-size:clamp(25px,4vw,32px);line-height:1.12;letter-spacing:-.4px;color:#fff;margin:0 0 8px;}
+  .ts-intro{margin:0 0 14px;font-size:17px;line-height:1.55;max-width:660px;}
+  .ts-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 18px;align-items:baseline;border-top:1px solid rgba(255,255,255,.3);padding:13px 0;}
+  .ts-when{font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:700;font-size:17px;}
+  .ts-clock{font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:800;font-size:30px;line-height:1.15;letter-spacing:-.3px;font-variant-numeric:tabular-nums;}
+  .ts-clock span{white-space:nowrap;margin-right:.38em;}
+  .ts-clock small{font-size:15px;font-weight:600;letter-spacing:0;margin-left:.22em;}
+  .ts-clock .ts-big{display:block;font-size:40px;}
+  .ts-clock .ts-big small{font-size:18px;}
+  .ts-clock .ts-big:empty{display:none;}
+  .ts-sub{grid-column:2;margin:0;font-size:15px;line-height:1.45;}
+  .ts-own{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:flex-end;border-top:1px solid rgba(255,255,255,.3);padding:16px 0 0;margin:0;}
+  .ts-own[hidden]{display:none;}
+  .ts-own label{display:block;font-family:'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;font-weight:700;font-size:15px;line-height:1.35;margin:0;}
+  .ts-own input,.ts-own select{display:block;margin-top:6px;height:46px;padding:0 12px;font:700 17px 'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;color:#1a1f1c;background:#fff;border:1.5px solid #fff;border-radius:2px;color-scheme:light;}
+  .ts-own input{width:110px;}
+  .ts-result{flex-basis:100%;margin:0;font-size:17px;line-height:1.5;}
+  .ts-fine{margin:12px 0 0;font-size:15px;line-height:1.55;}
+  .ts-pause{margin-top:14px;min-height:44px;padding:9px 16px;background:transparent;color:inherit;border:1.5px solid currentColor;border-radius:2px;cursor:pointer;font:700 15px 'Libre Franklin','Franklin Gothic Medium',Arial,sans-serif;}
+  .ts :focus-visible{outline:3px solid #F0C36A;outline-offset:3px;}
+  html[data-theme="dark"] .ts{background:var(--surface-2);border:1px solid var(--line);border-top:4px solid var(--navy);color:var(--ink);}
+  html[data-theme="dark"] .ts h2{color:#F4F1E8;}
+  html[data-theme="dark"] .ts-clock{color:var(--navy);}
+  html[data-theme="dark"] .ts-clock small{color:var(--ink);}
+  html[data-theme="dark"] .ts-row,html[data-theme="dark"] .ts-own{border-top-color:#2C3B4E;}
+  @media (max-width:720px){
+    .ts{padding:22px 18px 20px;}
+    .ts-row{grid-template-columns:minmax(0,1fr);}
+    .ts-sub{grid-column:1;}
+    .ts-clock{font-size:27px;}
+    .ts-clock .ts-big{font-size:34px;}
+  }
+
   @media(max-width:720px){
     .offers,.include-grid,.path{grid-template-columns:1fr;}
     .c5-hero h1{font-size:30px;}
@@ -490,6 +525,38 @@
   </div>
   <p class="authorized"><b>Human-authorized.</b> The AI drafts, a person approves. Nothing goes to a customer, a vendor, or a congregation without someone saying yes to it first.</p>
 </section>
+
+<div class="ts" id="time">
+  <h2>If AI had been set up already, how much time would you have back by now?</h2>
+  <p class="ts-intro" id="tsIntro">An example: you and one team member each lose 6 hours a week to repeat work, and half of it comes off your plate. That's 6 hours saved a week.</p>
+  <div class="ts-row">
+    <div class="ts-when">Set up yesterday</div>
+    <div class="ts-clock" data-ts="day"><span>51<small>min a day</small></span></div>
+    <p class="ts-sub">From the start of yesterday.</p>
+  </div>
+  <div class="ts-row">
+    <div class="ts-when">Set up last week</div>
+    <div class="ts-clock" data-ts="week"><span>6<small>hr</small></span></div>
+    <p class="ts-sub">From the same day last week.</p>
+  </div>
+  <div class="ts-row">
+    <div class="ts-when">Set up last month</div>
+    <div class="ts-clock" data-ts="month"><span>26<small>hr</small></span></div>
+    <p class="ts-sub">From the same date last month.</p>
+  </div>
+  <div class="ts-row">
+    <div class="ts-when">Set up last year</div>
+    <div class="ts-clock" data-ts="year"><span class="ts-big">7<small>work weeks</small> 4<small>days</small></span></div>
+    <p class="ts-sub">From the same date last year, in 8-hour days and 40-hour weeks. <span id="tsYearHours">That's 312 hours in all.</span></p>
+  </div>
+  <form class="ts-own" id="tsForm" hidden>
+    <label for="tsHours">Hours your team loses each week<input id="tsHours" type="number" inputmode="decimal" min="1" max="500" step="any" value="12"></label>
+    <label for="tsShare">How much comes off your plate<select id="tsShare"><option value="0.25">A quarter</option><option value="0.5" selected>Half</option><option value="0.75">Three quarters</option></select></label>
+    <p class="ts-result" id="tsResult" role="status">Try your own numbers. At these, it's 6 hours saved a week.</p>
+  </form>
+  <p class="ts-fine"><b>This is an example, not a promise.</b> It spreads the weekly hours evenly across the week, day and night, and counts as if the work were up and running from the first day. It doesn't subtract the time it takes to set up, check and manage the work. In the 90-day package, the first workflow is usually running by week 3. Half is my assumption, and your number depends on the job. We work out the real one together.</p>
+  <button class="ts-pause" id="tsPause" type="button" hidden>Pause the clock</button>
+</div>
 
 <div class="pivot">Most businesses don't need better prompts. They need a few jobs taken off their plate for good. So the first question is never &ldquo;look what AI can do.&rdquo; It's <b>what problem are you trying to solve?</b></div>
 
@@ -724,6 +791,75 @@
     try{localStorage.setItem('c5isr-theme',d?'light':'dark');}catch(e){}
     show();});
   show();
+})();
+</script>
+<script>
+/* Time saved ticker. hours saved a week = hours lost a week x share taken off the plate.
+   Time saved so far = that weekly figure x (time since the start date / one week).
+   Start dates are local midnight on the same day yesterday, last week, last month and last year. */
+(function(){
+  var box=document.getElementById('time'); if(!box) return;
+  var WEEK=6048e5, MIN=60, HR=3600, DAY=8*HR, WORKWEEK=40*HR;
+  var hours=document.getElementById('tsHours'), share=document.getElementById('tsShare'),
+      result=document.getElementById('tsResult'), yearHours=document.getElementById('tsYearHours'),
+      form=document.getElementById('tsForm'), intro=document.getElementById('tsIntro'), example=intro.textContent, pause=document.getElementById('tsPause');
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  var perWeek=6, paused=false, timer=null, clocks={};
+
+  function startOf(key,now){
+    var y=now.getFullYear(), m=now.getMonth(), d=now.getDate();
+    if(key==='day') return new Date(y,m,d-1);
+    if(key==='week') return new Date(y,m,d-7);
+    if(key==='month') m-=1; else y-=1;
+    return new Date(y,m,Math.min(d,new Date(y,m+1,0).getDate())); /* Mar 31 goes back to Feb 28 */
+  }
+  function savedSeconds(key,now){ return (now-startOf(key,now))/WEEK*perWeek*HR; }
+  function part(n,unit){ return '<span>'+n+'<small>'+unit+'</small></span>'; }
+  function two(n){ return (n<10?'0':'')+n; }
+  function hms(sec,fine){
+    var c=Math.floor(sec*100+1e-6), s=Math.floor(c/100);
+    var h=Math.floor(s/HR), m=Math.floor(s%HR/MIN);
+    return part(h.toLocaleString('en-US'),'hr')+part(two(m),'min')+part(two(s%MIN)+(fine?'.'+two(c%100):''),'sec');
+  }
+  function plural(n,word){ return n.toLocaleString('en-US')+'<small>'+word+(n===1?'':'s')+'</small>'; }
+  function yearText(sec,fine){
+    var w=Math.floor(sec/WORKWEEK), d=Math.floor((sec-w*WORKWEEK)/DAY), bits=[];
+    if(w) bits.push(plural(w,'work week'));
+    if(d) bits.push(plural(d,'day'));
+    return '<span class="ts-big">'+bits.join(' ')+'</span>'+hms(sec-w*WORKWEEK-d*DAY,fine);
+  }
+  function draw(){
+    var now=new Date(), fine=!(calm&&calm.matches);
+    for(var key in clocks){
+      var sec=savedSeconds(key,now), t=key==='year'?yearText(sec,fine):hms(sec,fine);
+      if(clocks[key].last!==t){ clocks[key].el.innerHTML=t; clocks[key].last=t; }
+      if(key==='year'){ var y="That's "+Math.floor(sec/HR).toLocaleString('en-US')+' hours in all.'; if(yearHours.textContent!==y) yearHours.textContent=y; }
+    }
+  }
+  function run(){
+    clearInterval(timer); timer=null; draw();
+    /* Less motion asked for: show the figure and refresh it once a minute. */
+    if(!paused&&!document.hidden) timer=setInterval(draw,calm&&calm.matches?6e4:100);
+    pause.hidden=!!(calm&&calm.matches);
+  }
+  function readInputs(){
+    var h=parseFloat(hours.value);
+    if(!(h>=1&&h<=500)){ result.textContent='Enter a number of hours from 1 to 500.'; return; }
+    perWeek=h*parseFloat(share.value);
+    var shown=(Math.round(perWeek*100)/100).toLocaleString('en-US');
+    var saved=shown+(shown==='1'?' hour':' hours')+' saved a week.';
+    result.textContent="At these numbers, it's "+saved;
+    intro.textContent=h===12&&share.value==='0.5'?example:'Your numbers: your team loses '+h.toLocaleString('en-US')+(h===1?' hour':' hours')+' a week to repeat work, and '+share.options[share.selectedIndex].text.toLowerCase()+" of it comes off your plate. That's "+saved;
+    draw();
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('[data-ts]'),function(el){ clocks[el.getAttribute('data-ts')]={el:el,last:''}; });
+  form.hidden=false;
+  form.addEventListener('submit',function(e){ e.preventDefault(); });
+  hours.addEventListener('input',readInputs); share.addEventListener('change',readInputs);
+  pause.addEventListener('click',function(){ paused=!paused; pause.textContent=paused?'Start the clock':'Pause the clock'; run(); });
+  document.addEventListener('visibilitychange',run);
+  if(calm&&calm.addEventListener) calm.addEventListener('change',run);
+  run();
 })();
 </script>
 <script src="https://usmcmin.com/assets/js/main.js?v=1105" defer></script>

@@ -81,7 +81,7 @@ const fieldManual = {
       'Name your own pattern in concrete behavior.',
       'Negotiate the pause rule while calm — phrase, minimum pause, return window.',
       'Choose one moderate issue and work it as a team.',
-      'Write the decision with a review date, or use the pause once with a honored return time.'
+      'Write the decision with a review date, or use the pause once with an honored return time.'
     ],
     finishLine: 'Your rule is written down, every boundary was honored, any pause included a specific return time, and one moderate issue ended with a written next step and review date.'
   },

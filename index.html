@@ -149,6 +149,7 @@
         .fs-item label img{width:22px;height:22px;object-fit:contain}
         .fs-item input{box-sizing:border-box;flex:1 1 160px;min-width:0;height:44px;margin:0;padding:0 14px;border:1px solid var(--border);border-radius:22px;background:var(--bg-dark);color:var(--white);font:400 16px/1.2 var(--font-sans)}
         .fs-item input::placeholder{color:var(--gray);opacity:1}
+        .fs-item input:placeholder-shown{text-overflow:ellipsis}
         .fs-item input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
         .fs-item button{height:44px;min-width:88px;padding:0 20px;border:0;border-radius:22px;background:#2D3748;color:#fff;font:700 .95rem/1 var(--font-sans);cursor:pointer}
         [data-theme="dark"] .fs-item button{background:var(--silver);color:#0A0A0A}
@@ -268,6 +269,8 @@
         });
         // Using a box stops the sliding for good, so it never moves under someone who is typing.
         ['focusin', 'click', 'input'].forEach(function (t) { view.addEventListener(t, stop); });
+        // Focus that lands on the slide that is leaving brings that slide back, so no one types into a hidden box.
+        view.addEventListener('focusin', function (e) { slides.forEach(function (s, i) { if (i !== at && s.contains(e.target)) show(i, -1); }); });
         root.addEventListener('pointerenter', function (e) { hover = e.pointerType === 'mouse'; });
         root.addEventListener('pointerleave', function () { hover = false; });
         var x0 = null, y0 = 0;
@@ -494,7 +497,7 @@
         <div class="offer-icon"><img src="assets/icons/shield-cross.png" alt="Church Directory" class="shield-icon"></div>
         <span class="offer-tag">Faith</span>
         <h3>Nationwide Church Directory</h3>
-        <p>More than 33,500 churches assessed with a 10-category theological rubric — Christology, Scripture, Soteriology, Gender, Leadership, Men's Discipleship — so a man can plant his family where the Word is preached and the gospel is central. Lives on the ministry site.</p>
+        <p>More than 33,400 churches assessed with a 10-category theological rubric — Christology, Scripture, Soteriology, Gender, Leadership, Men's Discipleship — so a man can plant his family where the Word is preached and the gospel is central. Lives on the ministry site.</p>
         <a href="https://usmcmin.org/churches.html" target="_blank" rel="noopener" class="btn btn-gold-outline" style="text-align:center;justify-content:center">Browse Churches →</a>
       </div>
 

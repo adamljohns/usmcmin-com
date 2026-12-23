@@ -133,13 +133,14 @@
     </p>
     <div class="hero-btns">
       <a href="coaching.html" class="btn btn-primary"><img src="assets/icons/shields/shield-swords.png" alt="" class="shield-icon-sm"> Get Coached</a>
-      <a href="shop.html" class="btn btn-secondary"><img src="assets/icons/shields/btn-shop.png" alt="" class="shield-icon-sm"> Shop Gear</a>
       <a href="books.html" class="btn btn-secondary"><img src="assets/icons/shields/btn-books.png" alt="" class="shield-icon-sm"> Get the Books</a>
     </div>
-    <!-- ── Sliding finder (2026-12-22, Adam's ask; the usmcmin.org home page has the same one).
-         Every 3 seconds the next search comes in from the right. It waits while a mouse is over it and stops for good
+    <!-- ── Sliding finder (2026-12-22, Adam's ask; the usmcmin.org home page has its own, with the church search).
+         2026-12-23, Adam: two searches and three things we offer; no church search here; a slower, softer slide
+         and 1.5 seconds more rest on each one.
+         About every 5 seconds the next one comes in from the right. It waits while a mouse is over it and stops for good
          once someone taps, types, swipes or uses the controls. No self-movement under prefers-reduced-motion.
-         JavaScript off: the three boxes stack. ── -->
+         JavaScript off: the five boxes stack. ── -->
     <script>document.documentElement.classList.add('fs-js')</script>
     <style>
         .find-slide{box-sizing:border-box;max-width:680px;margin:30px auto 0;padding:0;font-family:var(--font-sans);text-align:left}
@@ -152,11 +153,18 @@
         .fs-item input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
         .fs-item button{height:44px;min-width:88px;padding:0 20px;border:0;border-radius:22px;background:#2D3748;color:#fff;font:700 .95rem/1 var(--font-sans);cursor:pointer}
         [data-theme="dark"] .fs-item button{background:var(--silver);color:#0A0A0A}
+        .fs-offer{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0;padding:10px 12px}
+        .fs-title{display:inline-flex;align-items:center;gap:8px;color:var(--white);font:600 .95rem/1.2 var(--font-sans);white-space:nowrap}
+        .fs-title img{width:22px;height:22px;object-fit:contain}
+        .fs-text{flex:1 1 160px;min-width:0;color:var(--white);opacity:.85;font:400 .95rem/1.35 var(--font-sans)}
+        .fs-go,.fs-go:hover,.fs-go:visited{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;min-width:88px;padding:0 20px;border-radius:22px;background:#2D3748;color:#fff;font:700 .95rem/1 var(--font-sans);text-decoration:none;white-space:nowrap}
+        [data-theme="dark"] .fs-go,[data-theme="dark"] .fs-go:hover,[data-theme="dark"] .fs-go:visited{background:var(--silver);color:#0A0A0A}
+        .fs-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
         .fs-ctl{display:none}
         .fs-js .fs-view{display:grid;touch-action:pan-y}
         .fs-js .fs-item{grid-area:1/1;min-width:0;align-self:center;visibility:hidden}
         .fs-js .fs-item.on{visibility:visible}
-        .fs-js .fs-item.go{transition:transform .55s cubic-bezier(.4,0,.2,1),visibility 0s}
+        .fs-js .fs-item.go{transition:transform .95s cubic-bezier(.45,.05,.25,1),opacity .95s ease,visibility 0s}
         .fs-js .fs-ctl{display:flex;align-items:center;justify-content:center;gap:2px;height:32px}
         .fs-ctl button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;background:none;color:var(--accent);font:700 1.25rem/1 var(--font-sans);cursor:pointer}
         .fs-dot::before{content:"";box-sizing:border-box;width:9px;height:9px;border:1px solid var(--accent);border-radius:5px;transition:width .3s}
@@ -164,45 +172,61 @@
         .fs-play::before{content:"";box-sizing:content-box;width:3px;height:11px;border:solid var(--accent);border-width:0 3px}
         .fs-play.off::before{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:var(--accent)}
         .fs-ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:8px}
-        @media (max-width:560px){.fs-item label{flex:0 0 100%}}
+        @media (max-width:560px){.fs-item label,.fs-title{flex:0 0 100%}}
         @media (prefers-reduced-motion:reduce){.fs-js .fs-item.go,.fs-dot::before{transition:none}}
     </style>
-    <section class="find-slide" id="find-slide" aria-roledescription="carousel" aria-label="Search this site">
+    <section class="find-slide" id="find-slide" aria-roledescription="carousel" aria-label="Search this site and see what we offer">
         <div class="fs-view" id="fs-view">
-            <div class="fs-item on" role="group" aria-roledescription="slide" aria-label="1 of 3: Find your officials">
+            <div class="fs-item on" role="group" aria-roledescription="slide" aria-label="1 of 5: Find your officials">
                 <form action="/citizen.html#scFilters" method="get" role="search">
                     <label for="find-official-q"><img src="/assets/icons/shield-star.png" alt="" width="22" height="22">Find your officials</label>
                     <input id="find-official-q" name="q" type="search" placeholder="Name, office or city" autocomplete="off" enterkeyhint="search" required>
                     <button type="submit">Search</button>
                 </form>
             </div>
-            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="2 of 3: Find a local business">
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="2 of 5: Find a local business">
                 <form action="/fxbg/commerce/directory.html" method="get" role="search">
                     <label for="find-biz-q"><img src="/assets/icons/shield-shop-48.png" alt="" width="22" height="22">Find a local business</label>
                     <input id="find-biz-q" name="q" type="search" placeholder="Plumber, coffee, mechanic" autocomplete="off" enterkeyhint="search" required>
                     <button type="submit">Search</button>
                 </form>
             </div>
-            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="3 of 3: Find a church">
-                <form action="https://usmcmin.org/churches.html" method="get" role="search">
-                    <label for="find-church-q"><img src="/assets/icons/shield-church-48.png" alt="" width="22" height="22">Find a church</label>
-                    <input id="find-church-q" name="q" type="search" placeholder="Name, town or ZIP" autocomplete="off" enterkeyhint="search" required>
-                    <button type="submit">Search</button>
-                </form>
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="3 of 5: Personal training">
+                <div class="fs-offer">
+                    <span class="fs-title"><img src="/assets/icons/shield-fitness.png" alt="" width="22" height="22">Personal training</span>
+                    <span class="fs-text">Train with me. Start with the fitness intake.</span>
+                    <a class="fs-go" href="/fitness/fitness-intake.html">Start</a>
+                </div>
+            </div>
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="4 of 5: AI consulting from C5iSR">
+                <div class="fs-offer">
+                    <span class="fs-title"><img src="/assets/icons/shield-gear.png" alt="" width="22" height="22">AI consulting from C5iSR</span>
+                    <span class="fs-text">You bring the problem. We bring the AI.</span>
+                    <a class="fs-go" href="/c5isr/">See the offer</a>
+                </div>
+            </div>
+            <div class="fs-item" role="group" aria-roledescription="slide" aria-label="5 of 5: The AI Mission">
+                <div class="fs-offer">
+                    <span class="fs-title"><img src="/assets/icons/shield-compass.png" alt="" width="22" height="22">The AI Mission</span>
+                    <span class="fs-text">A 12-week course for Christian men.</span>
+                    <a class="fs-go" href="/ai-mission.html">See the course</a>
+                </div>
             </div>
         </div>
         <div class="fs-ctl" id="fs-ctl">
-            <button type="button" id="fs-prev" aria-label="Previous search">&#8249;</button>
+            <button type="button" id="fs-prev" aria-label="Previous">&#8249;</button>
             <button type="button" class="fs-dot" aria-label="Find your officials" aria-current="true"></button>
             <button type="button" class="fs-dot" aria-label="Find a local business"></button>
-            <button type="button" class="fs-dot" aria-label="Find a church"></button>
-            <button type="button" id="fs-next" aria-label="Next search">&#8250;</button>
+            <button type="button" class="fs-dot" aria-label="Personal training"></button>
+            <button type="button" class="fs-dot" aria-label="AI consulting from C5iSR"></button>
+            <button type="button" class="fs-dot" aria-label="The AI Mission"></button>
+            <button type="button" id="fs-next" aria-label="Next">&#8250;</button>
             <button type="button" class="fs-play" id="fs-play" aria-label="Pause the sliding"></button>
         </div>
     </section>
     <script>
     (function () {
-        var STEP = 3000;                                   // milliseconds each slide stays
+        var STEP = 4900, MOVE = 950;                       // one slide every 4.9 s: 0.95 s moving, about 4 s at rest
         var $ = function (id) { return document.getElementById(id); };
         var root = $('find-slide'), view = $('fs-view'), play = $('fs-play');
         var slides = [].slice.call(view.children), dots = [].slice.call(root.querySelectorAll('.fs-dot'));
@@ -213,16 +237,16 @@
             n = (n + slides.length) % slides.length;
             if (n === at) return;
             var out = slides[at], inn = slides[n];
-            slides.forEach(function (s) { s.classList.remove('go'); if (s !== out) { s.classList.remove('on'); s.style.transform = ''; } });
-            out.style.transform = 'none';
-            inn.style.transform = 'translateX(' + dir * 100 + '%)';
+            slides.forEach(function (s) { s.classList.remove('go'); if (s !== out) { s.classList.remove('on'); s.style.transform = ''; s.style.opacity = ''; } });
+            out.style.transform = 'none'; out.style.opacity = '1';
+            inn.style.transform = 'translateX(' + dir * 100 + '%)'; inn.style.opacity = '0';
             inn.classList.add('on');
             void inn.offsetWidth;
             out.classList.add('go'); inn.classList.add('go');
-            out.style.transform = 'translateX(' + -dir * 100 + '%)';
-            inn.style.transform = 'none';
+            out.style.transform = 'translateX(' + -dir * 100 + '%)'; out.style.opacity = '0';
+            inn.style.transform = 'none'; inn.style.opacity = '1';
             at = n;
-            setTimeout(function () { if (slides[at] !== out) out.classList.remove('on', 'go'); }, still ? 0 : 560);
+            setTimeout(function () { if (slides[at] !== out) { out.classList.remove('on', 'go'); out.style.opacity = ''; } }, still ? 0 : MOVE + 10);
             dots.forEach(function (d, i) { d.setAttribute('aria-current', i === n ? 'true' : 'false'); });
         }
         function run(on) {

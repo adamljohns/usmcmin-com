@@ -13,7 +13,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v4-2026-05-31';
+const SW_VERSION = 'v5-2026-12-23';
 const CORE_CACHE = 'fc-core-family-captain-' + SW_VERSION;
 const RUNTIME_CACHE = 'fc-runtime-family-captain-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/family-captain-voyage.html';
@@ -22,6 +22,7 @@ const CORE_ASSETS = [
   "/family-captain.html",
   "/family-captain-voyage.html",
   "/family-captain-tools.html",
+  "/family-captain-tool-setup.html",
   "/family-captain-sovereign.html",
   "/family-captain-heartbeat.html",
   "/family-captain-week-1.html",
@@ -31,8 +32,12 @@ const CORE_ASSETS = [
   "/family-captain-week-5.html",
   "/family-captain-week-6.html",
   "/family-captain-week-7.html",
-  "/assets/css/main.css",
-  "/assets/img/favicon.png",
+  "/assets/css/main.css?v=1209n",
+  "/assets/css/fc-nav.v1.css?v=2",
+  "/assets/img/crest-2026.png",
+  "/assets/img/family-captain/fc-mark-white.png",
+  "/assets/img/family-captain/tfc-wheel.png",
+  "/assets/icons/favicon-32.png",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
   "/assets/icons/apple-touch-icon.png"
@@ -41,10 +46,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CORE_CACHE).then((cache) =>
-      cache.addAll(CORE_ASSETS).catch((err) => {
-        // Don't fail install on a single missing asset — log and move on.
-        console.warn('[fc-sw] some core assets failed to cache', err);
-      })
+      cache.addAll(CORE_ASSETS)
     )
   );
   self.skipWaiting();

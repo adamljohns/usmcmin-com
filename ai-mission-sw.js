@@ -13,7 +13,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v5-2026-12-15';
+const SW_VERSION = 'v6-2026-12-23';
 const CORE_CACHE = 'fc-core-ai-mission-' + SW_VERSION;
 const RUNTIME_CACHE = 'fc-runtime-ai-mission-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/ai-mission-voyage.html';
@@ -33,7 +33,10 @@ const CORE_ASSETS = [
   "/ai-mission-week-10.html",
   "/ai-mission-week-11.html",
   "/ai-mission-week-12.html",
-  "/assets/css/main.css",
+  "/assets/css/main.css?v=1209n",
+  "/assets/css/course-hud.v2.css?v=1222a",
+  "/assets/js/course-hud.v2.js?v=1223a",
+  "/assets/img/crest-2026.png",
   "/assets/icons/favicon-32.png",
   "/assets/icons/icon-192.png",
   "/assets/icons/icon-512.png",
@@ -43,10 +46,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CORE_CACHE).then((cache) =>
-      cache.addAll(CORE_ASSETS).catch((err) => {
-        // Don't fail install on a single missing asset — log and move on.
-        console.warn('[fc-sw] some core assets failed to cache', err);
-      })
+      cache.addAll(CORE_ASSETS)
     )
   );
   self.skipWaiting();

@@ -68,7 +68,6 @@ const NAV = `
   </a>
   <ul class="nav-links">
     <li><a href="../../mission.html">Mission</a></li>
-    <li><a href="../../shop.html">Shop</a></li>
     <li><a href="../../books.html">Books</a></li>
     <li><a href="../../coaching.html">Coaching</a></li>
     <li><a href="../" class="active">Fitness</a></li>
@@ -103,7 +102,6 @@ const FOOTER = `
       <div class="footer-col">
         <h4>Resources</h4>
         <ul>
-          <li><a href="../../shop.html">Ministry Shop</a></li>
           <li><a href="../../books.html">Books &amp; Devos</a></li>
           <li><a href="../../coaching.html">Coaching</a></li>
           <li><a href="../../finance/">C5iSR Finance</a></li>

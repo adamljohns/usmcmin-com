@@ -2102,7 +2102,6 @@ def generate_profile(candidate, categories, meta, nav=None):
        scorecard pages reachable via index hero, footer, and direct URL. -->
   <ul class="nav-links">
     <li><a href="../../mission.html">Mission</a></li>
-    <li><a href="../../shop.html">Shop</a></li>
     <li><a href="../../books.html">Books</a></li>
     <li><a href="../../coaching.html">Coaching</a></li>
     <li><a href="../../fitness/">Fitness</a></li>

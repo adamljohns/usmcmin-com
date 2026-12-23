@@ -111,7 +111,6 @@ def render_nav(depth: int, page_basename: str, in_scorecard_subdir: bool = False
        block if/when it makes sense to reintroduce in a different form. -->
   <ul class="nav-links">
     <li><a href="{p}mission.html"{cls("Mission")}>Mission</a></li>
-    <li><a href="{p}shop.html"{cls("Shop")}>Shop</a></li>
     <li><a href="{p}books.html"{cls("Books")}>Books</a></li>
     <li><a href="{p}coaching.html"{cls("Coaching")}>Coaching</a></li>
     <li><a href="{p}fitness/">Fitness</a></li>

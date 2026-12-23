@@ -72,7 +72,7 @@
     h += '<div class="pr-cover">' +
            '<div class="ct">' + esc(coverTitle()) + '</div>' +
            '<div class="cs">' + esc(d.items.length) + ' prayers &middot; Uniting, Serving, Mentoring, and Counseling Ministries</div>' +
-           (names.me ? '<div class="cf">Prayed by ' + esc(names.me) + '</div>' : '') +
+           '<div class="cf">' + (names.me ? 'Prayed by ' + esc(names.me) : '') + '</div>' +
          '</div>';
 
     h += '<div class="pr-kicker">' + esc(d.kicker) + '</div>';
@@ -140,7 +140,16 @@
       // rebuild under the man's fingers while he is still typing.
       inp.addEventListener('blur', function () {
         var k = inp.getAttribute('data-key');
-        if (k === 'sons' || k === 'daughters') render();
+        if (k !== 'sons' && k !== 'daughters') return;
+        // A press on a button takes the focus out of this box first. Rebuilding
+        // the panel now would remove that button before the press lands, so
+        // fill in the name and rebuild once the click has arrived.
+        if (!root.querySelector(':active')) { render(); return; }
+        var kids = kidsFor();
+        if (kids.indexOf(state.child) === -1) state.child = kids[0] || null;
+        redrawText();
+        var after = function () { document.removeEventListener('click', after); render(); };
+        document.addEventListener('click', after);
       });
     });
     Array.prototype.forEach.call(root.querySelectorAll('.pr-kid'), function (b) {

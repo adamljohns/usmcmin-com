@@ -327,7 +327,10 @@
     refreshProgress();
     scoreBtn.addEventListener('click', score);
     document.getElementById('mm-clear').addEventListener('click', clearAll);
-    document.getElementById('mm-print').addEventListener('click', function () { window.print(); });
+    document.getElementById('mm-print').addEventListener('click', function () {
+      if (resultEl.hidden && answeredCount() === ITEMS.length) score();
+      window.print();
+    });
     if (answeredCount() === ITEMS.length) score();
   }
 

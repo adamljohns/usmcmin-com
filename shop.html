@@ -183,6 +183,7 @@
       function submitShopNotify(ev){
         ev.preventDefault();
         var form = document.getElementById('shopNotifyForm');
+        var note = form.parentNode.querySelector('.email-status');
         var fd = new FormData(form);
         var payload = { _subject: 'Uniting, Serving, Mentoring, and Counseling Ministries Shop — Notify Me Signup', _template: 'table', _captcha: 'false' };
         fd.forEach(function(v,k){ payload[k] = v; });
@@ -190,9 +191,14 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
-        }).catch(function(){});
-        form.style.display = 'none';
-        document.getElementById('shopNotifyThanks').style.display = 'block';
+        }).then(function(res){
+          if(!res.ok) throw new Error('Server error');
+          if(note) note.textContent = '';
+          form.style.display = 'none';
+          document.getElementById('shopNotifyThanks').style.display = 'block';
+        }).catch(function(){
+          if(note) note.textContent = 'Failed to submit. Please check your connection and try again.';
+        });
         return false;
       }
       </script>

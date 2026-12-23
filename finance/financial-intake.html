@@ -851,7 +851,7 @@ window.addEventListener('pageshow', function () { document.querySelectorAll('inp
         ];
 
         document.getElementById('summaryContent').innerHTML = rows.map(([label, val]) =>
-            `<div class="metric"><span class="metric-label">${label}</span><span class="metric-value">${val}</span></div>`
+            `<div class="metric"><span class="metric-label">${label}</span><span class="metric-value">${String(val).replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></div>`
         ).join('');
     }
 

@@ -116,6 +116,7 @@
   ];
 
   var answers = {};
+  var kept = true; // false once a save has failed: then this sitting's answers are the only true ones
   var rowsEl, progEl, resultEl, scoreBtn;
 
   function load() {
@@ -133,7 +134,8 @@
       window.localStorage.setItem(STORE, JSON.stringify({
         v: 1, saved: new Date().toISOString(), answers: answers
       }));
-    } catch (e) { /* private browsing — the page still works, it just won't remember */ }
+      kept = true;
+    } catch (e) { kept = false; /* private browsing — the page still works, it just won't remember */ }
   }
 
   function el(tag, cls, text) {
@@ -181,7 +183,14 @@
         input.setAttribute('aria-label', num + '. ' + it.t + ' — ' + s.lab);
         if (answers[it.k] === s.v) input.checked = true;
         input.addEventListener('change', function () {
+          // Another tab may have saved answers since this page opened: read
+          // them first (keeping this tab's when storage cannot be read).
+          var mine = answers;
+          if (kept) load();
+          if (!Object.keys(answers).length) answers = mine;
           answers[it.k] = s.v;
+          // Show what is saved: after another tab's answers were read, the marks on this screen follow them.
+          Array.prototype.forEach.call(rowsEl.querySelectorAll('.mm-radio'), function (r) { var v = answers[r.name.slice(3)]; r.checked = v === +r.value; r.closest('.mm-row').classList.toggle('mm-answered', !!v); });
           fs.classList.add('mm-answered');
           save();
           refreshProgress();

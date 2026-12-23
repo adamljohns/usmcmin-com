@@ -1099,13 +1099,14 @@ function getInitialState() {
   var urlState = new URLSearchParams(window.location.search).get('state');
   if (urlState) return urlState;
   // localStorage only used if user hasn't cleared it
-  var saved = localStorage.getItem('rc-state');
+  var saved = null;
+  try { saved = localStorage.getItem('rc-state'); } catch (e) {}
   if (saved) return saved;
   return null; // Will trigger welcome modal
 }
 
 function clearLocation() {
-  localStorage.removeItem('rc-state');
+  try { localStorage.removeItem('rc-state'); } catch (e) {}
   showLocationModal();
 }
 
@@ -1143,7 +1144,7 @@ function buildViewDropdown() {
 }
 
 function switchState(st) {
-  localStorage.setItem('rc-state', st);
+  try { localStorage.setItem('rc-state', st); } catch (e) {}
   var url = new URL(window.location);
   url.searchParams.set('state', st);
   window.history.pushState({}, '', url);

@@ -1280,7 +1280,7 @@
   (function loadFromUrl(){
     try {
       var p = new URL(window.location).searchParams.get('place');
-      if (!p) return;
+      if (!p || /[<>]/.test(p)) return; // no place name holds '<' or '>'
       // Format: kind:STATE[:county][:city]
       var parts = p.split(':');
       var kind = parts[0];

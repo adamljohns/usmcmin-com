@@ -22,7 +22,7 @@
     try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; }
   }
   function save(n) {
-    try { localStorage.setItem(LS, JSON.stringify(n)); } catch (e) {}
+    try { localStorage.setItem(LS, JSON.stringify(n)); return true; } catch (e) { return false; }
   }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -36,6 +36,7 @@
   }
 
   var names = load();
+  var kept = true; // false once a save has failed: then this sitting's names are the only true ones
   var state = { child: null, data: null };
 
   function fill(text) {
@@ -93,8 +94,8 @@
     if (slug !== 'wife') {
       if (kids.length) {
         h += '<div class="pr-kids" role="group" aria-label="Choose who to pray for">';
-        kids.forEach(function (k) {
-          h += '<button type="button" class="pr-kid" data-kid="' + esc(k) + '" aria-pressed="' +
+        kids.forEach(function (k, i) {
+          h += '<button type="button" class="pr-kid" id="pr-kid-' + i + '" data-kid="' + esc(k) + '" aria-pressed="' +
                (k === state.child) + '">' + esc(k) + '</button>';
         });
         h += '</div>';
@@ -122,6 +123,19 @@
     wire();
   }
 
+  // render() replaces the name boxes and buttons. When the man has gone straight
+  // on into another box (or tabbed to a button), put the focus back there, so
+  // the letters he types next are not lost.
+  function renderKeep(to) {
+    var id = to && to.id && root.contains(to) ? to.id : null;
+    var at = id && to.tagName === 'INPUT' ? to.selectionStart : null;
+    render();
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    if (at !== null) { try { el.setSelectionRange(at, at); } catch (e) {} }
+  }
+
   function field(key, label, ph) {
     return '<div class="pr-field"><label for="f-' + key + '">' + esc(label) + '</label>' +
       '<input id="f-' + key + '" data-key="' + key + '" type="text" autocomplete="off" ' +
@@ -131,24 +145,28 @@
   function wire() {
     Array.prototype.forEach.call(root.querySelectorAll('.pr-field input'), function (inp) {
       inp.addEventListener('input', function () {
+        // Another tab may have saved a name since this page opened: take the
+        // saved record first, so this write does not wipe it.
+        var saved = kept ? load() : {};
+        for (var k in saved) names[k] = saved[k];
         names[inp.getAttribute('data-key')] = inp.value;
-        save(names);
-        note('Saved on this device');
+        kept = save(names);
+        if (kept) note('Saved on this device');
         redrawText();
       });
       // Re-render only on blur for the comma lists, so the chips do not
       // rebuild under the man's fingers while he is still typing.
-      inp.addEventListener('blur', function () {
+      inp.addEventListener('blur', function (ev) {
         var k = inp.getAttribute('data-key');
         if (k !== 'sons' && k !== 'daughters') return;
         // A press on a button takes the focus out of this box first. Rebuilding
         // the panel now would remove that button before the press lands, so
         // fill in the name and rebuild once the click has arrived.
-        if (!root.querySelector(':active')) { render(); return; }
+        if (!root.querySelector(':active')) { renderKeep(ev.relatedTarget); if (document.activeElement.select) document.activeElement.select(); return; }
         var kids = kidsFor();
         if (kids.indexOf(state.child) === -1) state.child = kids[0] || null;
         redrawText();
-        var after = function () { document.removeEventListener('click', after); render(); };
+        var after = function () { document.removeEventListener('click', after); renderKeep(document.activeElement); };
         document.addEventListener('click', after);
       });
     });
@@ -165,7 +183,7 @@
     });
     var cb = document.getElementById('pr-clear');
     if (cb) cb.addEventListener('click', function () {
-      names = {}; state.child = null; save(names); render();
+      names = {}; state.child = null; kept = save(names); render();
     });
   }
 

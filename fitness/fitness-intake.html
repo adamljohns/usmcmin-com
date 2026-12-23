@@ -135,6 +135,7 @@
     .metric:last-child { border-bottom: none; }
     .metric-label { color: var(--gray); font-size: 0.9rem; }
     .metric-value { color: var(--gold); font-weight: 700; font-size: 0.9rem; text-align: right; }
+    #summaryContent .metric-value { max-width: 60%; word-break: break-word; }
 
     .hint { color: #555; font-size: 0.78rem; margin-top: 4px; font-style: italic; }
 
@@ -925,7 +926,7 @@ function buildSummary() {
     ['Mindset Band', (window.MINDSET && window.MINDSET.summaryLine()) || '—'],
   ];
   document.getElementById('summaryContent').innerHTML = rows.map(([label, val]) =>
-    `<div class="metric"><span class="metric-label">${label}</span><span class="metric-value">${val || '—'}</span></div>`
+    `<div class="metric"><span class="metric-label">${label}</span><span class="metric-value">${String(val || '—').replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span></div>`
   ).join('');
 }
 

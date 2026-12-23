@@ -56,6 +56,7 @@ STAMP_REL = 'data/.scorecard-joined'      # what the joined file was made from (
 HEAD = '_head.json'
 LAYOUT = 1
 PART_MAX_BYTES = 20_000_000               # a state file is continued in a second file above this
+GITHUB_MAX_BYTES = 104_857_600            # GitHub's own limit for one file, 100 MiB
 GIT_MAX_BYTES = 50_000_000                # nothing in data/scorecard/ may ever be bigger than this
 OTHER = '_other'                          # records whose state is not a plain two-letter code
 
@@ -368,7 +369,8 @@ def _need_split(repo=None):
 
 
 def join(repo=None):
-    _need_split(repo)
+    if not is_split(repo):                               # still, or again, one file: nothing to join
+        return joined_bytes(repo)
     files = _settle(repo)
     raw = _encode(from_parts(files))
     _write(_p(repo, JOINED_REL), raw)
@@ -413,7 +415,12 @@ def discard(repo=None):
 
 
 def check(repo=None):
-    _need_split(repo)
+    if not is_split(repo):
+        raw = joined_bytes(repo)
+        if len(raw) > GITHUB_MAX_BYTES:
+            raise ScorecardError('the single file is %s bytes; GitHub refuses files over %s.'
+                                 % (format(len(raw), ','), format(GITHUB_MAX_BYTES, ',')))
+        return 'no data/scorecard/ folder, so the single file is in use: %s bytes' % format(len(raw), ',')
     files = _read_files(repo)
     data = from_parts(files)
     big = max(files, key=lambda n: len(files[n]))
@@ -435,19 +442,24 @@ def main(argv):
         print('ok: ' + check())
     elif cmd == 'join' and not rest:
         raw = join()
-        print('wrote data/scorecard.json, %s bytes' % format(len(raw), ','))
+        print('data/scorecard.json is ready, %s bytes' % format(len(raw), ','))
     elif cmd == 'split' and (not rest or (len(rest) == 2 and rest[0] == '--from')):
         changed = split(source=rest[1] if rest else None)
         print('%d file(s) of data/scorecard/ changed%s' % (len(changed), ': ' + ', '.join(changed) if changed else ''))
         print('ok: ' + check() if not rest else 'next: python3 scorecard_store.py check')
     elif cmd == 'run' and rest:
+        _need_split()
         join()
+        before = _read_files()
         rc = subprocess.call([sys.executable] + rest)
         if rc:
             raise ScorecardError('%s ended with code %d, so nothing it wrote was folded in. Its copy is at %s.'
                                  % (rest[0], rc, os.path.relpath(discard(), REPO)))
-        changed = split()
-        print('scorecard_store: %s finished; %d file(s) of data/scorecard/ changed' % (rest[0], len(changed)))
+        split()
+        after = _read_files()
+        changed = sorted(n for n in set(before) | set(after) if before.get(n) != after.get(n))
+        print('scorecard_store: %s finished; %d file(s) of data/scorecard/ changed%s'
+              % (rest[0], len(changed), ': ' + ', '.join(changed) if changed else ''))
     elif cmd == 'sha' and not rest:
         print(sha256())
     elif cmd == 'discard' and not rest:

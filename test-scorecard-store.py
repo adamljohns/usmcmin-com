@@ -264,6 +264,8 @@ def test_behaviour():
         check('with no folder, load and save use the single file as before',
               (one / 'data/scorecard.json').read_text(encoding='utf-8') == store.dumps(mixed)
               and not store.is_split(one))
+        check('and the deploy steps, check and join, still pass on it', 'single file' in store.check(one)
+              and store.join(one) == store.dumps(mixed).encode('utf-8'))
 
 
 def test_pages():

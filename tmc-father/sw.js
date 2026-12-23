@@ -47,10 +47,9 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CORE_CACHE).then((cache) =>
-      // Don't fail the whole install if a single asset 404s.
-      cache.addAll(CORE_ASSETS).catch((err) => console.warn('[tmc-sw] some core assets failed to cache', err))
-    )
+    // All or nothing: if one listed file cannot be fetched, this install fails, the old
+    // worker and its store stay, and the browser tries again at a later visit.
+    caches.open(CORE_CACHE).then((cache) => cache.addAll(CORE_ASSETS))
   );
   self.skipWaiting();
 });

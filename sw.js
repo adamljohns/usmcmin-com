@@ -9,7 +9,7 @@
  * Bump SW_VERSION when shipping a major change so existing visitors
  * pick up the new shell on their next page navigation.
  */
-const SW_VERSION = 'v5-2026-12-02';
+const SW_VERSION = 'v6-2026-12-23';
 const CORE_CACHE = `usmcmin-core-${SW_VERSION}`;
 const RUNTIME_CACHE = `usmcmin-runtime-${SW_VERSION}`;
 
@@ -52,7 +52,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((k) => !k.endsWith(SW_VERSION))
+          .filter((k) => k.startsWith('usmcmin-') && !k.endsWith(SW_VERSION))
           .map((k) => caches.delete(k))
       )
     ).then(() => self.clients.claim())

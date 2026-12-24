@@ -48,11 +48,11 @@ Many jobs can be done alone, and I do not want to make a law out of this. A man 
 
 Then why do we go on alone? We say it is quicker. We say that nobody else will do it right. Proverbs looks behind all that and gives a harder reason: *A man who isolates himself seeks his own desire*. When I work alone nobody contradicts me, nobody shares the credit, and no one sees how far behind I am. Independence is what I call it. The verse calls it wanting my own way. And the eye, says Paul, cannot tell the hand that it has no need of it. The eye may very well *feel* that way. It is a remarkable organ. It just cannot pick anything up.
 
-To work with others will cost you something real, and you should count it. You will go slower at the beginning. You will have to explain what was perfectly clear in your head. You will have to put up with a man who hums. You must be ready to *esteem others better than himself*, which is not the same as pretending to; you have to go looking for the thing he truly does better than you, and find it, and say so. And you will have to let some of it be done differently and keep quiet about it.
+To work with others will cost you something real, and you should count it. You will go slower at the beginning. You will have to explain what was perfectly clear in your head. You will have to put up with a man who hums. You must be ready to esteem others better than yourself, which is not the same as pretending to; you have to go looking for the thing he truly does better than you, and find it, and say so. And you will have to let some of it be done differently and keep quiet about it.
 
 Nehemiah’s people were strung out along the whole wall, each family at its own section, too far apart to see one another. He did not pull them together into one crowd; the wall would never have been built. He gave them a trumpet. *Wherever you hear the sound of the trumpet*, come. That is a better picture of partnership than any meeting. Every man has his own piece of wall and works at it all day long. And every man is listening.
 
-*Principle 18 was about being faithful to one person over many years. This one is about a job. The two can go together, but you may labor beside a man for a season, and do great good, and never be close friends.*
+*Principle 18 was about being faithful to one person over many years. Here the subject is a job. The two can go together, but you may labor beside a man for a season, and do great good, and never be close friends.*
 
 ## Historical Examples
 
@@ -66,7 +66,7 @@ Nehemiah’s people were strung out along the whole wall, each family at its own
 - **Ask in plain words.** “I cannot do this alone. Will you take the left arm?” Most people have been waiting for somebody to say it.
 - **Give each one his own piece of wall.** Good partners need a section that is really theirs. If everyone is responsible for everything, meet less and divide more.
 - **Agree on a trumpet.** Decide how anyone calls for help, and that when it sounds the others come and do not first ask whose fault it was.
-- **Put it in writing.** Who does what, who decides, who pays, how it ends. A written agreement between friends is not a lack of trust. It is how friends stay friends.
+- **Put it in writing.** Who does what, who decides, who pays, how it ends. A written agreement is how friends stay friends.
 - **Let the small partner count.** Look for the one who gave the most out of the least, and thank him by name in front of the others.
 - **Tell someone how far behind you are.** If you are failing at something in private, tell one trustworthy man this week. *Woe to him who is alone when he falls*.
 
@@ -77,4 +77,4 @@ Nehemiah’s people were strung out along the whole wall, each family at its own
 3. Whom have I told, in words or by my manner, that I have no need of him?
 4. Is there someone else’s battle where I ought to be holding up an arm?
 5. Which of my partners has been giving more than I noticed?
-6. If I fell this week, who would know by Friday?
+6. If I fell this week, who would know?

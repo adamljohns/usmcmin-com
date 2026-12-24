@@ -1,0 +1,5 @@
+# About the Author
+
+Adam Johns is the owner of C5iSR LLC in Fredericksburg, Virginia. The name stands for Christ-Centered Crypto Consulting, Commerce, Investing, Stewarding, and Resourcing.
+
+The principles in this book are the operating philosophy of the company. You can find it at usmcmin.com/c5isr.

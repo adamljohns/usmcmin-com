@@ -38,9 +38,9 @@ The greater the burden you help remove from another person’s life, the greater
 >
 > **Proverbs 22:29**
 
-> You have saved our lives; let us find favor in the sight of my lord, and we will be Pharaoh’s servants.
+> Do not withhold good from those to whom it is due, When it is in the power of your hand to do so.
 >
-> **Genesis 47:25**
+> **Proverbs 3:27**
 
 ## The Argument
 
@@ -48,9 +48,9 @@ There is a man in Proverbs with a barn full of grain in a hungry year, and the w
 
 That verse settles something a lot of Christian men are uneasy about. They have picked up the idea that serving people and earning from it are two separate things, one for Sunday and one to be a little ashamed of. But an honest sale is a burden lifted at a price both men were glad to agree on. The farmer needed bread on the table and the miller needed the farmer. The profit was real, and so was the help.
 
-So stop looking for money and start looking for loads. The Samaritan did not leave Jerusalem that morning with a plan to start a ministry to robbery victims. He came where the man was, saw him, and carried him. Most good businesses begin the same way. Somebody sees a thing other people have learned to step around. The invoice that takes four hours. The mother who cannot find anyone to look after her father on a Tuesday. The machine everyone curses and nobody fixes. People stop seeing a load they have carried long enough. The man who still sees it has found his work.
+So stop looking for money and start looking for loads. The Samaritan did not set out that morning with a plan to start a ministry to robbery victims. He came where the man was, saw him, and carried him. Most good businesses begin the same way. Somebody sees a thing other people have learned to step around. The invoice that takes four hours. The mother who cannot find anyone to look after her father on a Tuesday. The machine everyone curses and nobody fixes. People stop seeing a load they have carried long enough. The man who still sees it has found his work.
 
-Job did more than wait for the need to walk in the door. He *searched out the case that I did not know*. That is a description of market research by a righteous man. He went looking for trouble he could mend. And the bigger the problem, the fewer the men who will go near it, because big problems are heavy, slow and usually boring up close. This is the real reason income tends to follow the size of the burden. The world is not short of men who want to be paid. It is short of men who will pick up the heavy end.
+Job did more than wait for the need to walk in the door. He *searched out the case that I did not know*. He was a judge at the city gate, and when a stranger’s case came before him he went and found out the facts. A man can take that habit into any trade. And the bigger the problem, the fewer the men who will go near it, because big problems are heavy, slow and usually boring up close. This is the real reason income tends to follow the size of the burden. The world is not short of men who want to be paid. It is short of men who will pick up the heavy end.
 
 Now the caution, and it is a serious one. I said *tends to*. I said *generally*. Some of the greatest burdens ever lifted were lifted by people who died poor, and some of the largest fortunes were made by adding to the load. A nurse on a night shift carries more than most men with a corner office. If you read this principle as a promise that God pays by the pound, you will end up either proud of your income or ashamed of it, and both are foolish. The command is to bear one another’s burdens. The income is what often comes along behind, and when it does not come, the command still stands.
 
@@ -60,7 +60,7 @@ One more thing. The size of a problem is measured by the person who has it, not 
 
 **Cyrus McCormick** grew up on a Virginia farm where the wheat ripened all at once and there were never enough hands. A strong man with a scythe could cut two or three acres in a day, and what was not cut in time was lost. His father had tried for years to build a machine to do it. In 1831 the son showed one that worked. It sold badly at first, two in 1840 and seven in 1842, but he kept at it, sold on credit to farmers who had no cash, and gave a written guarantee. By 1857 he had made twenty-three thousand of them. That is income following a burden lifted. But look closer at who lifted it. An enslaved man named Jo Anderson worked beside McCormick on the machine, swung the hammer at the forge, and walked beside the reaper with a rake at the trial. McCormick claimed the credit alone, and Anderson was not a free man while he did the work. Income does not always follow the one who carried the weight. When you do well by solving something, ask who else had hold of it.
 
-**Edward Jenner** was a country doctor in Gloucestershire. In May 1796 he took matter from a milkmaid’s cowpox sore, scratched it into the arm of his gardener’s eight-year-old son, and later exposed the boy to smallpox to see whether he was protected. He was. No doctor should be allowed to do that to a child today, and it is right to say so. But smallpox killed without number, and this was the beginning of the end of it. Jenner made no attempt to grow rich from the discovery. He vaccinated the poor for nothing in a hut in his garden, and his own practice suffered for the time he gave. Parliament eventually voted him thirty thousand pounds. In 1980 the world was declared free of the disease. I do not know a better case of a man solving a bigger problem, and he would have made more money staying small.
+**Edward Jenner** was a country doctor in Gloucestershire. In May 1796 he took matter from a milkmaid’s cowpox sore, scratched it into the arm of his gardener’s eight-year-old son, and later exposed the boy to smallpox to see whether he was protected. He was. No doctor should be allowed to do that to a child today, and it is right to say so. But smallpox killed without number, and this was the beginning of the end of it. Jenner made no attempt to grow rich from the discovery. He vaccinated the poor for nothing in a hut in his garden, and his own practice suffered for the time he gave. Parliament eventually voted him thirty thousand pounds. In 1980 the world was declared free of the disease. I do not know a better case of a man solving a bigger problem, and for years it cost him more than it paid.
 
 ## Practical Applications
 

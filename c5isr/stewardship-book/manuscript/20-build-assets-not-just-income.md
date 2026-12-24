@@ -14,7 +14,7 @@ Build systems that continue creating value beyond your personal labor.
 >
 > **Proverbs 24:3**
 
-> And He said, The kingdom of God is as if a man should scatter seed on the ground, and should sleep by night and rise by day, and the seed should sprout and grow, he himself does not know how.
+> And He said, “The kingdom of God is as if a man should scatter seed on the ground, and should sleep by night and rise by day, and the seed should sprout and grow, he himself does not know how.”
 >
 > **Mark 4:26–27**
 
@@ -44,17 +44,17 @@ Build systems that continue creating value beyond your personal labor.
 
 ## The Argument
 
-There are two ways to get water to a house. You can carry it, two buckets at a time, and if you are strong and the well is close you can keep a family alive that way for years. Or you can stop carrying for a season, go thirsty more than you would like, and dig a channel. The man with the buckets will have more water every day until the day the channel is finished. After that there is no comparison. And the bucket man has one more trouble: he cannot get sick.
+You may have heard the old illustration, though it is often told in order to sell you something. There are two ways to get water to a house. You can carry it, two buckets at a time, and if you are strong and the well is close you can keep a family alive that way for years. Or you can stop carrying for a season, go thirsty more than you would like, and dig a channel. The man with the buckets will have more water every day until the day the channel is finished. After that there is no comparison. And the bucket man has one more trouble: he cannot get sick.
 
 I do not look down on buckets. Most of us have to start there, and there is honor in it. A man who carries water for his children is doing what God told him to. The question is only whether anything is being dug while he carries. The woman in Proverbs 31 is my teacher in this. She *considers a field and buys it*, and then out of what she has earned she plants a vineyard. Look at the steps. She worked with her hands and made a profit. She did not eat the whole of it. She turned some of it into ground, and she put into the ground a thing that would be bearing fruit when her hands were too stiff to spin.
 
 That is an asset. Forget the accountant’s definition for a moment. An asset is anything good that goes on doing its work when you have gone to bed. A paid-off house is one. So is a set of instructions clear enough that the new man can follow it, and a well-trained crew, and a song, an orchard, a savings account, a daughter who knows how to run the books. Income you must earn again tomorrow. An asset is work that you did once and that is still being done.
 
-Christ told a story that belongs here, though He was talking about something greater. A man scatters seed, and then he sleeps by night and rises by day, and the seed sprouts and grows, and *he himself does not know how*. I would hang that over the desk of anyone who builds systems. You can dig and plant and write the manual. You cannot make a single thing grow. The farmer’s barley came up while he was snoring, and it was not his cleverness that brought it up. If you ever do own something that earns while you sleep, do not call it passive income. Somebody was awake.
+Christ told a story that belongs here, though He was talking about something greater. A man scatters seed, and then he sleeps by night and rises by day, and the seed sprouts and grows, and *he himself does not know how*. Anyone who builds systems ought to remember that. You can dig and plant and write the manual. You cannot make a single thing grow. The farmer’s barley came up while he was asleep, and it was not his cleverness that brought it up. If you ever do own something that earns while you sleep, do not call it passive income. Somebody was awake.
 
-This is why it is no small matter that the wells Isaac drank from had been dug by his father. The Philistines had filled them with dirt, and he dug them out again, and *called them by the names which his father had called them*. An asset can outlive the one who made it, but it does not look after itself. Channels silt up. Wells get stopped. The generation that inherits them has to pick up a shovel or it will be carrying buckets again. When you build something to last, you must build the person who will keep it up at the same time, or you have only built a very good ruin.
+This is why it is no small matter that the wells Isaac drank from had been dug by his father. The Philistines had filled them with dirt, and he dug them out again, and *called them by the names which his father had called them*. An asset can outlive the one who made it, but it does not look after itself. Channels silt up. Wells get stopped. The generation that inherits them has to pick up a shovel or it will be carrying buckets again. When you build something to last, you must build the person who will keep it up at the same time, or you have only built a very good ruin. *That person is the subject of Principles 21 and 31.*
 
-The Preacher saw the worst of it. He had built houses and vineyards and pools of water, and then he thought about who would get them. *Who knows whether he will be wise or a fool?* He hated his work when he thought about that. I understand him. A man who builds assets only so that his own name will go on will come to the same place in the end. But Moses had buried a whole generation in the sand, and he still prayed for God to establish the work of our hands. Twice, in case He had not heard it the first time. We dig, and He establishes. That is a good division of labor, and it lets a man sleep.
+The Preacher saw the worst of it. He had built houses and vineyards and pools of water, and then he thought about who would get them. *Who knows whether he will be wise or a fool?* He hated his work when he thought about that. I understand him. A man who builds assets only so that his own name will go on will come to the same place in the end. But Moses, in the same psalm that asked God to teach us to number our days, still prayed for Him to establish the work of our hands. He asked it twice. We dig, and He establishes. That is a good division of labor, and it lets a man sleep.
 
 ## Historical Examples
 
@@ -66,7 +66,7 @@ The Preacher saw the worst of it. He had built houses and vineyards and pools of
 
 - **Dig while you carry.** Set aside a fixed part of each week, even two hours, for work that will still be useful next year. Protect it the way you protect a paying customer.
 - **Turn the profit into ground.** When you have a good month, choose one thing to buy or build with part of it that will go on producing: a tool, a course, a reserve, a repair that ends a repeated expense.
-- **Write it once.** The next time you explain a job to someone, write it down as you go. The third time you hand out the page, you will have dug a few yards of channel.
+- **Finish the page.** Take the one-page process from Principle 15 and give it to someone who has never done the job. Stand back, say nothing, and fix the page wherever he gets stuck.
 - **Take the sickness test.** If you were in the hospital for thirty days, what would stop? Fix the most important thing on that list this quarter.
 - **Put someone young in the shop.** Name the person under thirty who is learning what you know. If you cannot name one, that is this month’s work.
 - **Clear out your father’s wells.** What did someone before you build that has been neglected: a friendship, a piece of land, a habit of family prayer? Dig it out before you start a new one.
@@ -74,7 +74,7 @@ The Preacher saw the worst of it. He had built houses and vineyards and pools of
 
 ## Reflection Questions
 
-1. If I stopped today, what that I have made would still be doing good a year from now?
+1. What have I built that is still working today without my hand on it?
 2. Am I proud of how many buckets I can carry?
 3. What have I had to explain ten times that I have never written down?
 4. Whose wells am I drinking from?

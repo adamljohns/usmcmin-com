@@ -20,6 +20,14 @@ Once a man believes that, a number of other questions begin to answer themselves
 
 Several of the principles sit close together, and I have tried to say what each one covers that its neighbor does not. Where two of them touch, I tell you which other chapter to read.
 
+## How long the job lasts
+
+The title comes from a story. A nobleman was leaving for a far country, and before he went he put money into the hands of ten servants and gave them one instruction: *Do business till I come.* He did not say when that would be. Luke tells us why Jesus told the story just then. The people around Him thought that the kingdom was going to appear at once (Luke 19:11).
+
+That is what *entrusted* means. The thing has an owner, it was put into your hands for a purpose, and a day is coming when it will be looked at. Jesus has gone, and He is coming back, and He will ask. Faithful Christians disagree about the order of events around that day, and this book does not try to settle it. The servants were not told to work out the date. They were told to do business.
+
+So I have written for a man who does not know whether he has forty years or until Thursday, and who means to look after the place the same way in either case.
+
 ## What it does not promise
 
 I will say this plainly because so many books on this shelf do not. If you do everything in these pages, you may still end up with very little money. Good men have gone broke. Job lost everything in a day, and it was not because he had managed it badly. The proverbs tell us how things generally go in the world God made, and they are true, and they were never meant to be a contract. God is not a machine that pays out when the right lever is pulled. If someone tells you that He is, put your hand over your wallet.

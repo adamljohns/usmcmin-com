@@ -58,7 +58,7 @@ Notice where Hebrews tells a runner to look. There is a great crowd in the stand
 
 And what if you have not run well? Perhaps you have come to the end of this book and what you mostly feel is late. You spent the years on your own kingdom. The children are grown. There is less time in the account than there was, and you know what you did with it. Then listen. The thief on the cross had one afternoon. The laborers who came at the eleventh hour were paid the same as all the rest. Peter wept in a courtyard and went on to feed the sheep. The word is *finish*. It is not about how you started, or even the middle. If you are reading this, your race is not over, and the next step is as available to you as it was to Paul. Put down the thing that you have been carrying. Get up and go on.
 
-One day I will hand back the keys. The desk will be cleared, someone else will have the accounts, and in a few years nobody will remember what we earned. I have tried to tell you in these pages what I believe will matter on that day, and it comes to about four words. I should like very much to hear them. I should like you to hear them too.
+One day I will hand back the keys, unless He comes for them first. The desk will be cleared, someone else will have the accounts, and in a few years nobody will remember what we earned. I have tried to tell you in these pages what I believe will matter on that day, and it comes to about four words. I should like very much to hear them. I should like you to hear them too.
 
 *Well done. Enter in.*
 

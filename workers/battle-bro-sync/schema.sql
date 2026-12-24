@@ -7,6 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
   brother_id TEXT,
   password_hash TEXT,
   reminders_off INTEGER NOT NULL DEFAULT 0,
+  email_verified INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL,
   FOREIGN KEY (brother_id) REFERENCES users(id)
@@ -48,6 +49,13 @@ CREATE TABLE IF NOT EXISTS pair_invites (
   expires_at TEXT NOT NULL,
   accepted_at TEXT,
   FOREIGN KEY (from_user_id) REFERENCES users(id)
+);
+
+-- Counts of sign-in tries and emails per window. Keys are hashed; rows are cleared after they expire.
+CREATE TABLE IF NOT EXISTS auth_limits (
+  key TEXT PRIMARY KEY,
+  hits INTEGER NOT NULL,
+  expires_at TEXT NOT NULL
 );
 
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);

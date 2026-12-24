@@ -102,7 +102,7 @@ export default {
       return cors(env, request, json({ error: 'not_found' }, 404));
     } catch (err) {
       console.error(err);
-      return cors(env, request, json({ error: 'server_error', detail: String(err && err.message || err) }, 500));
+      return cors(env, request, json({ error: 'server_error' }, 500));
     }
   },
 };
@@ -124,6 +124,50 @@ function cors(env, request, response) {
   headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   headers.set('Access-Control-Max-Age', '86400');
   return new Response(response.body, { status: response.status, headers });
+}
+
+// --- Limits on sign-in attempts and outgoing email ---------------------------
+// Counts are kept in D1 per action and per email or network address, in fixed windows.
+const LIMITS = {
+  login_email: [8, 15], login_ip: [40, 15],
+  reset_email: [5, 20], reset_ip: [20, 20],
+  mail_email: [4, 60], mail_ip: [15, 60],
+  register_ip: [10, 60],
+  pair_user: [10, 60],
+};
+
+function clientIp(request) {
+  return request.headers.get('CF-Connecting-IP') || 'unknown';
+}
+
+// Counts first, then checks, so simultaneous requests cannot slip past the limit.
+async function overLimit(env, kind, who) {
+  const [max, minutes] = LIMITS[kind];
+  const windowMs = minutes * 60 * 1000;
+  const slot = Math.floor(Date.now() / windowMs);
+  const key = await sha256Hex(kind + '|' + who + '|' + slot);
+  const row = await env.DB.prepare(
+    `INSERT INTO auth_limits (key, hits, expires_at) VALUES (?, 1, ?)
+     ON CONFLICT(key) DO UPDATE SET hits = hits + 1 RETURNING hits`
+  ).bind(key, new Date((slot + 1) * windowMs).toISOString()).first();
+  if (row && row.hits === 1) {
+    await env.DB.prepare('DELETE FROM auth_limits WHERE expires_at < ?').bind(nowIso()).run();
+  }
+  return !row || row.hits > max;
+}
+
+function tooMany() {
+  return json({ error: 'too_many_attempts', message: 'Too many tries. Wait a few minutes, then try again.' }, 429);
+}
+
+// Sign-in links and codes may be returned to the browser ONLY on a developer's own machine.
+function devLinksAllowed(env) {
+  return String(env.DEV_LOGIN_LINKS || '') === '1';
+}
+
+function sessionSecret(env) {
+  if (!env.SESSION_SECRET) throw new Error('SESSION_SECRET is not set');
+  return env.SESSION_SECRET;
 }
 
 function json(body, status = 200) {
@@ -180,7 +224,7 @@ async function requireUser(request, env) {
   if (!token) return { error: json({ error: 'unauthorized' }, 401) };
   const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare(
-    `SELECT s.user_id, s.expires_at, u.email, u.name, u.brother_id, u.password_hash
+    `SELECT s.user_id, s.expires_at, u.email, u.name, u.brother_id, u.password_hash, u.email_verified
      FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.token_hash = ?`
   ).bind(tokenHash).first();
@@ -196,13 +240,14 @@ async function requireUser(request, env) {
       name: row.name || '',
       brotherId: row.brother_id || null,
       hasPin: !!row.password_hash,
+      emailVerified: !!row.email_verified,
     },
     tokenHash,
   };
 }
 
 async function hashPassword(password, email, env) {
-  const secret = env.SESSION_SECRET || 'dev-insecure';
+  const secret = sessionSecret(env);
   return sha256Hex(secret + ':' + normalizeEmail(email) + ':' + String(password || ''));
 }
 
@@ -228,13 +273,25 @@ function sessionUserPayload(user) {
     name: user.name || '',
     brotherId: user.brother_id || null,
     hasPin: !!user.password_hash,
+    emailVerified: !!user.email_verified,
   };
 }
 
+// Called only after the man has proved he owns the email (magic link or Google).
 async function ensureUser(env, email, name) {
-  const existing = await env.DB.prepare('SELECT id, email, name, brother_id, password_hash FROM users WHERE email = ?')
+  const existing = await env.DB.prepare('SELECT id, email, name, brother_id, password_hash, email_verified FROM users WHERE email = ?')
     .bind(email).first();
   if (existing) {
+    if (!existing.email_verified) {
+      // Someone made this account before the email was proved, and it may not have been him.
+      // Drop the old PIN and every old session; he sets a new PIN after signing in.
+      await env.DB.batch([
+        env.DB.prepare('UPDATE users SET email_verified = 1, password_hash = NULL, updated_at = ? WHERE id = ?').bind(nowIso(), existing.id),
+        env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(existing.id),
+      ]);
+      existing.email_verified = 1;
+      existing.password_hash = null;
+    }
     if (name && name !== existing.name) {
       await env.DB.prepare('UPDATE users SET name = ?, updated_at = ? WHERE id = ?')
         .bind(name, nowIso(), existing.id).run();
@@ -245,9 +302,9 @@ async function ensureUser(env, email, name) {
   const id = 'u_' + randomToken(8);
   const ts = nowIso();
   await env.DB.prepare(
-    'INSERT INTO users (id, email, name, brother_id, password_hash, created_at, updated_at) VALUES (?, ?, ?, NULL, NULL, ?, ?)'
+    'INSERT INTO users (id, email, name, brother_id, password_hash, email_verified, created_at, updated_at) VALUES (?, ?, ?, NULL, NULL, 1, ?, ?)'
   ).bind(id, email, name || '', ts, ts).run();
-  return { id, email, name: name || '', brother_id: null, password_hash: null };
+  return { id, email, name: name || '', brother_id: null, password_hash: null, email_verified: 1 };
 }
 
 async function authRegister(request, env) {
@@ -258,6 +315,8 @@ async function authRegister(request, env) {
   if (!validEmail(email)) return json({ error: 'invalid_email' }, 400);
   if (!validPinOrPassword(pin)) return json({ error: 'pin_too_short', message: 'Use at least 6 characters.' }, 400);
 
+  if (await overLimit(env, 'register_ip', clientIp(request))) return tooMany();
+
   const existing = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
   if (existing) return json({ error: 'email_taken', message: 'Account exists — sign in or reset your PIN.' }, 409);
 
@@ -265,13 +324,22 @@ async function authRegister(request, env) {
   const ts = nowIso();
   const passwordHash = await hashPassword(pin, email, env);
   await env.DB.prepare(
-    'INSERT INTO users (id, email, name, brother_id, password_hash, created_at, updated_at) VALUES (?, ?, ?, NULL, ?, ?, ?)'
+    'INSERT INTO users (id, email, name, brother_id, password_hash, email_verified, created_at, updated_at) VALUES (?, ?, ?, NULL, ?, 0, ?, ?)'
   ).bind(id, email, name, passwordHash, ts, ts).run();
 
-  const user = { id, email, name, brother_id: null, password_hash: passwordHash };
+  const user = { id, email, name, brother_id: null, password_hash: passwordHash, email_verified: 0 };
   const sessionToken = await mintSession(env, user);
-  const armada = await refreshMembership(env, user);
-  return json({ ok: true, sessionToken, user: sessionUserPayload(user), armada });
+  const confirm = await issueMagicLink(request, env, email);
+  return json({
+    ok: true,
+    sessionToken,
+    user: sessionUserPayload(user),
+    armada: null,
+    confirmEmailed: !!confirm.sent,
+    message: confirm.sent
+      ? 'Account created. Open the link we emailed you to confirm your address, then set your PIN again.'
+      : 'Account created. Use the email sign-in link to confirm your address before you pair up or join an armada.',
+  });
 }
 
 async function authLogin(request, env) {
@@ -281,7 +349,11 @@ async function authLogin(request, env) {
   if (!validEmail(email)) return json({ error: 'invalid_email' }, 400);
   if (!pin) return json({ error: 'missing_pin' }, 400);
 
-  const user = await env.DB.prepare('SELECT id, email, name, brother_id, password_hash FROM users WHERE email = ?')
+  const overEmail = await overLimit(env, 'login_email', email);
+  const overIp = await overLimit(env, 'login_ip', clientIp(request));
+  if (overEmail || overIp) return tooMany();
+
+  const user = await env.DB.prepare('SELECT id, email, name, brother_id, password_hash, email_verified FROM users WHERE email = ?')
     .bind(email).first();
   if (!user) return json({ error: 'invalid_credentials' }, 401);
   if (!user.password_hash) {
@@ -313,14 +385,20 @@ async function authResetRequest(request, env) {
   const email = normalizeEmail(body.email);
   if (!validEmail(email)) return json({ error: 'invalid_email' }, 400);
 
+  const overEmail = await overLimit(env, 'mail_email', email);
+  const overIp = await overLimit(env, 'mail_ip', clientIp(request));
+  if (overEmail || overIp) return tooMany();
+
   const user = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
   if (!user) {
     // Don't leak whether email exists
     return json({ ok: true, message: 'If that email is registered, a reset code was sent.' });
   }
 
-  const code = randomToken(3).slice(0, 8).toUpperCase();
+  const code = randomToken(5).toUpperCase();
   const tokenHash = await sha256Hex(code + ':' + email);
+  // Only the newest code works.
+  await env.DB.prepare('DELETE FROM reset_tokens WHERE email = ?').bind(email).run();
   await env.DB.prepare(
     'INSERT INTO reset_tokens (token_hash, email, expires_at, used_at) VALUES (?, ?, ?, NULL)'
   ).bind(tokenHash, email, plusMs(MAGIC_TTL_MS)).run();
@@ -342,7 +420,7 @@ async function authResetRequest(request, env) {
   }
 
   const out = { ok: true, message: 'If that email is registered, a reset code was sent.' };
-  if (!env.RESEND_API_KEY) out.devResetCode = code;
+  if (devLinksAllowed(env)) out.devResetCode = code;
   return json(out);
 }
 
@@ -353,6 +431,10 @@ async function authResetConfirm(request, env) {
   const pin = String(body.pin || body.password || '').trim();
   if (!validEmail(email) || !code) return json({ error: 'invalid_request' }, 400);
   if (!validPinOrPassword(pin)) return json({ error: 'pin_too_short' }, 400);
+
+  const overEmail = await overLimit(env, 'reset_email', email);
+  const overIp = await overLimit(env, 'reset_ip', clientIp(request));
+  if (overEmail || overIp) return tooMany();
 
   const tokenHash = await sha256Hex(code + ':' + email);
   const row = await env.DB.prepare(
@@ -366,8 +448,10 @@ async function authResetConfirm(request, env) {
   const ts = nowIso();
   await env.DB.batch([
     env.DB.prepare('UPDATE reset_tokens SET used_at = ? WHERE token_hash = ?').bind(ts, tokenHash),
-    env.DB.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE email = ?')
+    // The code went to his inbox, so the email is proved. Old sessions end with the old PIN.
+    env.DB.prepare('UPDATE users SET password_hash = ?, email_verified = 1, updated_at = ? WHERE email = ?')
       .bind(passwordHash, ts, email),
+    env.DB.prepare('DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = ?)').bind(email),
   ]);
   return json({ ok: true, message: 'PIN updated — sign in with your new PIN.' });
 }
@@ -407,10 +491,12 @@ async function sendMagicEmail(env, to, magicUrl) {
   return { sent: true };
 }
 
-async function authRequest(request, env) {
-  const body = await readJson(request);
-  const email = normalizeEmail(body.email);
-  if (!validEmail(email)) return json({ error: 'invalid_email' }, 400);
+// Makes a sign-in link and emails it. The link itself never goes back to whoever asked,
+// even when the email fails: anyone can type another man's address.
+async function issueMagicLink(request, env, email) {
+  const overEmail = await overLimit(env, 'mail_email', email);
+  const overIp = await overLimit(env, 'mail_ip', clientIp(request));
+  if (overEmail || overIp) return { sent: false, limited: true };
 
   const token = randomToken(24);
   const tokenHash = await sha256Hex(token);
@@ -419,19 +505,24 @@ async function authRequest(request, env) {
   ).bind(tokenHash, email, plusMs(MAGIC_TTL_MS)).run();
 
   const appOrigin = (env.APP_ORIGIN || 'https://usmcmin.com').replace(/\/$/, '');
-  const magicUrl = appOrigin + '/family-captain/battle-bro-form/viewform.html?magic=' + encodeURIComponent(token);
-  const mail = await sendMagicEmail(env, email, magicUrl);
+  const url = appOrigin + '/family-captain/battle-bro-form/viewform.html?magic=' + encodeURIComponent(token);
+  if (devLinksAllowed(env)) return { sent: false, url };
+  const mail = await sendMagicEmail(env, email, url);
+  return { sent: !!mail.sent };
+}
 
-  const out = {
-    ok: true,
-    emailed: !!mail.sent,
-    message: mail.sent
-      ? 'Check your email for the sign-in link.'
-      : 'Sign-in link created. Email delivery is not configured yet — use the returned link in development.',
-  };
-  // Only expose the raw link when Resend is not configured (local/dev).
-  if (!mail.sent) out.devMagicUrl = magicUrl;
-  return json(out);
+async function authRequest(request, env) {
+  const body = await readJson(request);
+  const email = normalizeEmail(body.email);
+  if (!validEmail(email)) return json({ error: 'invalid_email' }, 400);
+
+  const link = await issueMagicLink(request, env, email);
+  if (link.limited) return tooMany();
+  if (link.url) return json({ ok: true, emailed: false, message: 'Development link created.', devMagicUrl: link.url });
+  if (!link.sent) {
+    return json({ error: 'email_failed', message: 'The sign-in email did not go out. Try again in a few minutes.' }, 502);
+  }
+  return json({ ok: true, emailed: true, message: 'Check your email for the sign-in link.' });
 }
 
 async function authVerify(request, env) {
@@ -555,6 +646,8 @@ async function syncPut(request, env) {
 async function pairInvite(request, env) {
   const auth = await requireUser(request, env);
   if (auth.error) return auth.error;
+  if (!auth.user.emailVerified) return needsConfirm();
+  if (await overLimit(env, 'pair_user', auth.user.id)) return tooMany();
   const body = await readJson(request);
   const toEmail = normalizeEmail(body.email);
   if (!validEmail(toEmail)) return json({ error: 'invalid_email' }, 400);
@@ -592,9 +685,15 @@ async function pairInvite(request, env) {
   return json({ ok: true, code, acceptUrl, toEmail });
 }
 
+function needsConfirm() {
+  return json({ error: 'email_not_confirmed', message: 'Confirm your email first: ask for the sign-in link and open it.' }, 403);
+}
+
 async function pairAccept(request, env) {
   const auth = await requireUser(request, env);
   if (auth.error) return auth.error;
+  if (!auth.user.emailVerified) return needsConfirm();
+  if (await overLimit(env, 'pair_user', auth.user.id)) return tooMany();
   const body = await readJson(request);
   const code = String(body.code || '').trim().toUpperCase();
   if (!code) return json({ error: 'missing_code' }, 400);
@@ -606,7 +705,7 @@ async function pairAccept(request, env) {
   if (invite.accepted_at) return json({ error: 'already_accepted' }, 400);
   if (invite.expires_at < nowIso()) return json({ error: 'invite_expired' }, 400);
   if (normalizeEmail(invite.to_email) !== auth.user.email) {
-    return json({ error: 'invite_email_mismatch', expected: invite.to_email }, 403);
+    return json({ error: 'invite_email_mismatch' }, 403);
   }
   if (invite.from_user_id === auth.user.id) return json({ error: 'cannot_pair_self' }, 400);
 
@@ -830,6 +929,8 @@ async function seedArmadaOwner(env) {
 // Re-derives membership from the allowlist every time. Removal takes effect on the next request.
 async function refreshMembership(env, user) {
   await seedArmadaOwner(env);
+  // A typed-in email proves nothing. No armada until the man has opened a link sent to it.
+  if (!(user.emailVerified || user.email_verified)) return null;
   const email = normalizeEmail(user.email);
   const row = await env.DB.prepare(
     `SELECT l.armada_id, l.role, a.name
@@ -1046,7 +1147,7 @@ async function hmacHex(secret, message) {
 }
 
 async function unsubscribeToken(env, userId) {
-  return (await hmacHex(env.SESSION_SECRET || 'dev-insecure', 'reminders-off:' + userId)).slice(0, 32);
+  return (await hmacHex(sessionSecret(env), 'reminders-off:' + userId)).slice(0, 32);
 }
 
 function htmlPage(title, message, status = 200) {

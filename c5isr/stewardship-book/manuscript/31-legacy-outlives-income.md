@@ -1,0 +1,78 @@
+# 31. Legacy Outlives Income
+
+The greatest investments are often invisible: children, marriages, disciples, churches, communities.
+
+## Scripture
+
+> A good man leaves an inheritance to his children’s children, But the wealth of the sinner is stored up for the righteous.
+>
+> **Proverbs 13:22**
+
+> That the generation to come might know them, The children who would be born, That they may arise and declare them to their children, That they may set their hope in God, And not forget the works of God, But keep His commandments.
+>
+> **Psalm 78:6–7**
+
+> And these words which I command you today shall be in your heart. You shall teach them diligently to your children, and shall talk of them when you sit in your house, when you walk by the way, when you lie down, and when you rise up.
+>
+> **Deuteronomy 6:6–7**
+
+> When all that generation had been gathered to their fathers, another generation arose after them who did not know the LORD nor the work which He had done for Israel.
+>
+> **Judges 2:10**
+
+> For I have told him that I will judge his house forever for the iniquity which he knows, because his sons made themselves vile, and he did not restrain them.
+>
+> **1 Samuel 3:13**
+
+> I have no greater joy than to hear that my children walk in truth.
+>
+> **3 John 4**
+
+> when I call to remembrance the genuine faith that is in you, which dwelt first in your grandmother Lois and your mother Eunice, and I am persuaded is in you also.
+>
+> **2 Timothy 1:5**
+
+> Behold, children are a heritage from the LORD, The fruit of the womb is a reward.
+>
+> **Psalm 127:3**
+
+## The Argument
+
+It took one generation. Joshua had led them over the river, and the walls had come down, and every family had its land. The old soldiers died, one after another, full of years. And then comes a verse with no blood in it and no battle, which I think is the most frightening one in the book of Judges: *another generation arose after them who did not know the LORD*. Nobody had attacked them. They had inherited everything, houses and vineyards and a country, and somewhere between the father’s table and the son’s the one thing that mattered had not been passed along. I expect that the fathers were very busy. There was a lot of land to clear.
+
+*A good man leaves an inheritance to his children’s children*. It is right to begin with the plain meaning, because it has a plain meaning. Leave them something. Leave the land without a debt on it, a will that can be read, money for a grandchild’s schooling. A man who loves his family thinks about them after he is dead. But you will notice that the proverb goes right over the heads of the children and lands on the grandchildren. And you cannot reach your grandchildren with money alone. Between you and them there is somebody standing, and whatever you send has to pass through his hands. If he is a fool it will stop there. So the real estate you are dealing in is your son.
+
+That is the difference between leaving something *to* people and leaving something *in* them. What you leave to them gets divided. It is taxed and argued over, and sooner or later it is spent. What you leave in them goes on into rooms that you will never enter. Paul looked at young Timothy and saw a faith *which dwelt first in your grandmother Lois*. She had no idea. She was an old lady in a town in Turkey, teaching a little boy his verses. She thought that she was looking after her grandson, and she was working on the New Testament.
+
+How is it done? Moses tells you, and it is so ordinary that we keep passing over it, looking for something better. Talk to them *when you sit in your house, when you walk by the way, when you lie down, and when you rise up*. In the truck. At bedtime. Over eggs. There is no program in it. What it requires is that the words be in *your* heart first, and that you be there. I put that second one in because I believe it is where most good men fail. We mean to do it. We are earning the inheritance, and they will thank us for it some day. Eli was a priest, and a kind man, and his boys were a disgrace, and God did not charge him with having taught them wrong. He said, *he did not restrain them*. He knew about it and he had been meaning to say something.
+
+Now it would be cruel to stop there, because some of you did speak, and were there, and prayed, and your son is far from God tonight. You are not Eli. Children are not a crop. They are people, and they can say no to you just as Adam did to a perfect Father. You were told to be faithful with them. You were not told that you could make it come out. Keep the porch light on. Psalm 78 was written for families that had already failed once, and its whole hope is that *the generation to come might know*.
+
+And not every legacy has your last name. Paul had no children that we ever hear of. John, an old man writing to a friend, says that he has no greater joy than to hear that his children walk in truth, and he does not mean the ones he had raised. There are men with no sons who have left forty. Look around your church next Sunday. There is a boy there with nobody sitting beside him.
+
+You can work it out for yourself. Think of your own great-grandfather. What did he earn, the year he was forty? You have no idea, and neither does anyone else alive. Now, what was he *like*? Very likely you know a little. He was hard, or he sang, or he prayed. It came down to you somehow. That is what lasts, and they are taking it down about you right now.
+
+## Historical Examples
+
+**Susanna Wesley** had nineteen children in an English rectory, and buried nine of them. Her husband Samuel was a clergyman, sincere and difficult, and he could not manage money; in 1705 he was put in jail over a debt of some thirty pounds. She taught the children to read herself. In a letter to him she explained how she did the rest of it. She took what time she could find each night to talk with one child alone: Molly on Monday, Hetty on Tuesday, and on through the week. “Thursday, with Jacky,” she wrote, and “Saturday, with Charles.” She said that she looked on every soul left in her care as a talent committed to her under a trust. Nobody would have called it a career. Jacky was John Wesley, who preached to a nation, and Charles wrote hymns you probably sang last month. She was not a soft mother; she taught them to fear the rod and to cry softly, and I would not do it all her way. And it did not come out the same for all of them. Hetty, the Tuesday child, ran off, came back expecting a baby, and was hurried into a marriage that made her miserable. The same mother, the same kind of evening. She was faithful with all of them. What it became was not in her hands.
+
+**Cornelius Vanderbilt** died in January 1877 with about a hundred million dollars, more than any American had ever had. He left nearly all of it to one son, William, because he wanted it kept together. William’s sisters got some hundreds of thousands apiece. Another son, Cornelius Jeremiah, was epileptic and a gambler, and had once been committed to an asylum. He got the income from a trust, and would lose it if he misbehaved. Three of the children went to court over the will, and the family’s worst secrets were read out in the newspapers for over a year. Cornelius Jeremiah shot himself in a hotel in 1882. William doubled the money in eight years, and died. After that they spent it. They built palaces along Fifth Avenue, and within seventy years of the old man’s death every one of those great houses was gone. One of his grandsons said that inherited wealth was a real handicap to happiness. His biographer thinks that the Commodore has been painted blacker than he was, and that he never did quite give up on the troubled son. I hope so. And one gift is still working. In 1873 he gave a million dollars to start a university in Tennessee, for people he had never met, in a part of the country that had lately been at war with his own. Of everything he left, that is the piece that was still growing a hundred years later. It was left *in* somebody.
+
+## Practical Applications
+
+- **Give each one a night.** Take Susanna’s calendar. Once a week, each child or grandchild gets you alone, with nothing in your hand.
+- **Write the two wills.** Have a proper one drawn up for the property. Then write another, a letter: what you believe, what you got wrong, what you hope for them. Put them in the same envelope.
+- **Say the thing you have been meaning to say.** If you know about something, as Eli did, do it this week. Do it kindly and do not put it off.
+- **Pray for them by name, two generations down.** Include the ones who are not born. Tell them later that you did it.
+- **Teach them the money before you leave them the money.** Show them the books. Let them give some of it away with you. Let them lose a little while it is small.
+- **Love their mother.** It is the longest lesson they will ever sit through. If you are no longer married, speak of her with honor.
+- **Adopt a pew.** If you have no children, or yours are grown, find one who needs a man to notice him, and be at his ball game.
+
+## Reflection Questions
+
+1. If my family got all of my money and none of my faith, what would they have in fifty years?
+2. What am I certain that my children know about me? What do I only hope they know?
+3. What have I been meaning to say?
+4. Who was my Lois, and have I thanked God for her?
+5. Whose child, not my own, might remember my name?
+6. What will they say I was *like*?

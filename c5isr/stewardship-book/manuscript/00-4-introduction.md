@@ -20,13 +20,17 @@ Once a man believes that, a number of other questions begin to answer themselves
 
 Several of the principles sit close together, and I have tried to say what each one covers that its neighbor does not. Where two of them touch, I tell you which other chapter to read.
 
-## How long the job lasts
+## What the title means
 
-The title comes from a story. A nobleman was leaving for a far country, and before he went he put money into the hands of ten servants and gave them one instruction: *Do business till I come.* He did not say when that would be. Luke tells us why Jesus told the story just then. The people around Him thought that the kingdom was going to appear at once (Luke 19:11).
+*You have been entrusted.* It is said to you, and it is already true. Nobody asked whether you wanted the job. The house, the trade, the years and the people were put into your hands, and what is left to settle is what you will do with them. Whatever has been entrusted to a man has an Owner, it was given to him for a purpose, and a day is coming when it will be looked at.
 
-That is what *entrusted* means. The thing has an owner, it was put into your hands for a purpose, and a day is coming when it will be looked at. Jesus has gone, and He is coming back, and He will ask. Faithful Christians disagree about the order of events around that day, and this book does not try to settle it. The servants were not told to work out the date. They were told to do business.
+Jesus told a story about that day. A nobleman was leaving for a far country, and before he went he put money into the hands of ten servants and gave them one instruction: *Do business till I come.* He did not say when that would be. Luke tells us why Jesus told the story just then. The people around Him thought that the kingdom was going to appear at once (Luke 19:11).[^00-1]
 
-So I have written for a man who does not know whether he has forty years or until Thursday, and who means to look after the place the same way in either case.
+Jesus has gone, and He is coming back, and He will ask. Faithful Christians disagree about the order of events around that day, and this book does not try to settle it. The servants were not told to work out the date. They were told to do business.[^00-2]
+
+Notice what happened to the ones who did. They were not thanked and sent home. When the nobleman came back he put whole cities into their hands (Luke 19:17). The toil of this life comes to an end, but the trust does not. It gets larger. That is why I say that we *prepare* for His return. A man who learns to look after a little of what is God’s is being made ready for more of it.
+
+So I have written for a man who does not know whether that day is forty years off or Thursday, and who wants to be found ready either way.
 
 ## What it does not promise
 
@@ -41,3 +45,9 @@ I wrote it for Christian men who lead a household or a small business, or both, 
 I also wrote it for my own children and grandchildren, to be read thirty years from now. Some of the examples will be old by then, and there will be new ways to lose money that I have not thought of. The text of Scripture will be the same. That is why I have argued from it and not just decorated with it, and it is why each chapter begins there.
 
 So this is not a list of business tricks. It is a philosophy of stewardship that happens to produce good businesses. If you came for the businesses, you are welcome here. I hope that you will stay for the rest of it.
+
+## Notes
+
+[^00-1]: John Calvin, *Commentary on Matthew, Mark, Luke*, volume 2, on Luke 19:12, takes the far country to mean the long absence of Christ, from His death to His last coming. He adds that it would be wrong for the servants to sit idle in the meantime.
+
+[^00-2]: The London Baptist Confession of 1689, chapter 32, paragraph 3, says that the day is kept unknown to men so that they may “be always watchful.” See also Matthew 24:36–46; Acts 1:6–8; and 1 Thessalonians 5:1–11.

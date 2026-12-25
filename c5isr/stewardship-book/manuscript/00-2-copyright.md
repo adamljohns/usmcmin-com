@@ -1,12 +1,14 @@
 # Copyright
 
-**Entrusted Until He Returns: 33 Principles for Managing What Belongs to God**
+**You Have Been Entrusted: 33 Principles for Managing God’s Resources as We Prepare for His Return**
+
+A C5iSR Stewardship Manual
 
 Copyright © 2026 Adam Johns. All rights reserved.
 
 Published by C5iSR LLC, Fredericksburg, Virginia.
 
-First edition, version 1.1, December 2026.
+First edition, version 1.2, December 2026.
 
 No part of this book may be copied, stored, or passed on in any form without written permission from the publisher, except for short quotations in a review, a sermon, or a lesson.
 
@@ -18,4 +20,4 @@ This book gives general teaching. It is not legal, tax, accounting, or investmen
 
 Nothing in this book promises that you will make money. All investing carries the risk of loss.
 
-The historical examples are drawn from the sources listed at the back. People and companies are named to teach from what is on record, and naming them does not mean that they endorse this book.
+The historical examples are drawn from the sources given in the notes at the end of each principle. People and companies are named to teach from what is on record, and naming them does not mean that they endorse this book.

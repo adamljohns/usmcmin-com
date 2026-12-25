@@ -1,10 +1,12 @@
-# Entrusted Until He Returns
+# You Have Been Entrusted
 
-## 33 Principles for Managing What Belongs to God
+## 33 Principles for Managing God’s Resources as We Prepare for His Return
 
 **Adam Johns**
 
 C5iSR LLC
+
+*A C5iSR Stewardship Manual*
 
 *Moreover it is required in stewards that one be found faithful.*
 

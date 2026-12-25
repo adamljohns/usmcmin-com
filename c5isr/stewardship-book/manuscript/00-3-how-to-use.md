@@ -10,6 +10,7 @@ Every chapter is built the same way.
 - **Historical Examples** are two people, or sometimes a company or a town. Most of them got part of it right. I have left the flaws in, because a man you can only admire is not much help to you.
 - **Practical Applications** are seven things to do. Pick one. A man who tries all seven by the weekend will be doing none of them in a month.
 - **Reflection Questions** are for a pencil and an honest quarter of an hour.
+- **Notes** at the end say where things come from, so that you can check me. They also point to other passages of Scripture, and to older Christians who said it before I did. You can skip them and lose nothing of the argument.
 
 ## Three ways to read it
 

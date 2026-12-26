@@ -2,7 +2,7 @@
 
 ## 33 Principles for Managing God’s Resources as We Prepare for His Return
 
-**Adam Johns**
+**Adam L. Johns**
 
 C5iSR LLC  
 Christ-Centered Crypto Consulting, Commerce, Investing, Stewarding, and Resourcing

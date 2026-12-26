@@ -4,11 +4,11 @@
 
 A C5iSR Stewardship Manual
 
-Copyright © 2026 Adam Johns. All rights reserved.
+Copyright © 2026 Adam L. Johns. All rights reserved.
 
 Published by C5iSR LLC, Fredericksburg, Virginia.
 
-First edition, version 1.6, December 2026.
+First edition, version 1.7, December 2026.
 
 No part of this book may be copied, stored, or passed on in any form without written permission from the publisher, except for short quotations in a review, a sermon, or a lesson.
 

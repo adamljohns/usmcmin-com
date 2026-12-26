@@ -42,7 +42,7 @@ Real wealth is measured by options, margin, peace, and generosity, not possessio
 
 ## The Argument
 
-Two men on the same street earn the same money. One has a boat, a truck he makes payments on, and a kitchen that was in a magazine. The other drives something eleven years old. In March the company offers them both the same thing: sign off on numbers you know to be wrong, or clean out your desk. Which one is rich? You will find out by Friday, because only one of them can afford to say no.
+Two men on the same street earn the same money. One has a boat, a truck he makes payments on, and a kitchen that was in a magazine. The other drives something eleven years old. In March the company offers them both the same thing: sign off on numbers you know to be wrong, or clean out your desk. Both of them have to say no, whatever it costs. But only one of them can do it and still make the house payment. Which one is rich? You will find out by Friday.
 
 That is what I mean by wealth as freedom. It is not a feeling and it is not a figure. It is the number of right things you are able to do without asking permission from your payments. *There is one who makes himself rich, yet has nothing*, says Solomon, and he had seen a good many of them at court. The verse is about display. It describes a man who has put on riches the way you put on a coat, and there is nobody inside it.
 
@@ -50,7 +50,9 @@ Status is an odd thing to buy, if you think about how it works. You pay for it, 
 
 Freedom works the other way around. Nobody sees it. The eleven-year-old truck does not announce that its owner could take six months to nurse his father, or tell a crooked client to find someone else, or move to the mission field in the fall. Proverbs says it is better to be slighted and have a servant than to honor yourself and lack bread. In plain words: let them think less of you, and eat.
 
-But here I have to be careful, because there is a kind of book that stops at this point. It tells you to get free, retire early, answer to no one and sit on a beach. Scripture will not leave it there. *You were bought at a price*, Paul says, and do not become slaves of men. Both halves count. You already belong to Someone, so you are not to sell yourself to men. Then he tells the Galatians what liberty is for: not for the flesh, but *through love serve one another*. A Christian man does not get free in order to be left alone.[^11-2] He gets free so that when God says go, there is nothing holding on to his coat.
+But here I have to be careful, because there is a kind of book that stops at this point. It tells you to get free, retire early, answer to no one and sit on a beach. Scripture will not leave it there. *You were bought at a price*, Paul says, and do not become slaves of men. Both halves count. You already belong to Someone, so you are not to sell yourself to men. In the verse before, Paul tells the slave, a man with no say over his own day, that he is already the Lord’s freedman (1 Corinthians 7:22). That is the freedom that counts, and no bank balance gives it or takes it away. What I am calling freedom in this chapter is smaller. It is room to obey, and riches can take it from a man as easily as debt can.
+
+Then Paul tells the Galatians what liberty is for: not for the flesh, but *through love serve one another*. A Christian man does not get free in order to be left alone.[^11-2] He gets free so that when God says go, there is nothing holding on to his coat.
 
 Christ told a story about that. A man gave a great supper and the guests sent their regrets. One had bought a piece of ground. Another had bought five yoke of oxen. These were not wicked purchases, and they were not poor men. They owned things, and the things had plans for their evening. So here is the best test I know for whether a possession is wealth. When the invitation comes, will it let you go?[^11-3]
 

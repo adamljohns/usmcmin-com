@@ -68,7 +68,7 @@ One argument per chapter, with its lead passage and two examples. Every example 
 
 **25. Collaboration Beats Isolation.** The man who falls alone stays down. Pride calls that independence. Lead: Ecclesiastes 4:9-10. Examples: Booker T. Washington and Julius Rosenwald's schools; William Shockley.
 
-## Part VI: Perspective
+## Part VI: Eternal Perspective
 
 **26. Play Faithfully.** Prepare the horse, then leave the battle with God. Lead: Proverbs 21:31. Examples: Eric Liddell; William Carey after the 1812 fire.
 

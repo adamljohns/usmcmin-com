@@ -2,7 +2,7 @@
 
 Income generally follows value.
 
-The greater the burden you help remove from another person’s life, the greater the opportunity to create wealth.
+The greater the burden you help remove from another person’s life, the greater the opportunity to create wealth. But the command to help carry it stands, whether or not the income comes.
 
 ## Scripture
 

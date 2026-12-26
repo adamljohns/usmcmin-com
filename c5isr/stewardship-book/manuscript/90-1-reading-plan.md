@@ -114,7 +114,7 @@ Today: Write down the names of the people you spend the most time with.
 Read: Exodus 17:8–16; Ecclesiastes 4:7–12.\
 Today: Ask somebody for help with one thing, in plain words.
 
-## Part VI: Perspective
+## Part VI: Eternal Perspective
 
 **Day 26. Play Faithfully**\
 Read: Daniel 3; Habakkuk 3:16–19.\

@@ -56,7 +56,7 @@ So go and look. Nehemiah did not write a report on the walls of Jerusalem from w
 
 You have to decide what to measure, and you must be ready for the measure to go against you. Most men look at the numbers that flatter them. Sales are up. Well, are you being paid? Attendance is up. Is anyone being changed? *Test all things*, the apostle says, and hold fast what is good. The hard part is that a man who tests all things will sometimes find that what he was sure of, and proud of, is not on the good side of the page.
 
-Which is why the first field to inspect is your own. Let us search out and examine *our* ways, Jeremiah wrote, sitting in the ruins. You will earn the right to look over another man’s work by letting somebody look over yours.[^16-2] And remember that the master in Luke 16 called his manager in and said, give an account. That day is on every steward’s calendar.[^16-3] A weekly review is only practice for it.
+Which is why the first field to inspect is your own. Let us search out and examine *our* ways, Jeremiah wrote, sitting in the ruins. You will earn the right to look over another man’s work by letting somebody look over yours.[^16-2] And remember that the master in Luke 16 called his manager in and said, give an account. That day is on every steward’s calendar.[^16-3] Do not wait until then to find out what you owe and what you are owed. Write it down now, the losses along with the gains. A weekly review is only practice for that day.
 
 *What to do about the man, when the work is wrong, is Principle 21.*
 
@@ -68,11 +68,11 @@ Which is why the first field to inspect is your own. Let us search out and exami
 
 ## Practical Applications
 
-- **Pick three numbers.** For your work, and for your house, choose the three figures that would tell you first if something were going wrong. Look at them on the same day every week.
+- **Write down what you were given.** One page: the money, the debts, the property, the people who depend on you, the hours in your week. You cannot give an account of something you never counted. Bring it up to date every three months.
+- **Pick three numbers.** For your work, and for your house, choose the three figures that would tell you first if something were going wrong. Look at them on the same day every week. Make one of them a number that could embarrass you, like late payments or hours at home.
 - **Go and see.** Once a week leave the desk and look at the work with your own eyes: the job site, the stockroom, your son’s algebra. Ask, “Show me,” before you ask, “How’s it going?”
 - **Tell people in advance what you will look for.** An inspection should never be a trap. If they know the standard, most of them will meet it before you arrive.
 - **End with a blessing.** Name one thing that was done right, exactly, and to the person who did it. Do not skip this because you are in a hurry to get to the corrections.
-- **Include one number that could embarrass you.** Late payments, returns, hours at home. If every figure on your page makes you look good, you have picked the wrong figures.
 - **Fix it while it is small.** When you find a stone out of the wall, put it back that day. Do not write it down for the quarterly meeting.
 - **Hand someone your own books.** Give one honest man leave to look at your accounts, your calendar and your phone, and to ask about them.
 

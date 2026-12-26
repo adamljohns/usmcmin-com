@@ -14,7 +14,7 @@ The thirty-three principles in this book are the operating philosophy of C5iSR L
 
 ## What this book argues
 
-It makes one argument, and everything else follows from it. You do not own what you have. You are looking after it for Someone who does, and He will ask you about it.
+It makes one argument, and everything else follows from it. You do not own what you have. You are looking after it for Someone who does, and He will ask you about it. So good stewardship is not the same as getting the largest return. It is putting what you were given where its Owner wants it.
 
 Once a man believes that, a number of other questions begin to answer themselves. He knows why his character matters more than his return, and why the first dollar goes where it goes. That is Part I. He sees that time was entrusted to him on the same terms as money, and that there is less of it. That is Part II. He can build wealth without being owned by it (Part III). He can run a business that tells the truth and still stands up when he is not in the room (Part IV). He looks at the people who work for him and sees that they are the most valuable thing he will ever be handed (Part V). And he can lose, or win, or grow old, without losing his footing, because he was never working for the score (Part VI).
 
@@ -37,6 +37,8 @@ So I have written for a man who does not know whether that day is forty years of
 I will say this plainly because so many books on this shelf do not. If you do everything in these pages, you may still end up with very little money. Good men have gone broke. Job lost everything in a day, and it was not because he had managed it badly. The proverbs tell us how things generally go in the world God made, and they are true, and they were never meant to be a contract. God is not a machine that pays out when the right lever is pulled. If someone tells you that He is, put your hand over your wallet.
 
 What I can tell you is that a steward is never asked how much there was. He is asked whether he was faithful with it. Every man reading this can be that, starting today, with whatever is in front of him.
+
+So here is a question to put to every chapter. *Would this still be true, and still worth doing, if it cost me money?* Some of what follows is God’s command, and the answer is yes. Some of it is wisdom that usually holds. A little of it is only good business sense, and where that is so I have tried to tell you.
 
 ## Whom I wrote it for
 

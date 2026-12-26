@@ -54,6 +54,8 @@ The second kind cares very much, about nothing else. He manages how things look.
 
 Daniel shows the way between. His rivals went through his whole public life looking for a charge. They had motive, time and access to the files. All they could find was that he prayed. That is the reputation to want, one that will stand being gone through by people who hate you. You do not get it by watching your image. You get it by doing the right thing in the places where no one would ever have looked, so that when somebody finally does look, there is nothing there but more of the same.
 
+You can also lose a good name for doing right. Joseph did, on a lie, and went to prison for it (Genesis 39:20). If it ever comes to a choice between the name and the conscience, keep the conscience. God is able to look after the name.
+
 So guard it, the way you would guard money that belongs to someone else.[^19-3] Because it does. Your father’s name is in it, and your children will have to carry it, and if you are known as a Christian there is another Name on it as well, and that one was never yours to spend.
 
 ## Historical Examples

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T23:08:00.694151+00:00",
+  "generated": "2026-12-26T23:41:01.658695+00:00",
   "totals": {
     "agents": 17,
     "operational": 14,
@@ -12,8 +12,8 @@
   "health": {
     "cron": {
       "enabled": 130,
-      "ran26h": 55,
-      "delivered": 22,
+      "ran26h": 53,
+      "delivered": 21,
       "fails": []
     },
     "cron_source": "openclaw.sqlite + hermes/cron/jobs.json",
@@ -129,7 +129,7 @@
       "n_jobs": 52,
       "n_enabled": 37,
       "err": 0,
-      "last_ms": 1798326000022,
+      "last_ms": 1798327800180,
       "status": "operational",
       "accomplishments": [
         {
@@ -566,11 +566,23 @@
           "expr": "*/15 * * * *",
           "tz": "America/New_York",
           "channel": "last",
-          "last_ms": 1798326000022,
+          "last_ms": 1798327800180,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 22606,
+          "dur_ms": 17044,
           "model": null
+        },
+        {
+          "name": "Fleet write-back sweep (daily 18:10 ET)",
+          "enabled": true,
+          "expr": "10 18 * * *",
+          "tz": "America/New_York",
+          "channel": "telegram",
+          "last_ms": 1798326600087,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 99100,
+          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Noon bolt ask",
@@ -679,18 +691,6 @@
           "errors": 0,
           "dur_ms": 949624,
           "model": "anthropic/claude-sonnet-5"
-        },
-        {
-          "name": "Fleet write-back sweep (daily 18:10 ET)",
-          "enabled": true,
-          "expr": "10 18 * * *",
-          "tz": "America/New_York",
-          "channel": "telegram",
-          "last_ms": 1798240200084,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 63029,
-          "model": "anthropic/claude-haiku-4-5"
         },
         {
           "name": "Grok desk: paper-trading audit (Fridays 4:30 PM)",
@@ -1201,7 +1201,7 @@
       "n_jobs": 11,
       "n_enabled": 9,
       "err": 1,
-      "last_ms": 1798304709621,
+      "last_ms": 1798327470111,
       "status": "degraded",
       "accomplishments": [
         {
@@ -1342,6 +1342,18 @@
       },
       "jobs": [
         {
+          "name": "MOOP Command Nightly Reconciliation",
+          "enabled": true,
+          "expr": "15 18 * * *",
+          "tz": "",
+          "channel": "origin",
+          "last_ms": 1798327470111,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": null,
+          "model": "anthropic/claude-sonnet-5"
+        },
+        {
           "name": "MOOP Command Noon Capture",
           "enabled": true,
           "expr": "0 12 * * *",
@@ -1388,18 +1400,6 @@
           "errors": 0,
           "dur_ms": null,
           "model": "local-qwen-last/qwen4-35b-a3b"
-        },
-        {
-          "name": "MOOP Command Nightly Reconciliation",
-          "enabled": true,
-          "expr": "15 18 * * *",
-          "tz": "",
-          "channel": "origin",
-          "last_ms": 1798241049888,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": null,
-          "model": "anthropic/claude-sonnet-5"
         },
         {
           "name": "Credential and OAuth Watch",
@@ -2331,7 +2331,7 @@
       "n_jobs": 11,
       "n_enabled": 6,
       "err": 0,
-      "last_ms": 1798324870086,
+      "last_ms": 1798326670107,
       "status": "operational",
       "accomplishments": [
         {
@@ -2842,10 +2842,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798324870086,
+          "last_ms": 1798326670107,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 92637,
+          "dur_ms": 91909,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3053,7 +3053,7 @@
       "n_jobs": 29,
       "n_enabled": 12,
       "err": 0,
-      "last_ms": 1798323633637,
+      "last_ms": 1798327233664,
       "status": "operational",
       "accomplishments": [
         {
@@ -3227,10 +3227,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798323633637,
+          "last_ms": 1798327233664,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 65479,
+          "dur_ms": 102224,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -3658,7 +3658,7 @@
       "n_jobs": 24,
       "n_enabled": 16,
       "err": 0,
-      "last_ms": 1798326000022,
+      "last_ms": 1798327800180,
       "status": "operational",
       "accomplishments": [
         {
@@ -3844,6 +3844,18 @@
       },
       "jobs": [
         {
+          "name": "B&A group: schedule changes",
+          "enabled": true,
+          "expr": "0,30 8-20 * * *",
+          "tz": "America/New_York",
+          "channel": "last",
+          "last_ms": 1798327800180,
+          "status": "ok",
+          "errors": 0,
+          "dur_ms": 2245,
+          "model": null
+        },
+        {
           "name": "B&A group: tomorrow's cleanings",
           "enabled": true,
           "expr": "0 18 * * *",
@@ -3853,18 +3865,6 @@
           "status": "ok",
           "errors": 0,
           "dur_ms": 5536,
-          "model": null
-        },
-        {
-          "name": "B&A group: schedule changes",
-          "enabled": true,
-          "expr": "0,30 8-20 * * *",
-          "tz": "America/New_York",
-          "channel": "last",
-          "last_ms": 1798326000022,
-          "status": "ok",
-          "errors": 0,
-          "dur_ms": 2726,
           "model": null
         },
         {
@@ -4322,7 +4322,7 @@
       "n_jobs": 20,
       "n_enabled": 16,
       "err": 1,
-      "last_ms": 1798325218628,
+      "last_ms": 1798327018648,
       "status": "degraded",
       "accomplishments": [
         {
@@ -4685,10 +4685,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798325218628,
+          "last_ms": 1798327018648,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 58637,
+          "dur_ms": 29007,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -5373,7 +5373,7 @@
       "n_jobs": 12,
       "n_enabled": 7,
       "err": 0,
-      "last_ms": 1798325328498,
+      "last_ms": 1798327128517,
       "status": "operational",
       "accomplishments": [
         {
@@ -5557,10 +5557,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798325328498,
+          "last_ms": 1798327128517,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 55608,
+          "dur_ms": 19420,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6217,7 +6217,7 @@
       "n_jobs": 9,
       "n_enabled": 5,
       "err": 0,
-      "last_ms": 1798325389186,
+      "last_ms": 1798327189208,
       "status": "operational",
       "accomplishments": [
         {
@@ -6402,10 +6402,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798325389186,
+          "last_ms": 1798327189208,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 53237,
+          "dur_ms": 18379,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -6957,7 +6957,7 @@
       "n_jobs": 6,
       "n_enabled": 3,
       "err": 0,
-      "last_ms": 1798324794920,
+      "last_ms": 1798328394961,
       "status": "operational",
       "accomplishments": [
         {
@@ -7123,10 +7123,10 @@
           "expr": "",
           "tz": "",
           "channel": "",
-          "last_ms": 1798324794920,
+          "last_ms": 1798328394961,
           "status": "ok",
           "errors": 0,
-          "dur_ms": 65024,
+          "dur_ms": 45110,
           "model": "lmstudio/gemma-4-31b-it"
         },
         {
@@ -7598,5 +7598,5 @@
     "write-airbnb-reviews-for-listings",
     "you-are-an-expert-ai-agent"
   ],
-  "cowork_date": "2026-12-26T18:07:34-05:00"
+  "cowork_date": "2026-12-26T18:40:21-05:00"
 }

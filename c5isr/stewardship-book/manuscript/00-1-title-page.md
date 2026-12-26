@@ -4,7 +4,8 @@
 
 **Adam Johns**
 
-C5iSR LLC
+C5iSR LLC  
+Christ-Centered Crypto Consulting, Commerce, Investing, Stewarding, and Resourcing
 
 *A C5iSR Stewardship Manual*
 

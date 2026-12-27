@@ -94,7 +94,9 @@ def source_li(s: dict) -> str:
     label = esc(s.get("label") or s.get("url", "") or "Source")
     if s.get("dead"):
         return f'<li>{label} <span class="meta">(link no longer works — checked {esc(s["dead"])})</span></li>'
-    return f'<li><a href="{esc(s.get("url", ""))}" target="_blank" rel="noopener">{label}</a></li>'
+    if not s.get("url"):
+        return f'<li>{label}</li>'
+    return f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener">{label}</a></li>'
 
 
 def botb_line(biz: dict) -> str:
@@ -141,7 +143,7 @@ def closed_panel(biz: dict) -> str:
     if not biz.get("closed"):
         return ""
     ev = "".join(
-        f'<li><a href="{esc(e.get("url", ""))}" target="_blank" rel="noopener">{esc(e.get("label") or e.get("url", ""))}</a></li>'
+        (f'<li><a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(e.get("label") or e["url"])}</a></li>' if e.get("url") else f'<li>{esc(e.get("label") or "")}</li>')
         for e in biz.get("closed_evidence") or [])
     return f"""<div class="panel" style="border-color:#f44336">
   <h2>Reported closed</h2>

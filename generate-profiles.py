@@ -35,7 +35,7 @@ MAX_AMERICA_FIRST = 40
 # serves .css/.js with a one-year immutable cache, so an edit to main.css, profile.css
 # or profile.js only reaches returning visitors when this value changes. Keep it equal
 # to the ?v= the hand-written pages use (grep "main.min.css?v=" *.html).
-ASSET_VERSION = "1209n"
+ASSET_VERSION = "1227a"
 
 # RESOLUTE Local civic-tool links by jurisdiction. Local officials whose city
 # has a live RESOLUTE Local page get a banner linking to it (live agendas +
@@ -846,7 +846,8 @@ def generate_profile(candidate, categories, meta, nav=None):
                             _toc_show_election = _toc_date(_ty, _tm, _td) > _toc_date.today()
                         except Exception:
                             _toc_show_election = False
-            if _toc_show_election:
+            # Only link the block when it is really on the page.
+            if _toc_show_election and election_html:
                 items.append(('prof-election', 'Election'))
         items.append(('prof-categories', 'Categories'))
         # Sources block is rendered only when there are sources; assume it
@@ -1140,8 +1141,9 @@ def generate_profile(candidate, categories, meta, nav=None):
         confidence_chip_html = (
             '<div class="prof-confidence-banner" role="note" aria-label="Scoring confidence">'
             '<span class="prof-confidence-chip prof-conf-party-default">Party-default scoring</span>'
-            '<span class="prof-confidence-text">Scored by party heuristic, not yet individually reviewed. '
-            '<a href="#scoring-rationale">See rationale ↓</a></span>'
+            '<span class="prof-confidence-text">Scored by party heuristic, not yet individually reviewed.'
+            + (' <a href="#scoring-rationale">See rationale ↓</a>' if confidence == 'party_default' else '') +
+            '</span>'
             '</div>'
         )
     elif _all_null and not _has_claims:
@@ -2277,9 +2279,9 @@ def generate_profile(candidate, categories, meta, nav=None):
       </div>
       <!-- Honeypot: bots love empty fields named like they matter. Humans leave it empty. -->
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;opacity:0;height:0;width:0;" value="">
-      <input type="text" name="submitter_name" placeholder="Your name" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
-      <input type="email" name="submitter_email" placeholder="Your email" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
-      <textarea name="feedback" rows="4" placeholder="What should we know? Include links to sources if possible..." required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;resize:vertical;"></textarea>
+      <input type="text" name="submitter_name" aria-label="Your name" placeholder="Your name" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
+      <input type="email" name="submitter_email" aria-label="Your email" placeholder="Your email" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
+      <textarea name="feedback" rows="4" aria-label="What should we know?" placeholder="What should we know? Include links to sources if possible..." required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;resize:vertical;"></textarea>
       <button type="submit" id="feedbackSubmitBtn" style="background:linear-gradient(90deg,#c9a84c,#D4AF37);color:#000;font-weight:700;font-size:0.9rem;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;align-self:flex-start;">Submit Feedback</button>
     </form>
     <div id="feedbackSuccess" style="display:none;padding:14px;background:rgba(76,175,80,.15);border:1px solid #4CAF50;border-radius:8px;color:#7edd80;margin-top:12px;font-size:0.88rem;">Thank you! We'll review your submission and update the profile if verified.</div>

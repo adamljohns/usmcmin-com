@@ -141,7 +141,7 @@ function layout({ title, description, body, page = '', noindex = false }) {
   <meta name="description" content="${esc(description)}">
   ${noindex ? '<meta name="robots" content="noindex, nofollow">' : ''}
   <title>${esc(title)} | Uniting, Serving, Mentoring, and Counseling Ministries</title>
-  <link rel="stylesheet" href="/assets/css/main.css?v=1209n">
+  <link rel="stylesheet" href="/assets/css/main.css?v=1227a">
   <link rel="stylesheet" href="/assets/css/tmc-husband.v2.css">
   <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon-32.png">

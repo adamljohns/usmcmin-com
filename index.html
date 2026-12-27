@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <script>(function(){try{var s=localStorage.getItem('usmc-theme')||localStorage.getItem('theme');if(s!=='light')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+  <!-- Intro film: plays before the home page once per visit (again only after 12 hours).
+         Skipped for: people already browsing this site, reduced motion, data saver, offline, the installed app, search engines, #links, ?nofilm.
+         To turn it off, delete this script. -->
+    <script>(function(){try{var K='rise-intro',n=Date.now(),l=+localStorage.getItem(K)||0,m=function(q){return window.matchMedia&&matchMedia(q).matches},c=navigator.connection;
+    if(n-l<432e5||location.hash||/[?&]nofilm/.test(location.search)||navigator.webdriver||navigator.onLine===false||(c&&c.saveData)||m('(prefers-reduced-motion: reduce)')||m('(display-mode: standalone)')||navigator.standalone||/bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|pagespeed/i.test(navigator.userAgent))return;
+    localStorage.setItem(K,n);if(+localStorage.getItem(K)!==n)return;
+    if(document.referrer.indexOf(location.origin+'/')===0)return;
+    location.replace('/rise/')}catch(e){}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://usmcmin.com/">
   <title>Uniting, Serving, Mentoring, and Counseling Ministries — Warriors Equipped. Kingdom Advancing.</title>

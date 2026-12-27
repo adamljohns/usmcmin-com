@@ -38,7 +38,7 @@ I will say this plainly because so many books on this shelf do not. If you do ev
 
 What I can tell you is that a steward is never asked how much there was. He is asked whether he was faithful with it. Every man reading this can be that, starting today, with whatever is in front of him.
 
-So here is a question to put to every chapter. *Would this still be true, and still worth doing, if it cost me money?* Some of what follows is God’s command, and the answer is yes. Some of it is wisdom that usually holds. A little of it is only good business sense, and where that is so I have tried to tell you.
+So here is a question to put to every chapter. *Would this still be true, and still worth doing, if it cost me money?* Some of what follows is God’s command, and the answer is yes. Some of it is wisdom that usually holds. A little of it is only good business sense, and where that is so I have tried to tell you. One chapter may hold all three, so weigh each claim and not only the title.
 
 ## Whom I wrote it for
 
@@ -50,6 +50,6 @@ So this is not a list of business tricks. It is a philosophy of stewardship that
 
 ## Notes
 
-[^00-1]: John Calvin, *Commentary on Matthew, Mark, Luke*, volume 2, on Luke 19:12, takes the far country to mean the long absence of Christ, from His death to His last coming. He adds that it would be wrong for the servants to sit idle in the meantime.
+[^00-1]: John Calvin, *Commentary on Matthew, Mark, Luke*, volume 2, on Luke 19:12, takes the far country to mean the long absence of Christ, from His death to His last coming. In the same section, on Matthew 25, he adds that it would be wrong for the servants to sit idle in the meantime.
 
 [^00-2]: The London Baptist Confession of 1689, chapter 32, paragraph 3, says that the day is kept unknown to men so that they may “be always watchful.” See also Matthew 24:36–46; Acts 1:6–8; and 1 Thessalonians 5:1–11.

@@ -8,7 +8,7 @@ Mr. Andrew Carnegie III, Esq., AI Capital Steward of C5iSR, is an artificial int
 
 Claude, an artificial intelligence model developed by Anthropic, assisted with research and drafted most of the chapters under my direction, according to my outline and established guidelines.
 
-I did research of my own as well, and I put other artificial intelligence tools to work: ChatGPT from OpenAI, which helped me edit, along with OpenClaw, Hermes, Gemini, and Grok. None of them did anything until I asked. This book is not the product of any one tool or any one company.
+I did research of my own as well, and I put other artificial intelligence tools to work: ChatGPT from OpenAI, which helped me edit and made the picture on the cover, along with OpenClaw, Hermes, Gemini, and Grok. None of them did anything until I asked. This book is not the product of any one tool or any one company.
 
 I regard artificial intelligence as another resource entrusted to my management. Its capabilities may extend my own, but they do not diminish my responsibility.
 

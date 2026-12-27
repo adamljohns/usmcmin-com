@@ -56,7 +56,9 @@ So go and look. Nehemiah did not write a report on the walls of Jerusalem from w
 
 You have to decide what to measure, and you must be ready for the measure to go against you. Most men look at the numbers that flatter them. Sales are up. Well, are you being paid? Attendance is up. Is anyone being changed? *Test all things*, the apostle says, and hold fast what is good. The hard part is that a man who tests all things will sometimes find that what he was sure of, and proud of, is not on the good side of the page.
 
-Which is why the first field to inspect is your own. Let us search out and examine *our* ways, Jeremiah wrote, sitting in the ruins. You will earn the right to look over another man’s work by letting somebody look over yours.[^16-2] And remember that the master in Luke 16 called his manager in and said, give an account. That day is on every steward’s calendar.[^16-3] Do not wait until then to find out what you owe and what you are owed. Write it down now, the losses along with the gains. A weekly review is only practice for that day.
+Which is why the first field to inspect is your own. Let us search out and examine *our* ways, Jeremiah wrote, sitting in the ruins. You will earn the right to look over another man’s work by letting somebody look over yours.[^16-2] And remember that the master in Luke 16 called his manager in and said, give an account. That day is on every steward’s calendar.[^16-3] Do not wait until then to find out what you owe and what you are owed. Write it down now, the losses along with the gains. No verse commands a weekly review. The account is what God requires, and the review is only practice for it.
+
+My devotional for men, *REAL MAN: 31 Days in Proverbs*, is built on seven short commands, and two of them stand side by side: manage faithfully, account accurately. A man can do the first and still owe the second.
 
 *What to do about the man, when the work is wrong, is Principle 21.*
 

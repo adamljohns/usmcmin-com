@@ -82,6 +82,6 @@ One argument per chapter, with its lead passage and two examples. Every example 
 
 **31. Legacy Outlives Income.** What you leave in people outlasts what you leave to them. Lead: Proverbs 13:22. Examples: Susanna Wesley; Cornelius Vanderbilt.
 
-**32. Eternal Thinking Changes Financial Decisions.** Ask both questions of every investment: will it serve my family, and will it honor Christ? A man can fail either one while passing the other. Lead: Matthew 6:19-21. Examples: C. T. Studd, who gave away a fortune and left his wife at home; William Cadbury and slave-grown cocoa.
+**32. Eternal Thinking Changes Financial Decisions.** Ask both questions of every investment: will it honor Christ, and will it serve my family? A man can fail either one while passing the other. Lead: Matthew 6:19-21. Examples: C. T. Studd, who gave away a fortune and left his wife at home; William Cadbury and slave-grown cocoa.
 
 **33. Finish Faithfully.** The servant is praised for being faithful, not for the size of the return. The last years count. Lead: Matthew 25:21. Examples: George Müller; John Quincy Adams.

@@ -119,6 +119,9 @@ def collect():
         rel = path.relative_to(ROOT).as_posix()
         if rel.startswith(".") or rel in EXCLUDE:
             continue
+        # Test fixtures for the business review gate: never published (2026-12-27).
+        if rel.startswith("fxbg/commerce/scripts/fixtures-full-review-gate/"):
+            continue
         # Skip the redirect-only stubs — sitemap should point to canonical URLs
         if rel in {"scorecard.html", "scorecard-table.html", "fitness/fitness.html", "resolute.html", "resolute/index.html"}:
             continue

@@ -13,7 +13,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v6-2026-12-23';
+const SW_VERSION = 'v7-2026-12-27';
 const CORE_CACHE = 'fc-core-family-captain-' + SW_VERSION;
 const RUNTIME_CACHE = 'fc-runtime-family-captain-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/family-captain-voyage.html';
@@ -32,8 +32,8 @@ const CORE_ASSETS = [
   "/family-captain-week-5.html",
   "/family-captain-week-6.html",
   "/family-captain-week-7.html",
-  "/assets/css/main.css?v=1209n",
-  "/assets/css/fc-nav.v1.css?v=2",
+  "/assets/css/main.css?v=1227a",
+  "/assets/css/fc-nav.v1.css?v=3",
   "/assets/img/crest-2026.png",
   "/assets/img/family-captain/fc-mark-white.png",
   "/assets/img/family-captain/tfc-wheel.png",

@@ -13,7 +13,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v6-2026-12-23';
+const SW_VERSION = 'v7-2026-12-27';
 const CORE_CACHE = 'fc-core-ai-mission-' + SW_VERSION;
 const RUNTIME_CACHE = 'fc-runtime-ai-mission-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/ai-mission-voyage.html';
@@ -33,7 +33,7 @@ const CORE_ASSETS = [
   "/ai-mission-week-10.html",
   "/ai-mission-week-11.html",
   "/ai-mission-week-12.html",
-  "/assets/css/main.css?v=1209n",
+  "/assets/css/main.css?v=1227a",
   "/assets/css/course-hud.v2.css?v=1222a",
   "/assets/js/course-hud.v2.js?v=1223a",
   "/assets/img/crest-2026.png",

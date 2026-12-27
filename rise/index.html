@@ -43,11 +43,12 @@ h1,h2{font-family:var(--serif);color:var(--white);margin:0;font-weight:700;lette
 .line{position:absolute;left:0;right:0;bottom:var(--bar);height:2px;background:#ffffff1f}.line i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 0;background:var(--silver)}
 .big{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#000a;box-shadow:inset 0 0 0 1px var(--steel);color:#fff;cursor:pointer;z-index:4}.big svg{width:34px;height:34px;margin-left:5px}.big[hidden]{display:none}
 .after{background:#000;padding:clamp(56px,9vw,110px) clamp(20px,6vw,96px)}.after>div{max-width:1000px;margin:auto}.crest{display:block;width:min(210px,54vw);height:auto;margin:0 auto 34px}.lead{max-width:56ch;font-size:17px;line-height:1.6}
-ul{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid #2a2b2d}li a{display:grid;grid-template-columns:minmax(170px,1fr) 2.4fr;gap:6px 32px;padding:21px 0;border-bottom:1px solid #2a2b2d;color:var(--text);text-decoration:none;line-height:1.55;-webkit-tap-highlight-color:#a8b0bc26}
+ul{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid #2a2b2d}li{border-bottom:1px solid #2a2b2d}li a{display:grid;grid-template-columns:minmax(170px,1fr) 2.4fr;gap:6px 32px;padding:21px 0;color:var(--text);text-decoration:none;line-height:1.55;-webkit-tap-highlight-color:#a8b0bc26}
 li b{justify-self:start;align-self:start;font-family:var(--serif);font-size:23px;line-height:1.25;color:var(--white);font-weight:600;padding-bottom:3px;background:linear-gradient(var(--silver),var(--silver)) 0 100%/0 1.5px no-repeat;transition:color .3s,background-size .45s cubic-bezier(.2,.7,.2,1)}li a.on b,li a:focus-visible b,li a:active b{color:#fff;background-size:100% 1.5px}li a.on span,li a:active span{color:#fff}
 @media (hover:hover){li a:hover b{color:#fff;background-size:100% 1.5px}.pill:hover{background:#000}.btn:hover{filter:brightness(1.08)}}
 .fine{color:var(--gray);font-size:13.5px;line-height:1.6;margin-top:42px;max-width:74ch}
-@media (max-width:700px){li a{grid-template-columns:1fr}}
+li a.also{padding:0 0 13px;margin-top:-11px}.also span{grid-column:2;padding:9px 0}.also u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--steel);color:var(--white)}
+@media (max-width:700px){li a{grid-template-columns:1fr}.also span{grid-column:1}}
 @media (min-aspect-ratio:1/1){.stage video{left:auto;right:clamp(0px,7vw,140px);width:auto;height:100%;aspect-ratio:704/1280;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent)}.shade{background:none}.stage{background:radial-gradient(90% 120% at 74% 50%,#15161a,#050505 62%)}.cap{left:clamp(28px,7vw,120px);right:auto;width:min(520px,42vw);bottom:auto;top:50%;transform:translateY(calc(-50% + 16px))}.cap.on{transform:translateY(-50%)}.big{margin:auto clamp(120px,24vw,440px) auto auto}}
 @media (min-aspect-ratio:1/1) and (max-height:500px){h1,h2{font-size:30px}.cap p{font-size:15.5px;margin-top:8px}.cap .verse{font-size:22px}.go{margin-top:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cap,.cap.on,li b{transition:none}}
@@ -73,8 +74,9 @@ li b{justify-self:start;align-self:start;font-family:var(--serif);font-size:23px
  <img class="crest" loading="lazy" decoding="async" width="420" height="420" src="/assets/img/crest-2026.png" alt="The ministry crest in silver">
  <h2>Choose your post.</h2><p class="lead">Each man took the stretch in front of his own house. Start where you are.</p>
  <ul>
-  <li><a href="/fitness/fitness-intake.html"><b>Stand</b><span>Get strong and stay ready. Start with the fitness intake, then train with Adam.</span></a></li>
-  <li><a href="/ai-mission.html"><b>Build</b><span>The AI Mission: twelve weeks putting AI to work for your home, business, and ministry. Free for the first 25 men.</span></a></li>
+  <li><a href="/fitness/"><b>Stand</b><span>Get strong and stay ready. See how Adam trains men, then start your intake.</span></a></li>
+  <li><a href="/ai-mission.html"><b>Build</b><span>The AI Mission: twelve weeks putting AI to work for your home, business, and ministry. Free for the first 25 men.</span></a>
+   <a class="also" href="/fxbg/commerce/"><span><u>Find an honest business near Fredericksburg</u></span></a></li>
   <li><a href="/citizen.html"><b>Govern</b><span>RESOLUTE Citizen scorecards. See how your officials line up with Scripture. Always free.</span></a></li>
   <li><a href="/coaching.html#membership"><b>Together</b><span>Warriors Circle: monthly group coaching and brothers who hold you to it. $47 a month.</span></a></li>
   <li><a href="/books.html"><b>Learn</b><span>REAL MAN: 31 Days in Proverbs, The Husband Course, and more for men who want to grow.</span></a></li>
@@ -97,7 +99,7 @@ if(HAS){snd.hidden=false;snd.addEventListener('click',function(){v.muted=!v.mute
 if('IntersectionObserver'in window)new IntersectionObserver(function(x){var on=x[0].isIntersecting;if(!on&&!v.paused){seen=false;v.pause()}else if(on&&!seen&&!v.ended){seen=true;go()}},{threshold:.12}).observe($('#film'));
 document.addEventListener('visibilitychange',function(){if(document.hidden){if(!v.paused){v.pause();v._h=1}}else if(v._h){v._h=0;go()}});
 if(still){big.hidden=false;paint()}else go();setTimeout(function(){if(!still&&v.paused&&!v.ended&&seen&&v.currentTime<.1)big.hidden=false},2500);
-var rows=[].slice.call(document.querySelectorAll('li a')),touch=matchMedia('(hover: none)'),due=0;
+var rows=[].slice.call(document.querySelectorAll('li a:not(.also)')),touch=matchMedia('(hover: none)'),due=0;
 function light(){due=0;var k=-1;if(touch.matches){var H=innerHeight,y=scrollY,m=function(e){var r=e.getBoundingClientRect();return r.top+y+r.height/2},a=m(rows[0])-H*.66,b=Math.min(document.documentElement.scrollHeight-H-24,m(rows[rows.length-1])-H*.4);if(y>=a)k=Math.min(rows.length-1,Math.floor((y-a)/Math.max(1,b-a)*(rows.length-.5)))}rows.forEach(function(r,i){r.classList.toggle('on',i===k)})}
 function re(){if(!due)due=requestAnimationFrame(light)}addEventListener('scroll',re,{passive:true});addEventListener('resize',re);addEventListener('pageshow',re);re();
 })();

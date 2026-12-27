@@ -10,7 +10,7 @@ Business is not the goal.
 
 God owns everything (Psalm 24:1). We temporarily manage His resources, our time, talents, relationships, opportunities, businesses, and finances, for His glory and the good of others.
 
-The thirty-three principles in this book are the operating philosophy of C5iSR LLC, the small company I run in Virginia. They are not shortcuts to becoming rich. They are habits intended to produce wisdom, freedom, generosity, resilience, and long-term value over **decades rather than days**.
+The thirty-three principles in this book began as the working rules of one small company. They are not shortcuts to becoming rich. They are habits intended to produce wisdom, freedom, generosity, resilience, and long-term value over **decades rather than days**.
 
 ## What this book argues
 

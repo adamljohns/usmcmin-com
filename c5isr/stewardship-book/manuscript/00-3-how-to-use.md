@@ -22,12 +22,12 @@ Every chapter is built the same way.
 
 ## Some words I use
 
-A few rules from my own desk turn up in these chapters. You do not need to know anything about my company to use them.
+A few working rules turn up again and again in these chapters.
 
 - **Deploy capital; do not spend money.** Spending is what an owner does with his own. Deploying is what a manager does with what somebody else has put in his care. Before money leaves your hand, be able to say what it is being sent to do.
-- **The Three Laws.** Don’t get scammed. Don’t get wiped out by borrowed money. Don’t run out of cash. I check these before I look at what an investment might earn.
+- **The Three Laws.** Don’t get scammed. Don’t get wiped out by borrowed money. Don’t run out of cash. Check these before you look at what an investment might earn.
 - **Tithe off the gross.** The first tenth goes back to God before anything else is figured.
-- **Separate books.** Each kind of money has its own set of records: the household, the business, the ministry. I keep four sets. You may need two. No money crosses from one to another without being written down.
+- **Separate books.** Each kind of money has its own set of records: the household, the business, the ministry. Most men with a business need at least two sets. No money crosses from one to another without being written down.
 - **Honest blanks.** If you do not know a figure, leave the space empty. Do not fill it with a guess that looks like a fact.
 
 One more thing. When I write “a man,” it is because I am mostly talking to men who lead a household or a small business. The principles do not belong to men. Some of the best examples in this book are women.

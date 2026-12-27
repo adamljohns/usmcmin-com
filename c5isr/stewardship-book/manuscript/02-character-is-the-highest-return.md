@@ -67,8 +67,8 @@ Paul names the failure sequence exactly, and it is worth noticing that it begins
 - **Score businesses on evidence, not on the absence of scandal.** When you decide whom to buy from, lend to, or invest in, “no scandal” is not a passing grade. It only means you have not looked, or nobody has. Ask for affirmative evidence of integrity: a kept warranty, a debt paid early, a former employee who speaks well. A good name is chosen and demonstrated, not merely un-lost.
 - **Honor the deal that turned against you.** When a commitment becomes unprofitable, the temptation is to find the ambiguity and renegotiate. Keep it, note what it cost, and let that be the price of being believed next time.
 - **Tell the truth about a losing idea.** If you invest, write down your reasons first, set the point at which you will admit you were wrong, and mark the result pass or fail in ink. A man who cannot admit a losing trade on paper will not admit a losing real one.
-- **Honest blanks beat clever fills.** In every book I keep, a field left honestly empty is worth more than a field filled with something that might be true. That is character applied to records.
-- **Tithe before the accounting gets creative.** Ten percent of gross, first. Not because the math requires it but because the order of operations reveals who is actually being served.
+- **Honest blanks beat clever fills.** In any set of books, a field left honestly empty is worth more than a field filled with something that might be true. That is character applied to records.
+- **Notice what you round.** For one week, catch every small shading: the arrival time, the mileage, the reason you gave for being late. Big lies are practiced on small ones.
 
 ## Reflection Questions
 

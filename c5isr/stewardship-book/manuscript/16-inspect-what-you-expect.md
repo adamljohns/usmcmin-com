@@ -54,11 +54,13 @@ The proverb about flocks gives you a second reason, which is that things change 
 
 So go and look. Nehemiah did not write a report on the walls of Jerusalem from what people told him at dinner. He got up at night, took a few men and an animal, and went around in the dark, looking over the burned gates. He said nothing to anyone until he had seen it. There is a great deal of management in that. See it yourself, see it early, and do not announce your conclusions on the way. *The first one to plead his cause seems right*, until someone comes and examines him. The first report you get about anything will be a little too good or a little too bad, and it will come from someone with a reason.
 
-You have to decide what to measure, and you must be ready for the measure to go against you. Most men look at the numbers that flatter them. Sales are up. Well, are you being paid? Attendance is up. Is anyone being changed? *Test all things*, the apostle says, and hold fast what is good. The hard part is that a man who tests all things will sometimes find that what he was sure of, and proud of, is not on the good side of the page.
+You have to decide what to measure, and you must be ready for the measure to go against you. Most men look at the numbers that flatter them. Sales are up. Well, are you being paid? And if you are being paid, are you keeping any of it? A man might run a food truck, see a line at the window every Friday, and call it a good business. But what crossed the counter is only the gross. Take out the food, the fuel, the permit, the helper, and the repairs, and something for his own hours, and he may find he has been paying for the privilege of being busy. If you cannot say what you kept last month, after everything, go and find out before you do anything else.
+
+Attendance is up. Is anyone being changed? *Test all things*, the apostle says, and hold fast what is good. The hard part is that a man who tests all things will sometimes find that what he was sure of, and proud of, is not on the good side of the page.
 
 Which is why the first field to inspect is your own. Let us search out and examine *our* ways, Jeremiah wrote, sitting in the ruins. You will earn the right to look over another man’s work by letting somebody look over yours.[^16-2] And remember that the master in Luke 16 called his manager in and said, give an account. That day is on every steward’s calendar.[^16-3] Do not wait until then to find out what you owe and what you are owed. Write it down now, the losses along with the gains. No verse commands a weekly review. The account is what God requires, and the review is only practice for it.
 
-My devotional for men, *REAL MAN: 31 Days in Proverbs*, is built on seven short commands, and two of them stand side by side: manage faithfully, account accurately. A man can do the first and still owe the second.
+Two commands belong side by side here: manage faithfully, and account accurately. A man can do the first and still owe the second.
 
 *What to do about the man, when the work is wrong, is Principle 21.*
 

@@ -54,6 +54,8 @@ But do not make the Bible say what lazy men wish it said. It is not on the side 
 
 So divide your decisions in two. Jeff Bezos of Amazon made this picture famous, and it is a good one.[^09-1] Some doors open both ways. You can try the ad, hire the contractor for a day, test the price, and if it is wrong you walk back out. Go fast through those. Go fast, look at what happened, and fix it, because a small mistake corrected early is the cheapest teacher there is. Other doors lock behind you. Marriage, a partner, a debt with your house pledged on it, a move that takes your children out of their church. Walk up to those slowly, with your hat in your hand, and ask everyone you trust.[^09-2] The man who treats the second kind like the first is reckless. The man who treats the first kind like the second is only afraid, and I will have something to say to him in Principle 27.
 
+A while back I toured three acres with a tired old manufactured home on it. My wife and I have wanted a place like that someday, and I could see it. The listing said it was for a savvy investor. I walked through and decided it was priced for a sucker investor. It needed a roof, floors, a kitchen, and two bathrooms. Before I offered a dollar, I wrote to the county and asked whether the zoning would even allow what I had in mind. It was the slow thing to do, and somebody else made an offer first. I was fine with that. It was fun to tour it and dream about it, and I learned something. But we waved off.
+
 And if you find you are on the wrong road, no matter how far you have come, turning around is the fastest thing you can do.[^09-3] Nobody makes up time by going farther in the wrong direction.
 
 ## Historical Examples

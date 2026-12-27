@@ -50,7 +50,9 @@ Joseph is the great teacher of margin in Scripture, and what strikes me about hi
 
 That is the first thing margin does. It lets you wait. Nearly every truly bad decision is made by a man who has no more time. He sells the land in the worst month because the note is due. He takes the job he should not take because rent is Friday. The proverb says the borrower *is servant to the lender*, and a servant is a man who does not set his own hours. Debt takes your future margin and spends it now. I will not tell you that all borrowing is sin, because Scripture does not say so. I will tell you that every payment is a small vote against your own freedom to choose, cast years in advance by a man who did not know what the year would hold.[^12-1]
 
-The second thing it does is let you move. In any hard season there are bargains and there are needs, and both of them go to the man with something set aside. The field comes up for sale. The good worker is laid off by somebody else. The neighbor’s furnace dies. All three are opportunities, and the third is the best one. The psalm says that a good man *deals graciously and lends*, and that he guides his affairs with discretion. The second makes the first possible. Nobody can lend from an empty hand.
+Margin also needs a written plan, or it leaks. Picture a man who comes into some money, clears every card he owes, and feels like a new man by spring. A year later half the balances are back. Nobody robbed him. He paid off the debt and kept the habits that made it, and he had never written down what his house spends in a month. So before you go after the debt, write the plan: what comes in, what must go out, what is set aside, and what is left to choose with. One page will hold it. Then sit down with your wife for fifteen minutes every week and look at it together, in the good months as well as the bad ones.
+
+The second thing margin does is let you move. In any hard season there are bargains and there are needs, and both of them go to the man with something set aside. The field comes up for sale. The good worker is laid off by somebody else. The neighbor’s furnace dies. All three are opportunities, and the third is the best one. The psalm says that a good man *deals graciously and lends*, and that he guides his affairs with discretion. The second makes the first possible. Nobody can lend from an empty hand.
 
 That brings me to the part of this most books leave out. When God taught Israel to farm, He told them not to cut the corners. Do not go back for what you dropped. Do not pick every grape. Leave it *for the poor and the stranger*. God wrote margin into the harvest, and then He told the farmer it was not his.[^12-2] A field cut right to the fence is an efficient field, and in that law it is also a kind of theft. So when you leave room in your budget and your week, do not think of all of it as your cushion. Some of it is a corner. Somebody is going to come along behind you, a Ruth with a basket, and find that there was something left because you did not take it all.
 
@@ -64,13 +66,13 @@ And watch the other ditch. The rich fool had margin. He had so much that he need
 
 ## Practical Applications
 
+- **Write the month down before it starts.** One page: what comes in, what must go out, what is set aside, what is left. Look at it every week on the same evening.
 - **Build the first month.** Save one month of plain living costs and leave it alone. Then three. Then six. If your income is uneven, or others work for you, aim for more.
-- **Know what it is for.** Write on the account: “Job loss, illness, repair, or a clear chance to help.” If the reason is not on the list, the money stays where it is.
+- **Know what the reserve is for, and when it is full.** Write on the account: “Job loss, illness, repair, or a clear chance to help.” If the reason is not on the list, the money stays where it is. Write down the figure at which it is full, too. After that, new money goes to work or goes to someone in need.
 - **Take one payment off your life this year.** Pick the smallest balance and finish it. Put what you were paying into the reserve. Then pick the next one.
 - **Count the cost before the tower.** For any project, take your honest estimate of time and money and add a third. If you cannot do it with the third, you cannot do it.
 - **Leave two evenings blank every week.** Put them on the calendar as taken. Need will find them, or rest will.
 - **Mark off the corner.** Set aside a part of your margin that you have already decided is not yours, a line in the budget for the person you have not met yet.
-- **Decide how much is enough.** Name the figure at which the reserve is full. After that, new money goes to work or goes to someone in need.
 
 ## Reflection Questions
 

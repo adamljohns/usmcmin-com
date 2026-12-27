@@ -44,7 +44,9 @@ Every dollar, every opportunity, every investment, and every business belongs fi
 
 ## The Argument
 
-The difference between an owner and a steward is not the size of the account — it is the question each man is finally asked. An owner is asked what he wanted; a steward is asked what he was given and what he did with it. Scripture never argues the point so much as it assumes it: the earth is the Lord’s, the silver and the gold are His, and the cattle on a thousand hills were never mine to count.[^01-1] If that is true, then the whole of my portfolio is a management assignment, and the only real question left is whether I manage it faithfully.
+The difference between an owner and a steward is not the size of the account — it is the question each man is finally asked. An owner is asked what he wanted; a steward is asked what he was given and what he did with it. Scripture never argues the point so much as it assumes it: the earth is the Lord’s, the silver and the gold are His, and the cattle on a thousand hills were never mine to count.[^01-1] If that is true, then everything a man holds is a management assignment, and the only real question left is whether he manages it faithfully.
+
+In August 2021 my family was packing out of Okinawa. Right before we left, I typed a note on my phone about what I believed about money. One line said that God owns everything but entrusts it to us as stewards. Another listed the five things a man can do with wealth: spend it, save it, give it, invest it, or waste it. I wrote that we wanted to waste as little as we could and give as much as we could. The word *entrusts* was in my phone five years before it was on the cover of this book. I had the right word early. Living by it has taken me longer.
 
 Three things change the moment this is actually believed rather than merely recited.
 
@@ -66,8 +68,8 @@ David gets the posture right at the end of his life, funding the temple out of t
 
 ## Practical Applications
 
-- **Deploy capital; do not spend money.** This is the first rule of my own desk, and it follows from this principle, not the other way around. Spending is what an owner does with what is his. Deploying is what a manager does with what is entrusted. Try the word on your next purchase and see whether the purchase survives it.
-- **Keep the books separate.** I keep four sets of books: household, operating company, property business, and ministry. You may need only two. The point is never to have one pocket. Separation is not bureaucracy; it is a steward refusing to blur whose money is whose.
+- **Deploy capital; do not spend money.** The rule follows from this principle, not the other way around. Spending is what an owner does with what is his. Deploying is what a manager does with what is entrusted. Try the word on your next purchase and see whether the purchase survives it.
+- **Keep the books separate.** A man with a household and a business needs two sets of books. If he also handles ministry money, he needs a third. The point is never to have one pocket. Separation is not bureaucracy; it is a steward refusing to blur whose money is whose.
 - **Tithe off the gross, before the accounting gets clever.** Ten percent of gross, routed first. A steward returns the Owner’s portion off the top, not out of what happens to be left.
 - **Run the Three Laws before any investment.** Don’t get scammed, don’t get wiped out by borrowed money, don’t run out of cash. A steward’s first duty is to obey the Owner. Guarding what he was handed comes under that, and so does putting it to work. These three laws are for the guarding.
 - **Write the reasoning before you buy.** Put on paper why you are doing it and what would prove you wrong. If the reason fails, do not pour in more money to rescue your pride. New at it? Practice on paper first, where the stakes are only embarrassment. Faithful in the least.

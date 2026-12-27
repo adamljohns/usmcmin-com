@@ -68,6 +68,8 @@ Jefferson, Thomas. Will and Codicil, March 1826. *Encyclopedia Virginia*. The te
 
 Jenner, Edward. *An Inquiry into the Causes and Effects of the Variolæ Vaccinæ*. London: printed for the author by Sampson Low, 1798. Jenner’s own report of the 1796 trial. Principle 4. <https://gutenberg.org/files/29414/29414-h/29414-h.htm>
 
+*Kennedy v. Plan Administrator for DuPont Savings and Investment Plan*, 555 U.S. 285 (2009). The Supreme Court on whose name is on the account. Principle 31. <https://www.law.cornell.edu/supct/html/07-636.ZS.html>
+
 Last, Jay. Oral history interview by Craig Addison, September 15, 2007. Computer History Museum. A second first-hand account of Shockley’s laboratory. Principle 25. <https://archive.computerhistory.org/resources/access/text/2013/05/102658211-05-01-acc.pdf>
 
 LeTourneau, R. G. *Mover of Men and Mountains*. Moody Press, 1967. Read in extracts. LeTourneau’s autobiography, for his own account of the ninety percent. Principle 1. <https://www.wayoflife.org/reports/christian_inventor_rg_letourneau.html>

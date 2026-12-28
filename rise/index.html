@@ -56,18 +56,18 @@ li a.also{padding:0 0 13px;margin-top:-11px}.also span{grid-column:2;padding:9px
 </head>
 <body><main>
 <section class="stage" id="film" aria-label="A short film: Nehemiah and his brothers rebuild the wall of Jerusalem, and Ezra reads the book to the people">
- <video id="v" playsinline muted preload="auto" poster="poster.jpg?v=4" disablepictureinpicture><source src="/assets/video/rise/film-4.mp4" type="video/mp4"></video><div class="shade"></div>
+ <video id="v" playsinline muted preload="auto" poster="poster.jpg?v=5" disablepictureinpicture><source src="/assets/video/rise/film-5.mp4" type="video/mp4"></video><div class="shade"></div>
  <div class="bar"><button class="pill" id="snd" type="button" hidden aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg><span>Turn sound on</span></button><span></span><a class="pill" data-home href="/">Skip to the site</a></div>
  <button class="big" id="play" type="button" hidden aria-label="Play the film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></button>
- <div class="cap on" data-t="0,4.500"><p class="k">Jerusalem, in the days of Nehemiah</p><h1>The wall is down.</h1><p>In homes. In churches. In cities. It won’t rebuild itself.</p></div>
- <div class="cap" data-t="5.200,9.100"><h2>He prayed first.</h2><p>“…and fasted, and prayed before the God of heaven.”</p><p class="ref">Nehemiah 1:4, KJV</p></div>
- <div class="cap" data-t="9.800,14.100"><p class="verse">“And they said, Let us rise up and build.”</p><p class="ref">Nehemiah 2:18, KJV</p></div>
- <div class="cap" data-t="14.800,19.100"><h2>Stand</h2><p>One hand built. The other held a weapon. Train your body, your mind, and your prayers.</p></div>
- <div class="cap" data-t="19.800,24.100"><h2>Build</h2><p>The merchants built their section too. Do honest business, and put the profit to good use.</p></div>
- <div class="cap" data-t="24.800,29.100"><h2>Govern</h2><p>Someone will sit at the gate. Know his record before you choose him.</p></div>
- <div class="cap" data-t="29.900,35.100"><h2>Together</h2><p>No man builds alone. Take your place beside your brothers.</p></div>
- <div class="cap" data-t="35.900,41.600"><h2>Learn</h2><p>Then Ezra opened the book, and all the people stood up. Nehemiah rebuilt the wall. The Word rebuilt the men.</p></div>
- <div class="cap" data-t="43,9999"><h2>Brother, take your place on the wall.</h2><p class="ref">“…this work was wrought of our God.” Nehemiah 6:16, KJV</p><div class="go"><a class="btn" href="#posts">Choose your post</a><a class="btn o" data-home href="/">Enter the site</a></div></div>
+ <div class="cap on" data-t="0,5.4"><p class="k">Jerusalem, in the days of Nehemiah</p><h1>The wall is down.</h1><p>In homes. In churches. In cities. It won’t rebuild itself.</p></div>
+ <div class="cap" data-t="6.24,10.92"><h2>He prayed first.</h2><p>“…and fasted, and prayed before the God of heaven.”</p><p class="ref">Nehemiah 1:4, KJV</p></div>
+ <div class="cap" data-t="11.76,16.92"><p class="verse">“And they said, Let us rise up and build.”</p><p class="ref">Nehemiah 2:18, KJV</p></div>
+ <div class="cap" data-t="17.76,22.92"><h2>Stand</h2><p>One hand built. The other held a weapon. Train your body, your mind, and your prayers.</p></div>
+ <div class="cap" data-t="23.76,28.92"><h2>Build</h2><p>The merchants built their section too. Do honest business, and put the profit to good use.</p></div>
+ <div class="cap" data-t="29.76,34.92"><h2>Govern</h2><p>Someone will sit at the gate. Know his record before you choose him.</p></div>
+ <div class="cap" data-t="35.88,42.12"><h2>Together</h2><p>No man builds alone. Take your place beside your brothers.</p></div>
+ <div class="cap" data-t="43.08,49.92"><h2>Learn</h2><p>Then Ezra opened the book, and all the people stood up. Nehemiah rebuilt the wall. The Word rebuilt the men.</p></div>
+ <div class="cap" data-t="51.6,9999"><h2>Brother, take your place on the wall.</h2><p class="ref">“…this work was wrought of our God.” Nehemiah 6:16, KJV</p><div class="go"><a class="btn" href="#posts">Choose your post</a><a class="btn o" data-home href="/">Enter the site</a></div></div>
  <div class="line" aria-hidden="true"><i id="bar"></i></div>
 </section>
 <section class="after" id="posts"><div>
@@ -89,7 +89,7 @@ li a.also{padding:0 0 13px;margin-top:-11px}.also span{grid-column:2;padding:9px
 (function(){
 var $=function(s){return document.querySelector(s)},v=$('#v'),caps=[].slice.call(document.querySelectorAll('.cap')).map(function(e){var t=e.dataset.t.split(',').map(Number);return{e:e,a:t[0],b:t[1]}}),bar=$('#bar'),snd=$('#snd'),big=$('#play'),HAS=true,still=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=true;
 document.querySelectorAll('[data-home]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();location.replace(a.href)})});
-function paint(){var t=v.ended?1e4-2:v.currentTime,d=v.duration||52;caps.forEach(function(c){c.e.classList.toggle('on',t>=c.a&&t<c.b)});bar.style.transform='scaleX('+Math.min(1,v.ended?1:t/d)+')'}
+function paint(){var t=v.ended?1e4-2:v.currentTime,d=v.duration||62.4;caps.forEach(function(c){c.e.classList.toggle('on',t>=c.a&&t<c.b)});bar.style.transform='scaleX('+Math.min(1,v.ended?1:t/d)+')'}
 function loop(){paint();if(!v.paused&&!v.ended)requestAnimationFrame(loop)}
 function go(){var p=v.play();if(p&&p.catch)p.catch(function(){big.hidden=false})}
 v.addEventListener('playing',function(){big.hidden=true;requestAnimationFrame(loop)});v.addEventListener('ended',paint);v.addEventListener('seeked',paint);

@@ -6,6 +6,10 @@
 
 C5iSR LLC
 
+CHRIST-CENTERED  
+Crypto \| Consulting \| Commerce \| Investing \| Stewarding \| Resourcing  
+A Financial Strategies & AI Services LLC
+
 *A C5iSR Stewardship Manual*
 
 *Moreover it is required in stewards that one be found faithful.*

@@ -12,6 +12,8 @@ import json, sys
 
 from scorecard_source_kind import SOURCE_TIER, source_kind
 
+import scorecard_store
+
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 OUT = sys.argv[2] if len(sys.argv) > 2 else "/tmp/scorecard-local-batch.json"
 
@@ -89,7 +91,7 @@ def rank(c):
 
 
 def main():
-    C = json.load(open("data/scorecard.json"))["candidates"]
+    C = scorecard_store.load('.')["candidates"]
     # 3 strikes = out of the rotation (until a new source class resets the game)
     #
     # 2026-12-02 (CID MBP-1202-CITSEL follow-up): website-having and site-less candidates

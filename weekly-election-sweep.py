@@ -24,7 +24,8 @@ import datetime
 from pathlib import Path
 from collections import defaultdict
 
-SCORECARD = Path(__file__).parent / 'data' / 'scorecard.json'
+import scorecard_store
+
 
 
 def parse_date(s):
@@ -51,7 +52,7 @@ def main():
     today = parse_date(args.today) if args.today else datetime.date.today()
     horizon = today + datetime.timedelta(days=args.days)
 
-    data = json.loads(SCORECARD.read_text())
+    data = scorecard_store.load()
     cands = data['candidates']
 
     resolved_pending = []

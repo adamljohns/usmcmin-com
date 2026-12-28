@@ -11,8 +11,9 @@ import sys
 from pathlib import Path
 from datetime import date
 
+import scorecard_store
+
 ROOT = Path(__file__).parent
-SCORECARD = ROOT / "data" / "scorecard.json"
 AIPAC = ROOT / "data" / "aipac_full.json"
 
 BRACKET_DELTA = {
@@ -107,7 +108,7 @@ def descriptor():
 
 def main():
     aipac_entries = json.loads(AIPAC.read_text())
-    scorecard = json.loads(SCORECARD.read_text())
+    scorecard = scorecard_store.load()
 
     # Build index of AIPAC entries by (state, normalized_full_name) and
     # (state, last_name) so we can fall back to last-name match.
@@ -216,7 +217,7 @@ def main():
         "last_full_apply": date.today().isoformat(),
     }
 
-    SCORECARD.write_text(json.dumps(scorecard, indent=2))
+    scorecard_store.save(scorecard)
 
     print(f"Federal candidates scanned : {federal_count}")
     print(f"  matched + adjustment set : {matched}")

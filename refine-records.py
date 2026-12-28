@@ -70,9 +70,9 @@ from datetime import date, datetime
 from scorecard_source_kind import is_roster_or_office, source_kind
 from tier_classify import classify_office_tier
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
-BACKUP_DIR = os.path.join(REPO, 'data', '.backups')
 
 VALID_VALUES = (True, False, None)
 
@@ -387,8 +387,7 @@ def main():
     if not records_spec:
         raise SystemExit(f'no records in {dossier_path}')
 
-    with open(SCORECARD, encoding='utf-8') as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
     categories = sc['categories']
     categories_by_id = {c['id']: c for c in categories}
     rubrics = sc['meta']['rubrics']
@@ -469,17 +468,12 @@ def main():
         return
 
     # --- backup + write ---
-    os.makedirs(BACKUP_DIR, exist_ok=True)
-    ts = datetime.now().strftime('%Y%m%d-%H%M%S')
-    backup = os.path.join(BACKUP_DIR, f'scorecard.{ts}.json')
-    shutil.copy2(SCORECARD, backup)
+    backup = scorecard_store.backup('pre-refine')
     print(f'\nBackup: {os.path.relpath(backup, REPO)}')
 
     sc.setdefault('meta', {})['last_updated'] = fresh_date
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        json.dump(sc, f, indent=2, ensure_ascii=False)
-        f.write('\n')
-    print(f'Wrote {os.path.relpath(SCORECARD, REPO)}')
+    scorecard_store.save(sc)
+    print('Wrote the scorecard master (data/scorecard/)')
 
     if no_build:
         print('[--no-build] skipping build pipeline. Run it before deploy:')

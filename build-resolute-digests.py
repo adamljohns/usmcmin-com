@@ -16,6 +16,8 @@ the live site (usmcmin.com) is the citation + web_fetch target for the full deta
 import json, os, re, subprocess, sys
 from datetime import datetime
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
 OUT  = os.path.expanduser('~/.openclaw/shared-memory/context')
 SITE = 'https://usmcmin.com'
@@ -31,6 +33,16 @@ def load_live(relpath):
         sys.stderr.write(f'git show {relpath} failed ({e}); reading working tree\n')
         with open(os.path.join(REPO, relpath), encoding='utf-8') as f:
             return json.load(f)
+
+
+def load_live_scorecard():
+    """The scorecard master as last pushed; fall back to the working tree."""
+    try:
+        subprocess.run(['git', '-C', REPO, 'fetch', 'origin', 'main', '-q'], timeout=60, check=False)
+        return scorecard_store.load_ref('origin/main')
+    except Exception as e:
+        sys.stderr.write(f'reading the scorecard from origin/main failed ({e}); reading working tree\n')
+        return scorecard_store.load()
 
 
 def pct(c):
@@ -102,7 +114,7 @@ def trunc(s, n=240):
 
 def main():
     now = datetime.now().isoformat(timespec='seconds')
-    sc = load_live('data/scorecard.json')
+    sc = load_live_scorecard()
     iss = load_live('data/issues.json')
     C = sc['candidates']
     os.makedirs(OUT, exist_ok=True)

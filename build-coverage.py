@@ -41,6 +41,8 @@ from datetime import datetime, timezone
 
 from tier_classify import classify_office_tier
 
+import scorecard_store
+
 SRC = 'data/scorecard.json'
 STATS = 'data/stats.json'
 OUT = 'data/coverage-by-state.json'
@@ -68,8 +70,7 @@ def blank_level():
 
 
 def main():
-    with open(SRC) as f:
-        sc = json.load(f)
+    sc = scorecard_store.load('.')
     candidates = sc.get('candidates', [])
 
     states = {}            # code -> {total, evidence_scored, by_level{level:{total,evidence_scored}}}

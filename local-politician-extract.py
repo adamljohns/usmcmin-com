@@ -24,6 +24,8 @@ import json, re, ssl, sys, time, urllib.request, urllib.error
 
 from scorecard_source_kind import NOT_OWN_SITE, source_kind
 
+import scorecard_store
+
 UA = {"User-Agent": "Mozilla/5.0 (compatible; MOOPScorecardBot/1.0; +https://usmcmin.com)"}
 CTX = ssl._create_unverified_context()
 # 2026-12-02 (CID MBP-1202-CITSEL follow-up): "/solutions" added after a live discovery
@@ -40,7 +42,6 @@ COMBINED_CHARS = 32000
 ISSUEY = re.compile(r"issue|priorit|platform|record|position|agenda|values|beliefs|where-i-stand|"
                     r"on-the-issues|my-plan|solution", re.I)
 HREF_RE = re.compile(r'href=["\']([^"\'#?]+)', re.I)
-SCORECARD = "data/scorecard.json"
 
 
 # 2026-12-07 (CID MBP-1207-CITIZEN): was 500_000. Wix/Squarespace campaign sites and some
@@ -372,7 +373,7 @@ def main():
         crosscheck = False
     print(f"extract: {qmodel} @ {qwen}" + (f"  | crosscheck+prose: {gmodel} @ {gemma}" if crosscheck else "  | crosscheck OFF"))
 
-    categories = json.load(open(SCORECARD))["categories"]
+    categories = scorecard_store.load('.')["categories"]
     batch = json.load(open(batch_path))
     results = []
 

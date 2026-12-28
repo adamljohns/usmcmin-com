@@ -33,8 +33,9 @@ import os
 import sys
 from tier_classify import classify_office_tier
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 
 LOCK = {
     7593: 'federal',
@@ -53,8 +54,7 @@ def check(name, ok, detail=""):
 
 
 def main():
-    with open(SCORECARD, encoding='utf-8') as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
     by_id = {c.get('id'): c for c in sc['candidates']}
 
     for cid, want_tier in LOCK.items():

@@ -95,6 +95,8 @@ class Harness:
         (self.tmpdir / 'data').mkdir()
         shutil.copy(TOOL_SRC, self.tmpdir / 'scripts' / 'relevel-record.py')
         shutil.copy(TIER_SRC, self.tmpdir / 'apply-tier-applicability.py')
+        for helper in ('scorecard_store.py', 'tier_classify.py'):   # both are imported by the two above
+            shutil.copy(REPO / helper, self.tmpdir / helper)
         self.scorecard = self.tmpdir / 'data' / 'scorecard.json'
         self.reset()
 

@@ -6,8 +6,9 @@
 
 > **What this is:** the Uniting, Serving, Mentoring, and Counseling Ministries static website (`git@github.com:adamljohns/usmcmin-com`),
 > served from **Cloudflare R2 via the `usmcmin-com` Worker** and **auto-deploying from `main`** (`git push` = deploy; a GitHub Action syncs to R2 in ~2-4 min — GitHub Pages is DISABLED entirely; rollback procedure lives in `~/usmcmin-com-worker/ROLLBACK.md`). Two subsystems:
-> 1. **RESOLUTE Citizen** voter scorecard (~8,500 officials). Source of truth is `data/scorecard.json`
->    (~42 MB, minified — never hand-expand it or `Read` it into context). `data/states/*`, `data/index.json`,
+> 1. **RESOLUTE Citizen** voter scorecard (~8,500 officials). Source of truth is `data/scorecard/`
+>    (one file per state, ~97 MB in all — use `scorecard_store.py`, never `Read` it into context;
+>    `data/scorecard.json` is a built file that git ignores). `data/states/*`, `data/index.json`,
 >    and `candidates/**` are **derived — do not hand-edit**. Built by the in-repo Python scripts.
 > 2. **Course pages** (`family-captain*.html`, `ai-mission*.html`, `ai-boot-camp*.html`, per-week pages) — first
 >    built by the separate `usmcmin-build` repo, but **now maintained in this repo**: that builder is not

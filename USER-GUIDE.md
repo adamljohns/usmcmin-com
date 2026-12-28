@@ -134,8 +134,8 @@ high-level map; the deep specifics live in the per-topic docs.
 ### When you add a candidate
 
 Read **CONTRIBUTING-PER-STATE.md** for the full pattern; the short version:
-1. Edit `data/scorecard.json` (NEVER auto-format — keep `indent=2`, append to
-   `candidates[]`, mind the schema in DATABASE-LAYOUT.md).
+1. Add the record in a small script: `sc = scorecard_store.load()`, append to
+   `sc['candidates']` (schema in DATABASE-LAYOUT.md), `scorecard_store.save(sc)`.
 2. Run the build chain: `build-data.py → build-search-index.py →
    generate-profiles.py → build-category-pages.py → build-sitemap-xml.py`.
 3. Verify the new profile renders correctly (tier, score, sources).
@@ -160,8 +160,8 @@ a card to the resolute-local index, wire the publish wrapper. Two adapters
 ### When the rubric changes (rare)
 
 See **v5-rubric-draft.md** for the full three-tier design and the per-tier
-question scaffolding. The v5.6 per-tier labels live in `data/scorecard.json`
-under each category as `label_state`, `label_local`, `description_state`,
+question scaffolding. The v5.6 per-tier labels live in the scorecard master
+(`data/scorecard/_head.json`) under each category as `label_state`, `label_local`, `description_state`,
 `description_local`. Adding a new tier-specific framing = edit those fields,
 re-run `build-category-pages.py` + `generate-profiles.py`. No re-score
 needed — display layer only.
@@ -179,7 +179,7 @@ needed — display layer only.
 ### Build pipeline (in order)
 
 ```
-data/scorecard.json     ← canonical data
+data/scorecard/         ← canonical data, one file per state (use scorecard_store.py)
    ↓
 build-data.py           ← validate + derive computed fields
 build-search-index.py   ← write data/search-index.json (home-page cards)

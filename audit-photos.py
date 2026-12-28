@@ -14,8 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+import scorecard_store
+
 BASE = Path(__file__).parent
-SCORECARD = BASE / 'data' / 'scorecard.json'
 
 
 def is_valid_image(path):
@@ -31,8 +32,7 @@ def is_valid_image(path):
 def main():
     dry = '--dry' in sys.argv
 
-    with open(SCORECARD) as f:
-        data = json.load(f)
+    data = scorecard_store.load()
 
     candidates_with_photo = [c for c in data['candidates'] if c.get('photo')]
     print(f"Candidates with photo field set: {len(candidates_with_photo)}")
@@ -81,8 +81,7 @@ def main():
         p.unlink()
 
     if fixed or orphaned_on_disk:
-        with open(SCORECARD, 'w') as f:
-            json.dump(data, f, indent=2)
+        scorecard_store.save(data)
         print(f"\nFixed {fixed} bad refs, deleted {len(orphaned_on_disk)} orphans")
         # Rebuild per-state
         subprocess.run(

@@ -84,8 +84,9 @@ import subprocess
 import sys
 from datetime import date
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 
 # --- Per-state configuration ---
 STATE_CONFIG = {
@@ -275,8 +276,7 @@ def build_record(cfg: dict, state_code: str, member: dict, next_id: int) -> dict
 
 def seed_state(state_code: str) -> tuple:
     cfg = STATE_CONFIG[state_code]
-    with open(SCORECARD, 'r', encoding='utf-8') as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
     with open(cfg['roster_path'], 'r', encoding='utf-8') as f:
         roster = json.load(f)
 
@@ -324,8 +324,7 @@ def seed_state(state_code: str) -> tuple:
     sc['meta']['total_candidates'] = len(sc['candidates'])
     sc['meta']['last_updated'] = date.today().isoformat()
 
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        json.dump(sc, f, indent=2, ensure_ascii=False)
+    scorecard_store.save(sc)
 
     return added, skipped, len(sc['candidates'])
 

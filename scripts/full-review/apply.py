@@ -61,7 +61,7 @@ def reverify(F, ch):
 
 
 def to_dossier(patch, approved, F=None):
-    sc = json.load(open(L.SCORECARD))
+    sc = L.scorecard_store.load()
     by = {f"{c['slug']}@{(c.get('state') or '').upper()}": c for c in sc["candidates"]}
     records, report = {}, []
     for P in patch["politicians"]:

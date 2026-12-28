@@ -24,8 +24,9 @@ RUBRIC-LOCK.md, never to make a failing build pass.
 """
 import json, os, sys
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, "data", "scorecard.json")
 
 SHARED = ["sanctity_of_life", "biblical_marriage", "family_child_sovereignty",
           "christian_liberty", "economic_stewardship", "election_integrity"]
@@ -49,7 +50,7 @@ def check(name, ok, detail=""):
 
 
 def main():
-    d = json.load(open(SCORECARD))
+    d = scorecard_store.load()
     rub = (d.get("meta") or {}).get("rubrics") or {}
     cats = d.get("categories") or []
     ids = sorted(c.get("id") or c.get("key") or "" for c in cats)

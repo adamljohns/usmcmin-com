@@ -13,8 +13,9 @@ import sys
 from pathlib import Path
 from datetime import date
 
+import scorecard_store
+
 ROOT = Path(__file__).parent
-SCORECARD = ROOT / "data" / "scorecard.json"
 CHINA = ROOT / "data" / "china_adjustments.json"
 
 
@@ -43,7 +44,7 @@ def find_candidate(scorecard, name, state):
 
 def main():
     data = json.loads(CHINA.read_text())
-    scorecard = json.loads(SCORECARD.read_text())
+    scorecard = scorecard_store.load()
     schedule = data["meta"]["schedule"]
     descriptor = data["meta"]["descriptor"]
 
@@ -114,7 +115,7 @@ def main():
         "last_full_apply": today,
     }
 
-    SCORECARD.write_text(json.dumps(scorecard, indent=2))
+    scorecard_store.save(scorecard)
 
     print(f"Applied China adjustments: {set_count} penalty + {set_zero} zero-bonus")
     if not_found:

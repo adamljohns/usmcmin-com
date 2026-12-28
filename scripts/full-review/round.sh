@@ -78,7 +78,7 @@ LEFT=$(( DL - $(date +%s) ))
 if [ "$LEFT" -lt 600 ]; then say "only ${LEFT}s before the grind's next start — not starting; retry after it"; exit 0; fi
 
 cd "$REPO" || exit 1
-SHA_BEFORE=$(shasum -a 256 data/scorecard.json | awk '{print $1}')
+SHA_BEFORE=$($PY scorecard_store.py sha) || { say "cannot read the scorecard master"; exit 1; }
 if [ -n "$RESUME" ]; then
   RID="$RESUME"
 else
@@ -101,7 +101,7 @@ $PY "$HERE/fetch.py" "$RD" --deadline "$DL" 2>&1 | tee -a "$LOG"
 FRC=${PIPESTATUS[0]}
 $PY "$HERE/build_patch.py" "$RD" >>"$LOG" 2>&1 || { say "patch build failed"; exit 1; }
 
-SHA_AFTER=$(shasum -a 256 data/scorecard.json | awk '{print $1}')
+SHA_AFTER=$($PY scorecard_store.py sha) || { say "cannot read the scorecard master"; exit 1; }
 echo "$SHA_AFTER  data/scorecard.json" > "$RD/sha256-after.txt"
 if [ "$SHA_BEFORE" != "$SHA_AFTER" ]; then say "ALERT: scorecard.json changed during a dry run ($SHA_BEFORE -> $SHA_AFTER)"; exit 1; fi
 SUM=$($PY -c "import json;s=json.load(open('$RD/review-patch.json'))['summary'];print(f\"reviewed {s['reviewed']}, changed {s['changed']}, held {s['held']}, unreachable {s['unreachable']}, pending {s['pending']}, auto-would-apply {s['auto_would_apply']}\")")

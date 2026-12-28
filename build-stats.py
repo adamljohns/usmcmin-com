@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import collections
 import hashlib
+import glob
 import json
 import os
 import re
@@ -38,6 +39,7 @@ DATA = os.path.join(REPO, 'data')
 
 # Reuse the helper for bias resolution.
 sys.path.insert(0, REPO)
+import scorecard_store  # noqa: E402
 import source_bias as sb  # noqa: E402
 
 
@@ -55,7 +57,7 @@ def fsize(path):
 
 
 def compute():
-    sc = load(os.path.join(DATA, 'scorecard.json'))
+    sc = scorecard_store.load()
     bias = load(os.path.join(DATA, 'source_bias.json'))
 
     try:
@@ -229,7 +231,10 @@ def compute():
 
     # Data-file footprint.
     data_files = {}
-    for fn in ['scorecard.json', 'source_bias.json', 'proposed_claims.json',
+    # The master is many files; report it as the one file it is published as.
+    parts = [fsize(p) for p in glob.glob(os.path.join(DATA, 'scorecard', '*.json'))] or [fsize(os.path.join(DATA, 'scorecard.json'))]
+    data_files['scorecard.json'] = {'bytes': len(scorecard_store.joined_bytes()), 'mtime': max(p['mtime'] for p in parts)}
+    for fn in ['source_bias.json', 'proposed_claims.json',
                'zips.json', 'places.json', 'elections.json', 'index.json', 'issues.json']:
         info = fsize(os.path.join(DATA, fn))
         if info:

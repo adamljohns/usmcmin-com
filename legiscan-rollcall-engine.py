@@ -34,7 +34,8 @@ _spec.loader.exec_module(lpe)                      # chat/model_at — one imple
 from legiscan_client import LegiScanClient, LegiScanError
 import rollcall_score as _rs
 
-SCORECARD = "data/scorecard.json"
+import scorecard_store
+
 CLASS_CACHE = os.path.expanduser("~/.openclaw/state/legiscan-bill-classifications.json")
 KW = re.compile(r"abortion|reproductive|firearm|gun|second amendment|marriage|gender|transgender|"
                 r"parent|school choice|charter|voucher|voter|election|ballot|immigra|sanctuary|"
@@ -97,7 +98,7 @@ def main():
     if not (qmodel and gmodel):
         sys.exit("ABORT: need BOTH local models (Qwen classify + Gemma verify) — refusing to run single-brained.")
 
-    sc = json.load(open(SCORECARD))
+    sc = scorecard_store.load('.')
     cats = sc["categories"]
     qlist = lpe.applicable_questions(cats, "state")
     qmap = {n + 1: qlist[n] for n in range(len(qlist))}
@@ -438,7 +439,7 @@ def main():
     # A flagged dossier is written to a *.FLAGGED.json name that the orchestrator does
     # NOT pick up, and the run exits 2 — so an unattended round cannot ship it. A human
     # who has read the report can still apply it deliberately.
-    sc_all = json.load(open(SCORECARD))["candidates"]
+    sc_all = scorecard_store.load('.')["candidates"]
     party_of = {c["slug"]: (c.get("party") or "?") for c in sc_all}
     tallies = {}
     for k, rec in records.items():

@@ -52,6 +52,8 @@ sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
+import scorecard_store
+
 SRC = 'data/scorecard.json'
 OUT = 'data/national-map.json'
 GEO_DIR = 'data/maps/states'
@@ -429,8 +431,7 @@ def build_geometry():
 
 def main():
     report = '--report' in sys.argv
-    with open(os.path.join(ROOT, SRC)) as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
     views = build_scores(sc, report=report)
     meta = sc.get('meta') or {}
     payload = {

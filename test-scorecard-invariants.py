@@ -13,8 +13,9 @@ Exit 0 = all pass. Exit 1 = at least one invariant broken (details printed).
 """
 import json, os, re, subprocess, sys, tempfile
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, "data", "scorecard.json")
 FAILS, PASSES = [], []
 
 
@@ -42,7 +43,7 @@ def backed(c):
 
 def main():
     quick = "--quick" in sys.argv
-    sc = json.load(open(SCORECARD))
+    sc = scorecard_store.load()
     C = sc["candidates"]
     print(f"scorecard: {len(C)} candidates\n")
 

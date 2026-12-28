@@ -46,14 +46,12 @@ auditable, and reversible.
 4. **Archetype, then refine.** Bulk records get an archetype template; refine
    by hand where real evidence exists. Flag confidence honestly in
    `profile.confidence` (`archetype_curated` vs `low_evidence` vs `medium`).
-5. **Commit messages are public.** `changelog.html` renders `scorecard.json`'s
+5. **Commit messages are public.** `changelog.html` renders the master's
    git history. Keep messages clean, accurate, non-sensational.
-6. **Keep `scorecard.json` minified.** `build-data.py` writes the master
-   single-line (`json.dump(..., separators=(',',':'))`, ~37 MB) to stay under
-   GitHub's 50 MB warning — `indent=2` renders ~60 MB. The `refine-records.py`
-   engine writes `indent=2` transiently, but the next `build-data.py` re-compacts
-   it, so the COMMITTED master is always minified. Do NOT hand-expand it.
-   (Supersedes the older "never compact / always indent=2" guidance.)
+6. **The master is `data/scorecard/`, one file per state.** Read and write it only
+   with `scorecard_store.py`, which keeps the format and the size limits. The single
+   `data/scorecard.json` is built from it (`python3 scorecard_store.py join`) and is
+   not in git. (Supersedes both older rules, "keep it minified" and "always indent=2".)
 
 ---
 
@@ -66,8 +64,8 @@ For each state with a recent or upcoming primary/general:
    the past — those races have resolved and need a result.
    ```bash
    python3 -c "
-   import json,datetime
-   d=json.load(open('data/scorecard.json')); today='$(date +%Y-%m-%d)'
+   import scorecard_store,datetime
+   d=scorecard_store.load(); today='$(date +%Y-%m-%d)'
    for c in d['candidates']:
        p=c.get('profile',{})
        if c.get('candidacy_status')=='primary_candidate' and (p.get('next_election_date') or '9999')<today:
@@ -89,7 +87,7 @@ For each state with a recent or upcoming primary/general:
 
 ```bash
 cd ~/.openclaw/workspace/usmcmin-com
-python3 build-data.py            # refresh meta + per-state slices (re-minifies master)
+python3 build-data.py            # refresh meta + per-state slices 
 python3 build-search-index.py    # regenerate client search payload
 python3 generate-profiles.py     # write candidates/<state>/<slug>.html
 python3 build-category-pages.py  # deep-dive category pages (tier toggles)
@@ -101,9 +99,9 @@ writes but never deletes, so a dropped/renamed slug leaves a stale HTML; and
 would put a dead URL into `sitemap.xml`):
 ```bash
 python3 - <<'PY'
-import json, os
+import os, scorecard_store
 live=set()
-for c in json.load(open('data/scorecard.json'))['candidates']:
+for c in scorecard_store.load()['candidates']:
     st=(c.get('state') or '').lower(); s=c.get('slug') or ''
     if st and s: live.add(f'candidates/{st}/{s}.html')
 orphans=[os.path.join(r,f).replace(os.sep,'/')
@@ -126,8 +124,8 @@ python3 build-sitemap-xml.py     # sitemap — MUST run after the orphan prune
 ```bash
 # (a) Duplicate (state,name) scan — should be ~0 (2 known: Robert Garcia CA, Patrick Long NH)
 python3 -c "
-import json; from collections import defaultdict
-d=json.load(open('data/scorecard.json')); m=defaultdict(list)
+import scorecard_store; from collections import defaultdict
+d=scorecard_store.load(); m=defaultdict(list)
 for c in d['candidates']:
     n=(c.get('name','') or '').strip()
     if n: m[(c.get('state'),n)].append(c.get('slug'))
@@ -138,8 +136,8 @@ for k,v in m.items():
 # (b) Orphan check — see §4 prune block (should be 0)
 # (c) Coverage audit — % of records with a candidacy_status (target >90%)
 python3 -c "
-import json; from collections import Counter
-c=json.load(open('data/scorecard.json'))['candidates']
+import scorecard_store; from collections import Counter
+c=scorecard_store.load()['candidates']
 s=Counter(x.get('candidacy_status','') for x in c); flagged=sum(n for k,n in s.items() if k)
 print(f'{flagged}/{len(c)} flagged ({flagged*100//len(c)}%)')
 "
@@ -195,7 +193,7 @@ the tables, re-run the apply scripts, then §4 rebuild.
 
 ## 8. Quick reference — where things live
 
-- Master data: `data/scorecard.json` (`meta`, `categories`, `candidates`)
+- Master data: `data/scorecard/` through `scorecard_store.py` (`meta`, `categories`, `candidates`)
 - Architecture + rubric spec + v5.0 proposal: `DATABASE-LAYOUT.md`
 - Profile pages: `candidates/<state>/<slug>.html`
 - Category deep-dives: `citizen/<category-slug>.html`

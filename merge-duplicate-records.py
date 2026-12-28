@@ -68,11 +68,10 @@ import sys
 from datetime import date, datetime
 
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 ARCHIVE = os.path.join(REPO, 'data', 'merged-records.json')
-BACKUP_DIR = os.path.join(REPO, 'data', '.backups')
 
 sys.path.insert(0, REPO)
+import scorecard_store  # noqa: E402
 import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location('refine_records', os.path.join(REPO, 'refine-records.py'))
 from tier_classify import classify_office_tier
@@ -278,8 +277,7 @@ def main():
     cid = meta.get('cid') or 'unattributed'
     today = meta.get('date') or date.today().isoformat()
 
-    raw = open(SCORECARD, encoding='utf-8').read()
-    sc = json.loads(raw)
+    sc = scorecard_store.load()
     archive = json.load(open(ARCHIVE, encoding='utf-8')) if os.path.exists(ARCHIVE) else {'merged': []}
 
     pages = []
@@ -301,18 +299,9 @@ def main():
         print('[dry-run] nothing written.' if dry else 'nothing to do.')
         return
 
-    os.makedirs(BACKUP_DIR, exist_ok=True)
-    backup = os.path.join(BACKUP_DIR, f'scorecard.{datetime.now():%Y%m%d-%H%M%S}.pre-merge.json')
-    shutil.copy2(SCORECARD, backup)
+    backup = scorecard_store.backup('pre-merge')
     sc.setdefault('meta', {})['last_updated'] = today
-    # match the file's existing layout (minified vs indented) to keep the diff honest
-    minified = not raw.lstrip().startswith('{\n')
-    with open(SCORECARD, 'w', encoding='utf-8') as f:
-        if minified:
-            json.dump(sc, f, ensure_ascii=False, separators=(',', ':'))
-        else:
-            json.dump(sc, f, indent=2, ensure_ascii=False)
-        f.write('\n')
+    scorecard_store.save(sc)
     with open(ARCHIVE, 'w', encoding='utf-8') as f:
         json.dump(archive, f, indent=1, ensure_ascii=False)
         f.write('\n')
@@ -322,7 +311,7 @@ def main():
         with open(p, 'w', encoding='utf-8') as f:
             f.write(redirect_html(keep, drop))
         print(f'redirect: {os.path.relpath(p, REPO)} -> {keep["slug"]}.html')
-    print(f'backup: {os.path.relpath(backup, REPO)}\nwrote scorecard.json + merged-records.json')
+    print(f'backup: {os.path.relpath(backup, REPO)}\nwrote the scorecard master + merged-records.json')
 
 
 if __name__ == '__main__':

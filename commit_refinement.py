@@ -30,6 +30,8 @@ import shutil
 import subprocess
 import sys
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
 PY = "/opt/homebrew/bin/python3"
 BUILD_STEPS = ["build-data.py", "build-search-index.py", "generate-profiles.py",
@@ -43,7 +45,7 @@ def run(cmd, **kw):
 
 def prune_orphans():
     live = set()
-    for c in json.load(open(os.path.join(REPO, "data/scorecard.json")))["candidates"]:
+    for c in scorecard_store.load()["candidates"]:
         st = (c.get("state") or "").lower()
         s = c.get("slug") or ""
         if st and s:

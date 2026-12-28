@@ -3,7 +3,7 @@
 November 3, 2026 election.
 
 Reads  refinements/officials-refresh-2026-12-22.json
-Writes data/scorecard.json   (then run build-data.py and the usual build)
+Writes the scorecard master through scorecard_store.py (then run build-data.py and the usual build)
 
 What it does
   1. updates[]  office, district, status, candidacy status, next election date,
@@ -17,8 +17,8 @@ What it does
 What it never does: touch scores, footnotes, answer_footnotes, claims or notes
 on an existing record. The script checks this itself and stops if it would.
 add_later in the JSON is for a later round. Its seated_house[] members are already
-in office and are left out only because scorecard.json is close to its size limit;
---with-seated-house adds them once the file has room.
+in office and were left out only because the single data file was close to its size
+limit; --with-seated-house adds them.
 
 Safe to run again: a second run changes nothing.
 
@@ -36,7 +36,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, REPO)
 from tier_classify import classify_office_tier  # noqa: E402
 
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
+import scorecard_store
+
 PLAN = os.path.join(REPO, 'refinements', 'officials-refresh-2026-12-22.json')
 if '--plan' in sys.argv:   # another change file in the same format, e.g. the Virginia local one
     PLAN = os.path.join(REPO, 'refinements', os.path.basename(sys.argv[sys.argv.index('--plan') + 1]))
@@ -74,7 +75,7 @@ def digest(c):
 
 def main():
     apply = '--apply' in sys.argv
-    sc = json.load(open(SCORECARD, encoding='utf-8'))
+    sc = scorecard_store.load()
     plan = json.load(open(PLAN, encoding='utf-8'))
     cands = sc['candidates']
     by_id = {(c.get('state'), c['slug'], str(c['id'])): c for c in cands}
@@ -144,15 +145,9 @@ def main():
     for x in (conflicts + missing)[:60]:
         print('  ', x)
     if apply and (changed or added):
-        out = json.dumps(sc, indent=2, ensure_ascii=False) + '\n'
-        mb = len(out.encode('utf-8')) / 1e6
-        if mb > 97.5:
-            raise SystemExit(f'STOP: scorecard.json would be {mb:.1f} MB')
-        tmp = SCORECARD + '.tmp'
-        with open(tmp, 'w', encoding='utf-8') as f:
-            f.write(out)
-        os.replace(tmp, SCORECARD)
-        print(f'wrote scorecard.json, {mb:.2f} MB')
+        # The size stop lives in scorecard_store: it refuses any file git could not take.
+        files = scorecard_store.save(sc)
+        print(f'wrote {len(files)} file(s) of the scorecard master')
     return 0
 
 

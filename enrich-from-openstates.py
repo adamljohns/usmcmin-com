@@ -52,8 +52,9 @@ from pathlib import Path
 
 import yaml
 
+import scorecard_store
+
 REPO = Path(__file__).parent
-SCORECARD = REPO / 'data' / 'scorecard.json'
 ASSETS_PHOTOS = REPO / 'assets' / 'photos'
 OS_ROOT = Path('/tmp/os_people/people-main/data')
 
@@ -416,8 +417,7 @@ def main():
         print('ERROR: OpenStates zip not extracted at /tmp/os_people/', file=sys.stderr)
         sys.exit(1)
 
-    with open(SCORECARD, 'r', encoding='utf-8') as f:
-        sc = json.load(f)
+    sc = scorecard_store.load()
 
     if args.state:
         targets = [args.state]
@@ -431,8 +431,7 @@ def main():
         all_stats.append(s)
 
     if not args.dry_run:
-        with open(SCORECARD, 'w', encoding='utf-8') as f:
-            json.dump(sc, f, indent=2, ensure_ascii=False)
+        scorecard_store.save(sc)
 
     for s in all_stats:
         print(f"\n=== {s['state']} ===")

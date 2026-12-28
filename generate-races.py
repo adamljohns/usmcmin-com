@@ -17,9 +17,10 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
+import scorecard_store
+
 REPO = Path(__file__).resolve().parent
 RACES_PATH = REPO / "data" / "races.json"
-SCORECARD_PATH = REPO / "data" / "scorecard.json"
 OUT_DIR = REPO / "races"
 
 PARTY_LABEL = {
@@ -685,7 +686,7 @@ def patch_profile_race_links(race_ids: set[str]) -> int:
 
 def main():
     races_doc = load_json(RACES_PATH)
-    scorecard = load_json(SCORECARD_PATH)
+    scorecard = scorecard_store.load()
     races = races_doc.get("races") or {}
     categories = scorecard.get("categories") or []
     candidates = scorecard.get("candidates") or []

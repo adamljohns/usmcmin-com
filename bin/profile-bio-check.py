@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only check of RESOLUTE Citizen birth/family fields. Exit 1 on any FAIL.
 Rules: shared-memory/context/resolute-citizen-profile-rules.md"""
-import json, re, sys
+import json, os, re, sys
 from datetime import date
 
 def check(c):
@@ -31,7 +31,11 @@ def check(c):
     return fails, warns
 
 if __name__ == '__main__':
-    C = json.load(open(sys.argv[1]))['candidates']; nf = 0; W = {}
+    f = sys.argv[1] if len(sys.argv) > 1 else ''
+    if f and os.path.exists(f): D = json.load(open(f))
+    else:  # no joined file here: read the master, data/scorecard/ (one file per state)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import scorecard_store; D = scorecard_store.load()
+    C = D['candidates']; nf = 0; W = {}
     for c in C:
         f, w = check(c)
         for x in f: print('FAIL', f"{c.get('slug')}@{c.get('state')}", x); nf += 1

@@ -43,4 +43,4 @@ Status: the Principal asked on 2026-12-18 for birthdate, age and family details 
 - Members-elect: after the January 2027 swearing-in, add Bioguide IDs, then birthdates, then update status.
 
 ## Check
-`python3 bin/profile-bio-check.py data/scorecard.json`: read-only, exit 1 on a violation.
+`python3 bin/profile-bio-check.py`: read-only, exit 1 on a violation.

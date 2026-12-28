@@ -37,7 +37,7 @@ def main():
     ap.add_argument("--slugs", default="")
     a = ap.parse_args()
     n = max(1, min(60, a.batch))
-    sc = json.load(open(L.SCORECARD))
+    sc = L.scorecard_store.load()
     cats = sc["categories"]
     C = sc["candidates"]
     ledger = L.load_json(os.path.join(L.STATE_HOME, "ledger.json"), {}) or {}

@@ -45,8 +45,9 @@ import sys
 from datetime import datetime, timezone
 from typing import Optional
 
+import scorecard_store
+
 REPO = os.path.dirname(os.path.abspath(__file__))
-SCORECARD = os.path.join(REPO, 'data', 'scorecard.json')
 OUTPUT = os.path.join(REPO, 'data', 'proposed_claims.json')
 
 CATEGORY_KEYWORDS = {
@@ -331,10 +332,9 @@ def main():
     ap.add_argument('--output', default=OUTPUT, help='Override output path')
     args = ap.parse_args()
 
-    with open(SCORECARD, 'r', encoding='utf-8') as f:
-        raw = f.read()
-    sc = json.loads(raw)
-    md5 = hashlib.md5(raw.encode('utf-8')).hexdigest()
+    raw = scorecard_store.joined_bytes()
+    sc = json.loads(raw.decode('utf-8'))
+    md5 = hashlib.md5(raw).hexdigest()
 
     candidates = sc.get('candidates') or []
     if args.only:

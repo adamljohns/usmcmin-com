@@ -42,7 +42,8 @@ import sys
 
 from tier_classify import classify_office_tier
 
-SCORECARD = 'data/scorecard.json'
+import scorecard_store
+
 
 # Tier matrix: (category_id, q_index_0_based) -> list of tiers
 # Tiers: 'federal', 'state', 'local'
@@ -228,8 +229,7 @@ def main():
     apply_mode = '--apply' in sys.argv
     retrofit = '--retrofit' in sys.argv
 
-    with open(SCORECARD) as f:
-        sc = json.load(f)
+    sc = scorecard_store.load('.')
 
     # 1. Add applicable_at to each question (category-level metadata)
     cats_updated = 0
@@ -275,10 +275,8 @@ def main():
             print(f'  {k}: {v}')
 
     if apply_mode:
-        with open(SCORECARD, 'w') as f:
-            json.dump(sc, f, ensure_ascii=False, indent=2)
-            f.write('\n')
-        print(f'\n✓ Wrote {SCORECARD}')
+        scorecard_store.save(sc, '.')
+        print('\n✓ Wrote the scorecard master')
     else:
         print('\nDry-run. Re-run with --apply (and optionally --retrofit) to write.')
 

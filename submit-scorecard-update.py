@@ -38,6 +38,8 @@ import json, os, re, subprocess, sys, time
 
 sys.path.insert(0, ".")
 import importlib.util
+
+import scorecard_store
 _spec = importlib.util.spec_from_file_location("lpe", "local-politician-extract.py")
 lpe = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(lpe)   # fetch/to_text/norm + MAX_CELLS_PER_QUOTE — one implementation
@@ -52,7 +54,7 @@ def main():
     author = re.sub(r"[^a-z0-9-]", "", str(prop.get("author") or "psa").lower()) or "psa"
     today = time.strftime("%Y-%m-%d")
 
-    sc = json.load(open("data/scorecard.json"))
+    sc = scorecard_store.load('.')
     by = {}
     for c in sc["candidates"]:
         by.setdefault(c.get("slug"), []).append(c)

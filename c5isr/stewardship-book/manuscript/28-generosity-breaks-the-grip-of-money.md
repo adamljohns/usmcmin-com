@@ -61,7 +61,7 @@ And it is worship. Paul thanks the Philippians for a gift of money, and in the m
 ## Practical Applications
 
 - **Fix your “enough.”** Work out what your household needs to live decently and write the number down. When income rises, leave the number alone for one year and give the difference.
-- **Give first and give on a schedule.** A tenth of the gross off the top, as in Principle 1, is a good floor. It is not a ceiling. Start where you are and raise it by one percent a year until it changes how you live.
+- **Give first and give on a schedule.** A tenth is an old and good place to begin, but it is not a law to boast in. Start where you are and raise it by one percent a year until it changes how you live. God loves a cheerful giver, not a man who got the sum right.
 - **Give something you will miss.** Once this year, give until a plan of yours has to be altered.
 - **Keep some of it secret.** Do at least one kindness this month that no one will ever trace to you, and no one will ever thank you for. Not even on the tax form.
 - **Give close by.** Send money across the world, and also know the name of someone within five miles whose bill you have paid.

@@ -26,7 +26,7 @@ A few working rules turn up again and again in these chapters.
 
 - **Deploy capital; do not spend money.** Spending is what an owner does with his own. Deploying is what a manager does with what somebody else has put in his care. Before money leaves your hand, be able to say what it is being sent to do.
 - **The Three Laws.** Don’t get scammed. Don’t get wiped out by borrowed money. Don’t run out of cash. Check these before you look at what an investment might earn.
-- **Tithe off the gross.** The first tenth goes back to God before anything else is figured.
+- **Firstfruits first.** Giving to God comes before the rest is spent, out of the increase He has actually given you. Principle 3 says more.
 - **Separate books.** Each kind of money has its own set of records: the household, the business, the ministry. Most men with a business need at least two sets. No money crosses from one to another without being written down.
 - **Honest blanks.** If you do not know a figure, leave the space empty. Do not fill it with a guess that looks like a fact.
 

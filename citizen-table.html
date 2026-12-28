@@ -371,7 +371,7 @@ let DATA = { meta: null, categories: [], candidates: [] };
 // instead of the full scorecard.)
 var POINTS_PER_TRUE = 2;
 var MAX_PER_TOPIC = 10;
-var MAX_TOTAL = 70;
+var MAX_TOTAL = 100;
 var STATE_NAMES = {
   'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California',
   'CO':'Colorado','CT':'Connecticut','DE':'Delaware','DC':'Washington D.C.',
@@ -516,16 +516,64 @@ function calcCatScore(answers) {
   return { score: s * POINTS_PER_TRUE, raw: s, answered: a };
 }
 
-function calcTotal(scores, profile) {
+// Totals here follow citizen.html exactly (tier rubric, dynamic max, thin-evidence
+// guard), so the table and the cards never disagree. Change both together:
+// test-citizen-table-totals.mjs compares them for every official.
+function pillarOf(cat, tier) {
+  var p = cat.pillars;
+  if (!p) return cat.tier || null;
+  return p[tier] || null;
+}
+function pyRound(x) {
+  var fl = Math.floor(x), diff = x - fl;
+  if (diff < 0.5) return fl;
+  if (diff > 0.5) return fl + 1;
+  return (fl % 2 === 0) ? fl : fl + 1;
+}
+function calcTotal(c) {
   var t = 0, a = 0;
   DATA.categories.forEach(function(cat) {
-    var cs = calcCatScore(scores[cat.id]);
+    if (!pillarOf(cat, c.office_tier)) return; // not in this official's rubric
+    var cs = calcCatScore((c.scores || {})[cat.id]);
     t += cs.score; a += cs.answered;
   });
-  var adj = (profile && profile.score_adjustments) || {};
+  var adj = (c.profile && c.profile.score_adjustments) || {};
   var adjTotal = 0;
   Object.keys(adj).forEach(function(k){ adjTotal += (adj[k] && adj[k].delta) || 0; });
-  return { base: t, score: t + adjTotal, adjustment: adjTotal, answered: a };
+  var maxPossible = a * POINTS_PER_TRUE;
+  var score = t + adjTotal;
+  return { base: t, score: score, adjustment: adjTotal, answered: a, max_possible: maxPossible,
+           pct: maxPossible > 0 ? Math.max(0, pyRound(100 * score / maxPossible)) : 0 };
+}
+var MIN_ANSWERED_FOR_DYNAMIC_GRADE = 10;
+var MIN_BACKED_FOR_GRADE = 5;
+function backedAnswerCount(c) {
+  if (typeof c.backed_count === 'number') return c.backed_count; // counted by build-data.py
+  var scores = c.scores || {};
+  var backed = {};
+  var footnotes = c.answer_footnotes || {};
+  Object.keys(footnotes).forEach(function(cat) {
+    var answers = scores[cat] || [];
+    (footnotes[cat] || []).forEach(function(refs, qi) {
+      if (refs && refs.length && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+        backed[cat + ':' + qi] = true;
+      }
+    });
+  });
+  (c.claims || []).forEach(function(claim) {
+    var cat = claim.category, qi = claim.question_idx;
+    var answers = scores[cat] || [];
+    if (cat != null && typeof qi === 'number' && qi < answers.length && (answers[qi] === true || answers[qi] === false)) {
+      backed[cat + ':' + qi] = true;
+    }
+  });
+  return Object.keys(backed).length;
+}
+function displayTotal(c, total) {
+  var unscored = total.answered === 0 && !total.score;
+  var thin = !unscored && (total.answered < MIN_ANSWERED_FOR_DYNAMIC_GRADE || backedAnswerCount(c) < MIN_BACKED_FOR_GRADE);
+  return { thin: thin, unscored: unscored,
+           points: thin ? Math.max(0, Math.min(100, pyRound(total.score))) : total.pct };
 }
 
 function scoreClass(score, answered) {
@@ -538,11 +586,11 @@ function scoreClass(score, answered) {
   return 's0';
 }
 
-function totalClass(score, answered) {
+function totalClass(points, answered) {
   if (answered === 0) return 'total-none';
-  var pct = score / MAX_TOTAL;
-  if (pct >= 0.7) return 'total-high';
-  if (pct >= 0.4) return 'total-mid';
+  var pct = points / MAX_TOTAL;   // same cut-offs as getScoreColor() on citizen.html
+  if (pct >= 0.8) return 'total-high';
+  if (pct >= 0.5) return 'total-mid';
   return 'total-low';
 }
 
@@ -597,12 +645,12 @@ function renderTables() {
   Object.keys(groups).forEach(function(j) {
     groups[j].sort(function(a, b) {
       var nameTie = a.name.localeCompare(b.name);
-      if (sort === 'score-desc') return (calcTotal(b.scores, b.profile).score - calcTotal(a.scores, a.profile).score) || nameTie;
-      if (sort === 'score-asc')  return (calcTotal(a.scores, a.profile).score - calcTotal(b.scores, b.profile).score) || nameTie;
+      if (sort === 'score-desc') return (calcTotal(b).score - calcTotal(a).score) || nameTie;
+      if (sort === 'score-asc')  return (calcTotal(a).score - calcTotal(b).score) || nameTie;
       if (sort === 'district')   return ((a.district || 0) - (b.district || 0)) || nameTie;
       if (sort === 'party-score') {
         var pa = PARTY_RANK[a.party] || 4, pb = PARTY_RANK[b.party] || 4;
-        return (pa - pb) || (calcTotal(b.scores, b.profile).score - calcTotal(a.scores, a.profile).score) || nameTie;
+        return (pa - pb) || (calcTotal(b).score - calcTotal(a).score) || nameTie;
       }
       return nameTie; // 'name'
     });
@@ -639,22 +687,25 @@ function renderTables() {
     html += '</tr></thead><tbody>';
 
     candidates.forEach(function(c) {
-      var total = calcTotal(c.scores, c.profile);
-      var tc = totalClass(total.score, total.answered);
+      var total = calcTotal(c);
+      var shown = displayTotal(c, total);
+      var tc = totalClass(shown.points, total.answered);
       var adjBadge = total.adjustment ?
         ' <span class="card-adj ' + (total.adjustment>0?'card-adj-plus':'card-adj-minus') + '" title="Includes ' + (total.adjustment>0?'+':'') + total.adjustment + ' foreign-influence adjustment (base ' + total.base + ')">' + (total.adjustment>0?'+':'') + total.adjustment + '</span>' : '';
 
       html += '<tr>';
       html += '<th scope="row" class="cell-cand"><a class="cand-link" href="candidates/' + esc((c.state || 'va').toLowerCase()) + '/' + esc(c.slug) + '.html">' + esc(c.name) + '</a><br><span style="font-size:0.7rem;color:var(--gray);font-weight:400;">' + esc(c.office) + '</span></th>';
       html += '<td aria-label="Party: ' + esc(c.party || 'Unknown') + '">' + partyHtml(c.party) + '</td>';
-      // 2026-05-20 normalized /100: show pct/100 as primary, with raw in tooltip
-      var pct = total.max_possible > 0 ? Math.max(0, Math.round(total.score * 100 / total.max_possible)) : 0;
-      html += '<td aria-label="Score ' + pct + ' of 100 (raw ' + total.score + ' of ' + total.max_possible + ' dynamic max)' + (total.adjustment ? ', includes ' + (total.adjustment>0?'+':'') + total.adjustment + ' adjustment' : '') + '" title="Raw: ' + total.score + '/' + total.max_possible + ' dynamic max"><span class="' + tc + '">' + pct + adjBadge + '/100</span></td>';
+      // Normalized /100, the same number the cards show. An official nobody has scored yet shows a dash, not 0.
+      var how = 'raw ' + total.score + ' of ' + total.max_possible + ' possible from ' + total.answered + ' answered' + (shown.thin ? '; thin evidence, points shown instead of a percentage' : '') + (total.adjustment ? '; includes ' + (total.adjustment>0?'+':'') + total.adjustment + ' adjustment' : '');
+      if (shown.unscored) html += '<td aria-label="Not yet scored"><span class="total-none">&mdash;</span></td>';
+      else html += '<td aria-label="Score ' + shown.points + ' of 100, ' + how + '" title="' + how.charAt(0).toUpperCase() + how.slice(1) + '"><span class="' + tc + '">' + shown.points + adjBadge + '/100</span></td>';
 
       DATA.categories.forEach(function(cat) {
         var cs = calcCatScore(c.scores[cat.id]);
         var sc = scoreClass(cs.score, cs.answered);
         var cellClass = cs.score === MAX_PER_TOPIC ? ' class="perfect-cell"' : '';
+        if (!pillarOf(cat, c.office_tier)) { html += '<td aria-label="' + esc(cat.label) + ': not part of this office\'s rubric"><span class="s-null">n/a</span></td>'; return; }
         var ariaLabel = cs.answered === 0
           ? cat.label + ': not yet scored'
           : cat.label + ': ' + cs.score + ' of ' + MAX_PER_TOPIC;

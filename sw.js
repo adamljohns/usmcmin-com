@@ -3,13 +3,13 @@
  * Provides:
  *   - Offline fallback for the main civic-stack pages
  *   - Cache-first delivery of static assets (CSS, JS, images, JSON
- *     lookups) for sub-50ms repeat-visit loads
+ *     lookups are network-first) for sub-50ms repeat-visit loads
  *   - Network-first for HTML so visitors always see fresh data when online
  *
  * Bump SW_VERSION when shipping a major change so existing visitors
  * pick up the new shell on their next page navigation.
  */
-const SW_VERSION = 'v7-2026-12-27';
+const SW_VERSION = 'v8-2026-12-28';
 const CORE_CACHE = `usmcmin-core-${SW_VERSION}`;
 const RUNTIME_CACHE = `usmcmin-runtime-${SW_VERSION}`;
 
@@ -67,7 +67,10 @@ self.addEventListener('activate', (event) => {
 //                           (instead of being locked to the cached version until
 //                           the next SW_VERSION bump, as the cache-first
 //                           strategy did 2026-04-30 → 2026-05-23).
-//   - Other static assets:  cache-first (images, JSON, fonts — they're stable)
+//   - Data (.json/.geojson under /data/ and /fxbg/): network-first, cache only when offline.
+//                           Until v8 these were cache-first, so a returning
+//                           visitor kept old scores until the next version bump.
+//   - Other static assets:  cache-first (images, fonts — they're stable)
 //   - Same-origin only:     pass cross-origin straight through to the browser
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -120,7 +123,22 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Other static assets (images, JSON, fonts): cache-first.
+  // Data: always ask the network, so new scores and listings show the same day.
+  // The browser's own HTTP cache still answers with a 304 when nothing changed.
+  if (/\.(geo)?json$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.ok && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(RUNTIME_CACHE).then((c) => c.put(req, clone)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match(req).then((cached) => cached || Response.error()))
+    );
+    return;
+  }
+
+  // Other static assets (images, fonts): cache-first.
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;

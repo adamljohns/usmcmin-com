@@ -109,7 +109,7 @@ David gets the posture right at the end of his life, funding the temple out of t
 
 - **The Iron Law follows from this principle, not the other way around.** *We do not spend money; we deploy capital.* Spending is what an owner does with what is his. Deploying is what a manager does with what is entrusted.
 - **Keep the books separate.** Household, C5iSR, Bow & Arrow, Ministries — four books, not one pocket. Entity separation is not bureaucracy; it is a steward refusing to blur whose money is whose.
-- **Tithe off the gross, before the accounting gets clever.** Ten percent of gross, routed first. A steward returns the Owner's portion off the top, not out of what happens to be left.
+- **Give God the first, not the leftovers.** Proverbs 3:9 speaks of the firstfruits of all your increase. A tenth is the old pattern, and faithful men differ over how to figure it. What should not change is the order. A steward honors the Owner before the rest is spoken for, not out of what happens to be left.
 - **Run the Three Laws before any thesis.** Don't get scammed, don't get liquidated, don't run out of money. A steward's first duty is not to multiply — it is not to lose what he was handed.
 - **Thesis before order; never average down.** Write the reasoning before the position, and let the paper lab prove the discipline where the stakes are only pride. Faithful in the least.
 - **Audit the small money.** Luke 16:10 puts the test in the unglamorous places — the recurring charge nobody reviews, the subscription, the rounding. If small money is the audition, then reconciling it *is* spiritual work, not administrative overhead.
@@ -187,7 +187,7 @@ Paul names the failure sequence exactly, and it is worth noticing that it begins
 - **Honor the deal that turned against you.** When a commitment becomes unprofitable, the temptation is to find the ambiguity and renegotiate. Keep it, note what it cost, and let that be the price of being believed next time.
 - **Tell the truth about a losing thesis.** The paper lab's rules — thesis before order, never average down, loud PASS/FAIL — exist to make honesty about failure a habit before real money is at stake. A man who cannot admit a losing paper trade will not admit a losing real one.
 - **Honest blanks beat clever fills.** In every book this desk keeps, a field left honestly empty is worth more than a field filled with something that might be true. That is character applied to data.
-- **Tithe before the accounting gets creative.** Ten percent of gross, first. Not because the math requires it but because the order of operations reveals who is actually being served.
+- **Give before the accounting gets creative.** Set it aside first, as you have decided in your heart (2 Corinthians 9:7). Not because the math requires it but because the order of operations reveals who is actually being served.
 
 #### Reflection questions
 

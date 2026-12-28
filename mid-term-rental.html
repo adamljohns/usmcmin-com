@@ -15,7 +15,7 @@
   <meta name="robots" content="index,follow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/main.min.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.min.css?v=1228a">
   <link rel="icon" type="image/png" sizes="32x32" href="bow-arrow/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="bow-arrow/assets/favicon-16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="bow-arrow/assets/apple-touch-icon.png">
@@ -101,12 +101,12 @@
     .lease-section h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.05rem;
-      color: #fff;
+      color: var(--white);
       margin: 1.2rem 0 0.5rem;
     }
     .lease-section p, .lease-section li {
       font-size: 0.94rem;
-      color: #ccc;
+      color: var(--gray-light);
       line-height: 1.7;
     }
     .lease-section ol, .lease-section ul {
@@ -141,7 +141,7 @@
       background: rgba(255,255,255,0.02);
       width: 35%;
     }
-    .snap-table td { color: #fff; }
+    .snap-table td { color: var(--white); }
     @media (max-width: 640px) { .snap-table th, .snap-table td { padding: 0.6rem; overflow-wrap: anywhere; } .lease-text, .lease-section li { overflow-wrap: anywhere; } }
     .snap-table td.tbd { color: #facc15; font-style: italic; font-size: 0.86rem; }
 
@@ -163,7 +163,7 @@
     .lease-callout.legal strong { color: #fca5a5; }
 
     /* Lease text — slightly smaller, dense */
-    .lease-text { font-size: 0.9rem; line-height: 1.65; color: #ddd; }
+    .lease-text { font-size: 0.9rem; line-height: 1.65; color: var(--gray-light); }
     .lease-text ol { counter-reset: clause; list-style: none; padding-left: 0; }
     .lease-text > ol > li { counter-increment: clause; padding-left: 2.4rem; position: relative; margin-bottom: 0.7rem; }
     .lease-text > ol > li::before {
@@ -191,7 +191,7 @@
     .sign-cta {
       display: inline-block;
       background: linear-gradient(90deg, var(--accent), var(--accent));
-      color: #000;
+      color: var(--on-accent);
       font-weight: 700;
       font-size: 1rem;
       padding: 0.95rem 2.4rem;
@@ -224,8 +224,8 @@
     }
     .lf-field input, .lf-field textarea {
       width: 100%;
-      background: #1a1a1a;
-      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
       color: var(--white, #e8e8e8);
       padding: 0.7rem 0.9rem;
       border-radius: 6px;
@@ -255,7 +255,7 @@
       align-items: flex-start;
       gap: 0.7rem;
       font-size: 0.88rem;
-      color: #ddd;
+      color: var(--gray-light);
       line-height: 1.5;
       cursor: pointer;
     }
@@ -284,7 +284,7 @@
     }
     .lf-signature input {
       width: 100%;
-      background: #1a1a1a;
+      background: var(--bg-card-2);
       border: 1px solid rgba(168,176,188,0.3);
       color: var(--white, #e8e8e8);
       padding: 0.75rem 1rem;
@@ -296,12 +296,12 @@
       min-height: 38px;
       margin-top: 0.6rem;
       padding: 0.4rem 0.8rem;
-      background: rgba(0,0,0,0.3);
+      background: var(--bg-card-2);
       border-left: 3px solid var(--gold, var(--accent));
       border-radius: 0 4px 4px 0;
       font-family: 'Brush Script MT', 'Apple Chancery', 'Snell Roundhand', cursive;
       font-size: 1.6rem;
-      color: #f0e8d0;
+      color: var(--white);
       letter-spacing: 0.02em;
     }
     .lf-sig-render:empty::before {
@@ -319,7 +319,7 @@
     .lf-submit {
       display: inline-block;
       background: linear-gradient(90deg, var(--accent), var(--accent));
-      color: #000;
+      color: var(--on-accent);
       font-weight: 700;
       font-size: 1.05rem;
       padding: 1rem 2.6rem;
@@ -391,6 +391,16 @@
   .snap-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .snap-table tbody { display: table; width: 100%; min-width: 340px; }
 }
+
+/* The hero, the in-page nav and the footer are near-black in both modes, so
+   their text uses the dark-mode silver in both. Everything else follows the theme. */
+.lease-hero, .lease-nav, body > footer { --gray:#9CA3AF; --gray-light:#B0B8C4; --gold:#A8B0BC; --accent:#A8B0BC; --white:#F0F0F0; --border-ba:rgba(168,176,188,0.2); }
+.lease-green { color: #7edd80; }
+html:not([data-theme="dark"]) .lease-green { color: #1F6E27; }
+html:not([data-theme="dark"]) .snap-table td.tbd,
+html:not([data-theme="dark"]) .lease-callout { color: #6B4700; }
+html:not([data-theme="dark"]) .lease-callout.legal,
+html:not([data-theme="dark"]) .lease-callout.legal strong { color: #8E1B1B; }
 </style>
 </head>
 <body>
@@ -474,7 +484,7 @@
     <h2>Mold Disclosure (Virginia Required)</h2>
     <p style="font-size:0.88rem;">Required disclosure under Virginia law for residential rental properties. The Tenant acknowledges receipt of this disclosure as part of executing the lease.</p>
     <div class="lease-callout">
-      <p style="color:#fde68a;font-size:0.86rem;line-height:1.7;">
+      <p style="font-size:0.86rem;color:inherit;line-height:1.7;">
         <strong>MOLD DISCLOSURE:</strong> There are many types of mold. Inhabitable properties are not, and cannot be, constructed to exclude mold. Moisture is one of the most significant factors contributing to mold growth. Information about controlling mold growth may be available from your county extension agent or health department. Certain strains of mold may cause damage to property and may adversely affect the health of susceptible persons, including allergic reactions that may include skin, eye, nose, and throat irritation. Certain strains of mold may cause infections, particularly in individuals with suppressed immune systems. Some experts contend that certain strains of mold may cause serious and even life-threatening diseases. However, experts do not agree about the nature and extent of the health problems caused by mold or about the level of mold exposure that may cause health problems. The Centers for Disease Control and Prevention is studying the link between mold and serious health conditions. The Landlord cannot and does not represent or warrant the absence of mold. It is the Tenant's obligation to determine whether a mold problem is present. To do so, the Tenant should hire a qualified inspector and make any contract to rent or lease contingent upon the results of that inspection. A landlord who provides this mold disclosure statement, provides for the disclosure of any prior testing and any subsequent mitigation or treatment for mold, and discloses any knowledge of mold is not liable in any action based on the presence of or propensity for mold in a building that is subject to any contract to rent or lease.
       </p>
     </div>
@@ -643,18 +653,18 @@
     <p>If you're relocating for work, a clinical assignment, or a PCS, these are the resources our family wishes someone had handed us when we first moved here.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1.2rem;">
       <a href="https://usmcmin.org/churches-fxbg.html" target="_blank" rel="noopener" style="display:block;padding:1.2rem;background:rgba(76,175,80,0.06);border:1px solid rgba(76,175,80,0.25);border-radius:8px;text-decoration:none;">
-        <div style="font-size:0.7rem;color:#7edd80;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:0.4rem;">&#9962; Church Directory</div>
-        <div style="color:#fff;font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Sound churches in Fredericksburg</div>
+        <div class="lease-green" style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:0.4rem;">&#9962; Church Directory</div>
+        <div style="color:var(--white);font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Sound churches in Fredericksburg</div>
         <div style="color:var(--gray);font-size:0.82rem;line-height:1.5;">10-category theological scorecard for every congregation in the area &mdash; so you can plant your family before you unpack.</div>
       </a>
       <a href="find-my-reps.html" style="display:block;padding:1.2rem;background:rgba(168,176,188,0.06);border:1px solid var(--border-ba);border-radius:8px;text-decoration:none;">
         <div style="font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:0.4rem;">&#127968; Find My Reps</div>
-        <div style="color:#fff;font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Who represents 1405 Sunken Rd?</div>
+        <div style="color:var(--white);font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Who represents 1405 Sunken Rd?</div>
         <div style="color:var(--gray);font-size:0.82rem;line-height:1.5;">Mayor, City Council, state Delegate &amp; Senator, U.S. House Rep, U.S. Senators &mdash; with biblical-values scorecard for each.</div>
       </a>
       <a href="citizen.html?state=VA" style="display:block;padding:1.2rem;background:rgba(168,176,188,0.06);border:1px solid var(--border-ba);border-radius:8px;text-decoration:none;">
         <div style="font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;margin-bottom:0.4rem;">&#9733; RESOLUTE Citizen</div>
-        <div style="color:#fff;font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Virginia voter scorecard</div>
+        <div style="color:var(--white);font-weight:600;font-size:0.95rem;margin-bottom:0.3rem;">Virginia voter scorecard</div>
         <div style="color:var(--gray);font-size:0.82rem;line-height:1.5;">270+ Virginia officials scored on seven biblical categories &mdash; so you walk into the booth knowing who's on God's program.</div>
       </a>
     </div>
@@ -767,7 +777,7 @@
       <a href="direct-booking.html#house-rules" style="color:var(--gold);">House Rules</a> &middot;
       <a href="index.html" style="color:var(--gold);">Uniting, Serving, Mentoring, and Counseling Ministries</a>
     </p>
-    <p style="font-size:0.78rem;color:#555;margin-top:1.5rem;">&copy; 2026 Bow and Arrow Studios, LLC. All rights reserved.</p>
+    <p style="font-size:0.78rem;color:var(--gray);margin-top:1.5rem;">&copy; 2026 Bow and Arrow Studios, LLC. All rights reserved.</p>
   </div>
 </footer>
 

@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-citizen-rankings.jpg">
   <meta name="twitter:title" content="RESOLUTE Citizen Rankings">
   <meta name="twitter:description" content="Live A-F letter-grade rankings across 9,400+ elected officials.">
-  <link rel="stylesheet" href="assets/css/main.min.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.min.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -264,8 +264,6 @@
       background: rgba(255,193,7,0.18);
       color: #FFC107;
     }
-    .rk-row-former { opacity: 0.78; }
-    .rk-row-former:hover { opacity: 1; }
 
     /* Heat map grid cartogram */
     .rk-heatmap {
@@ -312,14 +310,15 @@
       justify-content: center;
       font-size: 0.55rem;
       font-weight: 800;
-      color: rgba(255,255,255,0.85);
       font-family: var(--font-mono, monospace);
       letter-spacing: 0.3px;
       cursor: pointer;
       transition: transform 0.12s, box-shadow 0.12s;
       position: relative;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.5);
     }
+    /* The heat colours are bright in both modes, so the state code is near-black in both. */
+    html a.rk-heat-cell, html[data-theme] a.rk-heat-cell { color: #111; }
+    .rk-heat-cell-empty { color: var(--gray); }
     .rk-heat-cell:hover {
       transform: scale(1.15);
       z-index: 5;
@@ -406,7 +405,17 @@
       .rk-hero h1 { font-size: 1.5rem; }
       .rk-stats { width: 100%; margin-left: 0; margin-top: 6px; }
     }
-  </style>
+    html:not([data-theme="dark"]) .rk-status-lame { color: #7A5200; }
+    html:not([data-theme="dark"]) .rk-status-lost { color: #B71C1C; }
+    /* Bright mode: single-letter grades and party marks, deeper shades of the same colours. */
+    html:not([data-theme="dark"]) .lg-A { color: #1F6E27; }
+    html:not([data-theme="dark"]) .lg-B { color: #3F6212; }
+    html:not([data-theme="dark"]) .lg-C { color: #7A5200; }
+    html:not([data-theme="dark"]) .lg-D { color: #9A4A0C; }
+    html:not([data-theme="dark"]) :is(.lg-F, .rk-party-r) { color: #B71C1C; }
+    html:not([data-theme="dark"]) .rk-party-d { color: #1D4ED8; }
+    html:not([data-theme="dark"]) .rk-party-i { color: #6D28D9; }
+</style>
   <link rel="stylesheet" href="/assets/css/directories.css?v=1206a"><script src="/assets/js/directories.js?v=1206a" defer></script>
 </head>
 <body>

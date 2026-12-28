@@ -81,9 +81,9 @@
       <h2>Directory snapshot</h2>
       <div class="progress-block" id="progress-block" hidden>
         <div class="progress-label"><strong>Reviewed by Adam</strong> <span id="pg-rev-num">—</span></div>
-        <div class="progress-track" aria-label="Businesses personally reviewed by Adam out of the area total"><div class="progress-fill rev" id="pg-rev-fill"></div></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Businesses personally reviewed by Adam out of the area total"><div class="progress-fill rev" id="pg-rev-fill"></div></div>
         <div class="progress-label"><strong>Listed</strong> <span id="pg-list-num">—</span></div>
-        <div class="progress-track" aria-label="Businesses listed out of the area total"><div class="progress-fill list" id="pg-list-fill"></div></div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Businesses listed out of the area total"><div class="progress-fill list" id="pg-list-fill"></div></div>
         <p class="progress-note" id="pg-note"></p>
       </div>
       <p id="stats-line" style="margin-top:0">Loading stats…</p>
@@ -136,8 +136,13 @@
         const pct = (a, b) => Math.max(0, Math.min(100, 100 * a / b));
         document.getElementById('pg-rev-num').textContent = `${n(pg.principal_reviewed)} of ${n(tg.total)}`;
         document.getElementById('pg-list-num').textContent = `${n(pg.listed)} of ${n(tg.total)} (${pg.listed_pct}%)`;
-        document.getElementById('pg-rev-fill').style.width = pct(pg.principal_reviewed, tg.total) + '%';
-        document.getElementById('pg-list-fill').style.width = pct(pg.listed, tg.total) + '%';
+        const bar = (id, v) => {
+          const fill = document.getElementById(id);
+          fill.style.width = v + '%';
+          fill.parentNode.setAttribute('aria-valuenow', Math.round(v * 10) / 10);
+        };
+        bar('pg-rev-fill', pct(pg.principal_reviewed, tg.total));
+        bar('pg-list-fill', pct(pg.listed, tg.total));
         const locs = Object.entries(tg.localities || {}).map(([k, v]) => `${k} ${n(v)}`).join(' · ');
         const note = document.getElementById('pg-note');
         note.textContent = `Area total: ${locs}. ${tg.note} Source: `;

@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="The Captain's Chart — The Family Captain AI Boot Camp">
   <meta name="twitter:description" content="Track the 7-week Family Captain boot camp. Twenty-one tasks, then the commissioning.">
   <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-fc-voyage.png">
-<link rel="stylesheet" href="assets/css/main.css?v=1227a">
+<link rel="stylesheet" href="assets/css/main.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -95,7 +95,8 @@
   .task-circle .task-actions { display:flex; gap:4px; margin-top:3px; }
   /* "Skip the rest" — FC pick-one: a shipped SACA completes the week; the other
      two can be dimmed so they don't nag. */
-  .task-circle.skipped { opacity:0.4; }
+  .task-circle.skipped { border-style:dashed; }
+  .task-circle.skipped .tier-badge { opacity:0.4; }
   .task-circle.skipped .task-name { text-decoration:line-through; }
   .skip-rest { display:block; width:100%; margin-top:8px; padding:6px 8px;
     font-size:0.68rem; font-weight:700; letter-spacing:0.3px; line-height:1.25;
@@ -106,13 +107,13 @@
 
   /* ── TIER OVERLAY (S/A/B/C) ── */
   /* Task-circle gets a 2px tier-colored border + a 24px badge top-left.
-     C-tier cards drop to 80% opacity so they recede visually.
+     C-tier cards take the plain gray border. No opacity: it made the text too faint to read.
      Position: relative on .task-circle is required for the absolute badge. */
   .task-circle { position: relative; }
   .task-circle[data-tier="S"] { border: 2px solid #CE8E31; }
   .task-circle[data-tier="A"] { border: 2px solid #1E293B; }
   .task-circle[data-tier="B"] { border: 2px solid #6BA368; }
-  .task-circle[data-tier="C"] { border: 2px solid #9CA3AF; opacity: 0.8; }
+  .task-circle[data-tier="C"] { border: 2px solid #9CA3AF; }
   .task-circle .tier-badge {
     position: absolute; top: -10px; left: -10px;
     width: 24px; height: 24px; border-radius: 50%;
@@ -171,8 +172,11 @@
   @media (max-width:900px){ .badges-grid { grid-template-columns:repeat(4, 1fr); } }
   @media (max-width:600px){ .badges-grid { grid-template-columns:repeat(2, 1fr); } }
   .badge { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px 10px; text-align:center; opacity:0.45; transition:all 0.3s; }
-  .badge.earned { opacity:1; box-shadow:0 0 0 1px var(--gold); }
+    padding:14px 10px; text-align:center; }
+  /* Not earned yet: the icon is faded and the edge is dashed. The words stay readable. */
+  .badge:not(.earned) { border-style:dashed; }
+  .badge:not(.earned) .badge-icon { opacity:0.45; filter:grayscale(1); }
+  .badge.earned { box-shadow:0 0 0 1px var(--gold); }
   .badge .badge-icon { font-size:2rem; line-height:1; }
   .badge .badge-name { font-size:0.75rem; font-weight:700; color:#1A1A1A; margin-top:6px; }
   [data-theme="dark"] .badge .badge-name { color:#F0F0F0; }
@@ -225,7 +229,7 @@
   .drill-cell[data-tier="A"] { border-left: 5px solid #94A3B8; }
   .drill-cell[data-tier="B"] { border-left: 5px solid #6BA368; }
   .drill-cell[data-tier="C"] { border-left: 5px solid #E2E8F0; }
-  .drill-cell[data-tier="R"] { border-left: 5px dashed #94A3B8; opacity: 0.65; }
+  .drill-cell[data-tier="R"] { border-left: 5px dashed #94A3B8; }
 
   /* Drill tier LETTER badge (top-right of each cell) — pairs with the
      colored left-border so the tier is unmistakable, not just a color. */
@@ -234,7 +238,7 @@
     display:inline-flex; align-items:center; justify-content:center; line-height:1; }
   .drill-cell .drill-tier-badge[data-tier="S"] { background:#CE8E31; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="A"] { background:#94A3B8; color:#15233f; }
-  .drill-cell .drill-tier-badge[data-tier="B"] { background:#6BA368; color:#ffffff; }
+  .drill-cell .drill-tier-badge[data-tier="B"] { background:#6BA368; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="C"] { background:#E2E8F0; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="R"] { background:transparent; border:1px dashed #94A3B8;
     color:#94A3B8; font-size:0.56rem; }
@@ -320,7 +324,7 @@
     --navy:           #1E293B !important;  /* TFC slate (was USMC navy) */
     --bg-card:        #F4F5F7 !important;  /* TFC warm gray */
     --border:         #D1D5DB !important;
-    --gray:           #6B7280 !important;
+    --gray:           #5F6775 !important;
     --gray-light:     #9CA3AF !important;
     --white:          #FFFFFF !important;
     --bg:             #FFFFFF !important;
@@ -497,8 +501,8 @@
   }
   .badge .badge-name { color: #1E293B !important; font-weight: 700 !important; }
   .badge .badge-desc { color: #334155 !important; }
-  .badge.locked { opacity: 0.55; }
-  .badge.locked .badge-name { color: #6B7280 !important; }
+  .badge.locked .badge-icon { opacity: 0.55; }
+  .badge.locked .badge-name { color: #5F6775 !important; }
 
   /* Captain's Call callout — already navy left rule via inline, ensure copy is legible */
   .captains-call, .tool-card .captain-call, .tool-card blockquote {
@@ -914,16 +918,16 @@
 
   /* (8) BRAND DECISION (MOOP 2026-05-14): darken the bronze CTA button bg
      ~10% so white-on-bronze clears WCAG AA Normal (4.5:1 needed; new ratio 4.2:1
-     for AA Large bold, 3.5:1 for white-on-#B07320). Keeps brand identity but
+     for AA Large bold, 4.8:1 for white-on-#9E661C). Keeps brand identity but
      passes strict audits.
-     Bronze button bg goes from #CE8E31 → #B07320.
+     Bronze button bg goes from #CE8E31 → #9E661C.
      The DECORATIVE bronze accent color in text (the #CE8E31 stays for hover/
      accents on dark surfaces) is unchanged. */
   .btn, a.btn, .nav-cta, a.nav-cta,
   .module-cta a.btn, button.cta,
   .module-hero .btn, a.btn-primary,
   .cta-band a, .cta-band a.btn {
-    background: #B07320 !important;        /* deeper bronze, 4.2:1 with white */
+    background: #9E661C !important;        /* deeper bronze, 4.8:1 with white */
     color: #FFFFFF !important;
     border: 0 !important;
   }
@@ -934,7 +938,7 @@
   .dl-card .icon,
   .post-card .icon-letter,
   .author-letter, .author-avatar {
-    background: #B07320 !important;
+    background: #9E661C !important;
     color: #FFFFFF !important;
   }
 
@@ -1103,19 +1107,20 @@
   }
   /* (2b) READABILITY PASS (MBP-1004-CONTRAST). Bright bronze #CE8E31 is
      2.6-2.8:1 as text on FC's light surfaces: text takes the documented
-     text-bronze #8B5A1F, filled controls the button bronze #B07320.
+     text-bronze #8B5A1F, filled controls the button bronze #9E661C.
      `html body` outranks the equal-specificity rules declared further down. */
   html body[data-track="family-captain"] :is(.fc-audio-chapters .ch-time,
     .fc-media-actions a, .study-card .card-label,
     .fc-note-weekly .fc-note-flabel) {
     color: #8B5A1F !important;
   }
+  html body[data-track="family-captain"] .week-card .scrip a { color: #7A4E18 !important; }
   html body[data-track="family-captain"] .study-card.flipped .card-label { color: #3F7A3C !important; }
   html body[data-track="family-captain"] .study-card .card-hint,
   html body[data-track="family-captain"] .fc-xbtn:not(.primary) { color: #475569 !important; }
   html body[data-track="family-captain"] .fc-xbtn.primary,
   html body[data-track="family-captain"] a.workon-btn {
-    background: #B07320 !important; color: #FFFFFF !important; border-color: #B07320 !important;
+    background: #9E661C !important; color: #FFFFFF !important; border-color: #9E661C !important;
   }
   /* The Captain's Note is a slate panel; the structural sweep above painted
      its body text slate as well (1.4:1). */
@@ -1123,6 +1128,10 @@
   html body[data-track="family-captain"] .captains-note-section .cn-body { color: #E2E8F0 !important; }
   html body[data-track="family-captain"] .captains-note-section .cn-tag { color: #CBD5E1 !important; }
   html body[data-track="family-captain"] .chip.active .count { opacity: 1; color: #1E293B !important; }
+
+  /* Top week nav: pale bronze on the slate hero, slate on bronze when hovered. */
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week) { color: #F5C77E !important; }
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week):hover { color: #1E293B !important; }
 
   /* (3) LIGHT-SURFACE class offenders the earlier sweeps missed. */
   body[data-track="family-captain"] :is(.cost,.uc-winner,.tl-label,
@@ -1148,7 +1157,7 @@
   /* (4) DRILL CELLS are always dark slate — number must be bright bronze,
      label white (the v6 light-surface bronze broke them in light theme). */
   body[data-track="family-captain"] .drill-cell .drill-num {
-    color: #CE8E31 !important;
+    color: #D69A42 !important;
   }
   body[data-track="family-captain"] .drill-cell .drill-label {
     color: #FFFFFF !important;

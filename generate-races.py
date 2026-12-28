@@ -377,7 +377,7 @@ def page_shell(title: str, description: str, canonical: str, body: str, active: 
   <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-citizen-races.jpg">
   <meta name="twitter:title" content="{escape(title)}">
   <meta name="twitter:description" content="{escape(description)}">
-  <link rel="stylesheet" href="../assets/css/main.min.css?v=1227a">
+  <link rel="stylesheet" href="../assets/css/main.min.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon-16.png">
@@ -397,7 +397,7 @@ def page_shell(title: str, description: str, canonical: str, body: str, active: 
     <a href="https://usmcmin.org/bible.html?ref=Proverbs+29:2">Proverbs 29:2</a>
   </p>
 </footer>
-<script src="../assets/js/main.min.js?v=1105" defer></script>
+<script src="../assets/js/main.min.js?v=1228a" defer></script>
 </body>
 </html>
 '''

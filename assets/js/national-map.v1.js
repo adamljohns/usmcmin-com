@@ -72,7 +72,7 @@
   function buildSvg() {
     var svg = mk('svg', {
       xmlns: SVGNS, viewBox: VB.x + ' ' + VB.y + ' ' + VB.w + ' ' + VB.h,
-      role: 'img', 'aria-labelledby': 'nmTitle nmSub', id: 'nmSvg',
+      role: 'group', 'aria-labelledby': 'nmTitle nmSub', id: 'nmSvg',
       'font-family': '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'
     });
     var defs = mk('defs', {}, svg);

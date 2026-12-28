@@ -15,7 +15,7 @@
   <meta name="twitter:title" content="Pacing Prompts — Family Captain Boot Camp">
   <meta name="twitter:description" content="Cohort pacing prompts for the Family Captain boot camp.">
   <meta name="twitter:image" content="https://usmcmin.com/assets/og/og-fc-heartbeat.png">
-<link rel="stylesheet" href="assets/css/main.css?v=1227a">
+<link rel="stylesheet" href="assets/css/main.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -44,7 +44,7 @@
     font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.15s; white-space:nowrap; font-family:inherit; }
   .chip:hover { border-color:var(--gold); color:var(--gold); }
   .chip.active { background:var(--gold); color:var(--bg-dark); border-color:var(--gold); }
-  .chip .count { margin-left:6px; font-size:0.7rem; opacity:0.7; }
+  .chip .count { margin-left:6px; font-size:0.7rem; }
   .filters-inner + .filters-inner { margin-top:8px; }
   .filter-label { align-self:center; flex-shrink:0; font-size:0.6rem; font-weight:800;
     letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin-right:4px; }
@@ -104,7 +104,7 @@
     --navy:           #1E293B !important;  /* TFC slate (was USMC navy) */
     --bg-card:        #F4F5F7 !important;  /* TFC warm gray */
     --border:         #D1D5DB !important;
-    --gray:           #6B7280 !important;
+    --gray:           #5F6775 !important;
     --gray-light:     #9CA3AF !important;
     --white:          #FFFFFF !important;
     --bg:             #FFFFFF !important;
@@ -281,8 +281,8 @@
   }
   .badge .badge-name { color: #1E293B !important; font-weight: 700 !important; }
   .badge .badge-desc { color: #334155 !important; }
-  .badge.locked { opacity: 0.55; }
-  .badge.locked .badge-name { color: #6B7280 !important; }
+  .badge.locked .badge-icon { opacity: 0.55; }
+  .badge.locked .badge-name { color: #5F6775 !important; }
 
   /* Captain's Call callout — already navy left rule via inline, ensure copy is legible */
   .captains-call, .tool-card .captain-call, .tool-card blockquote {
@@ -698,16 +698,16 @@
 
   /* (8) BRAND DECISION (MOOP 2026-05-14): darken the bronze CTA button bg
      ~10% so white-on-bronze clears WCAG AA Normal (4.5:1 needed; new ratio 4.2:1
-     for AA Large bold, 3.5:1 for white-on-#B07320). Keeps brand identity but
+     for AA Large bold, 4.8:1 for white-on-#9E661C). Keeps brand identity but
      passes strict audits.
-     Bronze button bg goes from #CE8E31 → #B07320.
+     Bronze button bg goes from #CE8E31 → #9E661C.
      The DECORATIVE bronze accent color in text (the #CE8E31 stays for hover/
      accents on dark surfaces) is unchanged. */
   .btn, a.btn, .nav-cta, a.nav-cta,
   .module-cta a.btn, button.cta,
   .module-hero .btn, a.btn-primary,
   .cta-band a, .cta-band a.btn {
-    background: #B07320 !important;        /* deeper bronze, 4.2:1 with white */
+    background: #9E661C !important;        /* deeper bronze, 4.8:1 with white */
     color: #FFFFFF !important;
     border: 0 !important;
   }
@@ -718,7 +718,7 @@
   .dl-card .icon,
   .post-card .icon-letter,
   .author-letter, .author-avatar {
-    background: #B07320 !important;
+    background: #9E661C !important;
     color: #FFFFFF !important;
   }
 
@@ -887,19 +887,20 @@
   }
   /* (2b) READABILITY PASS (MBP-1004-CONTRAST). Bright bronze #CE8E31 is
      2.6-2.8:1 as text on FC's light surfaces: text takes the documented
-     text-bronze #8B5A1F, filled controls the button bronze #B07320.
+     text-bronze #8B5A1F, filled controls the button bronze #9E661C.
      `html body` outranks the equal-specificity rules declared further down. */
   html body[data-track="family-captain"] :is(.fc-audio-chapters .ch-time,
     .fc-media-actions a, .study-card .card-label,
     .fc-note-weekly .fc-note-flabel) {
     color: #8B5A1F !important;
   }
+  html body[data-track="family-captain"] .week-card .scrip a { color: #7A4E18 !important; }
   html body[data-track="family-captain"] .study-card.flipped .card-label { color: #3F7A3C !important; }
   html body[data-track="family-captain"] .study-card .card-hint,
   html body[data-track="family-captain"] .fc-xbtn:not(.primary) { color: #475569 !important; }
   html body[data-track="family-captain"] .fc-xbtn.primary,
   html body[data-track="family-captain"] a.workon-btn {
-    background: #B07320 !important; color: #FFFFFF !important; border-color: #B07320 !important;
+    background: #9E661C !important; color: #FFFFFF !important; border-color: #9E661C !important;
   }
   /* The Captain's Note is a slate panel; the structural sweep above painted
      its body text slate as well (1.4:1). */
@@ -907,6 +908,10 @@
   html body[data-track="family-captain"] .captains-note-section .cn-body { color: #E2E8F0 !important; }
   html body[data-track="family-captain"] .captains-note-section .cn-tag { color: #CBD5E1 !important; }
   html body[data-track="family-captain"] .chip.active .count { opacity: 1; color: #1E293B !important; }
+
+  /* Top week nav: pale bronze on the slate hero, slate on bronze when hovered. */
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week) { color: #F5C77E !important; }
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week):hover { color: #1E293B !important; }
 
   /* (3) LIGHT-SURFACE class offenders the earlier sweeps missed. */
   body[data-track="family-captain"] :is(.cost,.uc-winner,.tl-label,
@@ -932,7 +937,7 @@
   /* (4) DRILL CELLS are always dark slate — number must be bright bronze,
      label white (the v6 light-surface bronze broke them in light theme). */
   body[data-track="family-captain"] .drill-cell .drill-num {
-    color: #CE8E31 !important;
+    color: #D69A42 !important;
   }
   body[data-track="family-captain"] .drill-cell .drill-label {
     color: #FFFFFF !important;

@@ -32,7 +32,7 @@ const CORE_ASSETS = [
   "/family-captain-week-5.html",
   "/family-captain-week-6.html",
   "/family-captain-week-7.html",
-  "/assets/css/main.css?v=1227a",
+  "/assets/css/main.css?v=1228a",
   "/assets/css/fc-nav.v1.css?v=3",
   "/assets/img/crest-2026.png",
   "/assets/img/family-captain/fc-mark-white.png",

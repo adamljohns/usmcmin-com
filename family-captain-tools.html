@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://usmcmin.com/family-captain-tools.html">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://usmcmin.com/assets/og/og-family-captain.png">
-  <link rel="stylesheet" href="assets/css/main.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -44,7 +44,7 @@
     font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.15s; white-space:nowrap; font-family:inherit; }
   .chip:hover { border-color:var(--gold); color:var(--gold); }
   .chip.active { background:var(--gold); color:var(--bg-dark); border-color:var(--gold); }
-  .chip .count { margin-left:6px; font-size:0.7rem; opacity:0.7; }
+  .chip .count { margin-left:6px; font-size:0.7rem; }
 
   main.tools-main { max-width:880px; margin:0 auto; padding:24px 16px 40px; }
   .section-title { font-family:var(--font-main); font-size:1.5rem; font-weight:700;
@@ -83,7 +83,7 @@
   .tool-meta-row { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 2px; }
   .meta-chip { display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px;
     font-size:0.66rem; font-weight:700; letter-spacing:0.5px; }
-  .meta-chip .meta-label { font-weight:600; opacity:0.7; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
+  .meta-chip .meta-label { font-weight:600; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
   /* Agentic level — 6 levels, gradient from light to filled */
   .agentic-na      { background:transparent; color:var(--gray); border:1px solid var(--border); }
   .agentic-low     { background:var(--bg-card-2); color:var(--gray-light); border:1px solid var(--border); }
@@ -168,7 +168,7 @@
   .tool-card[data-tier="S"] { border: 2px solid #CE8E31 !important; }
   .tool-card[data-tier="A"] { border: 2px solid #1E293B !important; }
   .tool-card[data-tier="B"] { border: 2px solid #6BA368 !important; }
-  .tool-card[data-tier="C"] { border: 2px solid #9CA3AF !important; opacity: 0.8; }
+  .tool-card[data-tier="C"] { border: 2px solid #9CA3AF !important; }
   .tool-card .tier-badge {
     position: absolute; top: -12px; left: -12px;
     width: 28px; height: 28px; border-radius: 50%;
@@ -216,7 +216,8 @@
     transition: opacity 0.15s, background 0.15s; }
   .tier-legend label.tl-row:hover { background: rgba(206, 142, 49, 0.10); }
   .tier-legend .tl-check { accent-color: var(--gold); cursor: pointer; margin: 0 2px 0 0; flex-shrink: 0; }
-  .tier-legend .tl-row.unchecked { opacity: 0.4; }
+  .tier-legend .tl-row.unchecked { text-decoration: line-through; }
+  .tier-legend .tl-row.unchecked .tl-badge { opacity: 0.4; }
 
   /* "Show S+A only" chip — uses existing .chip class so it sits naturally in the filter row */
   .chip.tier-toggle {
@@ -252,7 +253,7 @@
     font-size:0.82rem; font-weight:700; letter-spacing:0.5px; cursor:pointer; user-select:none;
     transition:opacity .15s, border-color .15s; white-space:nowrap; }
   .tier-check:hover { border-color:var(--gold); }
-  .tier-check.unchecked { opacity:0.45; }
+  .tier-check.unchecked { text-decoration:line-through; border-style:dashed; }
   .tier-check input { accent-color:var(--gold); margin:0; cursor:pointer; }
   .tier-check .t-S { color:#CE8E31; }
   .tier-check .t-A { color:#7C9A6B; }
@@ -272,7 +273,7 @@
     --navy:           #1E293B !important;  /* TFC slate (was USMC navy) */
     --bg-card:        #F4F5F7 !important;  /* TFC warm gray */
     --border:         #D1D5DB !important;
-    --gray:           #6B7280 !important;
+    --gray:           #5F6775 !important;
     --gray-light:     #9CA3AF !important;
     --white:          #FFFFFF !important;
     --bg:             #FFFFFF !important;
@@ -449,8 +450,8 @@
   }
   .badge .badge-name { color: #1E293B !important; font-weight: 700 !important; }
   .badge .badge-desc { color: #334155 !important; }
-  .badge.locked { opacity: 0.55; }
-  .badge.locked .badge-name { color: #6B7280 !important; }
+  .badge.locked .badge-icon { opacity: 0.55; }
+  .badge.locked .badge-name { color: #5F6775 !important; }
 
   /* Captain's Call callout — already navy left rule via inline, ensure copy is legible */
   .captains-call, .tool-card .captain-call, .tool-card blockquote {
@@ -866,16 +867,16 @@
 
   /* (8) BRAND DECISION (MOOP 2026-05-14): darken the bronze CTA button bg
      ~10% so white-on-bronze clears WCAG AA Normal (4.5:1 needed; new ratio 4.2:1
-     for AA Large bold, 3.5:1 for white-on-#B07320). Keeps brand identity but
+     for AA Large bold, 4.8:1 for white-on-#9E661C). Keeps brand identity but
      passes strict audits.
-     Bronze button bg goes from #CE8E31 → #B07320.
+     Bronze button bg goes from #CE8E31 → #9E661C.
      The DECORATIVE bronze accent color in text (the #CE8E31 stays for hover/
      accents on dark surfaces) is unchanged. */
   .btn, a.btn, .nav-cta, a.nav-cta,
   .module-cta a.btn, button.cta,
   .module-hero .btn, a.btn-primary,
   .cta-band a, .cta-band a.btn {
-    background: #B07320 !important;        /* deeper bronze, 4.2:1 with white */
+    background: #9E661C !important;        /* deeper bronze, 4.8:1 with white */
     color: #FFFFFF !important;
     border: 0 !important;
   }
@@ -886,7 +887,7 @@
   .dl-card .icon,
   .post-card .icon-letter,
   .author-letter, .author-avatar {
-    background: #B07320 !important;
+    background: #9E661C !important;
     color: #FFFFFF !important;
   }
 
@@ -1055,19 +1056,20 @@
   }
   /* (2b) READABILITY PASS (MBP-1004-CONTRAST). Bright bronze #CE8E31 is
      2.6-2.8:1 as text on FC's light surfaces: text takes the documented
-     text-bronze #8B5A1F, filled controls the button bronze #B07320.
+     text-bronze #8B5A1F, filled controls the button bronze #9E661C.
      `html body` outranks the equal-specificity rules declared further down. */
   html body[data-track="family-captain"] :is(.fc-audio-chapters .ch-time,
     .fc-media-actions a, .study-card .card-label,
     .fc-note-weekly .fc-note-flabel) {
     color: #8B5A1F !important;
   }
+  html body[data-track="family-captain"] .week-card .scrip a { color: #7A4E18 !important; }
   html body[data-track="family-captain"] .study-card.flipped .card-label { color: #3F7A3C !important; }
   html body[data-track="family-captain"] .study-card .card-hint,
   html body[data-track="family-captain"] .fc-xbtn:not(.primary) { color: #475569 !important; }
   html body[data-track="family-captain"] .fc-xbtn.primary,
   html body[data-track="family-captain"] a.workon-btn {
-    background: #B07320 !important; color: #FFFFFF !important; border-color: #B07320 !important;
+    background: #9E661C !important; color: #FFFFFF !important; border-color: #9E661C !important;
   }
   /* The Captain's Note is a slate panel; the structural sweep above painted
      its body text slate as well (1.4:1). */
@@ -1075,6 +1077,10 @@
   html body[data-track="family-captain"] .captains-note-section .cn-body { color: #E2E8F0 !important; }
   html body[data-track="family-captain"] .captains-note-section .cn-tag { color: #CBD5E1 !important; }
   html body[data-track="family-captain"] .chip.active .count { opacity: 1; color: #1E293B !important; }
+
+  /* Top week nav: pale bronze on the slate hero, slate on bronze when hovered. */
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week) { color: #F5C77E !important; }
+  html body[data-track="family-captain"] .week-nav--top :is(.prev-week,.next-week):hover { color: #1E293B !important; }
 
   /* (3) LIGHT-SURFACE class offenders the earlier sweeps missed. */
   body[data-track="family-captain"] :is(.cost,.uc-winner,.tl-label,
@@ -1100,7 +1106,7 @@
   /* (4) DRILL CELLS are always dark slate — number must be bright bronze,
      label white (the v6 light-surface bronze broke them in light theme). */
   body[data-track="family-captain"] .drill-cell .drill-num {
-    color: #CE8E31 !important;
+    color: #D69A42 !important;
   }
   body[data-track="family-captain"] .drill-cell .drill-label {
     color: #FFFFFF !important;
@@ -1470,7 +1476,7 @@ document.addEventListener('click', function(e) {
     <span class="module-badge" style="margin-top:14px">The Captain&rsquo;s Compass · Uniting, Serving, Mentoring, and Counseling Ministries</span>
     <h1><span class="gold">AI Tools</span> Landscape</h1>
     <p class="subtitle">28 tools across five combined categories — Chat, Notes &amp; Voice, Image &amp; Video, Automation &amp; Code, and Agentic Frontier. Each card carries the four signals that matter in 2026: <b>type</b>, <b>AI/Agentic Level</b>, <b>Model Context Protocol (MCP) support</b>, and <b>Best For Captain</b>. Most captains need 2&ndash;4 of these &mdash; not all 28. Skip to <a href="#usecase" style="color:var(--gold)">Use Case &rarr; Winner</a> for task-based picks, or <a href="#stacks" style="color:var(--gold)">Captain&rsquo;s Stacks</a> for spend-based picks.</p>
-    <p class="subtitle" style="font-size:0.85em;opacity:0.75;">Last checked: Dec 2026</p>
+    <p class="subtitle" style="font-size:0.85em;">Last checked: Dec 2026</p>
     <div class="meta">
       <span><b>28</b> tools</span><span><b>5</b> categories</span><span><b>12</b> use cases</span><span><b>3</b> recommended stacks</span>
     </div>
@@ -1496,7 +1502,7 @@ document.addEventListener('click', function(e) {
 <!-- MODEL TIERS BY JOB (2026-11-16) -->
 <section id="model-tiers" class="model-tiers" style="max-width:1200px;margin:0 auto 20px;padding:18px 20px;border:2px solid #CE8E31;border-radius:12px;background:rgba(206,142,49,0.06);">
   <h2 style="margin:0 0 4px;">Which model for which job</h2>
-  <p style="margin:0 0 12px;font-size:0.85rem;opacity:0.85;"><b>Dated as of 16 Nov 2026 &mdash; refreshed quarterly.</b> The cards below rank <i>apps</i>; this table ranks the <i>models</i> inside them. Every tier names the measure behind it, so a captain can check it himself. Sources: Artificial Analysis, Vals AI, Anthropic pricing.</p>
+  <p style="margin:0 0 12px;font-size:0.85rem;"><b>Dated as of 16 Nov 2026 &mdash; refreshed quarterly.</b> The cards below rank <i>apps</i>; this table ranks the <i>models</i> inside them. Every tier names the measure behind it, so a captain can check it himself. Sources: Artificial Analysis, Vals AI, Anthropic pricing.</p>
   <div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
     <thead><tr><th style="text-align:left;padding:6px 10px;">Job</th><th style="text-align:left;padding:6px 10px;">Model</th><th style="text-align:left;padding:6px 10px;">The measure</th></tr></thead>
     <tbody>
@@ -1604,7 +1610,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="chat" data-tier="S" data-name="claude" data-search="claude anthropic&#x27;s general ai assistant. chat">
         <span class="tier-badge" data-tier="S" aria-label="Tier S: Essential">S</span>
         <span class="tool-cat">Chat</span>
-        <h2><a href="family-captain-tool-setup.html#claude" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Claude <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#claude" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Claude <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">General-purpose AI assistant + agentic Cowork mode</p>
         <p class="tagline">Anthropic's general AI assistant.</p>
         <div class="tool-meta-row">
@@ -1620,7 +1626,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="chat" data-tier="A" data-name="chatgpt" data-search="chatgpt openai&#x27;s assistant. largest install base. chat">
         <span class="tier-badge" data-tier="A" aria-label="Tier A: Recommended">A</span>
         <span class="tool-cat">Chat</span>
-        <h2><a href="family-captain-tool-setup.html#chatgpt" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">ChatGPT <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#chatgpt" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">ChatGPT <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">General-purpose AI assistant + ChatGPT Work</p>
         <p class="tagline">OpenAI's assistant. Largest install base.</p>
         <div class="tool-meta-row">
@@ -1668,7 +1674,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="chat" data-tier="A" data-name="perplexity" data-search="perplexity search-first ai. citations built in. chat">
         <span class="tier-badge" data-tier="A" aria-label="Tier A: Recommended">A</span>
         <span class="tool-cat">Chat</span>
-        <h2><a href="family-captain-tool-setup.html#perplexity" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Perplexity <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#perplexity" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Perplexity <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">Search-first AI with citations</p>
         <p class="tagline">Search-first AI. Citations built in.</p>
         <div class="tool-meta-row">
@@ -1700,7 +1706,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="notes-voice" data-tier="A" data-name="openai whisper" data-search="openai whisper industry-leading transcription. notes &amp;amp; voice">
         <span class="tier-badge" data-tier="A" aria-label="Tier A: Recommended">A</span>
         <span class="tool-cat">Notes &amp; Voice</span>
-        <h2><a href="family-captain-tool-setup.html#whisper" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">OpenAI Whisper <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#whisper" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">OpenAI Whisper <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">Speech-to-text model (open source)</p>
         <p class="tagline">Industry-leading transcription.</p>
         <div class="tool-meta-row">
@@ -1716,7 +1722,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="notes-voice" data-tier="S" data-name="apple voice memos" data-search="apple voice memos built-in iphone transcription. notes &amp;amp; voice">
         <span class="tier-badge" data-tier="S" aria-label="Tier S: Essential">S</span>
         <span class="tool-cat">Notes &amp; Voice</span>
-        <h2><a href="family-captain-tool-setup.html#voice-memos" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Apple Voice Memos <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#voice-memos" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Apple Voice Memos <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">Built-in iPhone voice recording + transcription</p>
         <p class="tagline">Built-in iPhone transcription.</p>
         <div class="tool-meta-row">
@@ -1732,7 +1738,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="image-video" data-tier="S" data-name="midjourney" data-search="midjourney best aesthetic quality for stylized images. image &amp;amp; video">
         <span class="tier-badge" data-tier="S" aria-label="Tier S: Essential">S</span>
         <span class="tool-cat">Image &amp; Video</span>
-        <h2><a href="family-captain-tool-setup.html#midjourney" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Midjourney <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#midjourney" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Midjourney <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">AI image generation (artistic / stylized)</p>
         <p class="tagline">Best aesthetic quality for stylized images.</p>
         <div class="tool-meta-row">
@@ -1828,7 +1834,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="notes-voice" data-tier="S" data-name="gemini notebook" data-search="gemini notebook google&#x27;s ai research notebook. free. formerly notebooklm. notes &amp;amp; voice">
         <span class="tier-badge" data-tier="S" aria-label="Tier S: Essential">S</span>
         <span class="tool-cat">Notes &amp; Voice</span>
-        <h2><a href="family-captain-tool-setup.html#notebooklm" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Gemini Notebook <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#notebooklm" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Gemini Notebook <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">AI research notebook (Google) — free</p>
         <p class="tagline">Google's AI research notebook. Free. Formerly NotebookLM.</p>
         <div class="tool-meta-row">
@@ -1844,7 +1850,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="auto-code" data-tier="S" data-name="anthropic cowork" data-search="anthropic cowork desktop / mobile agent built into claude. automation &amp;amp; code">
         <span class="tier-badge" data-tier="S" aria-label="Tier S: Essential">S</span>
         <span class="tool-cat">Automation &amp; Code</span>
-        <h2><a href="family-captain-tool-setup.html#cowork" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Anthropic Cowork <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#cowork" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Anthropic Cowork <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">Desktop / mobile AI agent built into Claude</p>
         <p class="tagline">Desktop / mobile agent built into Claude.</p>
         <div class="tool-meta-row">
@@ -1860,7 +1866,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="auto-code" data-tier="A" data-name="zapier" data-search="zapier no-code automation between apps. automation &amp;amp; code">
         <span class="tier-badge" data-tier="A" aria-label="Tier A: Recommended">A</span>
         <span class="tool-cat">Automation &amp; Code</span>
-        <h2><a href="family-captain-tool-setup.html#zapier" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Zapier <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#zapier" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Zapier <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">No-code automation between apps</p>
         <p class="tagline">No-code automation between apps.</p>
         <div class="tool-meta-row">
@@ -2036,7 +2042,7 @@ document.addEventListener('click', function(e) {
       <article class="tool-card" data-cat="frontier" data-tier="B" data-name="viktor" data-search="viktor an ai teammate that does the work, not just chats about it. agentic frontier">
         <span class="tier-badge" data-tier="B" aria-label="Tier B: Deeper">B</span>
         <span class="tool-cat">Agentic Frontier</span>
-        <h2><a href="family-captain-tool-setup.html#viktor" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Viktor <span style="opacity:0.65; font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
+        <h2><a href="family-captain-tool-setup.html#viktor" style="color:inherit; text-decoration:none; border-bottom:1px dotted var(--gold);">Viktor <span style="font-size:0.7em; font-weight:700; letter-spacing:0.04em;">SETUP &rarr;</span></a></h2>
         <p class="tool-type">AI coworker for Slack &amp; Teams</p>
         <p class="tagline">An AI teammate that does the work, not just chats about it.</p>
         <div class="tool-meta-row">

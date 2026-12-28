@@ -33,7 +33,7 @@ const CORE_ASSETS = [
   "/ai-mission-week-10.html",
   "/ai-mission-week-11.html",
   "/ai-mission-week-12.html",
-  "/assets/css/main.css?v=1227a",
+  "/assets/css/main.css?v=1228a",
   "/assets/css/course-hud.v2.css?v=1222a",
   "/assets/js/course-hud.v2.js?v=1223a",
   "/assets/img/crest-2026.png",

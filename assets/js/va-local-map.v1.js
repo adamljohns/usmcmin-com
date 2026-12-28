@@ -92,7 +92,7 @@
     var b = bounds();
     var svg = document.createElementNS(SVGNS, 'svg');
     svg.setAttribute('viewBox', '0 0 800 420');
-    svg.setAttribute('role', 'img');
+    svg.setAttribute('role', 'group');
     svg.setAttribute('aria-label', 'Virginia counties and independent cities shaded by local RESOLUTE scores');
     var tip = document.createElement('div');
     tip.className = 'nm-tip';
@@ -108,6 +108,7 @@
       path.setAttribute('stroke', theme() === 'dark' ? '#0a0a0a' : '#ffffff');
       path.setAttribute('stroke-width', '0.6');
       path.setAttribute('tabindex', '0');
+      path.setAttribute('role', 'button');
       path.setAttribute('aria-label', name + ' ' + lsad);
       function show(ev) {
         tip.hidden = false;
@@ -123,6 +124,12 @@
       path.addEventListener('mousemove', function (ev) { if (!pinned) show(ev); });
       path.addEventListener('mouseleave', function () { if (!pinned) tip.hidden = true; });
       path.addEventListener('click', function (ev) { pinned = keyOf(name, lsad); show(ev); });
+      path.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        ev.preventDefault();
+        pinned = keyOf(name, lsad);
+        show(ev);
+      });
       svg.appendChild(path);
     });
     wrap.appendChild(svg);

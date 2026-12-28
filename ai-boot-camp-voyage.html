@@ -7,7 +7,7 @@
   <title>The Watchman's Mission — Uniting, Serving, Mentoring, and Counseling Ministries AI Mission</title>
   <meta name="description" content="Track the legacy 5-week Uniting, Serving, Mentoring, and Counseling Ministries AI Mission quick start, open the current field workbook, and continue into the active 12-week Watchman's Course.">
   <meta name="robots" content="noindex,nofollow">
-  <link rel="stylesheet" href="assets/css/main.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -92,7 +92,8 @@
   .task-circle .task-actions { display:flex; gap:4px; margin-top:3px; }
   /* "Skip the rest" — FC pick-one: a shipped SACA completes the week; the other
      two can be dimmed so they don't nag. */
-  .task-circle.skipped { opacity:0.4; }
+  .task-circle.skipped { border-style:dashed; }
+  .task-circle.skipped .tier-badge { opacity:0.4; }
   .task-circle.skipped .task-name { text-decoration:line-through; }
   .skip-rest { display:block; width:100%; margin-top:8px; padding:6px 8px;
     font-size:0.68rem; font-weight:700; letter-spacing:0.3px; line-height:1.25;
@@ -103,13 +104,13 @@
 
   /* ── TIER OVERLAY (S/A/B/C) ── */
   /* Task-circle gets a 2px tier-colored border + a 24px badge top-left.
-     C-tier cards drop to 80% opacity so they recede visually.
+     C-tier cards take the plain gray border. No opacity: it made the text too faint to read.
      Position: relative on .task-circle is required for the absolute badge. */
   .task-circle { position: relative; }
   .task-circle[data-tier="S"] { border: 2px solid #CE8E31; }
   .task-circle[data-tier="A"] { border: 2px solid #1E293B; }
   .task-circle[data-tier="B"] { border: 2px solid #6BA368; }
-  .task-circle[data-tier="C"] { border: 2px solid #9CA3AF; opacity: 0.8; }
+  .task-circle[data-tier="C"] { border: 2px solid #9CA3AF; }
   .task-circle .tier-badge {
     position: absolute; top: -10px; left: -10px;
     width: 24px; height: 24px; border-radius: 50%;
@@ -168,8 +169,11 @@
   @media (max-width:900px){ .badges-grid { grid-template-columns:repeat(4, 1fr); } }
   @media (max-width:600px){ .badges-grid { grid-template-columns:repeat(2, 1fr); } }
   .badge { background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius);
-    padding:14px 10px; text-align:center; opacity:0.45; transition:all 0.3s; }
-  .badge.earned { opacity:1; box-shadow:0 0 0 1px var(--gold); }
+    padding:14px 10px; text-align:center; }
+  /* Not earned yet: the icon is faded and the edge is dashed. The words stay readable. */
+  .badge:not(.earned) { border-style:dashed; }
+  .badge:not(.earned) .badge-icon { opacity:0.45; filter:grayscale(1); }
+  .badge.earned { box-shadow:0 0 0 1px var(--gold); }
   .badge .badge-icon { font-size:2rem; line-height:1; }
   .badge .badge-name { font-size:0.75rem; font-weight:700; color:#1A1A1A; margin-top:6px; }
   [data-theme="dark"] .badge .badge-name { color:#F0F0F0; }
@@ -220,7 +224,7 @@
   .drill-cell[data-tier="A"] { border-left: 5px solid #94A3B8; }
   .drill-cell[data-tier="B"] { border-left: 5px solid #6BA368; }
   .drill-cell[data-tier="C"] { border-left: 5px solid #E2E8F0; }
-  .drill-cell[data-tier="R"] { border-left: 5px dashed #94A3B8; opacity: 0.65; }
+  .drill-cell[data-tier="R"] { border-left: 5px dashed #94A3B8; }
 
   /* Drill tier LETTER badge (top-right of each cell) — pairs with the
      colored left-border so the tier is unmistakable, not just a color. */
@@ -229,7 +233,7 @@
     display:inline-flex; align-items:center; justify-content:center; line-height:1; }
   .drill-cell .drill-tier-badge[data-tier="S"] { background:#CE8E31; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="A"] { background:#94A3B8; color:#15233f; }
-  .drill-cell .drill-tier-badge[data-tier="B"] { background:#6BA368; color:#ffffff; }
+  .drill-cell .drill-tier-badge[data-tier="B"] { background:#6BA368; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="C"] { background:#E2E8F0; color:#15233f; }
   .drill-cell .drill-tier-badge[data-tier="R"] { background:transparent; border:1px dashed #94A3B8;
     color:#94A3B8; font-size:0.56rem; }

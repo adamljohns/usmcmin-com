@@ -20,7 +20,7 @@
   <meta property="og:url" content="https://usmcmin.com/council-notes.html">
   <meta name="twitter:title" content="City Council Meeting Notes — RESOLUTE Citizen">
   <meta name="twitter:description" content="Fredericksburg, VA City Council meeting notes, votes, and policy analysis. Write-ups run through the May 12, 2026 session; newer meetings are on RESOLUTE Local.">
-  <link rel="stylesheet" href="assets/css/main.min.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.min.css?v=1228a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16.png">
@@ -69,11 +69,11 @@
     .vote-table td { padding: 6px 10px; border-bottom: 1px solid var(--border); color: var(--gray); }
     .vote-yes { color: #4CAF50; font-weight: 700; }
     .vote-no { color: #f44336; font-weight: 700; }
-    .vote-absent { color: #666; font-style: italic; }
+    .vote-absent { color: var(--gray); font-style: italic; }
 
     .policy-tag { display: inline-block; font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-right: 4px; margin-bottom: 4px; }
     .tag-budget { background: rgba(168,176,188,0.15); color: var(--accent); }
-    .tag-zoning { background: rgba(107,114,128,0.15); color: #9ca3af; }
+    .tag-zoning { background: rgba(107,114,128,0.15); color: var(--gray); }
     .tag-guns { background: rgba(220,38,38,0.15); color: #ef4444; }
     .tag-equity { background: rgba(168,85,247,0.15); color: #a855f7; }
     .tag-environment { background: rgba(76,175,80,0.12); color: #66bb6a; }
@@ -87,7 +87,11 @@
 
     footer { text-align: center; padding: 30px 20px; color: var(--gray); font-size: 0.82rem; border-top: 1px solid var(--border); margin-top: 40px; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+    /* Bright mode: deeper shades of the same tag and vote colours. */
+    html:not([data-theme="dark"]) :is(.tag-environment, .vote-yes) { color: #1F6E27; }
+    html:not([data-theme="dark"]) :is(.tag-guns, .vote-no) { color: #B71C1C; }
+    html:not([data-theme="dark"]) .tag-equity { color: #6D28D9; }
+</style>
   <link rel="stylesheet" href="/assets/css/directories.css?v=1206a"><script src="/assets/js/directories.js?v=1206a" defer></script>
 </head>
 <body>
@@ -274,7 +278,7 @@
       <input type="text" name="submitter_name" placeholder="Your name" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
       <input type="email" name="submitter_email" placeholder="Your email" required style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;">
       <textarea name="notes" rows="3" placeholder="What issues matter most in your city? Any meeting links?" style="padding:10px 14px;background:var(--bg-dark,#0A0A0A);border:1px solid var(--border);border-radius:8px;color:var(--white);font-size:0.9rem;resize:vertical;"></textarea>
-      <button type="submit" style="background:linear-gradient(90deg,var(--accent),var(--accent));color:#000;font-weight:700;font-size:0.9rem;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;align-self:flex-start;">Request Council Watch</button>
+      <button type="submit" style="background:linear-gradient(90deg,var(--accent),var(--accent));color:var(--on-accent);font-weight:700;font-size:0.9rem;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;align-self:flex-start;">Request Council Watch</button>
     </form>
     <div id="councilWatchSuccess" style="display:none;padding:14px;background:rgba(76,175,80,.15);border:1px solid #4CAF50;border-radius:8px;color:#7edd80;margin-top:12px;font-size:0.88rem;">Thank you! We'll prioritize cities based on demand.</div>
   </div>
@@ -312,6 +316,6 @@
 </footer>
 
 <script data-goatcounter="https://usmcmin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="assets/js/main.js?v=1105" defer></script>
+<script src="assets/js/main.js?v=1228a" defer></script>
 </body>
 </html>

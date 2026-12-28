@@ -10,7 +10,7 @@
   <meta property="og:description" content="28 local AI tools for the watchman who's invested in $6k+ hardware. Frontier models, image gen, agents — all running on your own machine.">
   <meta property="og:url" content="https://usmcmin.com/ai-boot-camp-sovereign.html">
   <meta property="og:type" content="article">
-  <link rel="stylesheet" href="assets/css/main.css?v=1227a">
+  <link rel="stylesheet" href="assets/css/main.css?v=1228a">
   <link rel="stylesheet" href="assets/css/course-hud.v2.css?v=1222a">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -43,7 +43,7 @@
     font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.15s; white-space:nowrap; font-family:inherit; }
   .chip:hover { border-color:var(--gold); color:var(--gold); }
   .chip.active { background:var(--gold); color:var(--bg-dark); border-color:var(--gold); }
-  .chip .count { margin-left:6px; font-size:0.7rem; opacity:0.7; }
+  .chip .count { margin-left:6px; font-size:0.7rem; }
 
   main.tools-main { max-width:880px; margin:0 auto; padding:24px 16px 40px; }
   .section-title { font-family:var(--font-main); font-size:1.5rem; font-weight:700;
@@ -66,7 +66,7 @@
   .tool-meta-row { display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 2px; }
   .meta-chip { display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px;
     font-size:0.66rem; font-weight:700; letter-spacing:0.5px; }
-  .meta-chip .meta-label { font-weight:600; opacity:0.7; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
+  .meta-chip .meta-label { font-weight:600; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
   .agentic-na      { background:transparent; color:var(--gray); border:1px solid var(--border); }
   .agentic-low     { background:var(--bg-card-2); color:var(--gray-light); border:1px solid var(--border); }
   .agentic-medium  { background:var(--gold-dim); color:var(--gold); border:1px solid var(--border); }
@@ -82,7 +82,7 @@
   .hw-chip { display:inline-flex; align-items:center; padding:2px 9px; border-radius:99px;
     font-size:0.66rem; font-weight:700; letter-spacing:0.5px;
     background:transparent; color:var(--silver-light, var(--gray-light)); border:1px dotted var(--silver, var(--gray)); }
-  .hw-chip .meta-label { font-weight:600; opacity:0.7; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
+  .hw-chip .meta-label { font-weight:600; margin-right:5px; text-transform:uppercase; letter-spacing:1.5px; font-size:0.58rem; }
   .tool-card .body { color:var(--gray-light); font-size:0.92rem; line-height:1.62; flex:1; }
   html:not([data-theme="dark"]) .hw-chip { color:#475569; border-color:#94a3b8; } /* Bright mode: silver chip text was 1.5:1 */
   .tool-card .body b { color:var(--white); }
@@ -94,7 +94,7 @@
     padding:8px 11px; background:var(--bg-card-2); border-radius:6px; margin:0;
     border-left:2px solid var(--silver); }
   .tool-card .best-for::before { content:"BEST FOR CAPTAIN  ";
-    font-size:0.58rem; font-weight:800; color:var(--silver); letter-spacing:2px; display:block; margin-bottom:2px; }
+    font-size:0.58rem; font-weight:800; color:var(--gray); letter-spacing:2px; display:block; margin-bottom:2px; }
   .tool-card .watchman-call { font-size:0.84rem; color:var(--gray-light);
     padding:10px 12px; background:var(--gold-dim); border-left:3px solid var(--gold); border-radius:6px; margin:0; }
   .tool-card .watchman-call::before { content:"CAPTAIN'S CALL  ";
@@ -156,7 +156,7 @@
   .tool-card[data-tier="S"] { border: 2px solid #CE8E31 !important; }
   .tool-card[data-tier="A"] { border: 2px solid #1E293B !important; }
   .tool-card[data-tier="B"] { border: 2px solid #6BA368 !important; }
-  .tool-card[data-tier="C"] { border: 2px solid #9CA3AF !important; opacity: 0.8; }
+  .tool-card[data-tier="C"] { border: 2px solid #9CA3AF !important; }
   .tool-card .tier-badge {
     position: absolute; top: -12px; left: -12px;
     width: 28px; height: 28px; border-radius: 50%;
@@ -204,7 +204,8 @@
     transition: opacity 0.15s, background 0.15s; }
   .tier-legend label.tl-row:hover { background: rgba(206, 142, 49, 0.10); }
   .tier-legend .tl-check { accent-color: var(--gold); cursor: pointer; margin: 0 2px 0 0; flex-shrink: 0; }
-  .tier-legend .tl-row.unchecked { opacity: 0.4; }
+  .tier-legend .tl-row.unchecked { text-decoration: line-through; }
+  .tier-legend .tl-row.unchecked .tl-badge { opacity: 0.4; }
 
   /* "Show S+A only" chip — uses existing .chip class so it sits naturally in the filter row */
   .chip.tier-toggle {
@@ -240,7 +241,7 @@
     font-size:0.82rem; font-weight:700; letter-spacing:0.5px; cursor:pointer; user-select:none;
     transition:opacity .15s, border-color .15s; white-space:nowrap; }
   .tier-check:hover { border-color:var(--gold); }
-  .tier-check.unchecked { opacity:0.45; }
+  .tier-check.unchecked { text-decoration:line-through; border-style:dashed; }
   .tier-check input { accent-color:var(--gold); margin:0; cursor:pointer; }
   .tier-check .t-S { color:#CE8E31; }
   .tier-check .t-A { color:#7C9A6B; }
@@ -284,7 +285,7 @@
     <span class="module-badge" style="margin-top:14px">The Sovereign Stack · Uniting, Serving, Mentoring, and Counseling Ministries</span>
     <h1><span class="gold">Local AI</span> Toolkit</h1>
     <p class="subtitle">If you've already invested $6k+ into the iron &mdash; a Mac Studio with 128GB+ unified memory, or a similar Linux workstation with a 24GB+ GPU &mdash; this is the watchman's local toolkit. No subscriptions. No data leaving your machine. Total privacy. The agent runs on your hardware.</p>
-    <p class="subtitle" style="font-size:0.85em;opacity:0.75;">Last checked: Dec 2026</p>
+    <p class="subtitle" style="font-size:0.85em;">Last checked: Dec 2026</p>
     <p class="subtitle" style="margin-top:8px"><b>Most watchmen don't need this page.</b> Cowork + ChatGPT Plus + Otter for $60/mo will outperform a local stack until you specifically need privacy, sovereignty, or unlimited usage at zero marginal cost. This page is for the watchmen who've already crossed that line.</p>
     <div class="meta">
       <span><b>28</b> local tools</span><span><b>1</b> hardware tier guide</span>

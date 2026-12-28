@@ -352,6 +352,7 @@
   </p>
 </footer>
 
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
 function surnameOf(name) {
   // Last name for "Know where X attends?" / "Dear Senator X": skip suffixes such as Jr., Sr., II, III, IV (2026-12-05).
@@ -611,6 +612,15 @@ function surnameOf(name) {
     reps: [],            // array of candidate objects filtered to the user's federal reps + governor
   };
 
+  // The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+  function stateList(st, options) {
+    if (window.loadStateList) return window.loadStateList(st, options);
+    return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -667,8 +677,7 @@ function surnameOf(name) {
   // --- Load the state's candidate list and filter to the user's reps.
   function loadReps() {
     repStatusEl.textContent = 'Loading your reps in ' + ctx.stateName + '…';
-    fetch('data/states/' + ctx.state.toLowerCase() + '.json', { cache: 'default' })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    stateList(ctx.state, { cache: 'default' })
       .then(function(stateDoc){
         var candidates = (stateDoc && stateDoc.candidates) || [];
         // Our reps = federal senators (both) + federal house rep for each

@@ -262,8 +262,18 @@
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
 (function(){
+  // The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+  function stateList(st, options) {
+    if (window.loadStateList) return window.loadStateList(st, options);
+    return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
   var STATES = {
     AZ: 'Arizona', CA: 'California', FL: 'Florida', GA: 'Georgia',
     IL: 'Illinois', MI: 'Michigan', NJ: 'New Jersey', NY: 'New York',
@@ -306,7 +316,7 @@
       fetch('data/maps/' + st + '-counties.geojson').then(function(r){ return r.json(); }),
       fetch('data/maps/' + st + '-cds-2010.geojson').then(function(r){ return r.json(); }),
       fetch('data/maps/' + st + '-cities.geojson').then(function(r){ return r.json(); }).catch(function(){ return {features:[]}; }),
-      fetch('data/states/' + st + '.json').then(function(r){ return r.json(); }).catch(function(){ return null; }),
+      stateList(st).catch(function(){ return null; }),
     ]).then(function(arr){
       if (STATE.state !== initialState) return;
       var stateGeo = arr[0], countiesGeo = arr[1], cdsGeo = arr[2], citiesGeo = arr[3], stateData = arr[4];

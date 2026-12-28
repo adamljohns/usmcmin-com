@@ -351,7 +351,17 @@
   <p style="margin-top:6px;font-size:0.72rem;color:var(--gray);">Disclaimer: Educational tool grounded in Reformed Christian values. Not an official endorsement. &mdash; <a href="https://usmcmin.org/bible.html?ref=Proverbs+27:17">Proverbs 27:17</a></p>
 </footer>
 
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
+// The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+function stateList(st, options) {
+  if (window.loadStateList) return window.loadStateList(st, options);
+  return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+
 // Initialize as an empty object so the index-fetch handler can assign
 // categories/meta without a null-deref. (Earlier `let DATA = null` caused
 // the table view to silently fail on first paint — table renders blank
@@ -384,12 +394,7 @@ function switchState(st) {
   var url = new URL(window.location);
   url.searchParams.set('state', st);
   window.history.pushState({}, '', url);
-  var stateFile = 'data/states/' + st.toLowerCase() + '.json';
-  fetch(stateFile)
-    .then(function(r) {
-      if (!r.ok) throw new Error('State not found: ' + st);
-      return r.json();
-    })
+  stateList(st)
     .then(function(stateData) {
       DATA.candidates = stateData.candidates || [];
       buildStateDropdown(st);
@@ -491,12 +496,7 @@ fetch('data/index.json', { cache: 'no-cache' })
     DATA.meta = index.meta;
 
     var st = getStateParam();
-    var stateFile = 'data/states/' + st.toLowerCase() + '.json';
-    return fetch(stateFile)
-      .then(function(r) {
-        if (!r.ok) throw new Error('Failed to load state: ' + st);
-        return r.json();
-      })
+    return stateList(st)
       .then(function(stateData) {
         DATA.candidates = stateData.candidates || [];
         buildStateDropdown(st);

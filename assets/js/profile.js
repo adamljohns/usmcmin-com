@@ -50,10 +50,12 @@
 
   // ---- Score helpers (mirror server-side, no categories needed) ----
   // Per-state JSONs do not include the categories array, so we compute the
-  // total directly by walking the keys of candidate.scores.
+  // total directly by walking the keys of candidate.scores. In data/lists/ the
+  // answers are one string, '1' for each yes.
   var POINTS_PER_TRUE = 2;
   function calcTotal(scores){
     if (!scores) return 0;
+    if (typeof scores === 'string') return (scores.split('1').length - 1) * POINTS_PER_TRUE;
     var t = 0;
     for (var k in scores) {
       if (!Object.prototype.hasOwnProperty.call(scores, k)) continue;
@@ -142,8 +144,15 @@
     });
   }
 
-  fetch('../../data/states/' + st + '.json')
-    .then(function(r){ return r.json(); })
+  function getJson(url){
+    return fetch(url).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  // data/lists/ is the small copy of the state (2026-12-28); data/states/ has the
+  // same officials in full and stands in if the small file is missing.
+  function loadOfficials(){
+    getJson('../../data/lists/' + st + '.json')
+    .catch(function(){ return getJson('../../data/states/' + st + '.json'); })
     .then(function(data){
       var cands = (data && data.candidates) || [];
 
@@ -195,6 +204,28 @@
     .catch(function(){
       sel.innerHTML = '<option value="">Could not load officials list</option>';
     });
+  }
+
+  // The menu can wait until the page itself has loaded. It is filled then, not on the
+  // first tap: a phone opens its own picker at once and would show an empty list.
+  // A saved sort changes the Prev/Next links, so that case starts right away, and so
+  // does a reader who reaches the menu first.
+  var started = false;
+  function start(){
+    if (started) return;
+    started = true;
+    loadOfficials();
+  }
+  if (activeSort()) { start(); return; }
+  ['focus', 'pointerdown', 'touchstart'].forEach(function(type){
+    sel.addEventListener(type, start, { once: true, passive: true });
+  });
+  function whenIdle(){
+    if (window.requestIdleCallback) window.requestIdleCallback(start, { timeout: 2000 });
+    else setTimeout(start, 300);
+  }
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle);
 })();
 
 (function() {

@@ -15,6 +15,9 @@ Fields removed, from the files actually served to the public:
   - data/scorecard/*.json               -> each candidate's `notes` (the master's own files, which the
                                            workflow also keeps out of the sync: two locks, not one)
 
+data/lists/*.json (the small copies pages load first) are built from a list of allowed
+fields and hold neither one. This script checks that and stops the deploy if it is ever untrue.
+
 Every other key, value, and record order is left exactly as read. No scoring
 field, no candidate/business count, nothing else is touched. If a target file
 is missing, has the wrong shape, or the JSON won't parse, this script exits
@@ -37,6 +40,7 @@ from pathlib import Path
 BUSINESSES_REL = "fxbg/commerce/data/businesses.json"
 SCORECARD_REL = "data/scorecard.json"
 STATES_GLOB = "data/states/*.json"
+LISTS_GLOB = "data/lists/*.json"
 MASTER_GLOB = "data/scorecard/*.json"
 MASTER_HEAD = "_head.json"
 
@@ -92,6 +96,17 @@ def strip_candidates_notes(path: Path) -> tuple[int, int, int]:
     return after_count, removed, before_count
 
 
+def check_list_file(path: Path) -> int:
+    """Returns the candidate count of a data/lists/ file; raises if a staff field is in it."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if "candidates" not in data or not isinstance(data["candidates"], list):
+        raise ValueError(f"{path}: no 'candidates' list — refusing to publish an unexpected shape")
+    for rec in data["candidates"]:
+        if "notes" in rec or "notes_internal" in rec:
+            raise ValueError(f"{path}: staff-only field on {rec.get('slug')} — fix build_list_record() in build-data.py")
+    return len(data["candidates"])
+
+
 def main(argv: list[str]) -> int:
     root = Path(argv[1]).resolve() if len(argv) > 1 else Path.cwd()
 
@@ -132,6 +147,11 @@ def main(argv: list[str]) -> int:
                 raise ValueError(f"data/scorecard/ holds {sum(m[0] for m in master)} candidates, scorecard.json {scorecard_count}")
             print(f"ok  {len(master_paths)} data/scorecard/*.json files  {sum(m[0] for m in master)} candidates total, "
                   f"{sum(m[1] for m in master)} notes removed")
+
+        list_paths = sorted(Path(p) for p in glob.glob(str(root / LISTS_GLOB)))
+        if list_paths:
+            total = sum(check_list_file(lp) for lp in list_paths)
+            print(f"ok  {len(list_paths)} data/lists/*.json files  {total} candidates total, no staff fields")
 
         print(f"ok  {len(state_paths)} data/states/*.json files  {total_states_candidates} candidates total, {total_states_removed} notes removed")
     except (ValueError, json.JSONDecodeError, OSError) as exc:

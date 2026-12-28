@@ -1041,12 +1041,22 @@ if (typeof esc !== 'function') {
   <p style="margin-top:6px;font-size:0.72rem;color:var(--gray);">Disclaimer: Scores are based on publicly available records and stated positions. null = not yet verified. This tool is for educational purposes and does not constitute an official endorsement.</p>
 </footer>
 
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
 function surnameOf(name) {
   // Last name for "Know where X attends?" / "Dear Senator X": skip suffixes such as Jr., Sr., II, III, IV (2026-12-05).
   var parts = String(name || '').replace(/\s*\([^)]*\)\s*$/, '').replace(/,/g, ' ').trim().split(/\s+/);
   while (parts.length > 1 && /^(jr|sr|ii|iii|iv|v|vi)\.?$/i.test(parts[parts.length - 1])) parts.pop();
   return parts[parts.length - 1] || '';
+}
+
+// The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+function stateList(st, options) {
+  if (window.loadStateList) return window.loadStateList(st, options);
+  return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
 }
 
 var DATA = { categories: [], candidates: [], meta: {} };
@@ -1147,12 +1157,7 @@ function switchState(st) {
   var url = new URL(window.location);
   url.searchParams.set('state', st);
   window.history.pushState({}, '', url);
-  var stateFile = 'data/states/' + st.toLowerCase() + '.json';
-  fetch(stateFile)
-    .then(function(r) {
-      if (!r.ok) throw new Error('State not found: ' + st);
-      return r.json();
-    })
+  stateList(st)
     .then(function(stateData) {
       DATA.candidates = stateData.candidates || [];
       buildStateDropdown(st);
@@ -1331,12 +1336,7 @@ fetch('data/index.json', { cache: 'no-cache' })
     }
     if (!st) st = 'VA';
 
-    var stateFile = 'data/states/' + st.toLowerCase() + '.json';
-    return fetch(stateFile, { cache: 'no-cache' })
-      .then(function(r) {
-        if (!r.ok) throw new Error('Failed to load state: ' + st);
-        return r.json();
-      })
+    return stateList(st, { cache: 'no-cache' })
       .then(function(stateData) {
         DATA.candidates = stateData.candidates || [];
         buildStateDropdown(st);
@@ -1463,6 +1463,7 @@ var MIN_ANSWERED_FOR_DYNAMIC_GRADE = 10;
 var MIN_BACKED_FOR_GRADE = 5;
 
 function backedAnswerCount(c) {
+  if (typeof c.backed_count === 'number') return c.backed_count; // counted by build-data.py
   var scores = c.scores || {};
   var backed = {};
   var footnotes = c.answer_footnotes || {};

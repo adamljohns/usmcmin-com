@@ -177,6 +177,7 @@ you need to locate a historical batch.
 |------|----------|-------|
 | `data/scorecard.json` | `scorecard_store.py join` | The whole master in one file, for the site and for old scripts. Not in git. |
 | `data/states/*.json` | `build-data.py` | Public per-state slices. Fast-loader for citizen.html and find-my-reps.html. |
+| `data/lists/*.json` | `build-data.py` | Small copy of each state (~3%) that the list, table, compare, petition, map and profile pages download, through `assets/js/state-list.js`. Checked by `test-state-lists.py`; rebuild alone with `build-data.py --lists-only`. |
 | `data/index.json` | `build-data.py` | State directory + meta + categories. |
 | `data/places.json` | `build-places.py` | City/county/state autocomplete. |
 | `data/zips.json` | `build-zips.py` | ZIP → state + US House CD. |

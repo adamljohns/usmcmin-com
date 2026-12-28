@@ -450,8 +450,18 @@
   </p>
 </footer>
 
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
 (function(){
+  // The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+  function stateList(st, options) {
+    if (window.loadStateList) return window.loadStateList(st, options);
+    return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
   // ---- Constants ----
   var STATE_NAMES = {
     'AL':'Alabama','AK':'Alaska','AZ':'Arizona','AR':'Arkansas','CA':'California',
@@ -597,6 +607,7 @@
   }
 
   function backedAnswerCount(c) {
+    if (typeof c.backed_count === 'number') return c.backed_count; // counted by build-data.py
     var sc = c.scores || {};
     var backed = {};
     var fn = c.answer_footnotes || {};
@@ -630,6 +641,7 @@
   // (docs/scorecard-evidence-policy-2026-08-16.md). Mirrors
   // generate-profiles.py's documented_own_record_count().
   function ownRecordCount(c) {
+    if (typeof c.own_count === 'number') return c.own_count; // counted by build-data.py
     var sc = c.scores || {};
     var own = {};
     (c.claims || []).forEach(function(cl) {
@@ -1113,11 +1125,7 @@
 
     // Load per-state JSON
     var stateCode = place.state;
-    fetch('data/states/' + stateCode.toLowerCase() + '.json', { cache: 'no-cache' })
-      .then(function(r){
-        if (!r.ok) throw new Error('State not covered yet: ' + stateCode);
-        return r.json();
-      })
+    stateList(stateCode, { cache: 'no-cache' })
       .then(function(data){
         // Hide former/lost candidates from find-my-reps — they don't
         // represent anyone anymore. lame_duck IS shown because they

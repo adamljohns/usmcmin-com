@@ -315,8 +315,18 @@
   <p><strong>RESOLUTE Citizen — Compare</strong> · a tool of <a href="https://usmcmin.org">Uniting, Serving, Mentoring, and Counseling Ministries</a></p>
 </footer>
 
+<script src="/assets/js/state-list.js?v=1228a"></script>
 <script>
 (function(){
+  // The state's officials from data/lists/ (small), or data/states/ if state-list.js did not load.
+  function stateList(st, options) {
+    if (window.loadStateList) return window.loadStateList(st, options);
+    return fetch('data/states/' + st.toLowerCase() + '.json', options).then(function(r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
+  }
+
   var raceSel = document.getElementById('raceSel');
   var bodyEl = document.getElementById('cmpBody');
   var metaEl = document.getElementById('cmpMeta');
@@ -389,6 +399,7 @@
   var MIN_BACKED_FOR_GRADE = 5;
 
   function backedAnswerCount(c) {
+    if (typeof c.backed_count === 'number') return c.backed_count; // counted by build-data.py
     var scores = c.scores || {};
     var backed = {};
     var footnotes = c.answer_footnotes || {};
@@ -447,7 +458,7 @@
     var prof = c.profile || {};
     var cand = prof.candidacy || {};
     var conf = prof.confidence || '';
-    var hasClaims = (c.claims || []).length > 0;
+    var hasClaims = c.claim_count > 0 || (c.claims || []).length > 0;
     var allNull = !hasClaims && t.answered === 0;
     var badges = [];
     if (cand.is_incumbent) badges.push('<span class="badge badge-incumbent">Incumbent</span>');
@@ -542,13 +553,13 @@
 
   // Boot
   // 2026-12-06: load the categories (data/index.json) and only the states that
-  // have races (data/states/xx.json, same records) instead of the whole
+  // have races (data/lists/xx.json since 2026-12-28) instead of the whole
   // data/scorecard.json (96 MB, ~9 MB compressed) on a phone.
   function getJson(u){ return fetch(u, { cache: 'no-cache' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u); return r.json(); }); }
   Promise.all([getJson('data/races.json'), getJson('data/index.json')]).then(function(base){
     var states = {};
     Object.values((base[0] && base[0].races) || {}).forEach(function(r){ if (r.state) states[String(r.state).toLowerCase()] = 1; });
-    return Promise.all(Object.keys(states).map(function(st){ return getJson('data/states/' + st + '.json'); })).then(function(parts){
+    return Promise.all(Object.keys(states).map(function(st){ return stateList(st, { cache: 'no-cache' }); })).then(function(parts){
       var cands = [];
       parts.forEach(function(p){ cands = cands.concat((p && p.candidates) || []); });
       return [base[0], { categories: (base[1] && base[1].categories) || [], candidates: cands }];

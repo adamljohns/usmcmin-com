@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-build-data.py — regenerate data/states/*.json and data/index.json from
-the scorecard master (data/scorecard/, read through scorecard_store.py). Also prunes stale entries from scorecard.meta.states
+build-data.py — regenerate data/states/*.json, data/lists/*.json and
+data/index.json from the scorecard master (data/scorecard/, read through scorecard_store.py). Also prunes stale entries from scorecard.meta.states
 (e.g. the "_metadata" orphan) and refreshes meta.total_candidates and
 meta.last_updated to reflect reality.
 
@@ -14,6 +14,12 @@ Usage:
     python3 build-data.py          # normal run
     python3 build-data.py --dry    # report what would change, write nothing
     python3 build-data.py --quiet  # only print warnings and errors
+    python3 build-data.py --lists-only  # rebuild data/lists/ from data/states/ as they are
+
+data/lists/<st>.json is the small copy of a state that pages download to draw a
+list, a menu or a map popup (2026-12-28). It holds only the fields named in
+build_list_record(), so a new field on a record never reaches it by accident.
+assets/js/state-list.js reads it; test-state-lists.py checks it.
 
 Safety:
   * Sanity checks run BEFORE writing. If any fail, nothing is written.
@@ -35,6 +41,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 INDEX_PATH = os.path.join(DATA_DIR, 'index.json')
 STATES_DIR = os.path.join(DATA_DIR, 'states')
+LISTS_DIR = os.path.join(DATA_DIR, 'lists')
 
 # Keys in scorecard.meta that should be copied into index.meta verbatim.
 # total_candidates, last_updated, and states are recomputed by the splitter.
@@ -176,6 +183,103 @@ def build_state_file(state_code, candidates):
     }
 
 
+LIST_FORMAT = 1  # raise with FORMAT in assets/js/state-list.js when the shape changes
+
+
+def _answered(answers, i):
+    return i < len(answers) and (answers[i] is True or answers[i] is False)
+
+
+def _is_index(q):
+    return isinstance(q, int) and not isinstance(q, bool) and q >= 0
+
+
+def _evidence_counts(c):
+    """(backed, own): how many answered questions carry a citation, and how many
+    of those rest on the official's own record. Same rules as backedAnswerCount()
+    and ownRecordCount() in find-my-reps.html; test-state-lists.py runs both."""
+    scores = c.get('scores') or {}
+    backed, own = set(), set()
+    for cat, per_question in (c.get('answer_footnotes') or {}).items():
+        for i, refs in enumerate(per_question or []):
+            if refs and _answered(scores.get(cat) or [], i):
+                backed.add((cat, i))
+    for claim in c.get('claims') or []:
+        cat, i = claim.get('category'), claim.get('question_idx')
+        if cat is None or not _is_index(i) or not _answered(scores.get(cat) or [], i):
+            continue
+        backed.add((cat, i))
+        if claim.get('kind') not in ('party_platform', 'inferred'):
+            own.add((cat, i))
+    return len(backed), len(own)
+
+
+def build_list_record(c, state_code, category_ids):
+    """One official, cut down to what the list pages, the profile menu and the
+    maps show. An allowlist: staff-only fields such as `notes` have no way in.
+    Empty values are left out."""
+    profile = c.get('profile') or {}
+    candidacy = profile.get('candidacy') or {}
+    scores = c.get('scores') or {}
+    mark = {True: '1', False: '0', None: '-'}  # any other answer ("N/A") is 'n'
+    out = {k: c.get(k) for k in ('slug', 'name', 'office', 'jurisdiction', 'level',
+                                 'party', 'status', 'district', 'office_tier', 'photo')}
+    if c.get('state') != state_code:
+        out['state'] = c.get('state')
+    # Answers, one character each, categories in meta.categories order, '.' between.
+    out['scores'] = '.'.join(
+        ''.join('n' if isinstance(a, str) else mark[a] for a in scores.get(cat) or [])
+        for cat in category_ids).rstrip('.')
+    out['adj'] = sum((v or {}).get('delta') or 0 for v in (profile.get('score_adjustments') or {}).values())
+    out['backed_count'], out['own_count'] = _evidence_counts(c)
+    out['claim_count'] = len(c.get('claims') or [])
+    out['race_id'] = candidacy.get('race_id')
+    out['incumbent'] = 1 if candidacy.get('is_incumbent') else 0
+    church = c.get('church_affiliation') or {}
+    if church.get('name') or church.get('denomination'):
+        out['church'] = {k: church[k] for k in ('name', 'denomination', 'verified') if church.get(k)}
+    # petition.html writes to U.S. senators, House members and governors only.
+    if c.get('level') == 'federal' or 'governor' in (c.get('office') or '').lower():
+        out['contact'] = profile.get('contact_form') or c.get('website')
+        out['phone'] = profile.get('phone')
+    return {k: v for k, v in out.items()
+            if v is not None and v != '' and (v != 0 or k == 'district')}
+
+
+def build_list_file(state_code, public_candidates, category_ids):
+    return {
+        'meta': {'format': LIST_FORMAT, 'state': state_code,
+                 'count': len(public_candidates), 'categories': category_ids},
+        'candidates': [build_list_record(c, state_code, category_ids) for c in public_candidates],
+    }
+
+
+def write_lists_from_states():
+    """--lists-only: data/lists/ from data/states/ as they stand, nothing else touched."""
+    with open(INDEX_PATH, encoding='utf-8') as f:
+        category_ids = [cat['id'] for cat in json.load(f)['categories']]
+    os.makedirs(LISTS_DIR, exist_ok=True)
+    names = sorted(fn for fn in os.listdir(STATES_DIR) if fn.endswith('.json'))
+    for fn in names:
+        with open(os.path.join(STATES_DIR, fn), encoding='utf-8') as f:
+            state = json.load(f)
+        atomic_write(os.path.join(LISTS_DIR, fn),
+                     build_list_file(state['meta']['state'], state['candidates'], category_ids), compact=True)
+    remove_stale(LISTS_DIR, {fn[:-5] for fn in names})
+    return len(names)
+
+
+def remove_stale(folder, codes, dry=False):
+    """Delete <code>.json files in folder for states that no longer exist."""
+    removed = []
+    for fn in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if fn.endswith('.json') and fn[:-5] not in codes:
+            removed.append(fn)
+            if not dry:
+                os.remove(os.path.join(folder, fn))
+    return removed
+
+
 def _today_et():
     """Today's date in America/New_York, the site's home time zone.
 
@@ -252,6 +356,10 @@ def main():
     dry = '--dry' in args or '--dry-run' in args
     quiet = '--quiet' in args
 
+    if '--lists-only' in args:
+        log(f"Wrote {write_lists_from_states()} data/lists/ file(s) from data/states/", quiet)
+        return 0
+
     log("Reading the scorecard master", quiet)
     scorecard = scorecard_store.load()
 
@@ -268,8 +376,10 @@ def main():
             warn(f"  - {e}")
         return 1
 
-    # Ensure states dir exists
+    # Ensure states + lists dirs exist
     os.makedirs(STATES_DIR, exist_ok=True)
+    os.makedirs(LISTS_DIR, exist_ok=True)
+    category_ids = [cat['id'] for cat in scorecard['categories']]
 
     # ---- Write per-state files ----
     state_file_sizes = {}
@@ -284,6 +394,8 @@ def main():
             state_file_sizes[state_code] = len(raw)
             continue
         atomic_write(fpath, state_data, compact=True)
+        atomic_write(os.path.join(LISTS_DIR, f"{state_code.lower()}.json"),
+                     build_list_file(state_code, state_data['candidates'], category_ids), compact=True)
         state_file_sizes[state_code] = os.path.getsize(fpath)
         written += 1
 
@@ -298,22 +410,15 @@ def main():
         scorecard_store.save(scorecard)
 
     # ---- Remove stale per-state files for states that no longer exist ----
-    removed = []
     actual_lowers = {s.lower() for s in by_state.keys()}
-    for fn in os.listdir(STATES_DIR):
-        if not fn.endswith('.json'):
-            continue
-        code = fn[:-5]
-        if code not in actual_lowers:
-            removed.append(fn)
-            if not dry:
-                os.remove(os.path.join(STATES_DIR, fn))
+    removed = remove_stale(STATES_DIR, actual_lowers, dry)
+    remove_stale(LISTS_DIR, actual_lowers, dry)
 
     # ---- Summary ----
     if dry:
         log("DRY RUN — no files written", quiet)
     log(
-        f"Wrote {written} per-state file(s), "
+        f"Wrote {written} per-state file(s) and their data/lists/ copies, "
         f"index.json, "
         f"{'scorecard.json (meta refreshed)' if scorecard_changed else 'scorecard.json unchanged'}",
         quiet,

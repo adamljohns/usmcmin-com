@@ -10,7 +10,8 @@ repo's data/ or fxbg/commerce/data/. Checks:
      byte-for-byte identical before and after (we diff full records minus the
      stripped key).
   5. Record order is identical (same id/slug sequence).
-  6. Missing-file and wrong-shape inputs make the script exit non-zero (so a
+  6. A data/lists/ file is left as it is, and one that holds a staff field stops the deploy.
+  7. Missing-file and wrong-shape inputs make the script exit non-zero (so a
      broken checkout fails the deploy instead of publishing something wrong).
 """
 import json
@@ -152,7 +153,20 @@ def run() -> int:
                 if a_rec["scores"] != b_rec["scores"]:
                     bad.append(("candidate scores field changed", a_rec["slug"]))
 
-    # 6. missing-file / wrong-shape inputs fail loudly (non-zero), never silently publish
+    # 6. data/lists/: clean files pass untouched, a staff field in one is refused
+    with tempfile.TemporaryDirectory() as tmp_lists:
+        repo = make_scratch_repo(Path(tmp_lists))
+        lists = repo / "data" / "lists"
+        lists.mkdir()
+        clean = json.dumps({"meta": {"format": 1}, "candidates": [{"slug": "cand-3", "name": "Cand Three"}]})
+        (lists / "va.json").write_text(clean, encoding="utf-8")
+        if strip.main(["strip-staff-fields.py", str(repo)]) != 0 or (lists / "va.json").read_text() != clean:
+            bad.append(("clean data/lists file was refused or changed",))
+        (lists / "va.json").write_text(json.dumps({"candidates": [{"slug": "cand-3", "notes": "staff"}]}), encoding="utf-8")
+        if strip.main(["strip-staff-fields.py", str(repo)]) == 0:
+            bad.append(("staff field in data/lists was not refused",))
+
+    # 7. missing-file / wrong-shape inputs fail loudly (non-zero), never silently publish
     with tempfile.TemporaryDirectory() as tmp2:
         empty_root = Path(tmp2)
         rc_missing = strip.main(["strip-staff-fields.py", str(empty_root)])

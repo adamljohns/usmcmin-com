@@ -384,12 +384,12 @@
    defined once in assets/css/main.css; don't hard-code a pixel value here. */
 .lease-hero { padding-top: var(--nav-clear); }
 
-/* The rate table cannot fit a phone at its minimum content width, and a table
-   that overflows scrolls the whole PAGE sideways. Give it its own scroll box
-   so the rest of the layout stays put. */
+/* On a phone the two columns share the width and wrap, so nothing is cut off.
+   The scroll box stays as a backstop for anything that still can't fit. */
 @media (max-width: 520px) {
   .snap-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .snap-table tbody { display: table; width: 100%; min-width: 340px; }
+  .snap-table tbody { display: table; table-layout: fixed; width: 100%; }
+  .snap-table th { width: 34%; }
 }
 
 /* The hero, the in-page nav and the footer are near-black in both modes, so

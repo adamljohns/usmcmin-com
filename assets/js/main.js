@@ -2,6 +2,17 @@
 (function () {
   'use strict';
 
+  // ── Old intake answers ───────────────────────────────────────────
+  // Copies left on this device from before 2026-12-28, or from a send that never
+  // went through, are deleted after a day. Nothing on the site reads them.
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (!/_intake_/.test(k)) return;
+      var at = 0; try { at = Date.parse(JSON.parse(localStorage.getItem(k)).submittedAt) || 0; } catch (e) {}
+      if (Date.now() - at > 864e5) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+
   // ── Mobile nav toggle ─────────────────────────────────────────────
   var navToggle = document.querySelector('.nav-toggle');
   var navLinks = document.querySelector('.nav-links');

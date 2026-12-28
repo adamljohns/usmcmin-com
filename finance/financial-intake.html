@@ -890,8 +890,8 @@ window.addEventListener('pageshow', function () { document.querySelectorAll('inp
         allData.financialBarriers = getChecked('financialBarriers');
         allData.submittedAt = new Date().toISOString();
 
-        // Local snapshot — kept regardless of what backend accepts the submission.
-        localStorage.setItem('financial_intake_' + (getVal('firstName') || 'anon').toLowerCase(), JSON.stringify(allData));
+        // Local snapshot, only until it has been sent (cleared below).
+        try { localStorage.setItem('financial_intake_' + (getVal('firstName') || 'anon').toLowerCase(), JSON.stringify(allData)); } catch (e) {}
 
         // PRIMARY: post to the subscribe-server /intake endpoint (stores in
         // SQLite, fires a Telegram alert to Adam, returns a numeric intakeId).
@@ -936,6 +936,8 @@ window.addEventListener('pageshow', function () { document.querySelectorAll('inp
             return r.json().catch(function(){ return {}; });
         }).then(function(j){
             if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'not accepted');
+            // He sent it, so his private answers don't stay on a phone or computer he may share (2026-12-28).
+            try { Object.keys(localStorage).forEach(k => { if (/_intake_/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
             var err = document.getElementById('sendError');
             if (err) err.remove();
             document.getElementById('sec-' + currentSec).classList.remove('active');

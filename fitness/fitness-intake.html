@@ -1021,6 +1021,8 @@ function submitForm() {
         return r.json().catch(function() { return {}; });
       }).then(function(j) {
         if (j && (j.success === false || j.success === 'false')) throw new Error(j.message || 'not accepted');
+        // Sent, so his private answers don't stay on a phone or computer he may share (2026-12-28).
+        try { Object.keys(localStorage).forEach(function(k) { if (/_intake_/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
       }).catch(function() {
         var done = document.getElementById('sec-done');
         var el = document.createElement('div');

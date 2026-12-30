@@ -61,6 +61,8 @@
 
         /* === Public Nav === */
         .public-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            transition: transform .25s ease;
             background: var(--warm-brown);
             padding: 0.5rem 1.75rem;
             display: flex;
@@ -717,5 +719,12 @@
     </p>
     <p style="margin-top:8px;font-size:0.78rem;color:#555;">&copy; 2026 Bow & Arrow Studio &mdash; Uniting, Serving, Mentoring, and Counseling Ministries</p>
 </footer>
+<script>
+(function(){var nav=document.querySelector('.public-nav');if(!nav)return;var lastY=window.scrollY;
+window.addEventListener('scroll',function(){var y=window.scrollY;
+if(y>lastY&&y>120){nav.style.transform='translateY(-100%)';}
+else if(y<lastY){nav.style.transform='translateY(0)';}
+lastY=y;},{passive:true});})();
+</script>
 </body>
 </html>

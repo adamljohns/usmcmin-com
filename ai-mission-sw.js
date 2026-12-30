@@ -13,7 +13,7 @@
  *
  * Bump SW_VERSION when the shell changes so installs refresh on next launch.
  */
-const SW_VERSION = 'v7-2026-12-27';
+const SW_VERSION = 'v8-2026-12-30';
 const CORE_CACHE = 'fc-core-ai-mission-' + SW_VERSION;
 const RUNTIME_CACHE = 'fc-runtime-ai-mission-' + SW_VERSION;
 const OFFLINE_FALLBACK = '/ai-mission-voyage.html';

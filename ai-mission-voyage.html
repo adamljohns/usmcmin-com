@@ -552,7 +552,7 @@
               <h3 class="ml-week-title">Sovereign Stack</h3>
             </div>
           </div>
-          <p class="ml-week-tag">A local-AI smoke test on your own hardware, your watchman's redlines wired architecturally, and one MCP server scoped and tested.</p>
+          <p class="ml-week-tag"><strong>Extra credit.</strong> A local-AI smoke test on your own hardware, your watchman's redlines wired architecturally, and one MCP server scoped and tested.</p>
           <div class="ml-tasks"><button class="ml-task" type="button" data-key="11.1" title="Mark shipped: Local AI Smoke Test" aria-label="Mark shipped: Local AI Smoke Test"><span class="ml-task-num">T1</span><span class="ml-task-name">Local AI Smoke Test</span></button><button class="ml-task" type="button" data-key="11.2" title="Mark shipped: Define Your Watchman's Redlines" aria-label="Mark shipped: Define Your Watchman's Redlines"><span class="ml-task-num">T2</span><span class="ml-task-name">Define Your Watchman's Redlines</span></button><button class="ml-task" type="button" data-key="11.3" title="Mark shipped: MCP Server Setup" aria-label="Mark shipped: MCP Server Setup"><span class="ml-task-num">T3</span><span class="ml-task-name">MCP Server Setup</span></button></div>
           <details class="ml-notes">
             <summary>&#9998; Field workbook &mdash; what you did, what shipped</summary>
@@ -702,7 +702,7 @@
   <div class="ml-commission-card" id="mlCommission">
     <div class="seal">&#9876;</div>
     <h2>Watchman&rsquo;s Commissioning</h2>
-    <p>Unlocks when all 36 tasks are stood. Sign your Watchman&rsquo;s Charter, post it in the cohort, and walk one man through one thing you learned. <i>&ldquo;So you, son of man: I have made you a watchman.&rdquo;</i> &mdash; Ezekiel 33:7</p>
+    <p>Unlocks when the 33 tasks in the other eleven weeks are stood. Week 11 is extra credit. Sign your Watchman&rsquo;s Charter, post it in the cohort, and walk one man through one thing you learned. <i>&ldquo;So you, son of man: I have made you a watchman.&rdquo;</i> &mdash; Ezekiel 33:7</p>
     <a class="ml-cert" href="certificate.html?course=watchman">Print your certificate &rarr;</a>
   </div>
 </section>
@@ -779,7 +779,7 @@
     </div>
     <div class="footer-bottom">
       <div style="color:var(--gray);font-size:0.85rem;margin-bottom:0.5rem">Looking for ministry resources &amp; Bible study? Visit <a href="https://usmcmin.org" target="_blank" style="color:var(--gold)">usmcmin.org</a></div>
-      <div style="color:var(--gray);font-size:0.8rem;margin-bottom:0.4rem">The Watchman&rsquo;s Course &middot; Version 1.1 &middot; updated December 15, 2026 &middot; <a href="ai-mission.html#version-history">what changed</a></div>
+      <div style="color:var(--gray);font-size:0.8rem;margin-bottom:0.4rem">The Watchman&rsquo;s Course &middot; Version 1.2 &middot; updated December 30, 2026 &middot; <a href="ai-mission.html#version-history">what changed</a></div>
       <div style="color:var(--gray);font-size:0.8rem">© 2026 Uniting, Serving, Mentoring, and Counseling Ministries. All rights reserved. &nbsp;|&nbsp; <a href="sitemap.html">Sitemap</a></div>
     </div>
   </div>
@@ -799,6 +799,13 @@
       for (var i=0;i<all.length;i++){ if (!s[all[i].dataset.key]) return false; }
       return true;
     }
+    // Week 11 is extra credit: the other eleven weeks (33 tasks) commission him.
+    function coreDone(s){
+      var core = document.querySelectorAll('.ml-week:not([data-week="11"]) .ml-task');
+      if (!core.length) return false;
+      for (var i=0;i<core.length;i++){ if (!s[core[i].dataset.key]) return false; }
+      return true;
+    }
     function nextIncomplete(){
       var weeks = Array.prototype.slice.call(document.querySelectorAll('.ml-week'))
         .sort(function(a,b){ return (+a.dataset.week) - (+b.dataset.week); });
@@ -812,16 +819,16 @@
     function update(){
       var s = load(), done = count(s), pct = Math.round((done/TOTAL)*100);
       document.getElementById('mlBar').style.width = pct + '%';
-      var lo = Math.ceil(TOTAL*0.34), mid = Math.ceil(TOTAL*0.67), line;
-      if (done === 0) line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; the watchman takes his post.';
+      var lo = Math.ceil(TOTAL*0.34), mid = Math.ceil(TOTAL*0.67), core = coreDone(s), line;
+      if (core) line = '<b>'+done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; watchman commissioned.</b>';
+      else if (done === 0) line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; the watchman takes his post.';
       else if (done < lo) line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; the wall is being built.';
       else if (done < mid) line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; steady on the watch.';
-      else if (done < TOTAL) line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; the charter is in sight.';
-      else line = '<b>'+done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; watchman commissioned.</b>';
+      else line = done+' of '+TOTAL+' tasks stood &middot; <span class="pct">'+pct+'%</span> &middot; the charter is in sight.';
       document.getElementById('mlStat').innerHTML = line;
       document.querySelectorAll('.ml-task').forEach(function(el){ el.classList.toggle('shipped', !!s[el.dataset.key]); });
       document.querySelectorAll('.ml-week').forEach(function(el){ el.classList.toggle('complete', weekDone(s, el.dataset.week)); });
-      var cc = document.getElementById('mlCommission'); if (cc) cc.classList.toggle('unlocked', done >= TOTAL);
+      var cc = document.getElementById('mlCommission'); if (cc) cc.classList.toggle('unlocked', core);
       var cont = document.getElementById('mlContinue');
       if (cont){
         var nx = nextIncomplete();

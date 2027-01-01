@@ -1,5 +1,5 @@
-/* fit20 Cosner Studio Command PWA · V4.0 · cache shell only, never data/ */
-const CACHE = "sc-cosner-v4";
+/* fit20 Cosner Studio Command PWA · V5.0 · cache shell only, never data/ */
+const CACHE = "sc-cosner-v5";
 const PRECACHE = ["./","./index.html","./manifest.webmanifest","./assets/favicon.png","./assets/fit20-logo.png",
   "./assets/fit20-mark-192.png","./assets/icon-192.png","./assets/icon-512.png","./assets/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {

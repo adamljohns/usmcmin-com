@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Cosner SC" />
-<title>fit20 Cosner's Corner · Studio Command V4.0</title>
+<title>fit20 Cosner's Corner · Studio Command V5.0</title>
 <meta name="description" content="Private fit20 Cosner's Corner Studio Command. PIN gate. Installable app." />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
@@ -89,12 +89,22 @@ details.tools[open] summary{border-radius:10px 10px 0 0}
 .footer a.sw{margin:0 6px;font-weight:700}.footer a.sw.on{color:var(--ink);text-decoration:underline}
 .footer{font-size:11px;color:#8a928a;text-align:center;margin:18px 12px 0}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:10px 16px;border-radius:8px;font-size:13px;font-weight:700;display:none;z-index:9}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.day{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:12.5px;font-weight:700;min-height:44px;min-width:58px;cursor:pointer;line-height:1.2;color:var(--ink)}
+.day small{display:block;font-weight:600;color:var(--muted);font-size:11px}.day.on{background:var(--charcoal);color:#fff;border-color:var(--charcoal)}.day.on small{color:#b9c2b8}
+.blk{border-top:1px solid #eef0ed;padding:10px 0 6px}.blk:first-child{border-top:0}.blk b{font-size:14px}.blk .h{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:8px}
+.slot{border:1px solid var(--line);border-radius:7px;padding:6px 7px;font-size:12px;font-weight:700}.slot i{display:block;font-style:normal;font-weight:600;font-size:11px;color:var(--muted)}
+.slot.n2{background:var(--lime-soft);border-color:#bfe0a3}.slot.n1{background:#f6fbee}.slot.past{opacity:.45}
+.open{margin-top:8px;font-size:12.5px;font-weight:700;color:#7a3b05;background:var(--warn-soft);border-radius:7px;padding:7px 9px}
+.num{font-size:22px;font-weight:800;min-width:38px;text-align:center;color:var(--lime-dk)}
+.howto{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;background:#fff;color:var(--ink);font-weight:800;font-size:13px;margin-right:8px}
 </style>
 </head>
 <body>
 <div id="gate"><div class="gate-card">
 <div class="eyebrow">Private · fit20 Cosner's Corner</div>
-<h1>Studio Command V4.0</h1>
+<h1>Studio Command V5.0</h1>
 <input id="pin" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" aria-label="Studio PIN" />
 <button type="button" id="unlockBtn">Unlock</button>
 <div class="gate-err" id="gateErr">Wrong PIN. Try again.</div>
@@ -103,27 +113,28 @@ details.tools[open] summary{border-radius:10px 10px 0 0}
 <div id="app">
 <header class="top">
   <div>
-    <h1>Cosner's Corner · Wednesday Cockpit</h1>
-    <div class="sub"><span id="today"></span> · STUD CORD Adam Johns · V4.0</div>
+    <h1>Cosner's Corner · Studio Cockpit</h1>
+    <div class="sub"><span id="today"></span> · STUD CORD Adam Johns · V5.0</div>
   </div>
-  <div><span class="badge" id="packBadge">PACK</span></div>
+  <div><a class="howto" href="https://youtu.be/5bT_VfGfafY" target="_blank" rel="noopener">How to use ▶</a><span class="badge" id="packBadge">PACK</span></div>
 </header>
 <div id="banner"></div>
 
 <section class="score" aria-label="Scoreboard">
-  <div class="tile"><div class="l">Qualifying memberships · month</div><div class="v" id="scQual">—</div><div class="bar"><i id="scBar" style="width:0"></i></div><div class="s" id="scQualSub">not pulled</div></div>
-  <div class="tile"><div class="l">Intros in the 8-week window</div><div class="v" id="scIntro">—</div><div class="s" id="scIntroSub">not pulled</div></div>
+  <div class="tile"><div class="l" id="scJoinL">New members this month</div><div class="v" id="scJoin">—</div><div class="s" id="scJoinSub">not pulled</div></div>
+  <div class="tile"><div class="l">Seats booked today</div><div class="v" id="scSeat">—</div><div class="s" id="scSeatSub">not pulled</div></div>
   <div class="tile"><div class="l">Checklist · this shift</div><div class="v" id="scChk">0/0</div><div class="s" id="scChkSub">open items left</div></div>
 </section>
 
 <div class="grid">
   <section class="card" id="whoCard">
-    <div class="card-h"><h2>1 · Who's in today</h2><span class="q">studio calendar</span></div>
-    <div class="card-b"><div class="asof" id="whoAsOf"></div><div id="whoList"></div></div>
+    <div class="card-h"><h2>1 · Today's floor</h2><span class="q">studio calendar</span></div>
+    <div class="card-b"><div class="asof" id="whoAsOf"></div><div class="days" id="dayTabs"></div><div id="whoList"></div>
+      <div class="btn-row"><a class="btn primary" id="calDay" href="https://calendar.google.com/calendar/r/day?authuser=cosnerscorner%40fit20usa.com" target="_blank" rel="noopener">See names in Studio Calendar ↗</a></div></div>
   </section>
 
   <section class="card" id="callCard">
-    <div class="card-h"><h2>2 · Convert &amp; call</h2><span class="q">Zoho · read only</span></div>
+    <div class="card-h"><h2>2 · Follow up</h2><span class="q">Zoho · read only</span></div>
     <div class="card-b"><div class="asof" id="callAsOf"></div><div id="callList"></div>
       <div class="btn-row">
         <a class="btn" href="https://crm.zoho.eu/crm/org20068806089/tab/Home/begin" target="_blank" rel="noopener">Open Zoho ↗</a>
@@ -194,11 +205,11 @@ details.tools[open] summary{border-radius:10px 10px 0 0}
   </div>
 </details>
 
-<div class="footer"><a class="sw on" href="/private/fit20-cosner/">Cosner's Corner</a> · <a class="sw" href="/private/fit20-liberty/">Liberty Place</a> · <a class="sw" href="/private/fit20-aquia/">Aquia Park</a><br/>fit20 Cosner's Corner · V4.0 · pack 2026-10-21 · built 2026-10-21 · shell only, no data/ · <a href="#" id="lockBtn">Lock</a></div>
+<div class="footer"><a class="sw on" href="/private/fit20-cosner/">Cosner's Corner</a> · <a class="sw" href="/private/fit20-liberty/">Liberty Place</a> · <a class="sw" href="/private/fit20-aquia/">Aquia Park</a><br/>fit20 Cosner's Corner · V5.0 · pack 2027-01-01 · built 2027-01-01 · shell only, no data/ · <a href="#" id="lockBtn">Lock</a></div>
 </div>
 <div class="toast" id="toast"></div>
 
-<script type="application/json" id="ssot">{"studio":"cosner","floor_studio":"cosner","date":"2026-10-21","generated_at":"2026-10-21T12:52-04:00","generated_by":"coach-arnie","mode":"pack","banner_note":"Mid-shift voice 12:50. Trained Marty and Winona only. Jeff no-show, pause needs to be on file. Keith cancelled, rescheduled next week. Still coming: Debra and Patricia at 1, then Karen, Carrie, Laura. Not marked trained. Oct 14 rows dropped.","schedule":{"as_of":"2026-10-21T12:52-04:00","date":"2026-10-21","source":"Adam voice 12:50, not calendar","blocks":[{"time":"","members":["Marty"],"trainer":"Adam Johns","kind":"Trained","note":"Time unspoken. Last name unspoken."},{"time":"","members":["Winona"],"trainer":"Adam Johns","kind":"Trained","note":"Time unspoken. Last name unspoken."},{"time":"","members":["Jeff"],"trainer":"Adam Johns","kind":"No-show","note":"Pause needs to be on file. Last name unspoken."},{"time":"","members":["Keith"],"trainer":"Adam Johns","kind":"Cancelled","note":"Texted out. Adam texted back. Rescheduled next week. Last name unspoken."}]},"convert":{"as_of":"2026-10-21T12:52-04:00","source":"Adam voice 12:50. Zoho not pulled this turn.","items":[{"name":"Jeff","kind":"paused","note":"No-show. Adam said the pause needs to be on file. Not confirmed in Zoho this turn."},{"name":"Keith","kind":"reschedule","note":"Cancelled today. In next week. Last name unspoken."}]},"scoreboard":null,"fw_checklist":[{"k":"arrive","label":"ARRIVE: 20 minutes prior to the first scheduled training session","items":[{"k":"arrive_timesheet","label":"Log Time Sheet — arrival"}]},{"k":"prepare","label":"PREPARE: Studio for the training block","items":[{"k":"prep_screens","label":"Assess & Address the Trainer's App & Member's Screens"},{"k":"prep_temp","label":"Assess & Address the Studio Temperature (use 61–68 dropdown)"},{"k":"prep_clean","label":"Assess & Address the Studio & Surrounding Areas Cleanliness"},{"k":"prep_needs","label":"Assess & Address the Needs for Block: FIT/Member Documents, Supplies, etc."}]},{"k":"login","label":"LOG IN: RingCentral, ZOHO & Gmail","items":[{"k":"login_respond","label":"Respond to ALL Calls, Texts, Voicemails & Emails (RC/GM) — Update ZOHO"},{"k":"login_two_leads","label":"Contact At least TWO Outstanding Leads (ZH) — Update ZOHO"},{"k":"login_paused","label":"Contact YOUR BLOCK's Paused Members (ZH) — Update ZOHO"},{"k":"login_gmail","label":"Update Gmail — File Completed Correspondences — Update ZOHO"}]},{"k":"train","label":"TRAINING BLOCK: Take Notes!","items":[{"k":"train_wipe","label":"Wipe Equipment & Trainer's Point Between Sessions"}]},{"k":"follow","label":"FOLLOW UP: Verbal Requests, No Shows, RingCentral, ZOHO, Gmail","items":[{"k":"follow_ns","label":"Identify & Rectify ALL No Shows — Reschedule or Cancel — Update ZOHO"},{"k":"follow_rs","label":"Identify & Rectify ALL Reschedule & Cancellation Requests — Update ZOHO"},{"k":"follow_respond","label":"Respond to ALL Calls, Texts, Voicemails & Emails (RC/GM) — Update ZOHO"},{"k":"follow_tasks","label":"Complete ALL Studio Tasks in ZOHO"},{"k":"follow_recap","label":"Complete Daily Recap Spreadsheet — Update ZOHO"}]},{"k":"wrap","label":"WRAP IT UP: Prepare the Studio for the Next Training Block","items":[{"k":"wrap_print","label":"Print Documents As Needed: Trending This Week, MSAs, Other, etc."},{"k":"wrap_trash","label":"Empty Trash Cans, Replace Trash Bag, Properly Dispose of Trash"},{"k":"wrap_floors","label":"Clean Floors: Sweep & Swiffer"},{"k":"wrap_spot","label":"Spot Clean As Needed"},{"k":"wrap_paper","label":"Replace Paper Products & Supplies As Needed"},{"k":"wrap_logout","label":"Log Out of Trainer's App & Laptop"},{"k":"wrap_timesheet","label":"Log Time Sheet — departure"}]}],"sources":{"schedule":"Adam voice 2026-10-21 12:50 EDT. Calendar not pulled. Upcoming Debra, Patricia (1:00), Karen, Carrie, Laura are expected, not trained, so they are not floor rows.","convert":"Voice only. Zoho not opened this turn. No phones or emails.","scoreboard":"NOT pulled. Qualifying = 6/12/18-month memberships only. Intros in the 8-week window not pulled.","checklist":"Franchise Well Fitness list. Spoken checks only: member screens looked at, temp he thinks 63, machines wiped and lubricated, spot cleaned, no-shows and Keith cancel handled by him, trash/Swiffer/paper N/A, will log out of trainer app. Not a completed checklist."}}</script>
+<script type="application/json" id="ssot">{"studio":"cosner","floor_studio":"cosner","date":"2027-01-01","generated_at":"2027-01-01T07:38-05:00","generated_by":"coach-arnie","mode":"pack","banner_note":"","schedule":{"as_of":"2027-01-01T07:38-05:00","days":{"2026-12-28":[{"trainer":"Robert","from":"2:00 PM","to":"7:20 PM","slots":[["2:00 PM",2],["2:20 PM",2],["2:40 PM",1],["3:00 PM",0],["3:20 PM",2],["3:40 PM",2],["4:00 PM",0],["4:20 PM",1],["4:40 PM",2],["5:00 PM",0],["5:20 PM",0],["5:40 PM",0],["6:00 PM",2],["6:20 PM",0],["6:40 PM",0],["7:00 PM",0]],"open":[]}],"2026-12-29":[{"trainer":"Todd","from":"8:00 AM","to":"12:00 PM","slots":[["8:00 AM",2],["8:20 AM",2],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2],["10:00 AM",2],["10:20 AM",1],["10:40 AM",2],["11:00 AM",2],["11:20 AM",1],["11:40 AM",2]],"open":[]}],"2026-12-30":[{"trainer":"Chris","from":"7:00 AM","to":"12:00 PM","slots":[["7:00 AM",1],["7:20 AM",2],["7:40 AM",2],["8:00 AM",1],["8:20 AM",1],["8:40 AM",0],["9:00 AM",2],["9:20 AM",2],["9:40 AM",1],["10:00 AM",1],["10:20 AM",2],["10:40 AM",0],["11:00 AM",1],["11:20 AM",1],["11:40 AM",1]],"open":[]},{"trainer":"Robert","from":"12:00 PM","to":"2:20 PM","slots":[["12:00 PM",0],["12:20 PM",2],["12:40 PM",0],["1:00 PM",2],["1:20 PM",2],["1:40 PM",2],["2:00 PM",0]],"open":[]}],"2026-12-31":[{"trainer":"Chris","from":"2:00 PM","to":"6:40 PM","slots":[["2:00 PM",2],["2:20 PM",1],["2:40 PM",0],["3:00 PM",1],["3:20 PM",1],["3:40 PM",1],["4:00 PM",0],["4:20 PM",1],["4:40 PM",0],["5:00 PM",0],["5:20 PM",1],["5:40 PM",1],["6:00 PM",0],["6:20 PM",1]],"open":[]}],"2027-01-01":[],"2027-01-02":[{"trainer":"Adam","from":"7:40 AM","to":"10:00 AM","slots":[["7:40 AM",1],["8:00 AM",2],["8:20 AM",2],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2]],"open":[]}],"2027-01-11":[{"trainer":"Robert","from":"2:00 PM","to":"7:00 PM","slots":[["2:00 PM",2],["2:20 PM",2],["2:40 PM",1],["3:00 PM",0],["3:20 PM",2],["3:40 PM",1],["4:00 PM",1],["4:20 PM",1],["4:40 PM",2],["5:00 PM",2],["5:20 PM",1],["5:40 PM",0],["6:00 PM",2],["6:20 PM",2],["6:40 PM",2]],"open":[]}],"2027-01-12":[{"trainer":"Todd","from":"8:00 AM","to":"12:00 PM","slots":[["8:00 AM",1],["8:20 AM",2],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2],["10:00 AM",2],["10:20 AM",1],["10:40 AM",2],["11:00 AM",2],["11:20 AM",2],["11:40 AM",2]],"open":[]}],"2027-01-13":[{"trainer":"Chris","from":"7:00 AM","to":"12:00 PM","slots":[["7:00 AM",1],["7:20 AM",2],["7:40 AM",2],["8:00 AM",2],["8:20 AM",2],["8:40 AM",0],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2],["10:00 AM",1],["10:20 AM",1],["10:40 AM",2],["11:00 AM",1],["11:20 AM",1],["11:40 AM",1]],"open":[]},{"trainer":"Adam","from":"12:00 PM","to":"2:20 PM","slots":[["12:00 PM",0],["12:20 PM",0],["12:40 PM",1],["1:00 PM",2],["1:20 PM",1],["1:40 PM",2],["2:00 PM",2]],"open":["12:00 PM"]}],"2027-01-14":[{"trainer":"Chris","from":"2:00 PM","to":"6:40 PM","slots":[["2:00 PM",0],["2:20 PM",1],["2:40 PM",0],["3:00 PM",2],["3:20 PM",2],["3:40 PM",2],["4:00 PM",0],["4:20 PM",1],["4:40 PM",0],["5:00 PM",2],["5:20 PM",1],["5:40 PM",2],["6:00 PM",2],["6:20 PM",1]],"open":[]}],"2027-01-15":[{"trainer":"Candace","from":"8:00 AM","to":"11:40 AM","slots":[["8:00 AM",1],["8:20 AM",1],["8:40 AM",0],["9:00 AM",2],["9:20 AM",1],["9:40 AM",1],["10:00 AM",2],["10:20 AM",1],["10:40 AM",1],["11:00 AM",0],["11:20 AM",0]],"open":["11:00 AM"]}],"2027-01-16":[{"trainer":"Adam","from":"7:40 AM","to":"10:00 AM","slots":[["7:40 AM",1],["8:00 AM",2],["8:20 AM",0],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2]],"open":[]}],"2027-01-04":[{"trainer":"Robert","from":"2:00 PM","to":"7:00 PM","slots":[["2:00 PM",2],["2:20 PM",2],["2:40 PM",1],["3:00 PM",0],["3:20 PM",2],["3:40 PM",1],["4:00 PM",1],["4:20 PM",1],["4:40 PM",2],["5:00 PM",2],["5:20 PM",1],["5:40 PM",0],["6:00 PM",2],["6:20 PM",2],["6:40 PM",2]],"open":[]}],"2027-01-05":[{"trainer":"Todd","from":"8:00 AM","to":"12:00 PM","slots":[["8:00 AM",1],["8:20 AM",0],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2],["10:00 AM",1],["10:20 AM",1],["10:40 AM",2],["11:00 AM",2],["11:20 AM",2],["11:40 AM",2]],"open":[]}],"2027-01-06":[{"trainer":"Chris","from":"7:00 AM","to":"12:00 PM","slots":[["7:00 AM",1],["7:20 AM",2],["7:40 AM",2],["8:00 AM",2],["8:20 AM",2],["8:40 AM",0],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2],["10:00 AM",1],["10:20 AM",0],["10:40 AM",2],["11:00 AM",1],["11:20 AM",1],["11:40 AM",1]],"open":[]},{"trainer":"Adam","from":"12:00 PM","to":"2:20 PM","slots":[["12:00 PM",0],["12:20 PM",0],["12:40 PM",1],["1:00 PM",1],["1:20 PM",1],["1:40 PM",2],["2:00 PM",0]],"open":["12:00 PM"]}],"2027-01-07":[{"trainer":"Chris","from":"2:00 PM","to":"6:40 PM","slots":[["2:00 PM",0],["2:20 PM",1],["2:40 PM",0],["3:00 PM",2],["3:20 PM",2],["3:40 PM",2],["4:00 PM",0],["4:20 PM",1],["4:40 PM",0],["5:00 PM",2],["5:20 PM",1],["5:40 PM",2],["6:00 PM",2],["6:20 PM",1]],"open":[]}],"2027-01-08":[{"trainer":"Candace","from":"8:00 AM","to":"11:40 AM","slots":[["8:00 AM",1],["8:20 AM",1],["8:40 AM",2],["9:00 AM",2],["9:20 AM",1],["9:40 AM",0],["10:00 AM",2],["10:20 AM",2],["10:40 AM",1],["11:00 AM",0],["11:20 AM",0]],"open":["11:00 AM"]}],"2027-01-09":[{"trainer":"Adam","from":"7:40 AM","to":"10:00 AM","slots":[["7:40 AM",1],["8:00 AM",2],["8:20 AM",1],["8:40 AM",2],["9:00 AM",2],["9:20 AM",2],["9:40 AM",2]],"open":[]}]}},"follow":{"as_of":"2027-01-01T07:38-05:00","items":[{"kind":"leads","n":1,"text":"open leads from the last 90 days","how":"Zoho > Members > Stage is 1. Lead. Newest first. Newest came in Dec 29."},{"kind":"after","n":1,"text":"did an intro in the last 90 days and did not join","how":"Zoho > Stage is 2x. No interest after FIT. Sort by FIT date."},{"kind":"pending","n":1,"text":"pending, not finished signing up","how":"Zoho > Stage is 2pe. Pending."},{"kind":"new","n":2,"text":"members in their first 8 weeks","how":"Ask how it is going and book the next milestone."},{"kind":"paused","n":3,"text":"paused members","how":"Zoho > Stage is 3pa. Paused. Agree on a return date."},{"kind":"left","n":3,"text":"memberships ended in the last 30 days","how":"Thank them, and ask if the door is open."}]},"scoreboard":{"as_of":"2027-01-01T07:38-05:00","month":"January","joined":0,"prev_month":"December","prev_joined":0},"fw_checklist":[{"k":"arrive","label":"ARRIVE: 20 minutes prior to the first scheduled training session","items":[{"k":"arrive_timesheet","label":"Log Time Sheet — arrival"}]},{"k":"prepare","label":"PREPARE: Studio for the training block","items":[{"k":"prep_screens","label":"Assess & Address the Trainer's App & Member's Screens"},{"k":"prep_temp","label":"Assess & Address the Studio Temperature (use 61–68 dropdown)"},{"k":"prep_clean","label":"Assess & Address the Studio & Surrounding Areas Cleanliness"},{"k":"prep_needs","label":"Assess & Address the Needs for Block: FIT/Member Documents, Supplies, etc."}]},{"k":"login","label":"LOG IN: RingCentral, ZOHO & Gmail","items":[{"k":"login_respond","label":"Respond to ALL Calls, Texts, Voicemails & Emails (RC/GM) — Update ZOHO"},{"k":"login_two_leads","label":"Contact At least TWO Outstanding Leads (ZH) — Update ZOHO"},{"k":"login_paused","label":"Contact YOUR BLOCK's Paused Members (ZH) — Update ZOHO"},{"k":"login_gmail","label":"Update Gmail — File Completed Correspondences — Update ZOHO"}]},{"k":"train","label":"TRAINING BLOCK: Take Notes!","items":[{"k":"train_wipe","label":"Wipe Equipment & Trainer's Point Between Sessions"}]},{"k":"follow","label":"FOLLOW UP: Verbal Requests, No Shows, RingCentral, ZOHO, Gmail","items":[{"k":"follow_ns","label":"Identify & Rectify ALL No Shows — Reschedule or Cancel — Update ZOHO"},{"k":"follow_rs","label":"Identify & Rectify ALL Reschedule & Cancellation Requests — Update ZOHO"},{"k":"follow_respond","label":"Respond to ALL Calls, Texts, Voicemails & Emails (RC/GM) — Update ZOHO"},{"k":"follow_tasks","label":"Complete ALL Studio Tasks in ZOHO"},{"k":"follow_recap","label":"Complete Daily Recap Spreadsheet — Update ZOHO"}]},{"k":"wrap","label":"WRAP IT UP: Prepare the Studio for the Next Training Block","items":[{"k":"wrap_print","label":"Print Documents As Needed: Trending This Week, MSAs, Other, etc."},{"k":"wrap_trash","label":"Empty Trash Cans, Replace Trash Bag, Properly Dispose of Trash"},{"k":"wrap_floors","label":"Clean Floors: Sweep & Swiffer"},{"k":"wrap_spot","label":"Spot Clean As Needed"},{"k":"wrap_paper","label":"Replace Paper Products & Supplies As Needed"},{"k":"wrap_logout","label":"Log Out of Trainer's App & Laptop"},{"k":"wrap_timesheet","label":"Log Time Sheet — departure"}]}],"sources":{"schedule":"Studio Google Calendar, read only. Booked seats and trainer blocks. Cancelled sessions are not counted.","follow-up":"Zoho, read only. Counts only. Names stay in Zoho.","scoreboard":"Zoho membership start dates, all membership types.","checklist":"Franchise Well Fitness list. Ticks stay on this device."}}</script>
 <script>
 "use strict";
 const POC_PIN="2020";
@@ -238,66 +249,50 @@ function packState(){
   return {cls:"b-ok",txt:"PACK CURRENT"};
 }
 
-/* ---------- 1 · who's in ---------- */
+/* ---------- 1 · today's floor: times and seat counts only, names live in the calendar ---------- */
+let pick=null;
+function dObj(iso){ const p=iso.split("-"); return new Date(+p[0],+p[1]-1,+p[2],12); }
+function mins(t){ const m=/(\d+):(\d+) (AM|PM)/.exec(t); return ((+m[1])%12+(m[3]==="PM"?12:0))*60+(+m[2]); }
+function nowMins(){ const p=new Date().toLocaleTimeString("en-GB",{timeZone:TZ,hour:"2-digit",minute:"2-digit"}).split(":"); return (+p[0])*60+(+p[1]); }
+function dayOf(iso){ return ((SSOT.schedule||{}).days||{})[iso]; }
+function seats(bl){ let b=0,n=0; (bl||[]).forEach(x=>x.slots.forEach(s=>{ b+=s[1]; n+=2; })); return [b,n]; }
 function renderWho(){
-  const s=SSOT.schedule, box=$("whoList"), as=$("whoAsOf");
-  if(!s || !Array.isArray(s.blocks)){
-    as.textContent=""; box.innerHTML='<div class="empty bad">Schedule NOT pulled. Open the Studio Calendar. Do not guess who is booked.</div>'; return;
+  const s=SSOT.schedule, box=$("whoList"), as=$("whoAsOf"), t=todayISO();
+  const keys=s&&s.days?Object.keys(s.days).filter(k=>k>=t).sort().slice(0,7):[];
+  if(!keys.length){
+    as.textContent=""; $("dayTabs").innerHTML=""; $("scSeat").textContent="—"; $("scSeatSub").textContent="not pulled";
+    box.innerHTML='<div class="empty bad">Schedule NOT pulled for these dates. Open the Studio Calendar. Do not guess who is booked.</div>'; return;
   }
-  const notToday=isoDay(s.as_of)!==todayISO() && s.date!==todayISO();
-  as.className="asof"+(notToday?" bad":"");
-  as.textContent=(notToday?"NOT TODAY'S SCHEDULE · ":"")+(s.source||"source unnamed")+" · "+fmt(s.as_of);
-  if(!s.blocks.length){ box.innerHTML='<div class="empty">Calendar read: no sessions booked.</div>'; return; }
-  box.innerHTML=s.blocks.map(b=>{
-    const who=(b.members||[]).map(esc).join(", ")||"—";
-    const K=String(b.kind||""), kc=/no-?show|cancel/i.test(K)?"t-hot":(/FIT|Intro/i.test(K)?"t-warm":"t-ok");
-    const kind=K?'<span class="tag '+kc+'">'+esc(K)+'</span>':"";
-    return '<div class="row">'+(b.time?'<div class="t">'+esc(b.time)+'</div>':'')+'<div class="m">'+who+(b.trainer?'<small>Trainer: '+esc(b.trainer)+'</small>':'')+'</div>'+kind+'</div>';
-  }).join("");
+  if(!pick||keys.indexOf(pick)<0) pick=keys[0];
+  const old=hoursSince(s.as_of)>36; as.className="asof"+(old?" bad":"");
+  as.textContent=(old?"OLD READ · ":"")+"Calendar read "+fmt(s.as_of)+". Bookings change, so check the live calendar before you promise a time.";
+  $("dayTabs").innerHTML=keys.map(k=>{ const q=seats(dayOf(k)); return '<button type="button" class="day'+(k===pick?" on":"")+'" data-d="'+k+'">'+(k===t?"Today":dObj(k).toLocaleDateString("en-US",{weekday:"short"})+" "+dObj(k).getDate())+'<small>'+(q[1]?q[0]+"/"+q[1]:"closed")+'</small></button>'; }).join("");
+  $("dayTabs").querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{ pick=b.dataset.d; renderWho(); }));
+  const bl=dayOf(pick);
+  box.innerHTML=bl.length?bl.map(b=>{
+    const q=seats([b]), past=x=>pick===t&&mins(x)+20<=nowMins(), op=b.open.filter(x=>!past(x));
+    return '<div class="blk"><div class="h"><b>'+esc(b.trainer)+' · '+esc(b.from)+' to '+esc(b.to)+'</b><span class="tag t-ok">'+q[0]+' of '+q[1]+' seats</span></div><div class="slots">'+
+      b.slots.map(x=>'<div class="slot n'+x[1]+(past(x[0])?" past":"")+'">'+esc(x[0])+'<i>'+(x[1]?x[1]+" booked":"free")+'</i></div>').join("")+'</div>'+
+      (op.length?'<div class="open">Room for a 40-minute intro: '+op.map(esc).join(", ")+'</div>':'')+'</div>';
+  }).join(""):'<div class="empty">No trainer block on the calendar. Studio closed.</div>';
+  $("calDay").href="https://calendar.google.com/calendar/r/day/"+pick.split("-").map(Number).join("/")+"?authuser=cosnerscorner%40fit20usa.com";
+  const q=seats(dayOf(t)); $("scSeat").textContent=q[1]?q[0]+" / "+q[1]:"Closed"; $("scSeatSub").textContent=q[1]?"two seats every 20 minutes":"no trainer block today";
 }
 
-/* ---------- 2 · convert & call ---------- */
-function introWeek(start){
-  const t=Date.parse(start||""); if(isNaN(t)) return null;
-  return Math.floor((Date.now()-t)/(7*864e5))+1;
-}
+/* ---------- 2 · follow up: counts only, names live in Zoho ---------- */
 function renderCall(){
-  const c=SSOT.convert, box=$("callList"), as=$("callAsOf");
-  if(!c || !Array.isArray(c.items)){
-    as.textContent=""; box.innerHTML='<div class="empty bad">Zoho NOT pulled for this pack. No call list until a real read lands.</div>';
-    $("scIntro").textContent="—"; $("scIntroSub").textContent="not pulled"; return;
-  }
-  const stale=hoursSince(c.as_of)>36;
-  as.className="asof"+(stale?" bad":"");
-  as.textContent=(stale?"STALE · ":"")+(c.source?"From "+c.source+" · "+fmt(c.as_of):"Zoho read "+fmt(c.as_of));
-  const order={intro:0,reschedule:1,paused:2,lead:3,lapsed:4,member:5};
-  const items=c.items.slice().sort((a,b)=>(order[a.kind]??9)-(order[b.kind]??9));
-  let intros=0;
-  box.innerHTML=items.length?items.map(it=>{
-    let tag="", sub=esc(it.note||"");
-    if(it.kind==="intro"){
-      intros++;
-      const wk=introWeek(it.start);
-      const hot=wk!=null && wk>=6;
-      tag='<span class="tag '+(hot?"t-hot":"t-warm")+'">'+(wk==null?"INTRO":(wk>8?"PAST WK 8":"WK "+wk+"/8"))+'</span>';
-      sub=(hot?"Conversion call due now. ":"")+sub;
-    }else if(it.kind==="paused"){ tag='<span class="tag t-warm">PAUSED</span>'; sub=(it.until?"Back "+esc(it.until)+". ":"")+sub; }
-    else if(it.kind==="lead"){ tag='<span class="tag t-ok">LEAD</span>'; }
-    else if(it.kind==="member"){ tag='<span class="tag t-ok">MEMBER NOTE</span>'; }
-    else if(it.kind==="reschedule"){ tag='<span class="tag t-warm">RESCHEDULE</span>'; }
-    else { tag='<span class="tag t-hot">'+esc((it.kind||"").toUpperCase())+'</span>'; }
-    return '<div class="row"><div class="m">'+esc(it.name)+(sub?'<small>'+sub+'</small>':'')+'</div>'+tag+'</div>';
-  }).join(""):'<div class="empty">Zoho read: nothing to call today.</div>';
-  $("scIntro").textContent=String(intros); $("scIntroSub").textContent="as of "+isoDay(c.as_of);
+  const c=SSOT.follow, box=$("callList"), as=$("callAsOf");
+  if(!c||!Array.isArray(c.items)){ as.textContent=""; box.innerHTML='<div class="empty bad">Zoho NOT pulled for this pack.</div>'; return; }
+  const old=hoursSince(c.as_of)>96; as.className="asof"+(old?" bad":""); as.textContent=(old?"STALE · ":"")+"Zoho read "+fmt(c.as_of)+". Work the list from the top.";
+  box.innerHTML=c.items.length?c.items.map(i=>'<div class="row"><div class="num">'+esc(i.n)+'</div><div class="m">'+esc(i.text)+'<small>'+esc(i.how)+'</small></div></div>').join(""):'<div class="empty">Zoho read: nobody waiting.</div>';
 }
 
 /* ---------- scoreboard ---------- */
 function renderScore(){
-  const s=SSOT.scoreboard;
-  if(!s || s.qualifying_new==null){ $("scQual").textContent="—"; $("scQualSub").textContent="not pulled"; return; }
-  $("scQual").textContent=s.qualifying_new+(s.goal?" / "+s.goal:"");
-  $("scBar").style.width=(s.goal?Math.min(100,Math.round(100*s.qualifying_new/s.goal)):0)+"%";
-  $("scQualSub").textContent=(s.month||"")+" · 6/12/18-mo only · "+isoDay(s.as_of);
+  const s=SSOT.scoreboard; if(!s||s.joined==null) return;
+  const cur=new Date().toLocaleDateString("en-US",{timeZone:TZ,month:"long"});
+  $("scJoinL").textContent="New members · "+s.month; $("scJoin").textContent=s.joined;
+  $("scJoinSub").textContent=(cur!==s.month?"OLD MONTH · ":"")+"as of "+dObj(isoDay(s.as_of)).toLocaleDateString("en-US",{month:"short",day:"numeric"})+" · "+s.prev_month+" finished with "+s.prev_joined;
 }
 
 /* ---------- 3 · checklist ---------- */

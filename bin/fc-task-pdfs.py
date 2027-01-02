@@ -3,10 +3,12 @@
 
 Source of truth is family-captain-week-N.html. Output paths are read from each
 task-block's own "Open task PDF" href, so the page and its PDFs cannot drift.
-Light-ink print design (white paper, thin rules). Usage:
+Light-ink print design (white paper, thin rules). Also refreshes
+Family_Captain_Task_PDFs.zip so the bundle never falls behind. Usage:
     bin/fc-task-pdfs.py [--weeks 6] [--check]   # --check: render only, print page counts
 """
-import argparse, html, os, re, subprocess, sys, tempfile
+import argparse, html, os, re, subprocess, sys, tempfile, zipfile
+from datetime import date
 from pathlib import Path
 try:
     from bs4 import BeautifulSoup
@@ -40,16 +42,22 @@ li.sub{list-style:circle;margin-left:1em}
 .drills div{break-inside:avoid;margin:.15em 0}
 .drills b{color:#8B5A1F;font-family:Helvetica,Arial,sans-serif;font-size:8.5pt}
 .foot{position:fixed;bottom:0;left:0;right:0;font-family:Helvetica,Arial,sans-serif;font-size:7.5pt;color:#6b7580;display:flex;justify-content:space-between;border-top:1px solid #e0dccf;padding-top:4px}
+.never{font-size:9.2pt;margin:.3em 0 .7em}
+.never ol{margin:.2em 0 .2em 1.3em;padding:0}
+.never li{margin:.05em 0}
 .chk{display:inline-block;width:.85em;height:.85em;border:1px solid #6b7580;vertical-align:-1px;margin-right:.4em}
 """
 
 def text(el):
     return html.unescape(el.get_text(" ", strip=True)) if el else ""
 
+NEVER_LINK = re.compile(r'<a [^>]*#never[^>]*>(.*?)</a>([.,]?)', re.S)  # a link is no use on paper, so quote it
+
 def li_html(ul):
     out = []
     for li in ul.find_all("li", recursive=False):
         inner = "".join(str(c) for c in li.children if getattr(c, "name", None) != "ul")
+        inner = NEVER_LINK.sub(r"“\1\2”", inner)
         inner = re.sub(r"<[^>]+>", "", inner).strip()
         out.append(f'<li><span class="chk"></span>{inner}')
         sub = li.find("ul")
@@ -58,6 +66,13 @@ def li_html(ul):
         out.append("</li>")
     return "<ul>" + "".join(out) + "</ul>"
 
+def callouts(blk):
+    """The task's first callout, plus the house rules when the task has them."""
+    all_ = [(text(co.find(class_="callout-label")), re.sub(r"</?a\b[^>]*>", "", co.find(class_="callout-body").decode_contents()))
+            for co in blk.find_all(class_="callout")]
+    rules = [c for c in all_ if c[0].upper().startswith("HOUSE RULES")]
+    return rules + [c for c in all_ if c not in rules][:1]
+
 def parse_week(n):
     soup = BeautifulSoup((ROOT / f"family-captain-week-{n}.html").read_text(), "html.parser")
     hero = soup.find("header", class_="week-hero")
@@ -65,20 +80,20 @@ def parse_week(n):
         n=n, title=text(hero.find("h1")), tag=text(hero.find(class_="week-tag")),
         scrip=text(hero.find(class_="week-scrip")).replace("📖", "").replace("↗", "").strip(),
         sail=text(hero.find(class_="sail-chip")).replace("SAIL OF THE WEEK", "").strip(),
-        tasks=[], drills=[], runner=None,
+        tasks=[], drills=[], runner=None, never=[],
     )
+    nv = soup.find("article", id="never")  # the safety list (Week 1) goes on the runner
+    if nv and nv.find("ol"): week["never"] = [text(li) for li in nv.find("ol").find_all("li")]
     rl = soup.find(class_="runner-link")
     if rl and rl.get("href"): week["runner"] = rl["href"]
     for blk in soup.find_all("article", class_="task-block"):
         link = blk.find(class_="task-pdf-link")
         if not link or not link.get("href"): continue
-        co = blk.find(class_="callout")
         week["tasks"].append(dict(
             kicker=text(blk.find(class_="task-kicker")), title=text(blk.find(class_="task-title")),
             tag=text(blk.find(class_="task-tagline")), setup=text(blk.find(class_="task-setup")),
             actions=li_html(blk.find("ul", class_="task-actions")) if blk.find("ul", class_="task-actions") else "",
-            callout_label=text(co.find(class_="callout-label")) if co else "",
-            callout_body=text(co.find(class_="callout-body")) if co else "",
+            callouts=callouts(blk),
             scrip=text(blk.find(class_="task-scripture")).replace("SCRIPTURE SIT", "").strip(),
             out=link["href"],
         ))
@@ -86,10 +101,10 @@ def parse_week(n):
         week["drills"].append((text(d.find(class_="drill-day")), text(d.find(class_="drill-text"))))
     return week
 
-FOOT = '<div class="foot"><span>The Family Captain AI Boot Camp · SACA — Self-Assigned Captain\'s Action</span><span>{right}</span></div>'
+FOOT = '<div class="foot"><span>The Family Captain AI Boot Camp · SACA — Self-Assigned Captain\'s Action · Revised ' + f"{date.today():%b} {date.today().day}, {date.today().year}" + '</span><span>{right}</span></div>'
 
 def task_html(w, t):
-    co = f'<div class="callout"><div class="label" style="margin-top:0">{t["callout_label"]}</div>{t["callout_body"]}</div>' if t["callout_body"] else ""
+    co = "".join(f'<div class="callout"><div class="label" style="margin-top:0">{a}</div>{b}</div>' for a, b in t["callouts"])
     return f"""<!doctype html><meta charset="utf-8"><style>{CSS}</style><body>
 <div class="kicker">{t['kicker']}</div><h1>{t['title']}</h1><p class="tag">{t['tag']}</p>
 <p>{t['setup']}</p><div class="label">Action checklist</div>{t['actions']}{co}
@@ -100,17 +115,30 @@ def task_html(w, t):
 
 def runner_html(w):
     def top_only(actions):  # runner cards carry the checklist, not the sub-bullets (those live on the task sheet)
-        return re.sub(r"<ul>(?:(?!</ul>).)*?<li class=\"sub\">.*?</ul>", "", actions, flags=re.S)
+        # Match only a list that STARTS with a sub-bullet. A looser pattern once deleted every step before it.
+        out = re.sub(r'<ul><li class="sub">.*?</ul>', "", actions, flags=re.S)
+        out = re.sub(r'(<li><span class="chk"></span>[^<]*:)\s*</li>', r"\1 <i>(steps on the task sheet)</i></li>", out)
+        return out.replace("house rules below", "house rules on the task sheet")
     cards = "".join(
         f'<div class="card"><div class="kicker">SACA {i}</div><h3>{t["title"]}</h3><p class="tag" style="margin:0 0 .3em;font-size:8.8pt">{t["tag"]}</p>{top_only(t["actions"])}</div>'
         for i, t in enumerate(w["tasks"], 1))
+    never = ('<div class="callout never"><div class="label" style="margin-top:0">Before SACA 1: what never goes in</div><ol>'
+             + "".join(f"<li>{x}</li>" for x in w["never"])
+             + "</ol><i>Write these on a card. Turn off training in each AI tool too (the steps are on the Week 1 page).</i></div>") if w["never"] else ""
+    # long weeks get smaller type so the runner stays one page
+    size = len(re.sub(r"<[^>]+>", "", cards)) + (700 if w["never"] else 0)
+    fit = ""
+    if size > 3000:
+        fit = ".grid{gap:8px}.grid .card{padding:6px 8px}.grid .card ul{font-size:7.9pt;line-height:1.24}.drills{font-size:8pt;line-height:1.3}h2{margin:.6em 0 .25em}"
+    elif size > 2000:
+        fit = ".grid .card ul{font-size:8.3pt;line-height:1.27}.drills{font-size:8.5pt}h2{margin:.7em 0 .25em}"
     drills = "".join(f"<div><b>{d}</b> {x}</div>" for d, x in w["drills"])
     return f"""<!doctype html><meta charset="utf-8"><style>{CSS}
-.grid .card ul{{margin-left:.9em;font-size:8.4pt;line-height:1.3}} .grid .card li{{margin:.08em 0}} .drills{{font-size:8.6pt}}</style><body>
+.grid .card ul{{margin-left:.9em;font-size:8.4pt;line-height:1.3}} .grid .card li{{margin:.08em 0}} .drills{{font-size:8.6pt}} {fit}</style><body>
 <div class="kicker">The Captain's Week Runner</div>
 <h1 style="font-size:17pt">Week {w['n']} · {w['title']}</h1><p class="tag" style="margin:0 0 .3em">{w['tag']}</p>
 <p class="tag">Sail of the week: {w['sail']} · {w['scrip']} · Rule: <b>any one SACA completes the week</b> — do all three to go deeper.</p>
-<div class="grid">{cards}</div>
+{never}<div class="grid">{cards}</div>
 <h2>This week's Captain's Drills — 90 seconds each</h2><div class="drills">{drills}</div>
 <p style="margin-top:.8em"><span class="chk"></span>Mark the Chart: Week {w['n']} complete — which SACA? ____________________</p>
 {FOOT.format(right=f"Week {w['n']} Runner · print me")}</body>"""
@@ -130,6 +158,12 @@ def render(html_str, out_path, check):
     print(f"{'check ' if check else 'wrote '}{out_path.relative_to(ROOT)}  pages={n}{flag}")
     return n
 
+def refresh_zip():
+    folder = ROOT / "downloads/family-captain/Family_Captain_Task_PDFs"
+    with zipfile.ZipFile(folder.with_suffix(".zip"), "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(folder.glob("*.pdf")): z.write(f, f.name)
+    print(f"wrote {folder.with_suffix('.zip').relative_to(ROOT)}")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--weeks", default="1,2,3,4,5,6,7"); ap.add_argument("--check", action="store_true")
     a = ap.parse_args(); bad = 0
@@ -139,4 +173,5 @@ if __name__ == "__main__":
             bad += render(task_html(w, t), t["out"], a.check) != 1
         if w["runner"]:
             bad += render(runner_html(w), w["runner"], a.check) != 1
+    if not a.check: refresh_zip()
     sys.exit(1 if bad else 0)
